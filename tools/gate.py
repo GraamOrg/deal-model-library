@@ -12,6 +12,7 @@ those.
     python tools/gate.py deals/agency/...          # just these deals
     python tools/gate.py --check                   # rebuild and fail if anything committed differs
     python tools/gate.py --check --since origin/main   # only deals changed since a ref
+    python tools/gate.py --jobs 4 ...              # gate four deals at once
 
 The engine must be running: `docker run -p 5200:5200 <image>:<version>` from gate.yaml, or
 --engine URL to point elsewhere.
@@ -28,6 +29,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -510,6 +512,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--since")
     ap.add_argument("--engine", default="http://127.0.0.1:5200")
+    ap.add_argument("--jobs", type=int, default=1, help="deals gated at once (default 1)")
     a = ap.parse_args(argv)
     if a.deals:
         folders = [Path(d).resolve() for d in a.deals]
@@ -522,17 +525,23 @@ def main(argv: list[str]) -> int:
         return 0
     engine = Engine(a.engine)
     engine.health()
-    problems: list[str] = []
-    for f in folders:
+
+    def one(f: Path) -> list[str]:
         try:
-            problems += gate_deal(f, engine, a.check)
+            return gate_deal(f, engine, a.check)
         except (KeyError, ValueError, json.JSONDecodeError) as e:
-            problems.append(f"{f.relative_to(ROOT).as_posix()}: inputs unreadable: {e!r}")
+            return [f"{f.relative_to(ROOT).as_posix()}: inputs unreadable: {e!r}"]
+        except (EngineError, OSError) as e:
+            # The engine itself went away (a scenario the engine refuses is a not-run row instead).
+            return [f"{f.relative_to(ROOT).as_posix()}: the engine failed: {e}"]
+
+    with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as pool:
+        results = list(pool.map(one, folders))
+    problems = [p for r in results for p in r]
     for p in problems:
         print(p)
     print(f"{len(folders)} deal(s) gated, {len(problems)} problem(s)", file=sys.stderr)
     return 1 if problems else 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

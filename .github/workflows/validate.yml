@@ -1,9 +1,14 @@
 name: validate
 
+# Manual only: CI runs locally (tools/ci.sh, the pre-push hook), to keep Actions minutes for
+# what needs a hosted runner. Start this by hand from the Actions tab when one is wanted.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Gate the deals changed since this ref (empty: every deal)"
+        required: false
+        default: ""
 
 jobs:
   validate:
@@ -25,7 +30,7 @@ jobs:
           docker run -d --name engine -p 127.0.0.1:5200:5200 "$image"
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:5200/health && exit 0; sleep 2; done
           docker logs engine; exit 1
-      - name: Gate (deals changed by this push or pull request)
+      - name: Gate
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then base="origin/${{ github.base_ref }}"; else base="${{ github.event.before }}"; fi
-          if git cat-file -e "$base^{commit}" 2>/dev/null; then python tools/gate.py --check --since "$base"; else python tools/gate.py --check; fi
+          base="${{ inputs.since }}"
+          if [ -n "$base" ] && git cat-file -e "$base^{commit}" 2>/dev/null; then python tools/gate.py --check --jobs 4 --since "$base"; else python tools/gate.py --check --jobs 4; fi

@@ -3,7 +3,7 @@
 A deal's tie-out is built by the gate, never by the deal's author. The author supplies the model
 and the numbers the deal's documents print; `tools/gate.py` runs the model on the engine release
 pinned in [`gate.yaml`](../gate.yaml), compares each printed number with the engine's, and writes
-the result. CI runs the gate on every pull request and refuses one whose committed tie-out is not
+the result. CI runs the gate before every push and refuses a deal whose committed tie-out is not
 exactly what the gate builds.
 
 ## What the author supplies
@@ -110,8 +110,21 @@ number in the CSV as `not-run`.
 docker run -d -p 5200:5200 rusted26/graam-flows:2026.12.13-d38d96d   # the version in gate.yaml
 pip install pyyaml openpyxl
 python tools/gate.py deals/agency/cmo/ginnie/2026/GNMA-2026-172       # write the tie-out
-python tools/gate.py --check                                          # what CI runs
+python tools/gate.py --check --jobs 4                                 # rebuild and compare
 ```
+
+## CI runs locally
+
+`tools/ci.sh` is the CI: it validates every deal, starts the pinned engine in Docker, and gates
+the deals changed since `origin/main` (`tools/ci.sh <ref>` for another base, `--all` for every
+deal; `JOBS=8` to gate more at once). Install it as the pre-push hook once per clone:
+
+```bash
+git config core.hooksPath tools/hooks
+```
+
+The GitHub Actions workflow runs the same steps but only when started by hand, so pushes spend no
+Actions minutes.
 
 ## Changing the engine or the tolerances
 
@@ -120,6 +133,7 @@ tie-out moves to the new release at once, and the diff shows exactly which numbe
 
 ## Before the library is public
 
-The engine evaluates formulas written in a model's deal. CI runs the gate on a disposable runner, but
-pull requests from outside contributors must be approved before their CI runs (the repository
-setting "Require approval for all outside collaborators").
+The engine evaluates formulas written in a model's deal. Before outside contributors can send
+pull requests, their models must be gated on a disposable runner (the manual workflow, or a
+throwaway container), never on a maintainer's machine, and the repository setting "Require
+approval for all outside collaborators" must be on.

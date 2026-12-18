@@ -1,0 +1,10 @@
+#!/bin/bash
+# Runs tools/ci.sh against what the remote already has, before a push leaves this machine.
+# Installed by: git config core.hooksPath tools/hooks
+set -euo pipefail
+zero=0000000000000000000000000000000000000000
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue          # deleting a branch: nothing to check
+  if [ "$remote_sha" = "$zero" ]; then base=origin/main; else base=$remote_sha; fi
+  tools/ci.sh "$base"
+done
