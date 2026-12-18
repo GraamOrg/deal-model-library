@@ -21,7 +21,7 @@ if [ -z "$engine" ]; then
   port=${GATE_PORT:-5390}
   name="dml-ci-$port"
   docker rm -f "$name" >/dev/null 2>&1 || true
-  docker run -d --rm --name "$name" -e PORT=5200 -p "127.0.0.1:$port:5200" "$image" >/dev/null
+  docker run -d --rm --name "$name" --cpus 4 -e PORT=5200 -e DOTNET_PROCESSOR_COUNT=4 -p "127.0.0.1:$port:5200" "$image" >/dev/null
   trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
   engine="http://127.0.0.1:$port"
   for _ in $(seq 1 60); do curl -sf "$engine/health" >/dev/null && break; sleep 2; done
