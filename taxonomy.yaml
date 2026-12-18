@@ -1,0 +1,45 @@
+# How deals are filed. A deal lives at
+#   deals/<sector>/<subsector>/<shelf>/<vintage>/<deal_id>/
+# and its manifest.yaml states the same sector, subsector, shelf and vintage.
+# The validator refuses a sector or subsector not listed here. Shelves are open:
+# a new shelf is a new folder (lowercase, hyphenated issuer/program name).
+
+sectors:
+  agency:
+    title: Agency
+    subsectors:
+      cmo: Agency CMO / REMIC (Ginnie Mae, Freddie Mac, Fannie Mae)
+      crt: Agency credit risk transfer (STACR, CAS)
+      multifamily: Agency multifamily (Freddie Mac K-deals, Fannie Mae GeMS)
+  resi:
+    title: Private-label residential
+    subsectors:
+      prime-jumbo: Prime jumbo
+      non-qm: Non-QM
+      reperforming: Re-performing / non-performing
+      heloc: HELOC / closed-end seconds
+  cmbs:
+    title: CMBS
+    subsectors:
+      conduit: Conduit
+      sasb: Single asset / single borrower
+  consumer:
+    title: Consumer ABS
+    subsectors:
+      auto-loan: Auto loans
+      auto-lease: Auto leases
+      credit-card: Credit card master trusts
+      equipment: Equipment
+      student-loan: Student loans
+      personal-loan: Personal / consumer loans
+  clo:
+    title: CLO
+    subsectors:
+      bsl: Broadly syndicated
+      middle-market: Middle market
+
+# Offering types the library publishes. A deal of any other type (144A, private
+# placement) is refused by the validator until the library decides how to hold it.
+offering_types:
+  agency: Issued or guaranteed by Ginnie Mae, Freddie Mac or Fannie Mae
+  registered: SEC-registered public offering (prospectus filed under Rule 424(b))
