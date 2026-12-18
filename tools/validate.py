@@ -5,7 +5,8 @@
     python tools/validate.py deals/agency/cmo/...  # just these folders
 
 Exits 1 and prints one line per problem if anything fails. The rules are in README.md,
-docs/manifest.md and docs/tieout.md.
+docs/manifest.md, docs/tieout.md and docs/gate.md. tools/gate.py --check is the other half:
+it proves each committed tie-out is what the model produces on the pinned engine.
 """
 from __future__ import annotations
 
@@ -19,21 +20,21 @@ from pathlib import Path
 
 import yaml
 from build_catalog import catalog_is_current
+from gate import CSV_COLUMNS, WAL_DEFINITIONS
 
 ROOT = Path(__file__).resolve().parent.parent
 DEALS = ROOT / "deals"
 
-TIEOUT_COLUMNS = [
-    "table", "basis", "scenario", "class", "metric", "printed", "modeled",
-    "diff", "tolerance", "status", "price", "price_source", "page",
-]
+TIEOUT_COLUMNS = CSV_COLUMNS
 TIEOUT_STATUSES = {"tie", "break", "not-run"}
-DEAL_STATUSES = {"tied", "breaks", "no-tieout"}
-ALLOWED_FILES = re.compile(r"^(manifest\.yaml|deal\.json|tieout/(issuance|trustee)\.(csv|xlsx))$")
+DEAL_STATUSES = {"tied", "breaks", "unscored", "no-tieout"}
+ALLOWED_FILES = re.compile(
+    r"^(manifest\.yaml|run\.json|tieout/(issuance|trustee)\.(csv|xlsx))$"
+)
 DEAL_ID = re.compile(r"^[A-Z0-9]+(-[A-Z0-9]+)+$")
 SHELF = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
-# Keys that carry Graam-internal identifiers. The export strips them; a deal.json that still
+# Keys that carry Graam-internal identifiers. The export strips them; a run.json that still
 # has one was not exported cleanly.
 INTERNAL_KEY = re.compile(
     r"^_?(source_document_id|document_id|org_id|notebook_id|user_id|context_id|file_id|"
@@ -148,7 +149,8 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
         if p.is_file():
             r = p.relative_to(folder).as_posix()
             if not ALLOWED_FILES.match(r):
-                err(f"unexpected file {r} (allowed: manifest.yaml, deal.json, tieout/issuance|trustee.csv|xlsx)")
+                err(f"unexpected file {r} (allowed: manifest.yaml, run.json, "
+                    "tieout/issuance|trustee.csv|xlsx)")
             elif p.suffix in (".yaml", ".json", ".csv"):
                 check_text_hygiene(f"{where}/{r}", p.read_text(encoding="utf-8"), errors)
 
@@ -204,30 +206,46 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
         if not s.get("kind"):
             err(f"sources[{i}].kind is required")
 
-    # Model.
+    # Model: a graam-flows run file.
     mo = m.get("model") or {}
-    deal_json = folder / "deal.json"
-    if mo.get("file") != "deal.json":
-        err("model.file must be deal.json")
-    if not deal_json.is_file():
-        err("deal.json is missing")
+    run_json = folder / "run.json"
+    if mo.get("file") != "run.json":
+        err("model.file must be run.json")
+    if not run_json.is_file():
+        err("run.json is missing")
     else:
         try:
-            dj = json.loads(deal_json.read_text(encoding="utf-8"))
+            run = json.loads(run_json.read_text(encoding="utf-8"))
         except json.JSONDecodeError as e:
-            err(f"deal.json is not valid JSON ({e})")
-            dj = None
-        if mo.get("sha256") != sha256_file(deal_json):
-            err("model.sha256 does not match deal.json")
-        if dj is not None:
-            for jpath, key, _ in walk_json(dj):
+            err(f"run.json is not valid JSON ({e})")
+            run = None
+        if mo.get("sha256") != sha256_file(run_json):
+            err("model.sha256 does not match run.json")
+        if run is not None:
+            if run.get("graamflowsRun") != 1:
+                err("run.json must be a graam-flows run file (graamflowsRun: 1)")
+            if (run.get("walDefinition") or "balance") not in WAL_DEFINITIONS:
+                err(f"run.json walDefinition must be one of {sorted(WAL_DEFINITIONS)}")
+            scs = run.get("scenarios") or []
+            names = [s.get("name") for s in scs]
+            if len(names) != len(set(names)):
+                err("run.json scenario names must be unique")
+            for i, s_ in enumerate(scs):
+                if s_.get("collateralCashflows") is None and not (
+                    run.get("calcCollateral", {}).get("assets") or (s_.get("calcCollateral") or {}).get("assets")
+                ):
+                    err(f"run.json scenarios[{i}] has neither collateral assets nor collateral rows")
+            for i, u in enumerate(run.get("unscored") or []):
+                if not (u.get("class") and u.get("metric") and u.get("reason")):
+                    err(f"run.json unscored[{i}] needs class, metric and reason")
+            for jpath, key, _ in walk_json(run):
                 if key is not None and INTERNAL_KEY.match(key):
-                    err(f"deal.json {jpath}.{key}: internal identifier key must be stripped")
-    for k in ("engine", "engine_version", "builder_version"):
+                    err(f"run.json {jpath}.{key}: internal identifier key must be stripped")
+    for k in ("engine", "engine_version", "builder_version"):  # engine*: written by the gate
         if not mo.get(k):
             err(f"model.{k} is required")
 
-    # Tie-out.
+    # Tie-out (written by tools/gate.py; tools/gate.py --check proves it matches the model).
     t = m.get("tieout") or {}
     status = t.get("status")
     if status not in DEAL_STATUSES:
@@ -247,10 +265,12 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
     counts = t.get("counts") or {}
     if {k: counts.get(k) for k in totals} != totals:
         err(f"tieout.counts {counts} do not match the CSV rows {totals}")
-    if status == "tied" and not (totals["cells"] > 0 and totals["break"] == 0):
-        err("tieout.status is tied but the CSVs have breaks or no rows")
+    if status == "tied" and not (totals["tie"] > 0 and totals["break"] == 0):
+        err("tieout.status is tied but the CSVs have breaks or no compared rows")
     if status == "breaks" and totals["break"] == 0:
         err("tieout.status is breaks but the CSVs have no break rows")
+    if status == "unscored" and not (totals["cells"] > 0 and totals["tie"] + totals["break"] == 0):
+        err("tieout.status is unscored but the CSVs have no rows or have compared rows")
     if status == "no-tieout" and totals["cells"] > 0:
         err("tieout.status is no-tieout but the CSVs have rows")
     if status != "no-tieout":
@@ -258,11 +278,11 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
             err("tieout.as_of must be a date")
         if not t.get("tolerances"):
             err("tieout.tolerances are required")
-    if totals["break"] and not t.get("known_breaks"):
-        err("tieout has breaks but known_breaks explains none of them")
-    for i, b in enumerate(t.get("known_breaks") or []):
-        if not (b.get("class") and b.get("metric") and b.get("reason")):
-            err(f"tieout.known_breaks[{i}] needs class, metric and reason")
+    if sum(int(b.get("cells") or 0) for b in t.get("breaks") or []) != totals["break"]:
+        err("tieout.breaks do not account for every break row in the CSVs")
+    for i, b in enumerate(t.get("breaks") or []):
+        if not (b.get("class") and b.get("metric") and b.get("cells")):
+            err(f"tieout.breaks[{i}] needs class, metric and cells")
 
     # History.
     h = m.get("history") or []

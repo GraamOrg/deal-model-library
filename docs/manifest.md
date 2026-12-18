@@ -4,6 +4,9 @@ Every deal folder has one `manifest.yaml`. It is the deal's record: what the dea
 documents the model was built from, which model file is current, how that model tied out, and
 what changed between versions. `tools/validate.py` checks every field below.
 
+The author writes the identity, sources and history. The gate ([docs/gate.md](gate.md)) writes
+the `tieout` block, `model.sha256`, `model.engine*` and the last history entry's `tieout`.
+
 ```yaml
 schema_version: 1
 deal_id: GNMA-2025-121                 # = the folder name
@@ -30,30 +33,33 @@ sources:                               # the public documents the model was buil
     pages: 212
 
 model:
-  file: deal.json
-  sha256: 9ab2...                      # of deal.json, as committed
-  engine: graam-flows
-  engine_version: 2026.12.13-d38d96d   # the engine release the tie-out was run on
-  builder_version: 2026.12.18-479b287  # the Graam build that wrote deal.json
+  file: run.json
+  sha256: 9ab2...                      # gate: of run.json, as committed
+  builder_version: harmony-479b287fc   # the Graam build that wrote run.json
+  engine: graam-flows                  # gate
+  engine_version: 2026.12.13-d38d96d   # gate: the release the tie-out was run on
 
-tieout:
-  status: breaks                       # tied | breaks | no-tieout
+tieout:                                # written by the gate
+  status: breaks                       # tied | breaks | unscored | no-tieout
   as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
   files:
     - tieout/issuance.csv
     - tieout/issuance.xlsx
-  tolerances:                          # the bands the status column was scored against
+  tolerances:                          # gate.yaml, the bands the status column was scored against
     wal_years: 0.15
     yield_pct: 0.15
-  counts:                              # must equal the counts in the CSV files
+  counts:                              # equal to the counts in the CSV
     cells: 81
     tie: 79
     break: 2
     not_run: 0
-  known_breaks:                        # every break explained, one entry per class + metric
+  breaks:                              # one entry per class + metric that breaks
     - class: AI
       metric: yield
-      reason: Class AI stays unpaid; a certificate below the strike can bind its floor.
+      cells: 2
+      worst_diff: -4.77
+      reason: Class AI stays unpaid; a certificate below the strike can bind its floor.  # author, optional
 
 history:                               # newest last; one entry per published model version
   - version: 1
@@ -71,13 +77,15 @@ history:                               # newest last; one entry per published mo
 | status | meaning |
 |--------|---------|
 | `tied` | every compared cell is within tolerance (`break == 0`, `cells > 0`) |
-| `breaks` | at least one compared cell is outside tolerance; each is listed in `known_breaks` |
-| `no-tieout` | the documents publish nothing to compare against, or the comparison has not run |
+| `breaks` | at least one compared cell is outside tolerance; each class + metric is listed in `breaks` |
+| `unscored` | the documents print numbers, but the model runs none of their scenarios; every printed number is in the CSV as `not-run` |
+| `no-tieout` | the documents print nothing to compare against |
 
-Deals with breaks are published. The breaks are part of the record, explained by class and metric.
+Deals with breaks are published. The breaks are part of the record. An author may add a `reason`
+to a break; the gate keeps it as long as that class and metric still break.
 
 ## History
 
-`history` is the change log a reader sees. Each entry is one published version of `deal.json`:
-what changed and what the tie-out was afterwards, as `tie/cells`. The last entry's `tieout` must
-match `tieout.counts`. Git history keeps the exact diffs.
+`history` is the change log a reader sees. Each entry is one published version of the model:
+what changed (written by the author) and what the tie-out was afterwards, as `tie/cells` (written
+by the gate). Git history keeps the exact diffs.

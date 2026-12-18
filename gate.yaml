@@ -1,0 +1,21 @@
+# The gate's policy. tools/gate.py builds every deal's tie-out under these settings, and a deal's
+# author cannot change them for one deal: a change here re-gates the whole library.
+
+engine:
+  name: graam-flows
+  image: rusted26/graam-flows      # public image of the graam-flows release
+  version: 2026.12.13-d38d96d      # every deal is tied out on this engine release
+
+wal_field: balanceWal               # the engine's balance-weighted WAL (graam-flows TrancheWal)
+
+tolerances:
+  wal_years: 0.15                  # |modeled - printed| weighted average life, in years
+  yield_pct: 0.15                  # |modeled - printed| yield, in percentage points
+
+# An interest-only yield decided by its tail is not checked: at the printed yield, at least
+# pv_share of its present value comes from less than cash_usd paid more than after_years after
+# settlement. Applied to the classes whose pricing terms set ioTailCheck.
+io_tail:
+  after_years: 15
+  pv_share: 0.90
+  cash_usd: 10.0

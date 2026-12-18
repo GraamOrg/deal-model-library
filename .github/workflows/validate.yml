@@ -8,11 +8,24 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install pyyaml==6.0.2
-      - run: python tools/validate.py
+      - run: pip install pyyaml==6.0.2 openpyxl==3.1.5
+      - name: Validate
+        run: python tools/validate.py
+      - name: Start the pinned engine
+        run: |
+          image=$(python -c "import yaml; e=yaml.safe_load(open('gate.yaml'))['engine']; print(f\"{e['image']}:{e['version']}\")")
+          docker run -d --name engine -p 127.0.0.1:5200:5200 "$image"
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:5200/health && exit 0; sleep 2; done
+          docker logs engine; exit 1
+      - name: Gate (deals changed by this push or pull request)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then base="origin/${{ github.base_ref }}"; else base="${{ github.event.before }}"; fi
+          if git cat-file -e "$base^{commit}" 2>/dev/null; then python tools/gate.py --check --since "$base"; else python tools/gate.py --check; fi

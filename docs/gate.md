@@ -1,0 +1,125 @@
+# The gate
+
+A deal's tie-out is built by the gate, never by the deal's author. The author supplies the model
+and the numbers the deal's documents print; `tools/gate.py` runs the model on the engine release
+pinned in [`gate.yaml`](../gate.yaml), compares each printed number with the engine's, and writes
+the result. CI runs the gate on every pull request and refuses one whose committed tie-out is not
+exactly what the gate builds.
+
+## What the author supplies
+
+| file | what it is |
+|------|-----------|
+| `run.json` | the model, as a graam-flows **run file**: the engine requests for every scenario the documents print a table for, with the printed numbers beside each scenario |
+| `manifest.yaml` | identity, sources, change log; everything except the `tieout` block and `model.sha256` / `model.engine*` |
+
+### run.json
+
+A run file is the format the graam-flows CLI replays (`dotnet run --project src/GraamFlows.Cli -- wal-tests run.json` in graam-flows), so
+anyone can rerun a model with the public engine alone. It holds the requests themselves, not a
+description of the deal that a reader would have to rebuild:
+
+```json
+{
+  "graamflowsRun": 1,
+  "dealName": "GNMA 2026-172",
+  "collateralDate": "2026-09-01",
+  "calcCollateral": { "assets": ["..."], "projectionDate": "2026-09-30", "settleDate": "2026-09-30" },
+  "waterfall": { "deal": { "tranches": ["..."], "unifiedWaterfall": {} }, "settleDate": "2026-09-30" },
+  "walField": "balanceWal",
+  "scenarios": [
+    {
+      "name": "walToMaturity 5 CPY",
+      "basis": "walToMaturity", "speed": 5, "prepaymentType": "CPY",
+      "calcCollateral": { "assumptions": { "cpr": 5, "prepaymentType": "CPY" } },
+      "waterfall": {},
+      "expectedWal": { "A": 6.9, "AC": 8.2 },
+      "expectedYield": { "IO": { "yield": 6.2, "price": 6.819 } },
+      "referenceWal": { "A": 6.9031, "AC": 8.1712 }
+    }
+  ],
+  "pricing": {
+    "IO": { "dayCount": "30/360", "compounding": "SemiAnnual", "payDelay": 15, "isIo": true,
+            "startAccrualPeriod": "2026-09-16", "addAccrued": true }
+  },
+  "unscored": [
+    { "basis": "walToCall", "speed": 25, "class": "A", "metric": "wal", "printed": 4.1,
+      "reason": "the model runs no scenario for this column" }
+  ]
+}
+```
+
+- `calcCollateral` / `waterfall` are the request bodies every scenario shares. Each scenario
+  states only the top-level keys that differ (its speed, a call trigger, an index level, a
+  different loan set for a 0% column), merged over the shared body.
+- A scenario whose collateral the builder changed before the waterfall (a reserve deposit, a
+  modification loss) carries `collateralAdjustments` (amounts added to the engine's rows) or, if
+  the change is more than that, the `collateralCashflows` themselves. The tie-out notes the
+  latter: those rows come from the model, not from the gate's own projection.
+- `expectedWal` / `expectedYield` are the printed numbers. A censored yield (printed as "less
+  than" a bound) carries `yieldMax` instead of `yield`. `price` is the printed price, when the
+  document states one.
+- `referenceWal` is what Graam's own run gave; the gate does not score against it.
+- `pricing` (library extension, ignored by the CLI) holds each class's pricing terms: the
+  engine's Pricing params, plus
+  - `addAccrued`: the class's notes accrue before settlement, so its yields are struck on the
+    price plus the accrued interest the engine computes at settlement;
+  - `statedAccruedPct`: the accrued interest, in percent of the class balance, that the document
+    says it added to its printed prices (a HECM REMIC's IO yield table);
+  - `ioTailCheck`: an interest-only yield is not checked when it is decided by its tail (the
+    `io_tail` rule in `gate.yaml`).
+
+  A yield is struck at the printed price, or at par when the document prints none.
+- `walDefinition` (library extension): the WAL the document defines. `balance` (the default) is
+  the engine's balance-weighted WAL. `net-reduction` is a HECM REMIC supplement's: each net
+  reduction of the balance or notional, times the 30/360 years from issuance to its
+  distribution date, over the sum of the reductions. The gate computes it from the engine's
+  class cashflows. The graam-flows CLI does not read this field, so it scores such a model on
+  `balanceWal`.
+- `unscored` (library extension) lists printed numbers the model runs no scenario for, so the
+  tie-out counts them as not run instead of leaving them out.
+
+## What the gate does
+
+For each scenario, exactly as the graam-flows CLI replays a run file:
+
+1. `POST /api/CalcCollateral` with the merged collateral body, then any `collateralAdjustments`
+   (or the scenario's own `collateralCashflows`, if it carries them).
+2. `POST /api/Waterfall` with the merged waterfall body, paid from those collateral rows.
+3. For each printed WAL: the engine's WAL for the class in `gate.yaml`'s `wal_field`
+   (`balanceWal`), or the WAL the model's `walDefinition` names, computed from the engine's
+   class cashflows.
+4. For each printed yield: `POST /api/Pricing` on the class's cashflows at the cell's price.
+
+Each modeled number is rounded to 3 decimals and scored against the printed one using the
+tolerances in `gate.yaml`. The gate then writes:
+
+- `tieout/issuance.csv` and `tieout/issuance.xlsx` (one row per printed number, [docs/tieout.md](tieout.md))
+- the manifest's `tieout` block: status, counts, the engine release, and the breaks by class and
+  metric, keeping any `reason` an author wrote beside a break
+- `model.sha256` (of run.json), `model.engine`, `model.engine_version`, and the last history entry's `tieout`
+
+Not scored yet: decrement tables (the percent of each class outstanding on each date), and
+trustee reports. A deal whose documents print no table goes in with status `no-tieout`; one
+whose printed tables the model runs no scenario for goes in as `unscored`, with every printed
+number in the CSV as `not-run`.
+
+## Running it
+
+```bash
+docker run -d -p 5200:5200 rusted26/graam-flows:2026.12.13-d38d96d   # the version in gate.yaml
+pip install pyyaml openpyxl
+python tools/gate.py deals/agency/cmo/ginnie/2026/GNMA-2026-172       # write the tie-out
+python tools/gate.py --check                                          # what CI runs
+```
+
+## Changing the engine or the tolerances
+
+Edit `gate.yaml` and run the gate over the whole library in the same pull request. Every deal's
+tie-out moves to the new release at once, and the diff shows exactly which numbers changed.
+
+## Before the library is public
+
+The engine evaluates formulas written in a model's deal. CI runs the gate on a disposable runner, but
+pull requests from outside contributors must be approved before their CI runs (the repository
+setting "Require approval for all outside collaborators").
