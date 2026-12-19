@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MSWF-2023-1
+name: MSWF Commercial Mortgage Trust 2023-1
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: mswf
+  vintage: 2023
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2023-05-25
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1974587/000153949723001012/n3582_x12-424b2.htm
+  sha256: 8ede13850962f66735624802f885017bc7b1209dfc6ef7eb6e7c88fdd58c2e5a
+model:
+  file: run.json
+  sha256: e6400d90c0a3c478f6ef1e270d3aa03b2ff0e21159270187ab0d03ce12182bae
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []
