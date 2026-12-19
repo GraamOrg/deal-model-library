@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: UBSCM-2018-C8
+name: UBS Commercial Mortgage Trust 2018-C8
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: ubs
+  vintage: 2018
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2018-02-27
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1727836/000153949718000293/n1167_424b2-x16.htm
+  sha256: c3d7fb65ca7b4df05990c59cc543429965739679f3d5a8e7713f0bd621be43e9
+model:
+  file: run.json
+  sha256: 6e3a2a8c507a6eaacc5c66f188cc1623c95ede27d62dcc6c1adfa6018b7299eb
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []
