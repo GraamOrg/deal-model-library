@@ -31,6 +31,8 @@ DEAL_STATUSES = {"tied", "breaks", "unscored", "no-tieout"}
 ALLOWED_FILES = re.compile(
     r"^(manifest\.yaml|run\.json|tieout/(issuance|trustee)\.(csv|xlsx))$"
 )
+# GitHub refuses a file over 100 MB and warns over 50 MB; a deal must stay under the warning.
+MAX_FILE_BYTES = 50 * 1024 * 1024
 DEAL_ID = re.compile(r"^[A-Z0-9]+(-[A-Z0-9]+)+$")
 SHELF = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
@@ -148,7 +150,10 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
     for p in folder.rglob("*"):
         if p.is_file():
             r = p.relative_to(folder).as_posix()
-            if not ALLOWED_FILES.match(r):
+            if p.stat().st_size > MAX_FILE_BYTES:
+                err(f"{r} is {p.stat().st_size / 2**20:.0f} MB; a file must be under "
+                    f"{MAX_FILE_BYTES // 2**20} MB (GitHub's limit)")
+            elif not ALLOWED_FILES.match(r):
                 err(f"unexpected file {r} (allowed: manifest.yaml, run.json, "
                     "tieout/issuance|trustee.csv|xlsx)")
             elif p.suffix in (".yaml", ".json", ".csv"):

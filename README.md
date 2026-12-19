@@ -71,6 +71,7 @@ which checks that:
 - each folder sits where its manifest says it belongs, under a sector and subsector in `taxonomy.yaml`;
 - the offering type is one the library publishes;
 - `run.json` is a graam-flows run file and matches the checksum in the manifest;
+- every file is under 50 MB (GitHub refuses files over 100 MB);
 - the tie-out CSVs have the documented columns, and the counts and status in the manifest
   agree with the rows;
 - the change log's last entry matches the current tie-out;
