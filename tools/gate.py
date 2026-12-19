@@ -192,24 +192,21 @@ def merge(shared: dict, overrides: dict | None) -> dict:
     return out
 
 
-def run_scenario(engine: Engine, run: dict, sc: dict) -> tuple[dict, str]:
-    """POST one scenario as the graam-flows CLI replays it. Returns the waterfall response and a
-    note when the collateral rows came from the file rather than from the engine."""
-    note = ""
+def run_scenario(engine: Engine, run: dict, sc: dict) -> dict:
+    """POST one scenario as the graam-flows CLI replays it; returns the waterfall response. The
+    engine projects the collateral from the model's inputs: a model never carries projections."""
     if sc.get("collateralCashflows") is not None:
-        rows = sc["collateralCashflows"]
-        note = "collateral cashflows as the model supplies them, not projected by the gate"
-    else:
-        col = engine.post("CalcCollateral", merge(run.get("calcCollateral"), sc.get("calcCollateral")))
-        rows = col.get("cashflows", [])
-        for adj in sc.get("collateralAdjustments") or []:
-            row = rows[adj["row"]]
-            for field, amount in adj["add"].items():
-                key = next((k for k in row if k.lower() == field.lower()), field)
-                row[key] = (row.get(key) or 0.0) + amount
+        raise EngineError("the model carries projected collateral cashflows; a model is inputs only")
+    col = engine.post("CalcCollateral", merge(run.get("calcCollateral"), sc.get("calcCollateral")))
+    rows = col.get("cashflows", [])
+    for adj in sc.get("collateralAdjustments") or []:
+        row = rows[adj["row"]]
+        for field, amount in adj["add"].items():
+            key = next((k for k in row if k.lower() == field.lower()), field)
+            row[key] = (row.get(key) or 0.0) + amount
     body = merge(run.get("waterfall"), sc.get("waterfall"))
     body["collateralCashflows"] = rows
-    return engine.post("Waterfall", body), note
+    return engine.post("Waterfall", body)
 
 
 def split_name(sc: dict) -> tuple[str, str]:
@@ -257,10 +254,10 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
         table, scenario = split_name(sc)
         basis = sc.get("prepaymentType") or ""
         try:
-            res, note = run_scenario(engine, run, sc)
+            res = run_scenario(engine, run, sc)
             error = None
         except EngineError as e:
-            res, note, error = {}, "", str(e)
+            res, error = {}, str(e)
         cfs_by = res.get("trancheCashflows") or {}
         summary = (res.get("summary") or {}).get("tranchesSummary") or {}
         settle = merge(run.get("waterfall"), sc.get("waterfall")).get("settleDate") or \
@@ -279,7 +276,7 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
                 else:
                     modeled = round(float(wal), 3)
                     diff = round(modeled - float(ewal[cls]), 3)
-                    r.update(modeled=fmt(modeled, 3), diff=fmt(diff, 3), note=note,
+                    r.update(modeled=fmt(modeled, 3), diff=fmt(diff, 3),
                              status="tie" if abs(diff) <= TOL["wal_years"] else "break")
             if cls in eyld:
                 e = eyld[cls]
@@ -312,7 +309,7 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
                     r["note"] = f"not priced: {ex}"
                     continue
                 r.update(price=fmt(price, 4), price_source="published" if published is not None else "default")
-                notes = [note] if note else []
+                notes = []
                 if published is None:
                     notes.append("the document prints no price for this yield; priced at par"
                                  + (" plus accrued interest" if terms.get("addAccrued") else ""))

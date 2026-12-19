@@ -236,10 +236,13 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
             if len(names) != len(set(names)):
                 err("run.json scenario names must be unique")
             for i, s_ in enumerate(scs):
-                if s_.get("collateralCashflows") is None and not (
+                if "collateralCashflows" in s_:
+                    err(f"run.json scenarios[{i}] carries projected collateral cashflows; "
+                        "a model is inputs only")
+                elif not (
                     run.get("calcCollateral", {}).get("assets") or (s_.get("calcCollateral") or {}).get("assets")
                 ):
-                    err(f"run.json scenarios[{i}] has neither collateral assets nor collateral rows")
+                    err(f"run.json scenarios[{i}] has no collateral assets")
             for i, u in enumerate(run.get("unscored") or []):
                 if not (u.get("class") and u.get("metric") and u.get("reason")):
                     err(f"run.json unscored[{i}] needs class, metric and reason")

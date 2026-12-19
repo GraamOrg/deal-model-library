@@ -72,6 +72,7 @@ which checks that:
 - the offering type is one the library publishes;
 - `run.json` is a graam-flows run file and matches the checksum in the manifest;
 - every file is under 50 MB (GitHub refuses files over 100 MB);
+- `run.json` carries the model's inputs only, never projected cashflows;
 - the tie-out CSVs have the documented columns, and the counts and status in the manifest
   agree with the rows;
 - the change log's last entry matches the current tie-out;

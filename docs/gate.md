@@ -53,9 +53,9 @@ description of the deal that a reader would have to rebuild:
   states only the top-level keys that differ (its speed, a call trigger, an index level, a
   different loan set for a 0% column), merged over the shared body.
 - A scenario whose collateral the builder changed before the waterfall (a reserve deposit, a
-  modification loss) carries `collateralAdjustments` (amounts added to the engine's rows) or, if
-  the change is more than that, the `collateralCashflows` themselves. The tie-out notes the
-  latter: those rows come from the model, not from the gate's own projection.
+  modification loss) carries `collateralAdjustments` (amounts added to the engine's rows). A model
+  never carries projected cashflows: a scenario with `collateralCashflows` is refused, by the
+  validator and by the gate.
 - `expectedWal` / `expectedYield` are the printed numbers. A censored yield (printed as "less
   than" a bound) carries `yieldMax` instead of `yield`. `price` is the printed price, when the
   document states one.
@@ -83,8 +83,7 @@ description of the deal that a reader would have to rebuild:
 
 For each scenario, exactly as the graam-flows CLI replays a run file:
 
-1. `POST /api/CalcCollateral` with the merged collateral body, then any `collateralAdjustments`
-   (or the scenario's own `collateralCashflows`, if it carries them).
+1. `POST /api/CalcCollateral` with the merged collateral body, then any `collateralAdjustments`.
 2. `POST /api/Waterfall` with the merged waterfall body, paid from those collateral rows.
 3. For each printed WAL: the engine's WAL for the class in `gate.yaml`'s `wal_field`
    (`balanceWal`), or the WAL the model's `walDefinition` names, computed from the engine's
