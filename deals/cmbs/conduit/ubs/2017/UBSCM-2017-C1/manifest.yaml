@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: UBSCM-2017-C1
+name: UBS Commercial Mortgage Trust 2017-C1
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: ubs
+  vintage: 2017
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2017-06-12
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1706060/000153949717000930/n925_424b2-x20.htm
+  sha256: 9533ad34291d59127793ef4e13cd8cea48119e77cb325807a9a547ed1ab043ff
+model:
+  file: run.json
+  sha256: 53b6ebaaa68e3e530ffd65ea10de24d222a7f54879c50511283604a8b80eab40
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []
