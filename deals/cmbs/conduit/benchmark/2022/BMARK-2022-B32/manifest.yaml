@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMARK-2022-B32
+name: Benchmark 2022-B32 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: benchmark
+  vintage: 2022
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2022-02-16
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1900454/000153949722000442/n2897-x20_424b2.htm
+  sha256: 9b1cf1615de1ab78f112a2855a8385634b9c9fd404862cddd33e4b0ae72a49eb
+model:
+  file: run.json
+  sha256: 143e946df55ada82383a7ea74ef17095452850a10bd1468a763de9a4176b7797
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []
