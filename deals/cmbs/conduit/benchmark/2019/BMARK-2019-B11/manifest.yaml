@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMARK-2019-B11
+name: Benchmark 2019-B11 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: benchmark
+  vintage: 2019
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2019-06-17
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1775756/000153949719000978/n1623-x17_424b2.htm
+  sha256: c0ac686558096166ce868bae38d9ce245f5bac25eb6aae65b8a7ea4aafed49b2
+model:
+  file: run.json
+  sha256: b9e48388f83abcf6a14847fcfd0cefd0c6fd93d4c27eabe52496dab1e7b3899d
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []
