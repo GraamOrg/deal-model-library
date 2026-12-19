@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: GSMS-2020-GSA2
+name: GS Mortgage Securities Trust 2020-GSA2
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: gsms
+  vintage: 2020
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2020-12-29
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1833522/000153949720001600/n2381-x19_424b2.htm
+  sha256: 7d8530eac6d355615e3df88a08698658ea625a6ba229eb2f1aec2b5e22d8df99
+model:
+  file: run.json
+  sha256: 2c794773b18aefadeb5f2b05a88f82f44d0d98b1ac7a16791f05b53f9fada4cb
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []
