@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WFCM-2024-5C1
+name: Wells Fargo Commercial Mortgage Trust 2024-5C1
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: wfcm
+  vintage: 2024
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2024-07-25
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/2028411/000153949724001464/n4362_x19-424b2.htm
+  sha256: f3f6ae223fffb615bfb02b940a940a6c7862a2a8c4147ca4bcc63e6c00a032cc
+model:
+  file: run.json
+  sha256: 7e7b7499b63ee04abd88a994a1eed1b47e1d27a30bcca573d9ebaecf07f34164
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 30/30
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 30
+    tie: 30
+    break: 0
+    not_run: 0
+  breaks: []
