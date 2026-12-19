@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MSC-2018-L1
+name: Morgan Stanley Capital I Trust 2018-L1
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: msc
+  vintage: 2018
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2018-10-23
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1751743/000153949718001686/n1384_424b2-x14.htm
+  sha256: 4c4fd4fa257bd82d4a0afc51f573cbcc61ea4915b6eaf9ef3b23c513e0dea0c2
+model:
+  file: run.json
+  sha256: fa6526792938fe47728115216e7734ac8248385e88605e1844bf70dd555ad725
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []
