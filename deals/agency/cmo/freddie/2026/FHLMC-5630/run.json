@@ -1,0 +1,1204 @@
+{
+ "calcCollateral": {
+  "projectionDate": "2026-01-30",
+  "settleDate": "2026-01-30"
+ },
+ "collateralDate": "2026-01-01",
+ "dealName": "FHLMC 5630",
+ "description": "FHLMC 5630: every column of the published tables, posted exactly as Graam's tie-out posted it. expectedWal / expectedYield are the printed tables; referenceWal is what Graam's run of the same request gave.",
+ "graamflowsRun": 1,
+ "pricing": {
+  "FH": {
+   "addAccrued": false,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 0,
+   "startAccrualPeriod": "2026-01-25"
+  },
+  "FN": {
+   "addAccrued": false,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 0,
+   "startAccrualPeriod": "2026-01-25"
+  },
+  "NI": {
+   "addAccrued": false,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 0,
+   "startAccrualPeriod": "2026-01-25"
+  },
+  "SH": {
+   "addAccrued": false,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 0,
+   "startAccrualPeriod": "2026-01-25"
+  }
+ },
+ "scenarios": [
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 95943515.67,
+      "currentInterestRate": 7.169,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 96849785.60309851,
+      "originalDate": "2025-02-01",
+      "originalInterestRate": 7.169,
+      "remainingTerm": 343,
+      "serviceFee": 0.669
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 59125425.0,
+      "currentInterestRate": 8.5,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 361,
+      "originalBalance": 59160991.34303835,
+      "originalDate": "2025-12-01",
+      "originalInterestRate": 8.5,
+      "remainingTerm": 360,
+      "serviceFee": 2.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 0.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FH": 20.8,
+    "FN": 18.9,
+    "NI": 18.9,
+    "SH": 20.8
+   },
+   "name": "walToMaturity 0 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "FH": 20.787151497922427,
+    "FN": 18.877743173690543,
+    "NI": 18.87774317369049,
+    "SH": 20.787151497922427
+   },
+   "speed": 0.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 95943515.67,
+      "currentInterestRate": 7.169,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 96849785.60309851,
+      "originalDate": "2025-02-01",
+      "originalInterestRate": 7.169,
+      "remainingTerm": 343,
+      "serviceFee": 0.669
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 59125425.0,
+      "currentInterestRate": 6.954,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 60077875.588284574,
+      "originalDate": "2024-07-01",
+      "originalInterestRate": 6.954,
+      "remainingTerm": 340,
+      "serviceFee": 0.954
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FH": 10.6,
+    "FN": 10.9,
+    "NI": 10.9,
+    "SH": 10.6
+   },
+   "name": "walToMaturity 100 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "FH": 10.562061345804352,
+    "FN": 10.867372646699966,
+    "NI": 10.86737264669997,
+    "SH": 10.562061345804347
+   },
+   "speed": 100.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 95943515.67,
+      "currentInterestRate": 7.169,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 96849785.60309851,
+      "originalDate": "2025-02-01",
+      "originalInterestRate": 7.169,
+      "remainingTerm": 343,
+      "serviceFee": 0.669
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 59125425.0,
+      "currentInterestRate": 6.954,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 60077875.588284574,
+      "originalDate": "2024-07-01",
+      "originalInterestRate": 6.954,
+      "remainingTerm": 340,
+      "serviceFee": 0.954
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 300.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FH": 4.8,
+    "FN": 5.1,
+    "NI": 5.1,
+    "SH": 4.8
+   },
+   "name": "walToMaturity 300 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "FH": 4.83899670018182,
+    "FN": 5.137170252319924,
+    "NI": 5.137170252319942,
+    "SH": 4.838996700181827
+   },
+   "speed": 300.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 95943515.67,
+      "currentInterestRate": 7.169,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 96849785.60309851,
+      "originalDate": "2025-02-01",
+      "originalInterestRate": 7.169,
+      "remainingTerm": 343,
+      "serviceFee": 0.669
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 59125425.0,
+      "currentInterestRate": 6.954,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 60077875.588284574,
+      "originalDate": "2024-07-01",
+      "originalInterestRate": 6.954,
+      "remainingTerm": 340,
+      "serviceFee": 0.954
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 488.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FN": 3.3,
+    "NI": 3.3
+   },
+   "name": "walToMaturity 488 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "FH": 3.013278264932226,
+    "FN": 3.3101822785734285,
+    "NI": 3.3101822785734174,
+    "SH": 3.013278264932233
+   },
+   "speed": 488.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 95943515.67,
+      "currentInterestRate": 7.169,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 96849785.60309851,
+      "originalDate": "2025-02-01",
+      "originalInterestRate": 7.169,
+      "remainingTerm": 343,
+      "serviceFee": 0.669
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 59125425.0,
+      "currentInterestRate": 6.954,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 60077875.588284574,
+      "originalDate": "2024-07-01",
+      "originalInterestRate": 6.954,
+      "remainingTerm": 340,
+      "serviceFee": 0.954
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 501.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FH": 2.9,
+    "SH": 2.9
+   },
+   "name": "walToMaturity 501 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "FH": 2.9324865201820853,
+    "FN": 3.229342296860172,
+    "NI": 3.229342296860171,
+    "SH": 2.9324865201820827
+   },
+   "speed": 501.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 95943515.67,
+      "currentInterestRate": 7.169,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 96849785.60309851,
+      "originalDate": "2025-02-01",
+      "originalInterestRate": 7.169,
+      "remainingTerm": 343,
+      "serviceFee": 0.669
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 59125425.0,
+      "currentInterestRate": 6.954,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 60077875.588284574,
+      "originalDate": "2024-07-01",
+      "originalInterestRate": 6.954,
+      "remainingTerm": 340,
+      "serviceFee": 0.954
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 750.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FN": 2.2,
+    "NI": 2.2
+   },
+   "name": "walToMaturity 750 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "FH": 1.8945253113380927,
+    "FN": 2.190689717111195,
+    "NI": 2.190689717111192,
+    "SH": 1.8945253113380927
+   },
+   "speed": 750.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 95943515.67,
+      "currentInterestRate": 7.169,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 96849785.60309851,
+      "originalDate": "2025-02-01",
+      "originalInterestRate": 7.169,
+      "remainingTerm": 343,
+      "serviceFee": 0.669
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 59125425.0,
+      "currentInterestRate": 6.954,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 60077875.588284574,
+      "originalDate": "2024-07-01",
+      "originalInterestRate": 6.954,
+      "remainingTerm": 340,
+      "serviceFee": 0.954
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 800.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FH": 1.8,
+    "SH": 1.8
+   },
+   "name": "walToMaturity 800 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "FH": 1.7597947608855506,
+    "FN": 2.0558612121759343,
+    "NI": 2.055861212175935,
+    "SH": 1.75979476088555
+   },
+   "speed": 800.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 95943515.67,
+      "currentInterestRate": 7.169,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 96849785.60309851,
+      "originalDate": "2025-02-01",
+      "originalInterestRate": 7.169,
+      "remainingTerm": 343,
+      "serviceFee": 0.669
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 59125425.0,
+      "currentInterestRate": 6.954,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 60077875.588284574,
+      "originalDate": "2024-07-01",
+      "originalInterestRate": 6.954,
+      "remainingTerm": 340,
+      "serviceFee": 0.954
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1000.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FN": 1.6,
+    "NI": 1.6
+   },
+   "name": "walToMaturity 1000 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "FH": 1.3484972811569664,
+    "FN": 1.6444029304374252,
+    "NI": 1.644402930437428,
+    "SH": 1.3484972811569662
+   },
+   "speed": 1000.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 95943515.67,
+      "currentInterestRate": 7.169,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 96849785.60309851,
+      "originalDate": "2025-02-01",
+      "originalInterestRate": 7.169,
+      "remainingTerm": 343,
+      "serviceFee": 0.669
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 59125425.0,
+      "currentInterestRate": 6.954,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 60077875.588284574,
+      "originalDate": "2024-07-01",
+      "originalInterestRate": 6.954,
+      "remainingTerm": 340,
+      "serviceFee": 0.954
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FH": 1.2,
+    "SH": 1.2
+   },
+   "name": "walToMaturity 1100 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "FH": 1.1954605650976475,
+    "FN": 1.4914999447432318,
+    "NI": 1.491499944743232,
+    "SH": 1.1954605650976466
+   },
+   "speed": 1100.0,
+   "waterfall": {}
+  }
+ ],
+ "walDiffDecimals": 3,
+ "walField": "balanceWal",
+ "walTolerance": 0.15,
+ "waterfall": {
+  "deal": {
+   "assemblyDisclosures": [
+    "Agency CMO: classes FN, FH, SH bear the floating, inverse floating or toggle rates the Terms Sheet's table states on their index, within their minimum and maximum rates; a yield table printed by index level is run at each level it prints, and every other run holds the index at the engine's level",
+    "Agency CMO: classes are paid on day 25 of each month from 2026-02-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
+    "Agency CMO: Group 1: its classes accrue from closing (2026-01-30), 25 of the first Accrual Period's 30 days to 2026-02-25; the Trust Assets pay a full month, so 86,615.67 of their first-month interest (95,943,516 at their certificate rates for 5 days) is paid to no class",
+    "Agency CMO: Group 2: its classes accrue from closing (2026-01-30), 25 of the first Accrual Period's 30 days to 2026-02-25; the Trust Assets pay a full month, so 49,271.19 of their first-month interest (59,125,425 at their certificate rates for 5 days) is paid to no class",
+    "Agency CMO: classes FN, FH, SH pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
+    "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
+    "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
+    "Agency CMO: Group 1's principal follows its Allocation of Principal (page 4)",
+    "Agency CMO: Group 2's principal follows its Allocation of Principal (page 4)",
+    "Agency CMO: each of the 2 Security Groups pays its own classes from its own collateral (Group 1: 2 classes, $95,943,515.67; Group 2: 2 classes, $59,125,425.00)",
+    "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
+    "Agency CMO: Group 1 (5544-FC) held as pass-throughs of other REMICs, projected at the weighted-average characteristics printed for the group behind each class, not at each single-class security behind it; 5544-FC (a floater or inverse, its coupon in its own documents) earn at the rate of the securities behind them",
+    "Agency CMO: Groups 1, 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
+    "Agency CMO: the notionals of classes NI, SH follow the classes the Notional Classes table names (page 4)"
+   ],
+   "balanceAtIssuance": 155068941.0,
+   "closingDate": "2026-01-30",
+   "collateralBalance": 155068941.0,
+   "cutoffDate": "2026-01-01",
+   "dealName": "FHLMC 5630",
+   "dealType": "agency_cmo",
+   "fieldProvenance": {
+    "coupon.FH": {
+     "clause": "the class's coupon basis in the capital structure (floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.FN": {
+     "clause": "the class's coupon basis in the capital structure (floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.NI": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.R": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.SH": {
+     "clause": "the class's coupon basis in the capital structure (inverse_floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "waterfall.excess": {
+     "assumed": "the excess cash flow order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.interest": {
+     "assumed": "the interest order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.loss_allocation": {
+     "assumed": "losses written down in the reverse of the principal order",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.principal": {
+     "assumed": "the principal order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    }
+   },
+   "firstPaymentDate": "2026-02-25",
+   "interestTreatment": "Guaranteed",
+   "modelGaps": [
+    {
+     "affects": [
+      "principal",
+      "credit_enhancement"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "triggers",
+     "kind": "not_located",
+     "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_FH, AGENCY_FIRST_ACCRUAL_FN, AGENCY_FIRST_ACCRUAL_SH \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+    },
+    {
+     "affects": [
+      "interest",
+      "yield"
+     ],
+     "classes": [
+      "NI",
+      "SH",
+      "R"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "what the class accrues interest on (the read did not run or did not finish)",
+     "kind": "not_located",
+     "model_has": "the build its name and class type give (the read did not run or did not finish)"
+    }
+   ],
+   "poolInformation": {
+    "loanCount": null,
+    "weightedAverageLTV": null,
+    "weightedAverageOriginalTerm": null,
+    "weightedAverageRemainingTerm": null
+   },
+   "poolStratification": {
+    "pools": [
+     {
+      "aggregateBalance": 95943515.67,
+      "grossApr": 7.169,
+      "group": "1",
+      "originalTermMonths": 354,
+      "poolNum": 1,
+      "remainingTermMonths": 343
+     },
+     {
+      "aggregateBalance": 59125425.0,
+      "grossApr": 6.954,
+      "group": "2",
+      "originalTermMonths": 358,
+      "poolNum": 2,
+      "remainingTermMonths": 340
+     }
+    ]
+   },
+   "scheduledVariables": [
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2026-03-11",
+     "groupNum": 1,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_FN"
+    },
+    {
+     "beginDate": "2026-03-12",
+     "endDate": "2100-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_FN"
+    },
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2026-03-11",
+     "groupNum": 2,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_FH"
+    },
+    {
+     "beginDate": "2026-03-12",
+     "endDate": "2100-12-31",
+     "groupNum": 2,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_FH"
+    },
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2026-03-11",
+     "groupNum": 2,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_SH"
+    },
+    {
+     "beginDate": "2026-03-12",
+     "endDate": "2100-12-31",
+     "groupNum": 2,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_SH"
+    }
+   ],
+   "tranches": [
+    {
+     "_coverTypes": {
+      "interest": [
+       "FLT"
+      ],
+      "page": 1,
+      "principal": [
+       "SC",
+       "PT"
+      ],
+      "printed": "SC/PT/FLT"
+     },
+     "cap": 7.5,
+     "cashflowType": "PI",
+     "classReference": "FN",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_FN') > 0, 4.19728, MIN(MAX(0.5 + 1 * sofr_30avg, 0.5), 7.5))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2026-02-25",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 50.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 0.5,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 95943515.0,
+     "payDay": 25,
+     "subordinationOrder": 0,
+     "trancheName": "FN",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX",
+       "IO"
+      ],
+      "page": 1,
+      "principal": [
+       "SC",
+       "NTL(PT)"
+      ],
+      "printed": "SC/NTL(PT)/FIX/IO"
+     },
+     "_initialCoupon": 6.5,
+     "cashflowType": "IO",
+     "classReference": "NI",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2026-02-25",
+     "fixedCoupon": 6.5,
+     "groupNum": "1",
+     "kind": "io_strip",
+     "notionalReference": "FN",
+     "originalBalance": 7380270.0,
+     "payDay": 25,
+     "subordinationOrder": 1,
+     "trancheName": "NI",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FLT"
+      ],
+      "page": 1,
+      "principal": [
+       "PT"
+      ],
+      "printed": "PT/FLT"
+     },
+     "cap": 6.0,
+     "cashflowType": "PI",
+     "classReference": "FH",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_FH') > 0, 4.48844, MIN(MAX(0.75 + 1 * sofr_30avg, 0.75), 6))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2026-02-25",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 75.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 0.75,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 59125425.0,
+     "payDay": 25,
+     "subordinationOrder": 2,
+     "trancheName": "FH",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "INV",
+       "IO"
+      ],
+      "page": 1,
+      "principal": [
+       "NTL(PT)"
+      ],
+      "printed": "NTL(PT)/INV/IO"
+     },
+     "cap": 5.25,
+     "cashflowType": "IO",
+     "classReference": "SH",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_SH') > 0, 1.51156, MIN(MAX(5.25 + -1 * sofr_30avg, 0), 5.25))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2026-02-25",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 525.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 0.0,
+     "groupNum": "1",
+     "kind": "io_strip",
+     "notionalReference": "FH",
+     "originalBalance": 59125425.0,
+     "payDay": 25,
+     "resetSlope": -1.0,
+     "subordinationOrder": 3,
+     "trancheName": "SH",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "NPR"
+      ],
+      "page": 1,
+      "principal": [
+       "NPR"
+      ],
+      "printed": "NPR/NPR"
+     },
+     "_kindFromName": {
+      "kind": "residual",
+      "reads": [
+       "capital_structure class_type: 'NPR/NPR'"
+      ]
+     },
+     "cashflowType": "PI",
+     "classReference": "R",
+     "couponType": "None",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2026-02-25",
+     "fixedCoupon": 0.0,
+     "groupNum": "1",
+     "kind": "residual",
+     "originalBalance": 0.0,
+     "payDay": 25,
+     "subordinationOrder": 4,
+     "trancheName": "R",
+     "trancheType": "Offered"
+    }
+   ],
+   "triggers": [],
+   "unifiedWaterfall": {
+    "executionOrder": [
+     "INTEREST",
+     "PRINCIPAL_SCHEDULED",
+     "PRINCIPAL_UNSCHEDULED",
+     "PRINCIPAL_RECOVERY",
+     "WRITEDOWN"
+    ],
+    "groups": [
+     {
+      "groupNum": "2",
+      "steps": [
+       {
+        "groupNum": 2,
+        "structure": {
+         "children": [
+          {
+           "tranche": "FH",
+           "type": "SINGLE"
+          },
+          {
+           "tranche": "SH",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "INTEREST"
+       },
+       {
+        "default": {
+         "tranche": "FH",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "scheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "FH",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "unscheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "FH",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "recovery",
+        "type": "PRINCIPAL"
+       },
+       {
+        "groupNum": 2,
+        "structure": {
+         "children": [
+          {
+           "tranche": "FH",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "WRITEDOWN"
+       }
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "FN",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "NI",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "INTEREST"
+     },
+     {
+      "default": {
+       "tranche": "FN",
+       "type": "SINGLE"
+      },
+      "groupNum": 1,
+      "source": "scheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "tranche": "FN",
+       "type": "SINGLE"
+      },
+      "groupNum": 1,
+      "source": "unscheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "tranche": "FN",
+       "type": "SINGLE"
+      },
+      "groupNum": 1,
+      "source": "recovery",
+      "type": "PRINCIPAL"
+     },
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "FN",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "WRITEDOWN"
+     }
+    ]
+   },
+   "walScenarios": {
+    "absPercentages": [
+     0.0,
+     100.0,
+     300.0,
+     488.0,
+     501.0,
+     750.0,
+     800.0,
+     1000.0,
+     1100.0
+    ],
+    "assumptions": {
+     "prepayConvention": "PSA",
+     "zeroPsaLoans": {
+      "statements": [
+       {
+        "groups": [
+         "2"
+        ],
+        "rate_over_certificate_pct": 2.5,
+        "term_months": 360
+       }
+      ],
+      "status": "read"
+     }
+    },
+    "description": "Annex A yield/WAL sensitivity \u2014 walToMaturity from the to-maturity table, walToCall from the to-redemption-date table",
+    "tranches": [
+     {
+      "trancheName": "FN",
+      "walToCall": [],
+      "walToMaturity": [
+       18.9,
+       10.9,
+       5.1,
+       3.3,
+       null,
+       2.2,
+       null,
+       1.6,
+       null
+      ]
+     },
+     {
+      "trancheName": "NI",
+      "walToCall": [],
+      "walToMaturity": [
+       18.9,
+       10.9,
+       5.1,
+       3.3,
+       null,
+       2.2,
+       null,
+       1.6,
+       null
+      ]
+     },
+     {
+      "trancheName": "FH",
+      "walToCall": [],
+      "walToMaturity": [
+       20.8,
+       10.6,
+       4.8,
+       null,
+       2.9,
+       null,
+       1.8,
+       null,
+       1.2
+      ]
+     },
+     {
+      "trancheName": "SH",
+      "walToCall": [],
+      "walToMaturity": [
+       20.8,
+       10.6,
+       4.8,
+       null,
+       2.9,
+       null,
+       1.8,
+       null,
+       1.2
+      ]
+     }
+    ]
+   }
+  },
+  "projectionDate": "2026-01-30",
+  "settleDate": "2026-01-30"
+ }
+}
