@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMARK-2024-V5
+name: Benchmark 2024-V5 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: benchmark
+  vintage: 2024
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2024-01-31
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/2004982/000153949724000093/n3970-x13_424b2.htm
+  sha256: 154d378340ba6f2d0f97aff4740a12f3e6638be39eaf53c95620308a42327e82
+model:
+  file: run.json
+  sha256: f70c52253063187ca6ff7e50ca807d295614756c1be9788236344f7bd7067086
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 25/25
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 25
+    tie: 25
+    break: 0
+    not_run: 0
+  breaks: []
