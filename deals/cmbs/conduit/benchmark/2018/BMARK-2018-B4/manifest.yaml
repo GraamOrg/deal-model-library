@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMARK-2018-B4
+name: Benchmark 2018-B4 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: benchmark
+  vintage: 2018
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2018-07-13
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1740849/000153949718001111/n1282_x10-424b2.htm
+  sha256: 7a21c7384d7ed27addc01aeba114cefb21c5587225effe36e4a22b85d165426a
+model:
+  file: run.json
+  sha256: cbb1b988013e7aa9ae96fb0080f807d66de22a64bc673ce7d1ad8631ef2b3bc0
+  builder_version: harmony-479b287fc
+  engine: graam-flows
+  engine_version: 2026.12.13-d38d96d
+history:
+- version: 1
+  date: 2026-12-18
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-18
+  engine: graam-flows 2026.12.13-d38d96d
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []
