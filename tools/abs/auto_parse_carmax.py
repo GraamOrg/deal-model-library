@@ -63,10 +63,13 @@ def parse(html: str) -> dict:
         put("shelf", "carmax", "cover")
 
     # The ABS Table assumptions: from the section heading to the first decrement table caption.
-    i = T.find("Hypothetical Decrement Tables")
-    if i < 0:
-        i = T.lower().find("maturity and prepayment considerations")
-    j = T.find("Percent of Initial Note Principal Amount", i if i >= 0 else 0)
+    # Headings are lines of their own: the table of contents and cross-references name them inside
+    # other text, and the assumptions name the tables' caption before the first table.
+    m = re.search(r"^Hypothetical Decrement Tables[^\n]*$", T, re.M) \
+        or re.search(r"^Maturity and Prepayment Considerations$", T, re.M | re.I)
+    i = m.start() if m else -1
+    m = re.compile(r"^Percent of Initial Note Principal Amount[^\n]*$", re.M).search(T, i if i >= 0 else 0)
+    j = m.start() if m else -1
     ex = T[i:j] if 0 <= i < j else (T[i:i + 40000] if i >= 0 else "")
     # The tables and their WAL rows run on a while after the first caption.
     tab = T[j:j + 60000] if j >= 0 else ""
@@ -83,7 +86,7 @@ def parse(html: str) -> dict:
     m = find(r"cutoff date is (?:the end of day on |the close of business on )?" + DATE, T)
     if m:
         put("cutoff", to_date(m), "summary: cutoff date")
-    m = find(r"servicing fee for each Collection Period is equal to the product of 1/12 of " + PCT, ex)
+    m = find(r"servicing fee for each Collection Period is equal to the product of 1\s*/\s*12 of " + PCT, ex)
     if m:
         put("servicing_pct", float(m.group(1)), "ABS Table assumptions")
         # The assumptions name the servicing fee and no other trust fee.

@@ -26,6 +26,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -87,7 +88,9 @@ def resolve_url(row: dict, ua: str) -> str:
     found = set()
     for h in hits:
         src = h["_source"]
-        if not any(row["deal_name"].lower() in n.lower() for n in src.get("display_names", [])):
+        # The whole filer name ("Drive Auto Receivables Trust 2024-2" is inside "Santander Drive ...").
+        names = [re.sub(r"\s*\(CIK \d+\)\s*$", "", n).strip().lower() for n in src.get("display_names", [])]
+        if row["deal_name"].lower() not in names:
             continue
         adsh, fname = h["_id"].split(":", 1)
         cik = str(int(src["ciks"][0]))

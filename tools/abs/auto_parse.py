@@ -77,7 +77,15 @@ def parse(html: str) -> dict:
     tail = find(r"in each case on a \W?(30/360|actual/360)\W? basis", ex)
     with reading("reserve_pct_cutoff"):
         m = find(r"reserve account on each distribution date is equal to " + PCT + r" of the Pool Balance as of the cutoff date", ex)
-        put("reserve_pct_cutoff", float(m.group(1)), "assumption (k)")
+        how = "assumption (k)"
+        if not m:
+            # Older deals' assumptions leave the reserve out; the credit enhancement states its
+            # requirement: "... to maintain the amount on deposit at 1.50% or more of the aggregate
+            # Principal Balance of the automobile loan contracts as of the cutoff date".
+            m = find(r"reserve account to maintain the amount on deposit at " + PCT
+                     + r" or more of the (?:Pool Balance|aggregate Principal Balance[^.;]{0,80}?) as of the cutoff date", T)
+            how = "reserve account requirement"
+        put("reserve_pct_cutoff", float(m.group(1)), how)
 
     # Class balances: the first "Class X Notes ... $nnn,nnn,nnn" for each class the assumptions rate.
     with reading("classes"):

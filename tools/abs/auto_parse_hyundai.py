@@ -64,7 +64,9 @@ def month_key(mon: str, year: str) -> str:
 
 def parse(html: str) -> dict:
     doc = Doc(html)
-    T = doc.text
+    # The filings carry Word page-number field codes ("Field: Page; Sequence: 15; ...") as lines of
+    # their own, sometimes inside a sentence that runs across the page.
+    T = re.sub(r"\n(?:Field:[^\n]*\n)+", " ", doc.text)
     f: dict = {"_found": {}, "collateral_tags": ["auto-loan"]}
 
     def put(k, v, how):
@@ -80,13 +82,13 @@ def parse(html: str) -> dict:
     put("deal_id", f"HART-{m.group(1)}-{m.group(2)}", "cover")
     put("shelf", "hyundai", "cover")
 
-    m = (find(r"after the close of business on " + DATE + r"[^.]{0,80}?\"\s*cut-off date\s*\"", T)
-         or find(r"\"\s*Cut-off Date\s*\"\s*means\s*(?:the\s*)?close of business on " + DATE, T))
+    m = (find(r"after the close of business on " + DATE + r"[^.]{0,80}?\"\s*cut-?off date\s*\"", T)
+         or find(r"\"\s*Cut-?off Date\s*\"\s*means\s*(?:the\s*)?close of business on " + DATE, T))
     if m:
         put("cutoff", to_date(m), "summary / glossary: cut-off date")
 
     m = find(r"(?:may|will be permitted to) purchase the receivables when the pool balance of the receivables "
-             r"declines to " + PCT + r" or less of the pool balance of the receivables as of the cut-off date", T)
+             r"declines to " + PCT + r" or less of the pool balance of the receivables as of the cut-?off date", T)
     if m:
         put("cleanup_pct", float(m.group(1)), "summary: optional early redemption")
 
@@ -101,7 +103,7 @@ def parse(html: str) -> dict:
         put("abs_from_origination", True, "ABS definition: relative to the original number of receivables")
 
     m = find(r"payments on the Notes are paid in cash on each Payment Date commencing " + DATE +
-             r",?\s*and on the (\d{1,2})(?:st|nd|rd|th) calendar day of each subsequent month", ex)
+             r",?\s*and on the (\d{1,2})\s?(?:st|nd|rd|th) calendar day of each subsequent month", ex)
     if m:
         put("first_dist", to_date(m), "assumption: Payment Dates")
         put("pay_day", int(m.group(4)), "assumption: Payment Dates")
@@ -168,11 +170,11 @@ def parse(html: str) -> dict:
         put("classes", classes, "summary class table / assumed sizes; assumed rates; day counts")
 
     m = find(r"reserve account required amount[^.]{0,80}?is expected to be at least " + PCT +
-             r" of the adjusted pool balance as of the cut-off date", T)
+             r" of the adjusted pool balance as of the cut-?off date", T)
     if m:
         put("reserve_pct_cutoff", float(m.group(1)), "summary: reserve account required amount (of the adjusted pool)")
     m = find(r"\"\s*Target Overcollateralization Amount\s*\"\s*means, with respect to any Payment Date, " + PCT +
-             r" of the Adjusted Pool Balance as of the Cut-off Date", T)
+             r" of the Adjusted Pool Balance as of the Cut-?off Date", T)
     if m:
         put("oc_target_pct", float(m.group(1)), "glossary: Target Overcollateralization Amount")
         put("oc_base", "initial", "glossary: Target Overcollateralization Amount (Adjusted Pool Balance at cut-off)")
@@ -249,6 +251,10 @@ def parse(html: str) -> dict:
                 wal_call[cur] = [cell_num(x) for x in r[1:]]
             if cur and re.match(r"Weighted Average Life to Maturity", r[0], re.I):
                 wal_mat[cur] = [cell_num(x) for x in r[1:]]
+        if cur in wal_mat:
+            # The class's table ends with its WAL rows; later tables (the YSOC schedule, the
+            # glossary's index) are not decrement tables.
+            cur = None
     if speeds:
         put("abs", speeds, "decrement tables")
         if wal_call:

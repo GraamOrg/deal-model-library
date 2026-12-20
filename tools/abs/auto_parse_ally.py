@@ -170,16 +170,19 @@ def parse(html: str) -> dict:
         put("classes", classes, "cover / summary balances; rates and day counts from the assumptions")
 
     # Hypothetical pools: pool number, balance, APR, remaining term, average age.
+    # The table runs across pages: each page repeats its header and carries on the numbering.
     lines: list = []
+    seen: set = set()
     for b in doc.blocks:
-        if b[0] != "t" or lines:
+        if b[0] != "t":
             continue
         head = " ".join(" ".join(r) for r in b[1][:4])
         if not ("Hypothetical Pool" in head and "Remaining Term" in head and "Age" in head):
             continue
         for r in b[1]:
-            if len(r) < 5 or not re.fullmatch(r"\d+", r[0]):
+            if len(r) < 5 or not re.fullmatch(r"\d+", r[0]) or r[0] in seen:
                 continue
+            seen.add(r[0])
             v = [cell_num(c) for c in r[1:5]]
             if None in v or first_pay is None:
                 continue

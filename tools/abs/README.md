@@ -99,13 +99,17 @@ one collection month (the engine's Fold) are all supported.
 Refused: a class paid outside the overcollateralization (a Class N paid from funds left after the
 target): the engine measures the target against every note.
 
-## Results (2026-12-20, engine 2026.12.20-160bfc0, all 32 deals in `deals.csv`)
+## Results (2026-12-20, engine 2026.12.20-160bfc0, all 47 deals in `deals.csv`)
 
-RESULTS_PLACEHOLDER
+41 filed, 6 refused. Of the 41 filed, 36 tie every cell and 5 carry breaks (10 cells, the largest
+0.41 years), published with them. Every deal with a fixture reads the fixture's facts exactly.
 
 | deal | tie-out | |
 |---|---|---|
-| EART-2023-1 | 72/72 | |
+| ALLYA-2026-1, CARMS-2024-A | 56/56 each | |
+| DRIVE-2024-2 | 60/60 | |
+| EART-2021-3, 2023-1, 2023-2, 2024-1, 2024-3, 2025-2, 2025-3, 2025-5 | 72/72 each | |
+| HART-2026-B, -C; SDART-2025-1, -4 | 84/84 each | |
 | NAVSL-2014-3, -5, -6, -7 | 10/10 each | |
 | NAVSL-2014-8 | 28/28 | |
 | NAVSL-2015-2 | 16/16 | |
@@ -120,10 +124,11 @@ RESULTS_PLACEHOLDER
 
 Refused: NAVSL-2014-1, NAVSL-2015-1 and NAVSL-2015-3 (tables printed at PPC); SLMA-2012-3 (states
 the special allowance spread to the 91-day T-bill only, not to one-month LIBOR, on which 96% of the
-pool pays); EART-2026-2 (Class N, paid outside the overcollateralization).
+pool pays); EART-2026-1 and EART-2026-2 (Class N, paid outside the overcollateralization).
 
 The EART-2023-1 fixture had the clean-up call at 10%; the document says 5% (and the notes are paid
-before either, so no WAL moves). It now also holds class D's printed WALs.
+before either, so no WAL moves). It now also holds class D's printed WALs. The SDART-2025-1 and
+ALLYA-2026-1 cells that were unreadable in the indexed copy read from the EDGAR filing.
 
 ## Not here yet
 
