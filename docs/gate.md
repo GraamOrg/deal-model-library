@@ -59,6 +59,9 @@ description of the deal that a reader would have to rebuild:
   stating that subgroup. A model
   never carries projected cashflows: a scenario with `collateralCashflows` is refused, by the
   validator and by the gate.
+- Since engine 2026.12.20-160bfc0 a deal paid by subgroup can instead state each asset's
+  `subgroup` in `calcCollateral` (graam-flows#235): the engine returns the rows as its group's,
+  stating the subgroup, and the model needs no `collateralSubgroups`.
 - `expectedWal` / `expectedYield` are the printed numbers. A censored yield (printed as "less
   than" a bound) carries `yieldMax` instead of `yield`. `price` is the printed price, when the
   document states one.

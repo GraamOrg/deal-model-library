@@ -21,7 +21,11 @@ if [ -z "$engine" ]; then
   port=${GATE_PORT:-5390}
   name="dml-ci-$port"
   docker rm -f "$name" >/dev/null 2>&1 || true
-  docker run -d --rm --name "$name" --cpus 4 -e PORT=5200 -e DOTNET_PROCESSOR_COUNT=4 -p "127.0.0.1:$port:5200" "$image" >/dev/null
+  # The engine listens on loopback inside its container unless told otherwise (graam-flows#233), so
+  # it binds every address there, with no token: the port is published to this machine's loopback alone.
+  docker run -d --rm --name "$name" --cpus 4 -e PORT=5200 -e DOTNET_PROCESSOR_COUNT=4 \
+    -e BIND_ADDRESS=0.0.0.0 -e GRAAMFLOWS_ALLOW_UNAUTHENTICATED=true \
+    -p "127.0.0.1:$port:5200" "$image" >/dev/null
   trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
   engine="http://127.0.0.1:$port"
   for _ in $(seq 1 60); do curl -sf "$engine/health" >/dev/null && break; sleep 2; done
