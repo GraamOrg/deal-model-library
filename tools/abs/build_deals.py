@@ -105,12 +105,14 @@ def check(facts: dict, kind: str) -> list[str]:
     if kind == "ffelp" and any(c.get("wal_rate") is None for c in facts.get("classes") or []):
         missing.append("classes[].wal_rate")
     if kind == "ffelp" and facts.get("speed_basis") != "CPR":
-        # A PPC runs consolidation and non-consolidation loans at different CPRs; the engine runs
-        # one prepayment assumption for the whole pool, so these tables cannot be run as printed.
-        missing.append(f"tables printed at CPR (they are printed at {facts.get('speed_basis') or 'an unread basis'}"
-                       + (f": {facts['ppc']['consolidation_cpr']:g}% CPR on consolidation and "
-                          f"{facts['ppc']['non_consolidation_cpr']:g}% on non-consolidation loans at 100%" if facts.get("ppc") else "")
-                       + "; the pool runs at one CPR)")
+        # A PPC runs consolidation and non-consolidation loans at their own CPRs: the model runs
+        # each rep line's two parts at their own speed, so it needs both speeds and the loan-type
+        # shares. Any other basis is not run.
+        if facts.get("speed_basis") != "PPC" or not facts.get("ppc"):
+            missing.append(f"tables printed at CPR or a PPC whose two speeds are read (they are printed at "
+                           f"{facts.get('speed_basis') or 'an unread basis'})")
+        elif facts.get("consolidation_share") is None:
+            missing.append("the consolidation loans' share of the pool (Annex A, by loan type), which the PPC needs")
     # The special allowance index: one-month LIBOR, or three-month commercial paper before the switch.
     if kind == "ffelp" and not (facts.get("libor") is not None and facts.get("sap_margin_libor") is not None) \
             and not (facts.get("cp") is not None and facts.get("sap_margin_cp") is not None):

@@ -118,16 +118,32 @@ def build_run(f: dict) -> dict:
     lines = fit_replines(f)
     py = pool_yield(f)
     fee = round(f["borrower_rate"] - py, 6)
+    # Tables printed at a PPC run consolidation and non-consolidation loans at their own CPRs. The
+    # fitted lines carry no loan type, so each line is split by the loan-type shares at the cutoff
+    # into a consolidation part and a non-consolidation part, each run at its own speed: both
+    # parts amortize as the fitted line does, so the 0% column is unchanged, and the shares drift
+    # with the two speeds as the pool runs off. The two types' own amortization profiles are not
+    # printed, so they are not modelled.
+    ppc = f.get("ppc") if f.get("speed_basis") == "PPC" else None
+    parts = [("", 1.0, None)]
+    if ppc:
+        s = f["consolidation_share"]
+        parts = [("c", s, "consolidation"), ("n", 1 - s, "non_consolidation")]
     assets = []
-    for i, (term, io, bal) in enumerate(lines, 1):
-        assets.append({
-            "assetName": f"L{i:02d}-{term}m" + (f"-io{io}" if io else ""), "assetId": str(i), "groupNum": "1",
-            **({"ioTerm": io} if io else {}),
-            "interestRateType": "FRM", "originalDate": f["cutoff"],
-            "originalBalance": round(bal, 2), "currentBalance": round(bal, 2),
-            "originalInterestRate": f["borrower_rate"], "currentInterestRate": f["borrower_rate"],
-            "originalAmortizationTerm": term, "serviceFee": fee, "dayCount": "30/360",
-        })
+    for i, (term, io, line_bal) in enumerate(lines, 1):
+        for suffix, share, _ in parts:
+            bal = line_bal * share
+            if bal < 0.005:
+                continue
+            assets.append({
+                "assetName": f"L{i:02d}-{term}m" + (f"-io{io}" if io else "") + (f"-{suffix}" if suffix else ""),
+                "assetId": f"{i}{suffix}", "groupNum": "1",
+                **({"ioTerm": io} if io else {}),
+                "interestRateType": "FRM", "originalDate": f["cutoff"],
+                "originalBalance": round(bal, 2), "currentBalance": round(bal, 2),
+                "originalInterestRate": f["borrower_rate"], "currentInterestRate": f["borrower_rate"],
+                "originalAmortizationTerm": term, "serviceFee": fee, "dayCount": "30/360",
+            })
     pool = sum(a["currentBalance"] for a in assets)
     first = d(f["first_dist"])
     tranches = []
@@ -207,7 +223,7 @@ def build_run(f: dict) -> dict:
     }
     scenarios = []
     for j, cpr in enumerate(f["cpr"]):
-        scenarios.append({
+        sc = {
             "name": f"walToCall {cpr:g} CPR", "basis": "walToCall", "speed": cpr,
             "prepaymentType": "CPR",
             "calcCollateral": {"assumptions": {"cpr": cpr, "cdr": 0.0, "severity": 0.0,
@@ -216,10 +232,21 @@ def build_run(f: dict) -> dict:
             "waterfall": {"triggerForecasts": [{"alwaysTrigger": True, "groupNum": 1,
                                                 "triggerName": "CleanUp"}]},
             "expectedWal": {c: f["wal"][c][j] for c in f["wal"]},
-        })
+        }
+        if ppc:
+            # The column's speed is a percentage of the PPC: at 100% consolidation loans prepay at
+            # their PPC CPR and the others at theirs. Each asset states its own CPR.
+            sc["name"], sc["prepaymentType"] = f"walToCall {cpr:g} PPC", "PPC"
+            sc["calcCollateral"]["assumptions"]["cpr"] = 0.0
+            sc["calcCollateral"]["assetAssumptions"] = {
+                a["assetId"]: {"cpr": round(cpr / 100 * ppc[kind + "_cpr"], 10)}
+                for a in assets for suffix, _, kind in parts if kind and a["assetId"].endswith(suffix)}
+        scenarios.append(sc)
     return {
         "graamflowsRun": 1, "dealName": f["name"], "collateralDate": f["cutoff"],
-        "description": "FFELP student loan trust; rep lines fitted to the 0% CPR decrement tables",
+        "description": "FFELP student loan trust; rep lines fitted to the 0% CPR decrement tables"
+                       + ("; each line split by loan type, consolidation and non-consolidation loans run at "
+                          f"{ppc['consolidation_cpr']:g}% and {ppc['non_consolidation_cpr']:g}% CPR at 100% PPC" if ppc else ""),
         "calcCollateral": {"assets": assets, "projectionDate": proj, "settleDate": f["closing"]},
         "waterfall": {"deal": deal, "projectionDate": proj, "settleDate": f["closing"]},
         "walField": "balanceWal", "walTolerance": 0.15, "walDiffDecimals": 3,

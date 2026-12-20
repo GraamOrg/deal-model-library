@@ -283,19 +283,23 @@ def parse(html: str) -> dict:
         m = find(r"special allowance payments to the three-month commercial paper rate was " + PCT, T)
         if m:
             put("sap_margin_cp", float(m.group(1)), "Annex A")
+    def loan_type_share() -> float:
+        """The consolidation loans' share of the pool at the cutoff, from Annex A's table by loan type."""
+        t = next(b[1] for b in doc.blocks if b[0] == "t" and re.search(r"BY LOAN TYPE", " ".join(b[1][0]), re.I)) \
+            if any(b[0] == "t" and re.search(r"BY LOAN TYPE", " ".join(b[1][0]), re.I) for b in doc.blocks) else \
+            next(b[1] for i, b in enumerate(doc.blocks) if b[0] == "t" and i and re.search(r"BY LOAN TYPE", doc.blocks[i - 1][1] if doc.blocks[i - 1][0] == "p" else ""))
+        consol = total = 0.0
+        for r in t:
+            if len(r) >= 3 and re.fullmatch(r"[\d,]+", r[2]):
+                if re.match(r"Total", r[0], re.I):
+                    total = num(r[2])
+                elif re.search(r"Consolidation", r[0], re.I):
+                    consol += num(r[2])
+        return consol / total
+
     with reading("consolidation_share"):
         if "servicing_cap_split" in f:
-            t = next(b[1] for b in doc.blocks if b[0] == "t" and re.search(r"BY LOAN TYPE", " ".join(b[1][0]), re.I)) \
-                if any(b[0] == "t" and re.search(r"BY LOAN TYPE", " ".join(b[1][0]), re.I) for b in doc.blocks) else \
-                next(b[1] for i, b in enumerate(doc.blocks) if b[0] == "t" and i and re.search(r"BY LOAN TYPE", doc.blocks[i - 1][1] if doc.blocks[i - 1][0] == "p" else ""))
-            consol = total = 0.0
-            for r in t:
-                if len(r) >= 3 and re.fullmatch(r"[\d,]+", r[2]):
-                    if re.match(r"Total", r[0], re.I):
-                        total = num(r[2])
-                    elif re.search(r"Consolidation", r[0], re.I):
-                        consol += num(r[2])
-            share = consol / total
+            share = loan_type_share()
             cap = f["servicing_cap_split"]
             put("consolidation_share", round(share, 6), "Annex A loan type")
             # The cap on the pool as it stands at the cutoff (the shares drift as it runs off).
@@ -329,8 +333,12 @@ def parse(html: str) -> dict:
                      + r"\.\s*For non-consolidation loans, the PPC applies a CPR of " + PCT, T)
             if m:
                 put("ppc", {"consolidation_cpr": float(m.group(1)), "non_consolidation_cpr": float(m.group(2))}, "Exhibit I")
+    if f.get("ppc") and "consolidation_share" not in f:
+        # A PPC runs the two loan types at their own speeds, so the model needs their shares.
+        with reading("consolidation_share"):
+            put("consolidation_share", round(loan_type_share(), 6), "Annex A loan type")
     with reading("cpr tables"):
-        tables = [b[1] for b in doc.blocks[[i for i, b in enumerate(doc.blocks) if b[0] == "p" and re.search(r"CPR Tables", b[1])][-1]:] if b[0] == "t"]
+        tables = [b[1] for b in doc.blocks[[i for i, b in enumerate(doc.blocks) if b[0] == "p" and re.search(r"(?:CPR|PPC) Tables", b[1])][-1]:] if b[0] == "t"]
     with reading("wal"):
         wal_t = next(t for t in tables if any(re.match(r"Weighted Average Life", r[0], re.I) for r in t))
         hdr = next(r for r in wal_t if re.match(r"Weighted Average Life", r[0], re.I))

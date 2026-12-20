@@ -80,8 +80,11 @@ amortizes at the borrower rate. Servicing tiered by status (in-school, grace, al
 a cap split between consolidation and other loans is weighted by their shares at the cutoff; both
 are said in the fee's description. Not modelled, and said so: the reserve's step-down date and
 dollar floor, the Specified OC dollar floor on the Adjusted Pool Balance, floor income, the class B
-interest subordination test. Refused: tables printed at a PPC (one CPR for consolidation loans and
-another for the rest; the engine runs one prepayment assumption for the pool).
+interest subordination test. Tables printed at a PPC (one CPR for consolidation loans and another
+for the rest) are run by splitting each fitted line by the loan-type shares at the cutoff into a
+consolidation part and a non-consolidation part, each with its own CPR (the engine's per-asset
+`assetAssumptions`); both parts amortize as the fitted line does, since the two types' own profiles
+are not printed.
 
 **Auto (Exeter).** The prospectus prints the hypothetical pools its tables were run on, so the pool
 is exactly those lines; every ABS speed is a test. Each line's original balance is back-solved so
