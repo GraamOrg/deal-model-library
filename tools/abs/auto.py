@@ -56,12 +56,20 @@ def build_run(f: dict) -> dict:
         # A 0% APR line amortizes straight-line.
         factor = ((1 + r) ** orig - (1 + r) ** age) / ((1 + r) ** orig - 1) if r else (orig - age) / orig
         orig_bal = round(bal / factor, 2)
-        assets.append({
+        asset = {
             "assetName": f"Pool {i}", "assetId": str(i), "groupNum": "1", "interestRateType": "FRM",
             "originalDate": orig_date.isoformat(), "originalBalance": orig_bal, "currentBalance": bal,
             "originalInterestRate": apr, "currentInterestRate": apr,
             "originalAmortizationTerm": orig, "serviceFee": 0.0, "dayCount": "30/360",
-        })
+        }
+        # A line whose first scheduled payment is `lag` months after the pool's first payment month
+        # (Hyundai: May and June 2026 lines) pays its interest only until then, and then the level
+        # payment that amortizes its cutoff balance over its remaining term, as stated payments.
+        lag = (y - fy) * 12 + m - fm
+        if lag > 0:
+            level = bal * r / (1 - (1 + r) ** -rem) if r else bal / rem
+            asset["scheduledPayments"] = [round(bal * r, 6)] * lag + [round(level, 6)] * rem
+        assets.append(asset)
     pool = round(sum(a["currentBalance"] for a in assets), 2)
     names = [c["name"] for c in f["classes"]]
     tranches = []
@@ -107,7 +115,10 @@ def build_run(f: dict) -> dict:
         return {"type": "SEQ", "children": kids}
     fd = d(f["first_dist"])
     first_frac = f.get("first_period_servicing_days")
-    serv = f"begin_balance * {f['servicing_pct'] / 100:.6f} * " + (
+    # An administration fee charged on the same balance as the servicing fee (SDART: 0.05%) rides
+    # in the same expense line.
+    serv_pct = f["servicing_pct"] + f.get("admin_pct", 0.0)
+    serv = f"begin_balance * {serv_pct / 100:.6f} * " + (
         f"((curr_year == {fd.year} && curr_month == {fd.month}) ? {first_frac}.0 / 360 : 1.0 / 12)"
         if first_frac else "1.0 / 12")
     # Overcollateralization target: a share of the current pool (or of the cutoff pool, when the
@@ -115,12 +126,18 @@ def build_run(f: dict) -> dict:
     floor = f.get("oc_floor_amt")
     if floor is None:
         floor = round(pool * f.get("oc_floor_pct_cutoff", 0.0) / 100, 2)
-    oc_target = {"targetPct": f["oc_target_pct"] / 100, "floorAmt": floor, "formulaType": "max",
+    # "max": the larger of the share and the floor (Exeter, CarMax); "sum_of": the share of the
+    # current pool plus the floor (SDART: 10.15% of the pool plus 2.00% of the cutoff pool).
+    oc_target = {"targetPct": f["oc_target_pct"] / 100, "floorAmt": floor,
+                 "formulaType": f.get("oc_formula", "max"),
                  "cutoffBalance": pool}
     if f.get("oc_base") == "initial":
         oc_target["useInitialBalance"] = True
     if f.get("ysoc"):
         oc_target["ysoc"] = {"schedule": [{"month": m, "amount": a} for m, a in f["ysoc"]]}
+        # On a YSOC deal the target's cutoff base is the Adjusted Pool Balance as of the cutoff:
+        # the pool less the first (closing date) YSOC.
+        oc_target["cutoffBalance"] = round(pool - f["ysoc"][0][1], 2)
     deal = {
         "dealName": f["name"], "dealType": "auto_abs", "cutoffDate": f["cutoff"],
         "closingDate": f["closing"], "firstPaymentDate": f["first_dist"],
@@ -129,7 +146,8 @@ def build_run(f: dict) -> dict:
         **({"firstPeriodCollateralPolicy": "Fold"} if fold else {}),
         "expenses": [
             {"expenseName": "ServicingFee", "groupNum": 1, "formula": serv,
-             "description": f"Servicing fee: 1/12 of {f['servicing_pct']}% of the Pool Balance"},
+             "description": f"Servicing fee: 1/12 of {f['servicing_pct']}% of the Pool Balance"
+                            + (f", with the administration fee (1/12 of {f['admin_pct']}%)" if f.get("admin_pct") else "")},
             {"expenseName": "TrustFees", "groupNum": 1, "formula": f"{f['other_fees']}",
              "description": f"Other trust fees: ${f['other_fees']:,} a month"},
         ],
@@ -173,9 +191,10 @@ def build_run(f: dict) -> dict:
                 # prepays ABS / (1 - ABS * (n - 1)) of its balance, all of it once that reaches 1.
                 a = s / 100.0
                 vec = {}
-                for i, (_, _, _, orig, rem) in enumerate(f["replines"], 1):
+                for i, (_, _, first_pay, orig, rem) in enumerate(f["replines"], 1):
+                    py, pm = map(int, first_pay.split("-"))
                     v = []
-                    for t in range(1, rem + 1):
+                    for t in range(1, rem + (py - fy) * 12 + pm - fm + 1):
                         den = 1 - a * (orig - rem + t - 1)
                         v.append(100.0 if den <= a else 100.0 * a / den)
                     vec[str(i)] = {"cprVector": v}

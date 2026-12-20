@@ -40,6 +40,8 @@ import auto  # noqa: E402
 import auto_parse  # noqa: E402
 import auto_parse_ally  # noqa: E402
 import auto_parse_carmax  # noqa: E402
+import auto_parse_hyundai  # noqa: E402
+import auto_parse_sdart  # noqa: E402
 import calibrate  # noqa: E402
 import export  # noqa: E402
 import ffelp_parse  # noqa: E402
@@ -55,9 +57,11 @@ NEEDS = {
              "servicing_pct", "other_fees", "reserve_pct_cutoff", "oc_target_pct",
              "cleanup_pct", "replines", "abs", "wal_call"],
 }
-FAMILY = {"slm": "ffelp", "navient": "ffelp", "eart": "auto", "carmax": "auto", "ally": "auto"}
+FAMILY = {"slm": "ffelp", "navient": "ffelp", "eart": "auto", "carmax": "auto", "ally": "auto",
+          "hyundai": "auto", "sdart": "auto", "drive": "auto"}
 PARSER = {"slm": ffelp_parse, "navient": ffelp_parse, "eart": auto_parse, "carmax": auto_parse_carmax,
-          "ally": auto_parse_ally}
+          "ally": auto_parse_ally, "hyundai": auto_parse_hyundai, "sdart": auto_parse_sdart,
+          "drive": auto_parse_sdart}
 
 
 def download(url: str, ua: str) -> Path:

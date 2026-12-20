@@ -11,7 +11,12 @@ modelling is arithmetic, and the tie-out is `tools/gate.py`.
 | FFELP student loans | Navient Student Loan Trust 2014-1 to 2015-3 | 11 | `ffelp_parse.py` | `calibrate.py` + `ffelp.py` |
 | Auto loans | Exeter Automobile Receivables Trust | 2 (2023-1, 2026-2) | `auto_parse.py` | `auto.py` |
 | Auto loans | CarMax Select Receivables Trust | 1 (2024-A) | `auto_parse_carmax.py` | `auto.py` |
-| Auto loans | Ally Auto Receivables Trust | 1 (2026-1; URL found by EDGAR full-text search) | `auto_parse_ally.py` | `auto.py` |
+| Auto loans | Ally Auto Receivables Trust | 1 (2026-1) | `auto_parse_ally.py` | `auto.py` |
+| Auto loans | Hyundai Auto Receivables Trust | 2 (2026-B, 2026-C) | `auto_parse_hyundai.py` | `auto.py` |
+| Auto loans | Santander Drive / Drive Auto Receivables Trust | 3 (SDART 2025-1, 2025-4; DRIVE 2024-2) | `auto_parse_sdart.py` | `auto.py` |
+
+Exeter also lists eight more deals (2021-3 to 2026-1). Rows with no URL are found by EDGAR
+full-text search on the exact trust name; a name with no single 424(b) (a 144A deal) is refused.
 
 `deals.csv` lists each deal's 424(b) on EDGAR (family, name, CIK, accession, form, filing date, URL).
 
@@ -77,15 +82,19 @@ cutoff pool, the overcollateralization target with its floor and the clean-up ca
 from each pool's origination (the prospectuses define it on the original number of receivables):
 in month n of its life a pool prepays ABS / (1 - ABS x (n - 1)) of its balance, all of it once that
 reaches 1, run as per-asset SMM vectors. Pro rata classes (A-2a/A-2b principal, class A interest),
-an OC target on the cutoff pool, a YSOC schedule, and a first distribution that carries more than
-one collection month (the engine's Fold) are all supported. Known approximation: lines whose
-first payment is a month later than the others are run from the first month.
+an OC target on the cutoff pool (on the Adjusted Pool Balance when there is a YSOC), the OC
+target as the larger of or the sum of its share and its floor (Santander Drive), a YSOC schedule,
+lines whose first payment comes later (interest only until then, as stated payments), and a first distribution that carries more than
+one collection month (the engine's Fold) are all supported.
 
 ## Results so far (on the pinned engine, from hand-checked facts in `fixtures/`)
 
 - NAVSL-2014-7: 10/10 WAL cells tie (class A -0.04 at 0% to -0.13 at 8% CPR; class B within 0.09).
 - EART-2023-1: 60/60 WAL cells tie (to call and to maturity, |diff| at most 0.03).
 - CARMS-2024-A: 56/56 WAL cells tie (|diff| at most 0.006).
+- HART-2026-B: 84/84 WAL cells tie (|diff| at most 0.057).
+- SDART-2025-1: 77/77 WAL cells tie (|diff| at most 0.03); the 3.00% ABS to-maturity cells were
+  unreadable in the indexed copy.
 - ALLYA-2026-1: 52/52 WAL cells tie (|diff| at most 0.006); the 1.80% ABS to-maturity cells were
   unreadable in the indexed copy and are left out of the fixture.
 
@@ -95,7 +104,7 @@ or two on the first real run; `fixtures/` shows the values each should read.
 
 ## Not here yet
 
-- **Other auto shelves** (Hyundai, Santander Drive, Ford, Toyota, Honda, GM Financial, ...):
+- **Other auto shelves** (Ford, Toyota, Honda, GM Financial, World Omni, Nissan, ...):
   the builder is shelf-agnostic; each needs its own reading of the same pieces (pools, ABS
   tables, OC/YSOC, fees) added to `auto_parse.py`. Captive shelves print a yield supplement OC
   schedule, which the engine takes as `ocTarget.ysoc`.
