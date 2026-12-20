@@ -72,6 +72,14 @@ def build_run(f: dict) -> dict:
         assets.append(asset)
     pool = round(sum(a["currentBalance"] for a in assets), 2)
     names = [c["name"] for c in f["classes"]]
+    # A class the turbo does not build overcollateralization on (Exeter's Class N, paid from what
+    # is left after the target): the engine leaves it out of the notes the OC is measured on and
+    # pays it, interest then principal, ahead of the certificate (graam-flows#241). The steps that
+    # pay the notes do not name it. "A" in the OC classes stands for every Class A-n.
+    oc = f.get("oc_classes")
+    outside = set() if not isinstance(oc, list) else {
+        n for n in names if n not in oc and not ("A" in oc and n.startswith("A"))}
+    inside = [n for n in names if n not in outside]
     tranches = []
     for order, c in enumerate(f["classes"]):
         tranches.append({
@@ -80,8 +88,9 @@ def build_run(f: dict) -> dict:
             "trancheType": "Offered", "cashflowType": "PI", "kind": "funded_note",
             "firstPayDate": f["first_dist"], "payDay": f["pay_day"], "payDelay": 0,
             "dayCount": c["dayCount"], "subordinationOrder": order,
+            **({"outsideOvercollateralization": True} if c["name"] in outside else {}),
         })
-    notes = sum(c["balance"] for c in f["classes"])
+    notes = sum(c["balance"] for c in f["classes"] if c["name"] not in outside)
     tranches.append({
         "trancheName": "RESERVE", "classReference": "RESERVE", "groupNum": "1",
         "originalBalance": round(pool * f["reserve_pct_cutoff"] / 100, 2), "couponType": "None",
@@ -103,6 +112,8 @@ def build_run(f: dict) -> dict:
         """Classes in priority, those sharing a `key` value (e.g. A-2a and A-2b) pro rata."""
         kids, seen = [], {}
         for c in f["classes"]:
+            if c["name"] in outside:
+                continue
             g = c.get(key)
             if g is None:
                 kids.append({"type": "SINGLE", "tranche": c["name"]})
@@ -138,6 +149,11 @@ def build_run(f: dict) -> dict:
         # On a YSOC deal the target's cutoff base is the Adjusted Pool Balance as of the cutoff:
         # the pool less the first (closing date) YSOC.
         oc_target["cutoffBalance"] = round(pool - f["ysoc"][0][1], 2)
+    # A class outside the OC goes last: the engine places a class the write-down does not name by
+    # its place in this list, so listed among the notes it would move the reserve's place and the
+    # notes' credit support.
+    tranches = [t for t in tranches if not t.get("outsideOvercollateralization")] + \
+               [t for t in tranches if t.get("outsideOvercollateralization")]
     deal = {
         "dealName": f["name"], "dealType": "auto_abs", "cutoffDate": f["cutoff"],
         "closingDate": f["closing"], "firstPaymentDate": f["first_dist"],
@@ -158,7 +174,7 @@ def build_run(f: dict) -> dict:
                 {"type": "PRINCIPAL", "source": "scheduled", "default": grouped("principal_group", ["CERTIFICATE"])},
                 {"type": "PRINCIPAL", "source": "unscheduled", "default": grouped("principal_group", ["CERTIFICATE"])},
                 {"type": "PRINCIPAL", "source": "recovery", "default": grouped("principal_group", ["CERTIFICATE"])},
-                {"type": "WRITEDOWN", "structure": seq(["CERTIFICATE"] + names[::-1])},
+                {"type": "WRITEDOWN", "structure": seq(["CERTIFICATE"] + inside[::-1])},
                 {"type": "RESERVE_DEPOSIT", "tranche": "RESERVE"},
                 {"type": "EXCESS_TURBO", "ocTarget": oc_target, "structure": grouped("principal_group")},
                 {"type": "EXCESS_RELEASE", "structure": {"type": "SINGLE", "tranche": "CERTIFICATE"}},

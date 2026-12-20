@@ -106,8 +106,12 @@ an OC target on the cutoff pool (on the Adjusted Pool Balance when there is a YS
 target as the larger of or the sum of its share and its floor (Santander Drive), a YSOC schedule,
 lines whose first payment comes later (interest only until then, as stated payments), and a first distribution that carries more than
 one collection month (the engine's Fold) are all supported.
-Refused: a class paid outside the overcollateralization (a Class N paid from funds left after the
-target): the engine measures the target against every note.
+A class paid outside the overcollateralization (Exeter's Class N, paid its interest and then its
+principal from what is left after the target) is marked `outsideOvercollateralization`, left out of
+the steps that pay the notes and listed after the reserve and the certificate; the engine measures
+the target on the other notes and pays it ahead of the certificate (graam-flows#241, so it needs an
+engine release with that change). Not modelled: the Class N reserve account (an unpaid coupon is
+carried and repaid before Class N's principal instead).
 
 ## Results (2026-12-20, engine 2026.12.20-160bfc0, all 47 deals in `deals.csv`)
 
