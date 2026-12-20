@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Read an Ally Auto Receivables Trust's facts off its 424(b) prospectus (EDGAR HTML). Deterministic:
+no model.
+
+Written to the Ally Auto Receivables Trust 2026-1 template:
+
+* the cover table (Classes A-2 to A-4: "Initial Principal Balance") and the summary's sentence for
+  the retained classes ("Class A-1 Notes with an initial principal balance of $..."), or the table
+  under "The Notes" ("Principal Amount");
+* "Weighted Average Life of the Offered Notes": the hypothetical pools (balance, APR, remaining
+  term, average age), assumptions 1 to 9 (payments from a month, the assumed note rates and day
+  counts, the distribution day and first distribution date, the clean-up call, the basic servicing
+  fee and that all other fees are zero, the closing date);
+* one "Percent of the Initial Note Principal Balance Outstanding - Class X Notes" table a class,
+  ending in "Weighted Average Life (Years) to Call / to Maturity" rows;
+* the reserve ("Specified Reserve Account Balance ... x% of the initial aggregate receivables
+  principal balance"), the overcollateralization target amount (a percentage of the initial
+  aggregate receivables principal balance) and the glossary's cutoff date and Discount Rate.
+
+    python auto_parse_ally.py <424b.htm> > facts.json
+
+A fact the document does not state is left out, never guessed; a printed cell that cannot be read
+as a number is kept as null in its row so the other speeds keep their places.
+
+The hypothetical pools print an average age, not an original term: the original term is the
+remaining term plus the age. Ally's ABS is counted from each receivable's origination (the tables
+tie only so), which the facts state as abs_from_origination.
+
+Not read: a yield supplement overcollateralization schedule. Ally 2026-1 sets its Discount Rate at
+0.00%, so the Receivables Principal Balance is undiscounted and there is no YSOC; a deal of this
+shelf that prints a Discount Rate above zero is refused (no "ysoc" and a "_refuse" reason) until
+its schedule's wording is added here.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, find, num, to_date
+
+ORDINAL = {w: i for i, w in enumerate(
+    "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
+    "fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth twenty-first "
+    "twenty-second twenty-third twenty-fourth twenty-fifth twenty-sixth twenty-seventh "
+    "twenty-eighth".split(), 1)}
+CLS = r"([A-Z](?:-\d+)?)"
+
+
+def cls_name(s: str) -> str:
+    return s.upper().replace("-", "")
+
+
+def cell_num(s: str):
+    s = s.replace("$", "").replace("%", "").replace(",", "").strip()
+    return float(s) if re.fullmatch(r"-?\d+(?:\.\d+)?", s) else None
+
+
+def parse(html: str) -> dict:
+    doc = Doc(html)
+    T = doc.text
+    f: dict = {"_found": {}, "collateral_tags": ["auto-loan"]}
+
+    def put(k, v, how):
+        f[k] = v
+        f["_found"][k] = how
+
+    m = find(r"Ally Auto Receivables Trust (\d{4})-(\d+)", T)
+    if not m:
+        return f
+    put("name", f"Ally Auto Receivables Trust {m.group(1)}-{m.group(2)}", "cover")
+    put("deal_id", f"ALLYA-{m.group(1)}-{m.group(2)}", "cover")
+    put("shelf", "ally", "cover")
+
+    m = find(r'cutoff date\s*"?\s*means\s*' + DATE, T)
+    if m:
+        put("cutoff", to_date(m), "glossary: cutoff date")
+
+    # The assumptions: from the hypothetical pool's definition to the first decrement table.
+    i = T.find("hypothetical pool of receivables")
+    ex = T[i:i + 40000] if i >= 0 else ""
+    m = find(r"closing date occurs on " + DATE, ex)
+    if m:
+        put("closing", to_date(m), "assumption: closing date")
+    m = find(r"distribution date is assumed to be the (\d{1,2})(?:st|nd|rd|th) day of each[^,]{0,80}?,[^.]{0,80}?"
+             r"commencing " + DATE, ex)
+    if m:
+        put("pay_day", int(m.group(1)), "assumption: distribution dates")
+        put("first_dist", dt.date(int(m.group(4)), MONTHS[m.group(2).lower()], int(m.group(3))).isoformat(),
+            "assumption: distribution dates")
+    else:
+        m = find(r"payments on the notes are made on the ([\w-]+) day of each month commencing in (\w+) (\d{4})", ex)
+        if m and m.group(1).lower() in ORDINAL:
+            day = ORDINAL[m.group(1).lower()]
+            put("pay_day", day, "assumption: distribution dates")
+            put("first_dist", dt.date(int(m.group(3)), MONTHS[m.group(2).lower()], day).isoformat(),
+                "assumption: distribution dates")
+    m = find(r"each payment on the receivables is made on the last day of each month[^.]{0,80}?commencing in "
+             r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})", ex)
+    first_pay = f"{int(m.group(2)):04d}-{MONTHS[m.group(1).lower()]:02d}" if m else None
+
+    rates: dict[str, float] = {}
+    for mm in re.finditer(r"(?:for )?the Class " + CLS + r" Notes of (\d+(?:\.\d+)?)%", ex):
+        rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
+    days: dict[str, str] = {}
+    m = find(r"interest accrues on (the Class[^.]{0,400}?) on each distribution date based on the actual number of days", ex)
+    if m:
+        for c in re.findall(r"Class " + CLS + r" Notes", m.group(1)):
+            days[cls_name(c)] = "Actual/360"
+    m = find(r"interest accrues on (the Class[^.]{0,600}?) on each distribution date based on a 360-day year consisting of twelve 30-day months", ex)
+    if m:
+        seg = m.group(1).split("interest accrues on")[-1]
+        for c in re.findall(r"Class " + CLS + r" Notes", seg):
+            days.setdefault(cls_name(c), "30/360")
+
+    m = find(r"basic servicing fee is paid monthly and equals " + PCT + r" of the Pool Balance", ex)
+    if m:
+        put("servicing_pct", float(m.group(1)), "assumption: basic servicing fee")
+    if find(r"all\s+other fees, expenses and indemnities are equal to zero", ex):
+        put("other_fees", 0, "assumption: all other fees zero")
+    m = find(r"its (\d+(?:\.\d+)?)% clean-up call option", ex) or find(r"its (\d+(?:\.\d+)?)% clean-up call option", T)
+    if m:
+        put("cleanup_pct", float(m.group(1)), "assumption: clean-up call")
+
+    m = find(r'Specified Reserve Account Balance\s*"?\s*will be the lesser of (?:at least )?' + PCT +
+             r" of the initial aggregate receivables principal balance", T)
+    if m:
+        put("reserve_pct_cutoff", float(m.group(1)), "credit enhancement: reserve account")
+    m = find(r"overcollateralization target amount\s*\"?\s*will be " + PCT + r" of the initial aggregate receivables principal balance", T)
+    if m:
+        put("oc_target_pct", float(m.group(1)), "overcollateralization target amount")
+        put("oc_base", "initial", "overcollateralization target amount")
+    m = find(r'Discount Rate\s*"?\s*means ' + PCT + r" per annum", T)
+    if m and float(m.group(1)) > 0:
+        f["_refuse"] = f"Discount Rate {m.group(1)}%: a YSOC schedule this parser does not read"
+
+    # Class balances: cover / "The Notes" tables (a row of "Class X Notes" headers, then a row of
+    # amounts), then the summary's sentences for the classes not offered.
+    bal: dict[str, float] = {}
+    for b in doc.blocks:
+        if b[0] != "t":
+            continue
+        hdr = None
+        for r in b[1]:
+            hs = [re.search(r"Class " + CLS + r" Notes", c) for c in r]
+            if sum(1 for h in hs if h) >= 2:
+                hdr = [cls_name(h.group(1)) if h else None for h in hs]
+                continue
+            if hdr and r and re.match(r"(Initial Principal Balance|Principal Amount)", r[0], re.I):
+                vals = [cell_num(c) for c in r[1:]]
+                names = [h for h in hdr if h]
+                if len(vals) == len(names):
+                    for c, v in zip(names, vals):
+                        if v is not None:
+                            bal.setdefault(c, v)
+    for mm in re.finditer(r"Class " + CLS + r" Notes with an initial principal balance of " + MONEY, T):
+        bal.setdefault(cls_name(mm.group(1)), num(mm.group(2)))
+    classes = []
+    order = lambda c: (c[0], int(c[1:]) if c[1:] else 0)
+    for c in sorted(rates, key=order):
+        if c not in bal:
+            continue
+        e = {"name": c, "balance": bal[c], "rate": rates[c], "dayCount": days.get(c, "30/360")}
+        if c.startswith("A"):
+            e["interest_group"] = "A"  # Class A interest has the same priority, ratable
+        classes.append(e)
+    if classes:
+        put("classes", classes, "cover / summary balances; rates and day counts from the assumptions")
+
+    # Hypothetical pools: pool number, balance, APR, remaining term, average age.
+    # The table runs across pages: each page repeats its header and carries on the numbering.
+    lines: list = []
+    seen: set = set()
+    for b in doc.blocks:
+        if b[0] != "t":
+            continue
+        head = " ".join(" ".join(r) for r in b[1][:4])
+        if not ("Hypothetical Pool" in head and "Remaining Term" in head and "Age" in head):
+            continue
+        for r in b[1]:
+            if len(r) < 5 or not re.fullmatch(r"\d+", r[0]) or r[0] in seen:
+                continue
+            seen.add(r[0])
+            v = [cell_num(c) for c in r[1:5]]
+            if None in v or first_pay is None:
+                continue
+            bal_, apr, rem, age = v
+            lines.append([bal_, apr, first_pay, int(rem + age), int(rem)])
+    if lines:
+        put("replines", lines, "hypothetical pools; original term = remaining term + average age")
+        f["abs_from_origination"] = True
+        f["_found"]["abs_from_origination"] = "ABS relative to the original receivables; pools print their age"
+
+    # Decrement tables.
+    wal_call, wal_mat, speeds, cur = {}, {}, None, None
+    for b in doc.blocks:
+        if b[0] == "p":
+            mm = re.search(r"Principal Balance Outstanding\s*-\s*Class " + CLS + r" Notes", b[1])
+            if mm:
+                cur = cls_name(mm.group(1))
+            continue
+        for r in b[1]:
+            if re.match(r"Distribution Date", r[0], re.I) and speeds is None and len(r) > 1:
+                sp = [cell_num(x) for x in r[1:]]
+                if None not in sp:
+                    speeds = sp
+            if cur and re.match(r"Weighted Average Life \(Years\) to Call", r[0], re.I):
+                wal_call[cur] = [cell_num(x) for x in r[1:]]
+            if cur and re.match(r"Weighted Average Life \(Years\) to Maturity", r[0], re.I):
+                wal_mat[cur] = [cell_num(x) for x in r[1:]]
+    if speeds:
+        put("abs", speeds, "decrement tables")
+        if wal_call:
+            put("wal_call", wal_call, "decrement tables")
+        if wal_mat:
+            put("wal_maturity", wal_mat, "decrement tables")
+    return f
+
+
+if __name__ == "__main__":
+    print(json.dumps(parse(Path(sys.argv[1]).read_text(errors="replace")), indent=1))

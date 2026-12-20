@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: SLMA-2011-1
+name: SLM Student Loan Trust 2011-1
+classification:
+  sector: consumer
+  subsector: student-loan
+  shelf: slm
+  vintage: 2011
+  collateral:
+  - ffelp
+offering:
+  type: registered
+  closing_date: 2011-03-03
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1510872/000092963811000220/b424b5.htm
+  sha256: a5398deb8b3c262ce9e318de0ee23a723807fde80eefe345b47285189a585797
+model:
+  file: run.json
+  builder_version: abs-ffelp-1
+  sha256: db9a41aaafa771175528313e072ada4660cd425317d41a814c463861fcb23d23
+  engine: graam-flows
+  engine_version: 2026.12.20-160bfc0
+history:
+- version: 1
+  date: 2026-12-20
+  change: Initial model.
+  tieout: 15/15
+tieout:
+  status: tied
+  as_of: 2026-12-20
+  engine: graam-flows 2026.12.20-160bfc0
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 15
+    tie: 15
+    break: 0
+    not_run: 0
+  breaks: []

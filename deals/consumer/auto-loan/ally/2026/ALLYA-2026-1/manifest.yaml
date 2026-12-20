@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: ALLYA-2026-1
+name: Ally Auto Receivables Trust 2026-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: ally
+  vintage: 2026
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2026-03-10
+sources:
+- kind: prospectus-424b
+  url: https://www.sec.gov/Archives/edgar/data/1477336/000119312526093780/d87563d424b5.htm
+  sha256: 4c95b74b6abb1519ee931cc6da38939348c4691a9ff40ebdd8c3fcdbbbc1768b
+model:
+  file: run.json
+  builder_version: abs-auto-1
+  sha256: 650b4a7bc591437fd39ade29d45357189a27a53e9f76f29b14b67b5eb45ef3bc
+  engine: graam-flows
+  engine_version: 2026.12.20-160bfc0
+history:
+- version: 1
+  date: 2026-12-20
+  change: Initial model.
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-20
+  engine: graam-flows 2026.12.20-160bfc0
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []
