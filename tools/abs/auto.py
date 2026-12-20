@@ -78,11 +78,37 @@ def build_run(f: dict) -> dict:
         "payDay": f["pay_day"], "payDelay": 0, "dayCount": "30/360", "subordinationOrder": len(names),
     })
     seq = lambda xs: {"type": "SEQ", "children": [{"type": "SINGLE", "tranche": x} for x in xs]}
+
+    def grouped(key: str, extra: list[str] = ()) -> dict:
+        """Classes in priority, those sharing a `key` value (e.g. A-2a and A-2b) pro rata."""
+        kids, seen = [], {}
+        for c in f["classes"]:
+            g = c.get(key)
+            if g is None:
+                kids.append({"type": "SINGLE", "tranche": c["name"]})
+            elif g in seen:
+                seen[g]["tranches"].append(c["name"])
+            else:
+                seen[g] = {"type": "PRORATA", "tranches": [c["name"]]}
+                kids.append(seen[g])
+        kids += [{"type": "SINGLE", "tranche": x} for x in extra]
+        return {"type": "SEQ", "children": kids}
     fd = d(f["first_dist"])
     first_frac = f.get("first_period_servicing_days")
     serv = f"begin_balance * {f['servicing_pct'] / 100:.6f} * " + (
         f"((curr_year == {fd.year} && curr_month == {fd.month}) ? {first_frac}.0 / 360 : 1.0 / 12)"
         if first_frac else "1.0 / 12")
+    # Overcollateralization target: a share of the current pool (or of the cutoff pool, when the
+    # prospectus fixes it there), with a floor, and the yield supplement OC schedule when printed.
+    floor = f.get("oc_floor_amt")
+    if floor is None:
+        floor = round(pool * f.get("oc_floor_pct_cutoff", 0.0) / 100, 2)
+    oc_target = {"targetPct": f["oc_target_pct"] / 100, "floorAmt": floor, "formulaType": "max",
+                 "cutoffBalance": pool}
+    if f.get("oc_base") == "initial":
+        oc_target["useInitialBalance"] = True
+    if f.get("ysoc"):
+        oc_target["ysoc"] = {"schedule": [{"month": m, "amount": a} for m, a in f["ysoc"]]}
     deal = {
         "dealName": f["name"], "dealType": "auto_abs", "cutoffDate": f["cutoff"],
         "closingDate": f["closing"], "firstPaymentDate": f["first_dist"],
@@ -97,16 +123,13 @@ def build_run(f: dict) -> dict:
         "unifiedWaterfall": {
             "steps": [
                 {"type": "EXPENSE", "expenses": ["ServicingFee", "TrustFees"]},
-                {"type": "INTEREST", "structure": seq(names)},
-                {"type": "PRINCIPAL", "source": "scheduled", "default": seq(names + ["CERTIFICATE"])},
-                {"type": "PRINCIPAL", "source": "unscheduled", "default": seq(names + ["CERTIFICATE"])},
-                {"type": "PRINCIPAL", "source": "recovery", "default": seq(names + ["CERTIFICATE"])},
+                {"type": "INTEREST", "structure": grouped("interest_group")},
+                {"type": "PRINCIPAL", "source": "scheduled", "default": grouped("principal_group", ["CERTIFICATE"])},
+                {"type": "PRINCIPAL", "source": "unscheduled", "default": grouped("principal_group", ["CERTIFICATE"])},
+                {"type": "PRINCIPAL", "source": "recovery", "default": grouped("principal_group", ["CERTIFICATE"])},
                 {"type": "WRITEDOWN", "structure": seq(["CERTIFICATE"] + names[::-1])},
                 {"type": "RESERVE_DEPOSIT", "tranche": "RESERVE"},
-                {"type": "EXCESS_TURBO", "ocTarget": {
-                    "targetPct": f["oc_target_pct"] / 100,
-                    "floorAmt": round(pool * f["oc_floor_pct_cutoff"] / 100, 2),
-                    "formulaType": "max", "cutoffBalance": pool}, "structure": seq(names)},
+                {"type": "EXCESS_TURBO", "ocTarget": oc_target, "structure": grouped("principal_group")},
                 {"type": "EXCESS_RELEASE", "structure": {"type": "SINGLE", "tranche": "CERTIFICATE"}},
             ],
             "executionOrder": ["EXPENSE", "INTEREST", "PRINCIPAL_SCHEDULED", "PRINCIPAL_UNSCHEDULED",

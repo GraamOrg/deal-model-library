@@ -18,8 +18,9 @@ modelling is arithmetic, and the tie-out is `tools/gate.py`.
 ```bash
 cd <deal-model-library checkout> && git checkout claude/consumer-abs
 pip install pyyaml openpyxl numpy scipy beautifulsoup4 lxml
-docker run -d --name dml-engine -e PORT=5200 -p 127.0.0.1:5200:5200 \
-  rusted26/graam-flows:2026.12.13-d38d96d          # the release gate.yaml pins
+docker run -d --name dml-engine -e PORT=5200 -e BIND_ADDRESS=0.0.0.0 \
+  -e GRAAMFLOWS_ALLOW_UNAUTHENTICATED=true -p 127.0.0.1:5200:5200 \
+  rusted26/graam-flows:<engine.version in gate.yaml>   # as tools/ci.sh starts it
 export GATE_ENGINE=http://127.0.0.1:5200
 export SEC_USER_AGENT="<company> <contact email>"   # SEC's fair-access policy requires one
 
