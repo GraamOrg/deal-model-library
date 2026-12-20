@@ -39,6 +39,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DEALS = ROOT / "deals"
 POLICY = yaml.safe_load((ROOT / "gate.yaml").read_text())
 TOL = POLICY["tolerances"]
+BRACKET = POLICY.get("io_tail_bracket") or {}
+#: An accumulated interest shortfall below this is a deferred sub-cent tail, not a shortfall.
+SUB_CENT_CARRY = 0.05
 
 CSV_COLUMNS = [
     "table", "basis", "scenario", "class", "metric", "printed", "modeled", "diff",
@@ -112,6 +115,33 @@ def balance_at_settle(cfs: list[dict], settle: str) -> float:
 
 #: Pricing terms the library adds; everything else in a class's terms is the engine's Pricing params.
 LIBRARY_TERMS = ("addAccrued", "statedAccruedPct", "ioTailCheck", "rates")
+
+
+def cents_owed(cfs: list[dict]) -> list[dict]:
+    """``cfs`` with each period's interest as owed that period, to the cent, with no carry: the
+    interest plus the change in the engine's accumulated interest shortfall, where that shortfall
+    is a sub-cent tail (under SUB_CENT_CARRY before and after). The engine pays an interest-only
+    class's interest under a cent later, caught up with the next period's; this is the other way
+    to pay it. A real shortfall is left as the engine paid it."""
+    out, prev = [], 0.0
+    for cf in cfs:
+        row = dict(cf)
+        accum = float(cf.get("accumInterestShortfall") or 0.0)
+        if max(accum, prev) < SUB_CENT_CARRY:
+            row["interest"] = round(float(cf.get("interest") or 0.0) + accum - prev, 2)
+        prev = accum
+        out.append(row)
+    return out
+
+
+def in_tail_bracket(printed: float, modeled: float, other: float | None) -> bool:
+    """gate.yaml io_tail_bracket: a deep-negative interest-only yield ties when the printed yield
+    lies between the engine's yield and its yield with the sub-cent tail paid as owed, within the
+    yield tolerance."""
+    if other is None or not BRACKET or printed > float(BRACKET["at_or_below_pct"]):
+        return False
+    lo, hi = sorted((modeled, other))
+    return lo - TOL["yield_pct"] <= printed <= hi + TOL["yield_pct"]
 
 
 def price_class(engine: Engine, cfs: list[dict], terms: dict, settle: str, price: float,
@@ -341,6 +371,18 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
                 elif e.get("yield") is not None:
                     diff = round(modeled - float(e["yield"]), 3)
                     r.update(diff=fmt(diff, 3), status="tie" if abs(diff) <= TOL["yield_pct"] else "break")
+                    if r["status"] == "break" and terms.get("isIo") and BRACKET and \
+                            float(e["yield"]) <= float(BRACKET["at_or_below_pct"]):
+                        try:
+                            o = price_class(engine, cents_owed(cfs), terms, settle, price).get("yield")
+                        except EngineError:
+                            o = None
+                        other = round(float(o), 3) if o is not None else None
+                        if in_tail_bracket(float(e["yield"]), modeled, other):
+                            r["status"] = "tie"
+                            r["note"] = "; ".join(x for x in (r["note"], (
+                                f"ties between the engine's two ways of paying the sub-cent tail "
+                                f"interest ({fmt(modeled, 3)} carried, {fmt(other, 3)} as owed)")) if x)
                 else:
                     r["status"] = "tie" if modeled < float(e["yieldMax"]) else "break"
 

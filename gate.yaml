@@ -29,3 +29,11 @@ trustee:
     usd: 0.05                       # |modeled - printed| dollars: trusts round per class and series
     pct: 0.00005                    # |modeled - printed| percentage points; a figure printed to
                                     # fewer places is held to half its last printed place
+
+# A deep-negative interest-only yield ties when the printed yield lies between the engine's two
+# ways of paying the sub-cent tail interest, within yield_pct: as the engine pays it (a carried
+# shortfall under a cent, caught up the next period) and as owed each period, to the cent.
+# Applied to the classes whose pricing terms set isIo, at printed yields at or below
+# at_or_below_pct. Every other yield is point-compared.
+io_tail_bracket:
+  at_or_below_pct: -30.0
