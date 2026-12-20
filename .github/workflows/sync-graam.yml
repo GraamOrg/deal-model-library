@@ -1,0 +1,42 @@
+name: sync to Graam
+
+# Tells Graam main has moved, so its library sync imports the deals that changed (graam-harmony:
+# graam.library_sync, docs/design/library-sync.md). The request is only a nudge, signed and
+# timestamped: Graam reads main's HEAD itself, syncs it only if it comes after the last commit it
+# synced, and ties every changed deal out on its own engine before it publishes anything. A few
+# seconds of runner time per push.
+#
+# Needs two repository secrets; without them the job says so and does nothing:
+#   GRAAM_SYNC_URL                 https://<graam host>/api/internal/library-sync
+#   GRAAM_LIBRARY_WEBHOOK_SECRET   the secret Graam's server holds under the same name
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post the commit to Graam
+        env:
+          URL: ${{ secrets.GRAAM_SYNC_URL }}
+          SECRET: ${{ secrets.GRAAM_LIBRARY_WEBHOOK_SECRET }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$SECRET" ]; then
+            echo "::notice::GRAAM_SYNC_URL or GRAAM_LIBRARY_WEBHOOK_SECRET is not set: Graam not told"
+            exit 0
+          fi
+          body=$(printf '{"commit":"%s"}' "$COMMIT")
+          ts=$(date +%s)
+          sig="sha256=$(printf '%s.%s' "$ts" "$body" | openssl dgst -sha256 -hmac "$SECRET" -hex | sed 's/^.* //')"
+          code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST "$URL" \
+            -H 'Content-Type: application/json' -H "X-Library-Timestamp: $ts" \
+            -H "X-Library-Signature: $sig" --data "$body")
+          cat /tmp/out; echo
+          # 202: started. 503: Graam's sync is switched off (the nightly check is off too).
+          if [ "$code" != "202" ] && [ "$code" != "503" ]; then
+            echo "::error::Graam answered $code"; exit 1
+          fi
