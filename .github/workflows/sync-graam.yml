@@ -1,9 +1,10 @@
 name: sync to Graam
 
-# Tells Graam a new commit is on main, so its library sync imports the deals that changed
-# (graam-harmony: graam.library_sync, docs/design/library-sync.md). Graam fetches the commit
-# itself and ties every changed deal out on its own engine before it publishes anything; this
-# job only sends the commit sha, signed. A few seconds of runner time per push.
+# Tells Graam main has moved, so its library sync imports the deals that changed (graam-harmony:
+# graam.library_sync, docs/design/library-sync.md). The request is only a nudge, signed and
+# timestamped: Graam reads main's HEAD itself, syncs it only if it comes after the last commit it
+# synced, and ties every changed deal out on its own engine before it publishes anything. A few
+# seconds of runner time per push.
 #
 # Needs two repository secrets; without them the job says so and does nothing:
 #   GRAAM_SYNC_URL                 https://<graam host>/api/internal/library-sync
@@ -29,9 +30,11 @@ jobs:
             exit 0
           fi
           body=$(printf '{"commit":"%s"}' "$COMMIT")
-          sig="sha256=$(printf '%s' "$body" | openssl dgst -sha256 -hmac "$SECRET" -hex | sed 's/^.* //')"
+          ts=$(date +%s)
+          sig="sha256=$(printf '%s.%s' "$ts" "$body" | openssl dgst -sha256 -hmac "$SECRET" -hex | sed 's/^.* //')"
           code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST "$URL" \
-            -H 'Content-Type: application/json' -H "X-Library-Signature: $sig" --data "$body")
+            -H 'Content-Type: application/json' -H "X-Library-Timestamp: $ts" \
+            -H "X-Library-Signature: $sig" --data "$body")
           cat /tmp/out; echo
           # 202: started. 503: Graam's sync is switched off (the nightly check is off too).
           if [ "$code" != "202" ] && [ "$code" != "503" ]; then
