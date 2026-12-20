@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Build a graam-flows run file for an auto loan trust from facts read off its prospectus.
+
+Deterministic, no model. The prospectus prints the hypothetical pools (rep lines) its weighted
+average life tables were run on, so the pool here is exactly those lines; every printed ABS speed
+is a test.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+
+def d(s):
+    return dt.date.fromisoformat(s)
+
+
+def month_end(y, m):
+    nxt = dt.date(y + m // 12, m % 12 + 1, 1)
+    return nxt - dt.timedelta(days=1)
+
+
+def add_months(day: dt.date, n: int) -> dt.date:
+    y, m = divmod(day.month - 1 + n, 12)
+    return month_end(day.year + y, m + 1)
+
+
+def build_run(f: dict) -> dict:
+    cut = d(f["cutoff"])
+    proj = month_end(cut.year, cut.month)  # the first collection period ends with the cutoff month
+    assets = []
+    for i, (bal, apr, first_pay, orig, rem) in enumerate(f["replines"], 1):
+        y, m = map(int, first_pay.split("-"))
+        nxt = month_end(y, m)
+        age = orig - rem
+        # Seasoning as of the first scheduled payment: payment number (age + 1) falls on `nxt`.
+        orig_date = add_months(nxt, -(age + 1))
+        # The engine's level payment is the original balance's over the original term. The
+        # prospectus has each line's payment amortize its cutoff balance over its remaining term,
+        # which is the same payment when the original balance is the one that amortizes to the
+        # cutoff balance after `age` payments.
+        r = apr / 1200.0
+        factor = ((1 + r) ** orig - (1 + r) ** age) / ((1 + r) ** orig - 1)
+        orig_bal = round(bal / factor, 2)
+        assets.append({
+            "assetName": f"Pool {i}", "assetId": str(i), "groupNum": "1", "interestRateType": "FRM",
+            "originalDate": orig_date.isoformat(), "originalBalance": orig_bal, "currentBalance": bal,
+            "originalInterestRate": apr, "currentInterestRate": apr,
+            "originalAmortizationTerm": orig, "serviceFee": 0.0, "dayCount": "30/360",
+        })
+    pool = round(sum(a["currentBalance"] for a in assets), 2)
+    names = [c["name"] for c in f["classes"]]
+    tranches = []
+    for order, c in enumerate(f["classes"]):
+        tranches.append({
+            "trancheName": c["name"], "classReference": c["name"], "groupNum": "1",
+            "originalBalance": c["balance"], "couponType": "Fixed", "fixedCoupon": c["rate"],
+            "trancheType": "Offered", "cashflowType": "PI", "kind": "funded_note",
+            "firstPayDate": f["first_dist"], "payDay": f["pay_day"], "payDelay": 0,
+            "dayCount": c["dayCount"], "subordinationOrder": order,
+        })
+    notes = sum(c["balance"] for c in f["classes"])
+    tranches.append({
+        "trancheName": "RESERVE", "classReference": "RESERVE", "groupNum": "1",
+        "originalBalance": round(pool * f["reserve_pct_cutoff"] / 100, 2), "couponType": "None",
+        "trancheType": "CapFundsReserve", "cashflowType": "Reserve", "kind": "reserve",
+        "firstPayDate": f["first_dist"], "payDay": f["pay_day"], "payDelay": 0, "dayCount": "30/360",
+        "subordinationOrder": len(names) + 1,
+        "reserveConfig": {"targetPct": f["reserve_pct_cutoff"] / 100, "targetBase": "CutoffPoolBalance",
+                          "cutoffPoolBalance": pool, "capAtNoteBalance": True},
+    })
+    tranches.append({
+        "trancheName": "CERTIFICATE", "classReference": "CERTIFICATE", "groupNum": "1",
+        "originalBalance": round(pool - notes, 2), "couponType": "None", "trancheType": "Certificate",
+        "cashflowType": "PI", "kind": "certificate", "firstPayDate": f["first_dist"],
+        "payDay": f["pay_day"], "payDelay": 0, "dayCount": "30/360", "subordinationOrder": len(names),
+    })
+    seq = lambda xs: {"type": "SEQ", "children": [{"type": "SINGLE", "tranche": x} for x in xs]}
+    fd = d(f["first_dist"])
+    first_frac = f.get("first_period_servicing_days")
+    serv = f"begin_balance * {f['servicing_pct'] / 100:.6f} * " + (
+        f"((curr_year == {fd.year} && curr_month == {fd.month}) ? {first_frac}.0 / 360 : 1.0 / 12)"
+        if first_frac else "1.0 / 12")
+    deal = {
+        "dealName": f["name"], "dealType": "auto_abs", "cutoffDate": f["cutoff"],
+        "closingDate": f["closing"], "firstPaymentDate": f["first_dist"],
+        "balanceAtIssuance": pool, "collateralBalance": pool,
+        "tranches": tranches,
+        "expenses": [
+            {"expenseName": "ServicingFee", "groupNum": 1, "formula": serv,
+             "description": f"Servicing fee: 1/12 of {f['servicing_pct']}% of the Pool Balance"},
+            {"expenseName": "TrustFees", "groupNum": 1, "formula": f"{f['other_fees']}",
+             "description": f"Other trust fees: ${f['other_fees']:,} a month"},
+        ],
+        "unifiedWaterfall": {
+            "steps": [
+                {"type": "EXPENSE", "expenses": ["ServicingFee", "TrustFees"]},
+                {"type": "INTEREST", "structure": seq(names)},
+                {"type": "PRINCIPAL", "source": "scheduled", "default": seq(names + ["CERTIFICATE"])},
+                {"type": "PRINCIPAL", "source": "unscheduled", "default": seq(names + ["CERTIFICATE"])},
+                {"type": "PRINCIPAL", "source": "recovery", "default": seq(names + ["CERTIFICATE"])},
+                {"type": "WRITEDOWN", "structure": seq(["CERTIFICATE"] + names[::-1])},
+                {"type": "RESERVE_DEPOSIT", "tranche": "RESERVE"},
+                {"type": "EXCESS_TURBO", "ocTarget": {
+                    "targetPct": f["oc_target_pct"] / 100,
+                    "floorAmt": round(pool * f["oc_floor_pct_cutoff"] / 100, 2),
+                    "formulaType": "max", "cutoffBalance": pool}, "structure": seq(names)},
+                {"type": "EXCESS_RELEASE", "structure": {"type": "SINGLE", "tranche": "CERTIFICATE"}},
+            ],
+            "executionOrder": ["EXPENSE", "INTEREST", "PRINCIPAL_SCHEDULED", "PRINCIPAL_UNSCHEDULED",
+                               "PRINCIPAL_RECOVERY", "WRITEDOWN", "RESERVE_DEPOSIT", "EXCESS_TURBO",
+                               "EXCESS_RELEASE"],
+        },
+        "triggers": [{"triggerName": "CleanUp", "triggerType": "COLLATERAL_VALUE", "groupNum": "1",
+                      "isMandatory": False, "triggerParam": str(f["cleanup_pct"]),
+                      "description": "Clean-up call when the pool falls to the threshold"}],
+    }
+    scenarios = []
+    for basis, key in (("walToCall", "wal_call"), ("walToMaturity", "wal_maturity")):
+        for j, s in enumerate(f["abs"]):
+            sc = {
+                "name": f"{basis} {s:g} ABS", "basis": basis, "speed": s, "prepaymentType": "ABS",
+                "calcCollateral": {"assumptions": {"cpr": s, "cdr": 0.0, "severity": 0.0,
+                                                   "delinquency": 0.0, "advancing": 0.0,
+                                                   "prepaymentType": "ABS"}},
+                "waterfall": {},
+                "expectedWal": {c: v[j] for c, v in f.get(key, {}).items()},
+            }
+            if basis == "walToCall":
+                sc["waterfall"] = {"triggerForecasts": [{"alwaysTrigger": True, "groupNum": 1,
+                                                         "triggerName": "CleanUp"}]}
+            if sc["expectedWal"]:
+                scenarios.append(sc)
+    return {
+        "graamflowsRun": 1, "dealName": f["name"], "collateralDate": proj.isoformat(),
+        "description": "Auto loan trust; the prospectus's hypothetical pools as rep lines",
+        "calcCollateral": {"assets": assets, "projectionDate": proj.isoformat(), "settleDate": f["closing"]},
+        "waterfall": {"deal": deal, "projectionDate": proj.isoformat(), "settleDate": f["closing"]},
+        "walField": "balanceWal", "walTolerance": 0.15, "walDiffDecimals": 3, "scenarios": scenarios,
+    }
+
+
+if __name__ == "__main__":
+    f = json.loads(Path(sys.argv[1]).read_text())
+    Path(sys.argv[2]).write_text(json.dumps(build_run(f), indent=1))

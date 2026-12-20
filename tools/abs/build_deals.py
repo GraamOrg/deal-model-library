@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Download, parse, model, gate and file consumer ABS deals into the library. Deterministic end to end.
+
+    cd <deal-model-library checkout>
+    SEC_USER_AGENT="<Company> <contact email>" GATE_ENGINE=http://127.0.0.1:5200 \
+      python tools/abs/build_deals.py [--only NAVSL-2014-7 ...] [--family slm navient eart]
+
+For each row of tools/abs/deals.csv:
+
+1. download the 424(b) from EDGAR into tools/abs/.cache/ (git-ignored; SEC asks every client to
+   send a User-Agent naming who it is, so SEC_USER_AGENT is required);
+2. read its facts with the family's parser (ffelp_parse.py for SLM / Navient, auto_parse.py for
+   Exeter) and refuse the deal if a fact the model needs is missing;
+3. compare the facts with tools/abs/fixtures/<deal>.facts.json where one exists (hand-checked
+   facts of the first deals) and print any difference;
+4. build run.json (ffelp: rep lines fitted to the 0% CPR run-off; auto: the printed pools);
+5. write deals/consumer/<subsector>/<shelf>/<vintage>/<deal>/ with the manifest (the document's
+   EDGAR URL and the sha256 of the bytes downloaded), run the library gate and validator on it.
+
+Every deal's outcome goes to tools/abs/.cache/status.jsonl. Nothing is committed: review, run
+tools/build_catalog.py, tools/ci.sh, then commit.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import sys
+import time
+import traceback
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LIB = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+
+import auto  # noqa: E402
+import auto_parse  # noqa: E402
+import calibrate  # noqa: E402
+import export  # noqa: E402
+import ffelp_parse  # noqa: E402
+
+CACHE = HERE / ".cache"
+NEEDS = {
+    "ffelp": ["name", "deal_id", "cutoff", "closing", "first_dist", "pay_day", "libor", "classes",
+              "pool", "borrowers", "borrower_rate", "sap_margin_libor", "admin_fee",
+              "servicing_per_borrower", "servicing_cap_pct", "reserve_initial", "reserve_pct",
+              "spec_oc_pct", "spec_oc_floor", "cleanup_pct", "cpr", "wal", "decrement",
+              "decrement_dates", "expected_maturity"],
+    "auto": ["name", "deal_id", "cutoff", "closing", "first_dist", "pay_day", "classes",
+             "servicing_pct", "other_fees", "reserve_pct_cutoff", "oc_target_pct",
+             "oc_floor_pct_cutoff", "cleanup_pct", "replines", "abs", "wal_call"],
+}
+FAMILY = {"slm": "ffelp", "navient": "ffelp", "eart": "auto"}
+
+
+def download(url: str, ua: str) -> Path:
+    CACHE.mkdir(exist_ok=True)
+    path = CACHE / f"{url.split('/data/')[-1].replace('/', '_')}"
+    if not path.exists():
+        req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            path.write_bytes(r.read())
+        time.sleep(0.2)  # SEC's fair-access limit is 10 requests a second
+    return path
+
+
+def check(facts: dict, kind: str) -> list[str]:
+    missing = [k for k in NEEDS[kind] if facts.get(k) in (None, [], {}, "")]
+    if kind == "ffelp" and any(c.get("wal_rate") is None for c in facts.get("classes") or []):
+        missing.append("classes[].wal_rate")
+    if kind == "auto" and facts.get("classes") and set(facts.get("wal_call", {})) - {c["name"] for c in facts["classes"]}:
+        missing.append("classes (a class with a WAL table has no balance)")
+    return missing
+
+
+def diff_fixture(facts: dict, deal_id: str) -> list[str]:
+    fx = HERE / "fixtures" / f"{deal_id}.facts.json"
+    if not fx.exists():
+        return []
+    want = json.loads(fx.read_text())
+    out = []
+    for k, v in want.items():
+        if k.startswith("_") or k in ("source", "deal_id", "decrement", "decrement_dates"):
+            continue
+        got = facts.get(k)
+        if k == "classes":  # the fixtures carry name, balance and the rate the tables assume
+            got = [{kk: c.get(kk) for kk in v[0]} for c in got or []] if v else got
+        if got != v:
+            out.append(f"{k}: parsed {json.dumps(got)[:120]} vs fixture {json.dumps(v)[:120]}")
+    return out
+
+
+def one(row: dict, ua: str, engine: str) -> dict:
+    kind = FAMILY[row["family"]]
+    src = download(row["url"], ua)
+    html = src.read_text(errors="replace")
+    facts = (ffelp_parse if kind == "ffelp" else auto_parse).parse(html)
+    deal_id = facts.get("deal_id")
+    out = {"deal_id": deal_id, "url": row["url"]}
+    missing = check(facts, kind)
+    if missing:
+        return {**out, "status": "refused", "reason": "missing: " + ", ".join(missing)}
+    diffs = diff_fixture(facts, deal_id)
+    work = CACHE / deal_id
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "facts.json").write_text(json.dumps(facts, indent=1))
+    run = calibrate.calibrate(facts, verbose=False) if kind == "ffelp" else auto.build_run(facts)
+    (work / "run.json").write_text(json.dumps(run, indent=1))
+    kind_name = "prospectus-" + row.get("form", "424B5").lower().replace("424b", "424b")
+    rc = export.main(["--library", str(LIB), "--facts", str(work / "facts.json"),
+                      "--run", str(work / "run.json"), "--source-url", row["url"],
+                      "--source-file", str(src), "--kind", kind_name,
+                      "--builder", f"abs-{kind}-1", "--engine", engine])
+    return {**out, "status": "filed" if rc == 0 else "gate-or-validator-failed", "fixture_diffs": diffs}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--list", type=Path, default=HERE / "deals.csv")
+    ap.add_argument("--only", nargs="*", help="substrings of deal_name")
+    ap.add_argument("--family", nargs="*")
+    a = ap.parse_args(argv)
+    ua = os.environ.get("SEC_USER_AGENT")
+    if not ua:
+        sys.exit("set SEC_USER_AGENT to '<Company> <contact email>' (SEC fair-access policy)")
+    engine = os.environ.get("GATE_ENGINE", "http://127.0.0.1:5200")
+    os.environ["GATE_ENGINE"] = engine
+    rows = list(csv.DictReader(a.list.open()))
+    if a.family:
+        rows = [r for r in rows if r["family"] in a.family]
+    if a.only:  # e.g. --only "Navient Student Loan Trust 2014-7" or just "2014-7"
+        rows = [r for r in rows if any(o in r["deal_name"] for o in a.only)]
+    CACHE.mkdir(exist_ok=True)
+    with (CACHE / "status.jsonl").open("a") as log:
+        for r in rows:
+            try:
+                res = one(r, ua, engine)
+            except Exception as e:
+                res = {"url": r["url"], "status": "error", "reason": f"{type(e).__name__}: {e}",
+                       "trace": traceback.format_exc()[-1500:]}
+            log.write(json.dumps(res) + "\n")
+            print(json.dumps({k: v for k, v in res.items() if k != "trace"}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
