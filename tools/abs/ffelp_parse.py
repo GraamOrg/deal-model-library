@@ -19,6 +19,7 @@ never guessed, and the builder refuses a deal missing one it needs.
 """
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import json
 import re
@@ -117,137 +118,264 @@ def find(rx: str, text: str, flags=re.I | re.S):
     return re.search(rx, text, flags)
 
 
-def parse(html: str) -> dict:
-    doc = Doc(html)
-    T = doc.text
-    f: dict = {"_found": {}}
+# A table's "$" and "%" cells are dropped by Doc, so a value read from a table row carries neither.
+CELL_MONEY = r"\$?\s*([\d,]+(?:\.\d+)?)"
+CELL_PCT = r"([\d.]+)\s*%?"
+
+
+def facts_reader():
+    """The facts dict, put(), and reading(what): a block that reads one fact. A block whose pattern
+    does not match leaves its facts absent (the builder then refuses the deal naming them) and
+    records why under `_unread`, so one unread fact never hides the others."""
+    f: dict = {"_found": {}, "_unread": {}}
 
     def put(key, value, how):
         f[key] = value
         f["_found"][key] = how
 
-    m = find(r"(SLM|Navient) Student Loan Trust (\d{4})-(\d+)", T)
-    shelf = m.group(1)
-    put("name", f"{shelf} Student Loan Trust {m.group(2)}-{m.group(3)}", "cover")
-    put("deal_id", f"{'SLMA' if shelf == 'SLM' else 'NAVSL'}-{m.group(2)}-{m.group(3)}", "cover")
-    put("shelf", shelf.lower(), "cover")
+    @contextlib.contextmanager
+    def reading(what):
+        try:
+            yield
+        except (AttributeError, StopIteration, IndexError, ValueError, KeyError, TypeError) as e:
+            f["_unread"][what] = f"{type(e).__name__}: {e}"
+
+    return f, put, reading
+
+
+def parse(html: str) -> dict:
+    doc = Doc(html)
+    # A page's running number ("I-2", "S-14") or "Table of Contents" can fall inside a sentence.
+    T = re.sub(r"\n(?:[A-Z]{1,2}-\d+|Table of Contents)\n", " ", doc.text)
+    f, put, reading = facts_reader()
+
+    with reading("name"):
+        m = find(r"(SLM|Navient) Student Loan Trust (\d{4})-(\d+)", T)
+        shelf = m.group(1)
+        put("name", f"{shelf} Student Loan Trust {m.group(2)}-{m.group(3)}", "cover")
+        put("deal_id", f"{'SLMA' if shelf == 'SLM' else 'NAVSL'}-{m.group(2)}-{m.group(3)}", "cover")
+        put("shelf", shelf.lower(), "cover")
 
     # Exhibit I's assumptions: the section after its heading.
     ex = T[T.lower().rfind("additional assumptions"):]
     if len(ex) > 60000:
         ex = ex[:60000]
-    m = find(r"statistical cutoff date[^.;]*? is " + DATE, ex) or find(r"cutoff date[^.;]*? is " + DATE, ex)
-    put("cutoff", to_date(m), "Exhibit I")
-    m = find(r"closing date will be " + DATE, ex)
-    put("closing", to_date(m), "Exhibit I")
-    m = find(r"distributions begin on " + DATE, ex)
-    put("first_dist", to_date(m), "Exhibit I")
-    put("pay_day", int(m.group(2)), "Exhibit I")
-    m = find(r"91-day Treasury bill rate of " + PCT, ex)
-    if m:
-        put("tbill", float(m.group(1)), "Exhibit I")
-    m = find(r"(?:one|1)-month LIBOR rate of " + PCT, ex)
-    put("libor", float(m.group(1)), "Exhibit I")
+    with reading("cutoff"):
+        m = find(r"statistical cutoff date[^.;]*? is " + DATE, ex) or find(r"cutoff date[^.;]*? is " + DATE, ex)
+        put("cutoff", to_date(m), "Exhibit I")
+    with reading("closing"):
+        m = find(r"closing date will be " + DATE, ex)
+        put("closing", to_date(m), "Exhibit I")
+    with reading("first_dist"):
+        m = find(r"distributions begin on " + DATE, ex)
+        put("first_dist", to_date(m), "Exhibit I")
+        put("pay_day", int(m.group(2)), "Exhibit I")
+    def index_level(name):
+        """'<name> rate of 0.06% prior to March 1, 2012 and 0.08% on and after March 1, 2012' or
+        'before February 1, 2010, a <name> rate of 0.18% and on or after February 1, 2010, a <name>
+        rate of 0.12%': the last level stated is the one in force from the projection on."""
+        m = find(name + r"(?: rate)? of " + PCT + r"((?:(?!;|\n).){0,160})", ex)
+        if not m:
+            return None
+        later = re.findall(r"(?:and|,)\s*(?:a " + name + r"(?: rate)? of )?([\d.]+)\s*%\s*(?:on|from)", m.group(2), re.I) \
+            or re.findall(r"after " + DATE + r",?\s*a " + name + r"(?: rate)? of ([\d.]+)\s*%", m.group(0), re.I)
+        last = later[-1] if later else m.group(1)
+        return float(last[-1] if isinstance(last, tuple) else last)
+
+    with reading("tbill"):
+        v = index_level(r"91-day Treasury bill")
+        if v is not None:
+            put("tbill", v, "Exhibit I")
+    with reading("libor"):
+        v = index_level(r"(?:one|1)-month LIBOR")
+        if v is not None:
+            put("libor", v, "Exhibit I")
+    with reading("cp"):
+        v = index_level(r"three-month commercial paper")
+        if v is not None:
+            put("cp", v, "Exhibit I")
     rates = {}
-    for m in re.finditer(r"class ([A-Z](?:-\d+)?) notes:?\s*" + PCT, ex, re.I):
-        rates[m.group(1).upper().replace("-", "")] = float(m.group(2))
+    for m in re.finditer(r"class ([A-Z](?:\s?-\s?\d+)?) notes:?\s*" + PCT, ex, re.I):  # "class A -2 notes: 0.81%"
+        rates[re.sub(r"[\s-]", "", m.group(1).upper())] = float(m.group(2))
     put("note_rates", rates, "Exhibit I")
-    m = find(r"administration fee equal to " + MONEY, ex)
-    put("admin_fee", num(m.group(1)), "Exhibit I")
-    m = find(r"equal (?:to )?" + MONEY + r" per month per borrower", ex)
-    put("servicing_per_borrower", num(m.group(1)), "Exhibit I")
-    m = find(r"exceed 1/12 of " + PCT, ex)
-    put("servicing_cap_pct", float(m.group(1)), "Exhibit I")
-    m = find(r"reserve account has an initial balance equal to " + MONEY, ex)
-    put("reserve_initial", num(m.group(1)), "Exhibit I")
-    m = find(r"reserve account has an initial balance.*?(?:prior to the " + r"(\w+ \d{4}) distribution date, )?" + PCT + r" of the Pool Balance", ex)
-    put("reserve_pct", float(m.group(2)), "Exhibit I")
-    m2 = find(r"on or after the (\w+ \d{4}) distribution date, " + PCT + r" of the Pool Balance", ex)
-    if m2:
-        mon, yr = m2.group(1).split()
-        put("reserve_step_date", dt.date(int(yr), MONTHS[mon.lower()], f["pay_day"]).isoformat(), "Exhibit I")
-        put("reserve_pct_after", float(m2.group(2)), "Exhibit I")
-    m = find(r"of the Pool Balance and \(2\) " + MONEY, ex)
-    if m:
-        put("reserve_floor", num(m.group(1)), "Exhibit I")
-    m = find(r"falls below " + PCT + r" of the Initial Pool Balance", ex)
-    put("cleanup_pct", float(m.group(1)), "Exhibit I")
+    with reading("admin_fee"):
+        m = find(r"administration fee equal to " + MONEY, ex)
+        put("admin_fee", num(m.group(1)), "Exhibit I")
+    with reading("servicing_per_borrower"):
+        m = find(r"\(i\) " + MONEY + r" per month per borrower for trust student loans that are in in-school status, "
+                 r"\(ii\) " + MONEY + r" per month per borrower for trust student loans that are in grace status and "
+                 r"\(iii\) " + MONEY + r" per month per borrower for all other", ex)
+        if m:
+            # Tiered by status: the model runs every borrower at the all-other rate, the rate of a
+            # loan in repayment (in-school and grace loans move to it within their status period).
+            put("servicing_tiers", {"in_school": num(m.group(1)), "grace": num(m.group(2)),
+                                    "other": num(m.group(3))}, "Exhibit I")
+            put("servicing_per_borrower", num(m.group(3)), "Exhibit I (all-other tier)")
+        else:
+            m = find(r"equal (?:to )?" + MONEY + r" per month per borrower", ex)
+            put("servicing_per_borrower", num(m.group(1)), "Exhibit I")
+    with reading("servicing_cap_pct"):
+        m = find(r"exceed the sum of \(i\) 1\s*/\s*12 of " + PCT + r" of the (?:aggregate )?outstanding principal balance of "
+                 r"the trust's non-consolidation loans and \(ii\) 1\s*/\s*12 of " + PCT + r" of the (?:aggregate )?outstanding "
+                 r"principal balance of the trust's consolidation loans", ex)
+        if m:
+            put("servicing_cap_split", {"non_consolidation": float(m.group(1)), "consolidation": float(m.group(2))}, "Exhibit I")
+        else:
+            m = find(r"exceed 1\s*/\s*12 of " + PCT, ex)
+            put("servicing_cap_pct", float(m.group(1)), "Exhibit I")
+    with reading("reserve_initial"):
+        m = find(r"reserve account has an initial balance equal to " + MONEY, ex)
+        put("reserve_initial", num(m.group(1)), "Exhibit I")
+    with reading("reserve_pct"):
+        m = find(r"reserve account has an initial balance.*?(?:prior to the " + r"(\w+ \d{4}) distribution date, )?" + PCT + r" of the Pool Balance", ex)
+        put("reserve_pct", float(m.group(2)), "Exhibit I")
+    with reading("reserve_step"):
+        m2 = find(r"on or after the (\w+ \d{4}) distribution date, " + PCT + r" of the Pool Balance", ex)
+        if m2:
+            mon, yr = m2.group(1).split()
+            put("reserve_step_date", dt.date(int(yr), MONTHS[mon.lower()], f["pay_day"]).isoformat(), "Exhibit I")
+            put("reserve_pct_after", float(m2.group(2)), "Exhibit I")
+    with reading("reserve_floor"):
+        m = find(r"of the Pool Balance and \(2\) " + MONEY, ex)
+        if m:
+            put("reserve_floor", num(m.group(1)), "Exhibit I")
+    with reading("cleanup_pct"):
+        m = find(r"falls below " + PCT + r" of the Initial Pool Balance", ex)
+        put("cleanup_pct", float(m.group(1)), "Exhibit I")
 
     # Cover: class principal and margin.
-    classes = []
-    for m in re.finditer(r"Floating Rate Class ([A-Z](?:-\d+)?) Notes ; \$?\s*([\d,]+) ; (?:1|one)-month LIBOR plus " + PCT, T, re.I):
-        name = m.group(1).upper().replace("-", "")
-        if name in {c["name"] for c in classes}:
-            continue
-        classes.append({"name": name, "balance": num(m.group(2)), "margin": float(m.group(3)),
-                        "wal_rate": rates.get(name, rates.get(name[0]))})
-    put("classes", classes, "cover")
+    with reading("classes"):
+        classes = []
+        for m in re.finditer(r"Floating Rate Class ([A-Z](?:-\d+)?) Notes ; \$?\s*([\d,]+) ; (?:1|one)-month LIBOR plus ;? ?" + CELL_PCT, T, re.I):
+            name = m.group(1).upper().replace("-", "")
+            if name in {c["name"] for c in classes}:
+                continue
+            classes.append({"name": name, "balance": num(m.group(2)), "margin": float(m.group(3)),
+                            "wal_rate": rates.get(name, rates.get(name[0]))})
+        put("classes", classes, "cover")
 
-    # Annex A's composition.
-    m = find(r"Aggregate Outstanding Principal Balance ; " + MONEY, T)
-    put("pool", num(m.group(1)), "Annex A")
-    m = find(r"Number of Borrowers ; ([\d,]+)", T)
-    put("borrowers", int(num(m.group(1))), "Annex A")
-    m = find(r"Weighted Average Annual Borrower Interest Rate ; " + PCT, T)
-    put("borrower_rate", float(m.group(1)), "Annex A")
-    m = find(r"Percentage of Aggregate Outstanding Principal Balance - Treasury Bill ; " + PCT, T)
-    put("tbill_share", float(m.group(1)) / 100 if m else 0.0, "Annex A")
-    m = find(r"spread for special allowance payments to the 91-day Treasury bill rate was " + PCT, T)
-    if m:
-        put("sap_margin_tbill", float(m.group(1)), "Annex A")
-    m = find(r"spread for special allowance payments to the one-month LIBOR index was " + PCT, T)
-    put("sap_margin_libor", float(m.group(1)), "Annex A")
+    # Annex A's composition (a table: its "$" and "%" cells are dropped).
+    with reading("pool"):
+        m = find(r"Aggregate Outstanding Principal Balance ; " + CELL_MONEY, T)
+        put("pool", num(m.group(1)), "Annex A")
+    with reading("borrowers"):
+        m = find(r"Number of Borrowers ; ([\d,]+)", T)
+        put("borrowers", int(num(m.group(1))), "Annex A")
+    with reading("borrower_rate"):
+        m = find(r"Weighted Average Annual (?:Borrower )?Interest Rate ; " + CELL_PCT, T)
+        how = "Annex A"
+        if not m:
+            m = find(r"weighted average annual borrower interest rate of the initial trust student loans was approximately " + PCT, T)
+            how = "summary"
+        put("borrower_rate", float(m.group(1)), how)
+    with reading("tbill_share"):
+        m = find(r"Percentage of Aggregate Outstanding Principal Balance\s*-\s*Treasury Bill ; " + CELL_PCT, T)
+        put("tbill_share", float(m.group(1)) / 100 if m else 0.0, "Annex A")
+    with reading("sap_margin_tbill"):
+        m = find(r"spread for special allowance payments to the 91-day Treasury bill rate was " + PCT, T)
+        if m:
+            put("sap_margin_tbill", float(m.group(1)), "Annex A")
+    with reading("sap_margin_libor"):
+        m = find(r"special allowance payments to the one-month LIBOR index was " + PCT, T)
+        if m:
+            put("sap_margin_libor", float(m.group(1)), "Annex A")
+    with reading("sap_margin_cp"):
+        m = find(r"special allowance payments to the three-month commercial paper rate was " + PCT, T)
+        if m:
+            put("sap_margin_cp", float(m.group(1)), "Annex A")
+    with reading("consolidation_share"):
+        if "servicing_cap_split" in f:
+            t = next(b[1] for b in doc.blocks if b[0] == "t" and re.search(r"BY LOAN TYPE", " ".join(b[1][0]), re.I)) \
+                if any(b[0] == "t" and re.search(r"BY LOAN TYPE", " ".join(b[1][0]), re.I) for b in doc.blocks) else \
+                next(b[1] for i, b in enumerate(doc.blocks) if b[0] == "t" and i and re.search(r"BY LOAN TYPE", doc.blocks[i - 1][1] if doc.blocks[i - 1][0] == "p" else ""))
+            consol = total = 0.0
+            for r in t:
+                if len(r) >= 3 and re.fullmatch(r"[\d,]+", r[2]):
+                    if re.match(r"Total", r[0], re.I):
+                        total = num(r[2])
+                    elif re.search(r"Consolidation", r[0], re.I):
+                        consol += num(r[2])
+            share = consol / total
+            cap = f["servicing_cap_split"]
+            put("consolidation_share", round(share, 6), "Annex A loan type")
+            # The cap on the pool as it stands at the cutoff (the shares drift as it runs off).
+            put("servicing_cap_pct", round(cap["consolidation"] * share + cap["non_consolidation"] * (1 - share), 6),
+                "Exhibit I cap split, weighted by the Annex A loan-type shares at the cutoff")
 
-    m = find(r'"Specified Overcollateralization Amount" means.*?greater of:? \(a\) ' + PCT + r" of the Adjusted Pool Balance.*?\(b\) " + MONEY, T)
-    if m:
-        put("spec_oc_pct", float(m.group(1)), "glossary")
-        put("spec_oc_floor", num(m.group(2)), "glossary")
+    with reading("spec_oc"):
+        # The glossary prints the term as '" Specified Overcollateralization Amount " means', each
+        # lettered clause as a list item ('(a) ; 4.50% ...').
+        m = find(r'"\s*Specified Overcollateralization Amount\s*"\s*means.{0,120}?greater of:?\s*\(a\)\s*;?\s*' + PCT
+                 + r" of the Adjusted Pool Balance.{0,200}?\(b\)\s*;?\s*" + MONEY, T)
+        if m:
+            put("spec_oc_pct", float(m.group(1)), "glossary")
+            put("spec_oc_floor", num(m.group(2)), "glossary")
+        else:
+            # Older trusts: '" Specified Overcollateralization Amount " means $3,000,000.'
+            m = find(r'"\s*Specified Overcollateralization Amount\s*"\s*means\s*' + MONEY + r"\s*\.", T)
+            if m:
+                put("spec_oc_pct", 0.0, "glossary (a fixed amount)")
+                put("spec_oc_floor", num(m.group(1)), "glossary (a fixed amount)")
 
     # Exhibit I tables.
-    tables = [b[1] for b in doc.blocks[[i for i, b in enumerate(doc.blocks) if b[0] == "p" and re.search(r"CPR Tables", b[1])][-1]:] if b[0] == "t"]
-    wal_t = next(t for t in tables if any(re.match(r"Weighted Average Life", r[0], re.I) for r in t))
-    hdr = next(r for r in wal_t if re.match(r"Weighted Average Life", r[0], re.I))
-    cprs = [float(c.rstrip("%")) for c in hdr[1:]]
-    put("cpr", cprs, "Exhibit I")
-    wal, em = {}, {}
-    for r in wal_t:
-        mm = re.match(r"Class ([A-Z](?:-\d+)?) Notes", r[0], re.I)
-        if mm and len(r) == len(cprs) + 1 and re.fullmatch(r"[\d.]+", r[1]):
-            wal[mm.group(1).upper().replace("-", "")] = [float(x) for x in r[1:]]
-    put("wal", wal, "Exhibit I")
-    # Expected maturity dates follow the WAL rows (in the table or the paragraph after it).
-    em_text = " ".join(" ".join(r) for r in wal_t)
-    idx = doc.blocks.index(("t", wal_t))
-    for b in doc.blocks[idx + 1: idx + 3]:
-        if b[0] == "p":
-            em_text += " " + b[1]
-    for mm in re.finditer(r"Class ([A-Z](?:-\d+)?) Notes((?: " + DATE + r")+)", em_text, re.I):
-        ds = [to_date(x) for x in re.finditer(DATE, mm.group(2))]
-        if len(ds) == len(cprs):
-            em[mm.group(1).upper().replace("-", "")] = ds
-    put("expected_maturity_by_class", em, "Exhibit I")
-    last = {}
-    for j, c in enumerate(cprs):
-        last[f"{c:g}"] = max(v[j] for v in em.values()) if em else None
-    put("expected_maturity", last, "Exhibit I")
+    tables = []
+    # The speeds the tables are printed at: CPR, or a "pricing prepayment curve" (PPC) that runs
+    # consolidation and non-consolidation loans at different CPRs.
+    with reading("speed_basis"):
+        m = find(r"Weighted Average Lives and Expected Maturities of the Notes\s*at Various (CPR|PPC) Percentages", T)
+        put("speed_basis", m.group(1).upper(), "Exhibit I")
+        if m.group(1).upper() == "PPC":
+            m = find(r"For consolidation loans, the PPC applies a constant prepayment rate[^.]*? of " + PCT
+                     + r"\.\s*For non-consolidation loans, the PPC applies a CPR of " + PCT, T)
+            if m:
+                put("ppc", {"consolidation_cpr": float(m.group(1)), "non_consolidation_cpr": float(m.group(2))}, "Exhibit I")
+    with reading("cpr tables"):
+        tables = [b[1] for b in doc.blocks[[i for i, b in enumerate(doc.blocks) if b[0] == "p" and re.search(r"CPR Tables", b[1])][-1]:] if b[0] == "t"]
+    with reading("wal"):
+        wal_t = next(t for t in tables if any(re.match(r"Weighted Average Life", r[0], re.I) for r in t))
+        hdr = next(r for r in wal_t if re.match(r"Weighted Average Life", r[0], re.I))
+        cprs = [float(c.rstrip("%")) for c in hdr[1:]]
+        put("cpr", cprs, "Exhibit I")
+        wal, em = {}, {}
+        for r in wal_t:
+            mm = re.match(r"Class ([A-Z](?:-\d+)?) Notes", r[0], re.I)
+            if mm and len(r) == len(cprs) + 1 and re.fullmatch(r"[\d.]+", r[1]):
+                wal[mm.group(1).upper().replace("-", "")] = [float(x) for x in r[1:]]
+        put("wal", wal, "Exhibit I")
+        # Expected maturity dates follow the WAL rows: in the same table, or in the paragraph or
+        # table after it (under its own "Expected Maturity Date" caption).
+        em_text = " ".join(" ".join(r) for r in wal_t)
+        idx = doc.blocks.index(("t", wal_t))
+        for b in doc.blocks[idx + 1: idx + 3]:
+            em_text += " " + (b[1] if b[0] == "p" else " ".join(" ".join(r) for r in b[1]))
+        for mm in re.finditer(r"Class ([A-Z](?:-\d+)?) Notes((?: " + DATE + r")+)", em_text, re.I):
+            ds = [to_date(x) for x in re.finditer(DATE, mm.group(2))]
+            if len(ds) == len(cprs):
+                em[mm.group(1).upper().replace("-", "")] = ds
+        put("expected_maturity_by_class", em, "Exhibit I")
+        last = {}
+        for j, c in enumerate(cprs):
+            last[f"{c:g}"] = max(v[j] for v in em.values()) if em else None
+        put("expected_maturity", last, "Exhibit I")
 
     # Decrement tables, in class order.
-    dec, dates = {}, None
-    dec_tables = [t for t in tables if t and re.match(r"Distribution Date", t[0][0], re.I)]
-    for cls, t in zip([c["name"] for c in classes], dec_tables):
-        rows = t[1:]
-        ds, cols = [], {f"{c:g}": [] for c in cprs}
-        for r in rows:
-            if re.match(r"Closing Date", r[0], re.I):
-                continue
-            mm = re.match(r"(\w+) (\d{4})", r[0])
-            ds.append(f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}")
-            for c, v in zip(cprs, r[1:]):
-                cols[f"{c:g}"].append(0.0 if v.startswith("*") else float(v.rstrip("%").lstrip("*")))
-        dec[cls] = cols
-        dates = dates or ds
-    put("decrement_dates", dates, "Exhibit I")
-    put("decrement", dec, "Exhibit I")
+    with reading("decrement"):
+        dec, dates = {}, None
+        dec_tables = [t for t in tables if t and re.match(r"Distribution Date", t[0][0], re.I)]
+        for cls, t in zip([c["name"] for c in f["classes"]], dec_tables):
+            rows = t[1:]
+            ds, cols = [], {f"{c:g}": [] for c in f["cpr"]}
+            for r in rows:
+                if re.match(r"Closing Date", r[0], re.I):
+                    continue
+                mm = re.match(r"(\w+) (\d{4})", r[0])
+                ds.append(f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}")
+                for c, v in zip(f["cpr"], r[1:]):
+                    cols[f"{c:g}"].append(0.0 if v.startswith("*") else float(v.rstrip("%").lstrip("*")))
+            dec[cls] = cols
+            dates = dates or ds
+        put("decrement_dates", dates, "Exhibit I")
+        put("decrement", dec, "Exhibit I")
     return f
 
 

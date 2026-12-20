@@ -18,8 +18,9 @@ modelling is arithmetic, and the tie-out is `tools/gate.py`.
 ```bash
 cd <deal-model-library checkout> && git checkout claude/consumer-abs
 pip install pyyaml openpyxl numpy scipy beautifulsoup4 lxml
-docker run -d --name dml-engine -e PORT=5200 -p 127.0.0.1:5200:5200 \
-  rusted26/graam-flows:2026.12.13-d38d96d          # the release gate.yaml pins
+docker run -d --name dml-engine -e PORT=5200 -e BIND_ADDRESS=0.0.0.0 \
+  -e GRAAMFLOWS_ALLOW_UNAUTHENTICATED=true -p 127.0.0.1:5200:5200 \
+  rusted26/graam-flows:2026.12.20-160bfc0          # the release gate.yaml pins
 export GATE_ENGINE=http://127.0.0.1:5200
 export SEC_USER_AGENT="<company> <contact email>"   # SEC's fair-access policy requires one
 
@@ -41,8 +42,10 @@ Each deal prints one JSON status line and is appended to `tools/abs/.cache/statu
 - `filed`: the folder is written under `deals/consumer/<subsector>/<shelf>/<vintage>/<deal>/`, the
   gate wrote its tie-out and the validator passed it. The manifest's source records the EDGAR URL
   and the sha256 of the bytes downloaded.
-- `refused`: the parser could not read a fact the model needs (named in `reason`). Nothing is
-  written. Fix the parser for that template; never type a fact in.
+- `refused`: the parser could not read a fact the model needs, or the deal has a structure the
+  builder does not run (named in `reason`; `unread` says why a pattern failed). Nothing is
+  written. Fix the parser for that template; never type a fact in. Each fact is read on its own,
+  so one unread fact never hides the others.
 - `gate-or-validator-failed` / `error`: read the reason and the trace.
 
 A deal that is filed with breaks is still filed: the library publishes breaks with the reason.
@@ -58,11 +61,19 @@ fit against the engine until the note path converges. So the 0% column ties larg
 construction and every other CPR column is the test. Structure: notes sequential, interest A pro
 rata then B, the Exhibit I assumed note rates, servicing at $x per borrower capped at 1/12 of y%,
 the administration fee, the reserve at its first percentage, and the Specified
-Overcollateralization Amount as an OC target on the pool. The pool earns its special allowance
-index plus margin (floor income is rebated), carried as the borrower rate less a fee so it still
-amortizes at the borrower rate. Not modelled, and said so: the reserve's step-down date and dollar
-floor, the Specified OC dollar floor on the Adjusted Pool Balance, floor income, the class B
-interest subordination test.
+Overcollateralization Amount as an OC target on the pool (a fixed-dollar Specified OC, as on the
+2010-2011 trusts, is the engine's `sum_of` target: F less the reserve's share of the pool, since the
+Adjusted Pool Balance includes the reserve). The fit may also use lines that are interest-only for
+3 to 24 months before they amortize (the engine's `ioTerm`): Stafford pools carry loans in school,
+grace, deferment and forbearance that pay no principal until their status ends. The pool earns its special allowance
+index (one-month LIBOR, or the three-month commercial paper rate on trusts that predate the switch)
+plus margin (floor income is rebated), carried as the borrower rate less a fee so it still
+amortizes at the borrower rate. Servicing tiered by status (in-school, grace, all other) runs every borrower at the all-other rate;
+a cap split between consolidation and other loans is weighted by their shares at the cutoff; both
+are said in the fee's description. Not modelled, and said so: the reserve's step-down date and
+dollar floor, the Specified OC dollar floor on the Adjusted Pool Balance, floor income, the class B
+interest subordination test. Refused: tables printed at a PPC (one CPR for consolidation loans and
+another for the rest; the engine runs one prepayment assumption for the pool).
 
 **Auto (Exeter).** The prospectus prints the hypothetical pools its tables were run on, so the pool
 is exactly those lines; every ABS speed is a test. Each line's original balance is back-solved so
@@ -70,16 +81,36 @@ the engine's level payment amortizes its cutoff balance over its remaining term,
 prospectus assumes. Structure: sequential notes at the assumed rates and day counts, the servicing
 fee (with its first-period fraction), other trust fees, the reserve at its percentage of the
 cutoff pool, the overcollateralization target with its floor and the clean-up call. Known
-approximation: lines whose first payment is a month later are run from the first month.
+approximation: lines whose first payment is a month later are run from the first month. Refused:
+a class paid outside the overcollateralization (a Class N paid from funds left after the target):
+the engine measures the target against every note.
 
-## Results so far (on the pinned engine, from hand-checked facts in `fixtures/`)
+## Results (2026-12-20, engine 2026.12.20-160bfc0, all 32 deals in `deals.csv`)
 
-- NAVSL-2014-7: 10/10 WAL cells tie (class A -0.04 at 0% to -0.13 at 8% CPR; class B within 0.09).
-- EART-2023-1: 60/60 WAL cells tie (to call and to maturity, |diff| at most 0.06).
+27 filed, 5 refused. Of the 27 filed, 22 tie every cell and 5 carry breaks (10 cells, the largest
+0.41 years), published with them:
 
-The parsers were written to these templates but could not be run against the EDGAR HTML from the
-environment they were written in (no route to sec.gov), so expect to adjust a regular expression
-or two on the first real run; `fixtures/` shows the values each should read.
+| deal | tie-out | |
+|---|---|---|
+| EART-2023-1 | 72/72 | |
+| NAVSL-2014-3, -5, -6, -7 | 10/10 each | |
+| NAVSL-2014-8 | 28/28 | |
+| NAVSL-2015-2 | 16/16 | |
+| SLMA-2010-1, -2, 2011-3, 2012-2 | 10/10 each | |
+| SLMA-2012-1, -5 | 20/20 each | |
+| SLMA-2012-7, 2013-1, -3, -5, -6, 2014-1, -2 | 28/28 each | |
+| SLMA-2013-2, -4 | 14/14 each | |
+| NAVSL-2014-2, -4 | 9/10 each | class B at 8% CPR, -0.16 (the clean-up call lands two months early) |
+| SLMA-2011-1 | 14/15 | class A-2 at 8% CPR, +0.29 |
+| SLMA-2011-2 | 13/15 | class A-2 at 6% and 8% CPR, +0.16 and +0.41 |
+| SLMA-2012-6 | 23/28 | class A-1 at 4% to 12% CPR, -0.15 to -0.17 |
+
+Refused: NAVSL-2014-1, NAVSL-2015-1 and NAVSL-2015-3 (tables printed at PPC); SLMA-2012-3 (states
+the special allowance spread to the 91-day T-bill only, not to one-month LIBOR, on which 96% of the
+pool pays); EART-2026-2 (Class N, paid outside the overcollateralization).
+
+The EART-2023-1 fixture had the clean-up call at 10%; the document says 5% (and the notes are paid
+before either, so no WAL moves). It now also holds class D's printed WALs.
 
 ## Not here yet
 

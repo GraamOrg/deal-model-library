@@ -33,6 +33,22 @@ def level_pay_balance(term: int, rate_pct: float, months: np.ndarray) -> np.ndar
     return ((1 + r) ** term - (1 + r) ** k) / ((1 + r) ** term - 1)
 
 
+# Months a line pays interest only before it amortizes: a loan in school, grace, deferment or
+# forbearance at the cutoff pays no principal until its status ends.
+IO_MONTHS = (0, 3, 6, 12, 18, 24)
+
+
+def line_balance(term: int, io: int, rate_pct: float, months: np.ndarray) -> np.ndarray:
+    """Remaining balance fraction of a line that is interest-only for `io` months, then level-pay
+    over the rest of its term (the engine's IOTerm)."""
+    months = np.asarray(months, dtype=float)
+    return np.where(months <= io, 1.0, level_pay_balance(term - io, rate_pct, months - io))
+
+
+def candidate_lines(terms=range(3, 361, 3)) -> list[tuple[int, int]]:
+    return [(m, io) for m in terms for io in IO_MONTHS if io < m - 2]
+
+
 def note_to_pool_ratio(f: dict, when: dt.date) -> float:
     """Notes / pool once the Specified OC binds (pct, not the floor), at the reserve level then."""
     step = f.get("reserve_step_date")
@@ -62,20 +78,30 @@ def target_pool_path(f: dict) -> tuple[np.ndarray, np.ndarray]:
     return np.array(ts), np.array(ps)
 
 
-def fit_replines(f: dict, terms=range(3, 361, 3)) -> list[tuple[int, float]]:
+def fit_replines(f: dict) -> list[tuple[int, int, float]]:
+    """(term, interest-only months, balance) lines fitted to the 0% CPR pool path."""
     ts, ps = target_pool_path(f)
-    terms = list(terms)
-    A = np.stack([level_pay_balance(m, f["borrower_rate"], ts) for m in terms], axis=1)
+    cands = candidate_lines()
+    A = np.stack([line_balance(m, io, f["borrower_rate"], ts) for m, io in cands], axis=1)
     # Pin the starting balance hard.
-    A = np.vstack([A, 50 * np.ones(len(terms))])
+    A = np.vstack([A, 50 * np.ones(len(cands))])
     b = np.concatenate([ps / f["pool"], [50.0]])
     w, _ = nnls(A, b)
     w = w / w.sum()
-    return [(m, f["pool"] * wi) for m, wi in zip(terms, w) if wi * f["pool"] > 1.0]
+    return [(m, io, f["pool"] * wi) for (m, io), wi in zip(cands, w) if wi * f["pool"] > 1.0]
+
+
+def sap_index(f: dict) -> tuple[str, float, float]:
+    """The index the special allowance is paid on, its Exhibit I level and the pool's spread to it:
+    one-month LIBOR, or the three-month commercial paper rate on trusts that predate the switch."""
+    if f.get("libor") is not None and f.get("sap_margin_libor") is not None:
+        return "one-month LIBOR", f["libor"], f["sap_margin_libor"]
+    return "three-month commercial paper", f["cp"], f["sap_margin_cp"]
 
 
 def pool_yield(f: dict) -> float:
-    lib = f["libor"] + f["sap_margin_libor"]
+    _, level, margin = sap_index(f)
+    lib = level + margin
     share = f.get("tbill_share") or 0.0
     if not share:
         return lib
@@ -93,9 +119,10 @@ def build_run(f: dict) -> dict:
     py = pool_yield(f)
     fee = round(f["borrower_rate"] - py, 6)
     assets = []
-    for i, (term, bal) in enumerate(lines, 1):
+    for i, (term, io, bal) in enumerate(lines, 1):
         assets.append({
-            "assetName": f"L{i:02d}-{term}m", "assetId": str(i), "groupNum": "1",
+            "assetName": f"L{i:02d}-{term}m" + (f"-io{io}" if io else ""), "assetId": str(i), "groupNum": "1",
+            **({"ioTerm": io} if io else {}),
             "interestRateType": "FRM", "originalDate": f["cutoff"],
             "originalBalance": round(bal, 2), "currentBalance": round(bal, 2),
             "originalInterestRate": f["borrower_rate"], "currentInterestRate": f["borrower_rate"],
@@ -134,6 +161,15 @@ def build_run(f: dict) -> dict:
     seq = lambda xs: {"type": "SEQ", "children": [{"type": "SINGLE", "tranche": x} for x in xs]}
     # Notes / pool held by the Specified OC (pre reserve step-down); OC target as a share of pool.
     oc_pct = 1 - note_to_pool_ratio(f, first)
+    if f["spec_oc_pct"]:
+        oc_target = {"targetPct": round(oc_pct, 8), "floorAmt": f["spec_oc_floor"], "formulaType": "max",
+                     "cutoffBalance": pool}
+    else:
+        # A fixed Specified Overcollateralization Amount F on the Adjusted Pool Balance (the pool
+        # plus the reserve at its percentage r): notes = pool (1 + r) - F, so the overcollateralization
+        # on the pool is F - r x pool.
+        oc_target = {"targetPct": round(oc_pct, 8), "floorAmt": f["spec_oc_floor"], "formulaType": "sum_of",
+                     "cutoffBalance": pool}
     waterfall = {
         "steps": [
             {"type": "EXPENSE", "expenses": ["ServicingFee", "AdministrationFee"]},
@@ -143,9 +179,7 @@ def build_run(f: dict) -> dict:
             {"type": "PRINCIPAL", "source": "recovery", "default": seq(names + ["CERTIFICATE"])},
             {"type": "WRITEDOWN", "structure": seq(["CERTIFICATE"] + names[::-1])},
             {"type": "RESERVE_DEPOSIT", "tranche": "RESERVE"},
-            {"type": "EXCESS_TURBO", "ocTarget": {"targetPct": round(oc_pct, 8),
-                                                   "floorAmt": f["spec_oc_floor"], "formulaType": "max",
-                                                   "cutoffBalance": pool}, "structure": seq(names)},
+            {"type": "EXCESS_TURBO", "ocTarget": oc_target, "structure": seq(names)},
             {"type": "EXCESS_RELEASE", "structure": {"type": "SINGLE", "tranche": "CERTIFICATE"}},
         ],
         "executionOrder": ["EXPENSE", "INTEREST", "PRINCIPAL_SCHEDULED", "PRINCIPAL_UNSCHEDULED",
@@ -161,7 +195,9 @@ def build_run(f: dict) -> dict:
         "expenses": [
             {"expenseName": "ServicingFee", "groupNum": 1,
              "formula": f"Math.Min(begin_balance / {pool:.2f} * {serv_month:.2f}, begin_balance * {f['servicing_cap_pct']/100:.6f} / 12)",
-             "description": f"Primary servicing fee: ${f['servicing_per_borrower']:.2f} a month per borrower on {f['borrowers']:,} borrowers, running off with the pool, capped at 1/12 of {f['servicing_cap_pct']}% of the pool"},
+             "description": f"Primary servicing fee: ${f['servicing_per_borrower']:.2f} a month per borrower on {f['borrowers']:,} borrowers, running off with the pool, capped at 1/12 of {f['servicing_cap_pct']}% of the pool"
+                            + (f" (the in-school ${f['servicing_tiers']['in_school']:.2f} and grace ${f['servicing_tiers']['grace']:.2f} tiers are run at the all-other rate)" if f.get("servicing_tiers") else "")
+                            + (f" (the cap is {f['servicing_cap_split']['non_consolidation']}% on non-consolidation and {f['servicing_cap_split']['consolidation']}% on consolidation loans, weighted by their shares at the cutoff)" if f.get("servicing_cap_split") else "")},
             {"expenseName": "AdministrationFee", "groupNum": 1, "formula": f"{f['admin_fee']}",
              "description": f"Administration fee: ${f['admin_fee']:,} a month"},
         ],
