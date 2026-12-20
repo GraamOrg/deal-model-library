@@ -199,6 +199,14 @@ def run_scenario(engine: Engine, run: dict, sc: dict) -> dict:
         raise EngineError("the model carries projected collateral cashflows; a model is inputs only")
     col = engine.post("CalcCollateral", merge(run.get("calcCollateral"), sc.get("calcCollateral")))
     rows = col.get("cashflows", [])
+    # A group paid by subgroup: each row projected under a subgroup's own number is posted as a
+    # row of its group stating the subgroup ({"2A": "2"}; the CLI's RunFileRunner.ApplySubgroups).
+    subgroups = sc.get("collateralSubgroups") or run.get("collateralSubgroups") or {}
+    for row in rows:
+        key = next((k for k in row if k.lower() == "groupnum"), None)
+        if key is not None and str(row[key]) in subgroups:
+            row["subgroup"] = str(row[key])
+            row[key] = subgroups[str(row[key])]
     for adj in sc.get("collateralAdjustments") or []:
         row = rows[adj["row"]]
         for field, amount in adj["add"].items():
