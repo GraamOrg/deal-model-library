@@ -14,6 +14,7 @@ modelling is arithmetic, and the tie-out is `tools/gate.py`.
 | Auto loans | Ally Auto Receivables Trust | 1 (2026-1) | `auto_parse_ally.py` | `auto.py` |
 | Auto loans | Hyundai Auto Receivables Trust | 2 (2026-B, 2026-C) | `auto_parse_hyundai.py` | `auto.py` |
 | Auto loans | Santander Drive / Drive Auto Receivables Trust | 3 (SDART 2025-1, 2025-4; DRIVE 2024-2) | `auto_parse_sdart.py` | `auto.py` |
+| Auto loans | Ford Credit, Toyota, Honda, GM Financial, World Omni, Nissan (not run yet) | 42 | `auto_parse_prime.py` | `auto.py` |
 
 Exeter also lists eight more deals (2021-3 to 2026-1). Rows with no URL are found by EDGAR
 full-text search on the exact trust name; a name with no single 424(b) (a 144A deal) is refused.
@@ -109,7 +110,7 @@ one collection month (the engine's Fold) are all supported.
 Refused: a class paid outside the overcollateralization (a Class N paid from funds left after the
 target): the engine measures the target against every note.
 
-## Results (2026-12-20, engine 2026.12.20-160bfc0, all 47 deals in `deals.csv`)
+## Results (2026-12-20, engine 2026.12.20-160bfc0, the 47 deals then in `deals.csv`)
 
 41 filed, 6 refused. All 41 filed deals tie every cell (1,550 WAL cells; the largest difference is
 0.144 years, SLMA-2012-6 class A-1). Every deal with a fixture reads the fixture's facts exactly.
@@ -137,12 +138,137 @@ The EART-2023-1 fixture had the clean-up call at 10%; the document says 5% (and 
 before either, so no WAL moves). It now also holds class D's printed WALs. The SDART-2025-1 and
 ALLYA-2026-1 cells that were unreadable in the indexed copy read from the EDGAR filing.
 
+## Captive prime shelves (Ford, Toyota, Honda, GM Financial, World Omni, Nissan)
+
+`deals.csv` lists 42 public (424(b)) retail loan trusts of 2024 to 2026 with no URL; the resolver
+finds each by EDGAR full-text search on its exact trust name (Toyota, Honda and Nissan put the
+series inside the name: "Toyota Auto Receivables 2025-A Owner Trust"). Family = shelf key:
+
+| family | trust | ticker | rows |
+|---|---|---|---|
+| `ford` | Ford Credit Auto Owner Trust 2024-A to 2025-C | FCAOT | 7 |
+| `toyota` | Toyota Auto Receivables 2024-A to 2026-A Owner Trust | TAOT | 9 |
+| `honda` | Honda Auto Receivables 2024-1 to 2025-4 Owner Trust | HAROT | 8 |
+| `gmcar` | GM Financial Consumer Automobile Receivables Trust 2024-1 to 2025-4 | GMCAR | 8 |
+| `woart` | World Omni Auto Receivables Trust 2024-A to 2025-C | WOART | 6 |
+| `narot` | Nissan Auto Receivables 2024-A to 2025-B Owner Trust | NAROT | 4 |
+
+All six are read by one parser, `auto_parse_prime.py`, generalised from the Ally and Hyundai
+parsers (captive prime templates: hypothetical pools, assumed note rates, a YSOC schedule, OC
+targets on the initial or adjusted pool, clean-up calls). **It was written without any of these
+shelves' documents** (this repo's last builder had no sec.gov access): it reads each fact with a
+list of known phrasings (Ally's, Hyundai's and the common variants of each), and reproduces the
+ALLYA-2026-1 and HART-2026-B fixtures exactly from documents in those two templates. Expect most
+of these deals to be refused on the first run, each with a precise reason; the run below adapts
+the parser to the real wording.
+
+What it reads, and the forms it accepts:
+
+- the trust (the one of the six named most often; `build_deals.py` refuses it if it is not the
+  row's `deal_name`), cutoff, closing, first payment date and payment day;
+- classes: a vertical class table ("Class | Initial Principal Amount | Interest Rate"), a
+  horizontal one ("Class X Notes" headers over a "Principal Balance" row), "Class X Notes with/in
+  an initial principal balance of $" sentences, and assumed class sizes that differ from the cover;
+  the assumed note rates ("Class X Notes at/of y%", or the cover's rates when the assumptions say
+  so), day counts ("actual number of days" / "360-day year consisting of twelve 30-day months"),
+  Class A interest pro rata, A-2a/A-2b principal pro rata (only with a sentence that says so);
+- servicing fee (and its first-period day count), other fees (zero only when the assumptions say
+  so or name no other fee), reserve, OC target: a share of the initial pool / initial adjusted
+  pool (`oc_base` "initial", `oc_cutoff_base` "pool" or "adjusted"), or the greater of a share of
+  the current pool and a floor on the initial pool (`oc_floor_amt` computed from the pools and the
+  YSOC), the clean-up call, the ABS definition;
+- the YSOC schedule: tables headed "<Payment/Distribution Date | Month> ... Yield Supplement
+  Overcollateralization Amount" (or YSOC), rows by month, date or payment number, in one or
+  several column pairs, with a closing-date row or a sentence giving the YSOC at the cutoff;
+- hypothetical pools: columns found by their headings (balance, APR, remaining term, original
+  term and/or age, optional next payment month), the first payment month per pool or from one
+  sentence; the pools must add to the table's Total row (or the stated cutoff pool balance);
+- decrement tables: one class a table or two side by side, the class named in the caption or in
+  the table, "Weighted Average Life ... to Call / to Maturity" rows; a table for Class A-2 is
+  each of A-2a and A-2b.
+
+It refuses (in `_refuse`, every reason at once) when a fact the builder needs is not read (naming
+the phrasings tried), when the pools do not add to their total, the class balances do not add to
+the printed notes total (or no total is printed), a class has no assumed rate or day count, a WAL
+table's class has no balance, the tables print different speeds, a WAL row is short or says
+neither call nor maturity, an OC target has a form it does not read (step-downs, "plus"), a
+target is on the adjusted pool but no YSOC schedule was read, the YSOC schedule skips a month,
+or the deal has a yield supplement account (cash). `parse()` never raises.
+
+### Run it (a session on a machine that can reach www.sec.gov)
+
+```bash
+cd <deal-model-library checkout> && git checkout claude/auto-captive-shelves   # or main, once merged
+pip install pyyaml openpyxl numpy scipy beautifulsoup4 lxml
+# the engine release pinned in gate.yaml (engine.version), started as tools/ci.sh starts it
+docker run -d --rm --name dml-engine --cpus 4 -e PORT=5200 -e DOTNET_PROCESSOR_COUNT=4 \
+  -e BIND_ADDRESS=0.0.0.0 -e GRAAMFLOWS_ALLOW_UNAUTHENTICATED=true \
+  -p 127.0.0.1:5200:5200 \
+  rusted26/graam-flows:$(python3 -c "import yaml; print(yaml.safe_load(open('gate.yaml'))['engine']['version'])")
+until curl -sf http://127.0.0.1:5200/health; do sleep 2; done
+export GATE_ENGINE=http://127.0.0.1:5200
+export SEC_USER_AGENT="<company> <contact email>"   # SEC's fair-access policy requires one
+cd tools/abs
+```
+
+1. **Read every document, build nothing.** One shelf at a time (or all six at once):
+
+   ```bash
+   python build_deals.py --family ford --parse-only --dump-text /tmp/prime-dump
+   ```
+
+   Each deal prints one status line: `parsed` (every fact read, every check passed) or `refused`
+   with its reasons. `/tmp/prime-dump/<DEAL>.txt` is exactly the text the parser saw (paragraphs
+   one a line; a table as rows joined by " | ", cells by " ; "), and a refused deal's
+   `/tmp/prime-dump/<DEAL>.facts.json` shows what it did read (`_found` says where, `_unread`
+   lists the phrasings tried). An `error` from the resolver (no or two 424(b)s for the name) is a
+   wrong or 144A series name: drop the row.
+2. **Adapt `auto_parse_prime.py` to the real wording.** For each refusal, find the fact in the
+   .txt and add its phrasing as one more `(label, pattern)` entry in that fact's list (or a column
+   heading / caption form to the table readers). Never type a fact in, never widen a pattern to
+   something that could read another fact, and never loosen a consistency check to get a deal
+   through: a deal whose numbers do not add up stays refused. A structure the builder does not run
+   (e.g. a class paid outside the OC, a target with a step-down) stays refused, with its reason.
+   After every change, check the two templates it came from still read exactly, on their real
+   documents (in `.cache/` after the step above has run for them):
+
+   ```bash
+   python build_deals.py --family ally hyundai --parse-only   # downloads them to .cache/ if needed
+   ls .cache/   # a download is named after its EDGAR path: <cik>_<accession>_<file>
+   python auto_parse_prime.py .cache/<Ally 2026-1 file> --fixture fixtures/ALLYA-2026-1.facts.json
+   python auto_parse_prime.py .cache/<Hyundai 2026-B file> --fixture fixtures/HART-2026-B.facts.json
+   ```
+
+   then rerun step 1 for the shelf until every deal is `parsed` or refused for a reason that is
+   real.
+3. **One fixture a shelf.** Pick one deal of each shelf, check each fact of its parse against the
+   document by eye (dates, every class's balance, rate and day count, fees, reserve, OC target and
+   base, clean-up, the YSOC's first and last rows, the pool count and total, every WAL cell), and
+   save the checked facts (without `_found`/`_unread`/`_notes`) as `fixtures/<DEAL>.facts.json`.
+   Then check it ties on the engine:
+
+   ```bash
+   python auto.py fixtures/<DEAL>.facts.json /tmp/<DEAL>.json && python score.py /tmp/<DEAL>.json --compact | tail -1
+   ```
+
+   A cell that does not tie is a modelling question (YSOC on the pool or the adjusted pool, ABS
+   from origination, first-period servicing days, a pool's first payment month): fix the reading
+   or `auto.py`, never the fixture, and rerun the existing fixtures (ALLYA-2026-1, HART-2026-B,
+   CARMS-2024-A, EART-2023-1, SDART-2025-1) to see nothing else moved.
+4. **Build and file.**
+
+   ```bash
+   python build_deals.py --family ford toyota honda gmcar woart narot --dump-text /tmp/prime-dump
+   cd ../.. && python tools/build_catalog.py && python tools/validate.py && tools/ci.sh
+   git add deals/consumer catalog.csv tools/abs && git commit
+   ```
+
+   Update this README's table and Results with what was filed and refused (and why).
+
 ## Not here yet
 
-- **Other auto shelves** (Ford, Toyota, Honda, GM Financial, World Omni, Nissan, ...):
-  the builder is shelf-agnostic; each needs its own reading of the same pieces (pools, ABS
-  tables, OC/YSOC, fees) added to `auto_parse.py`. Captive shelves print a yield supplement OC
-  schedule, which the engine takes as `ocTarget.ysoc`.
+- **Other auto shelves** (subprime and non-captive prime beyond those above): the builder is
+  shelf-agnostic; each needs its own reading of the same pieces (pools, ABS tables, OC/YSOC, fees).
 - **Credit cards** print no WAL or yield tables (soft bullets). They need the engine's revolving
   endpoint in the gate and a tie-out to the monthly 10-D reports (`tieout/trustee.csv`, planned);
   that is a change to the gate for the whole library.
