@@ -19,3 +19,13 @@ io_tail:
   after_years: 15
   pv_share: 0.90
   cash_usd: 10.0
+
+# A revolving trust (credit card master trust) is held to its monthly trustee reports (EDGAR
+# 10-D): every printed allocation, interest and account figure the model replays is compared on
+# these bands, written to tieout/trustee.csv. Only revolving deals read them, so a change here
+# re-gates only those deals.
+trustee:
+  tolerances:
+    usd: 0.05                       # |modeled - printed| dollars: trusts round per class and series
+    pct: 0.00005                    # |modeled - printed| percentage points; a figure printed to
+                                    # fewer places is held to half its last printed place

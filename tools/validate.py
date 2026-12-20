@@ -232,6 +232,9 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
             if (run.get("walDefinition") or "balance") not in WAL_DEFINITIONS:
                 err(f"run.json walDefinition must be one of {sorted(WAL_DEFINITIONS)}")
             scs = run.get("scenarios") or []
+            revolving = run.get("route") == "revolving"
+            if revolving and not (run.get("revolving") or {}).get("series"):
+                err("run.json: a revolving model needs revolving.series (the POST /api/revolving body)")
             names = [s.get("name") for s in scs]
             if len(names) != len(set(names)):
                 err("run.json scenario names must be unique")
@@ -239,6 +242,12 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
                 if "collateralCashflows" in s_:
                     err(f"run.json scenarios[{i}] carries projected collateral cashflows; "
                         "a model is inputs only")
+                elif revolving:
+                    for j, c in enumerate(s_.get("expected") or []):
+                        if not (c.get("date") and c.get("figure") and isinstance(c.get("printed"), str)
+                                and c.get("unit") in ("usd", "pct")):
+                            err(f"run.json scenarios[{i}].expected[{j}] needs date, figure, unit "
+                                "(usd or pct) and printed (as printed, a string)")
                 elif not (
                     run.get("calcCollateral", {}).get("assets") or (s_.get("calcCollateral") or {}).get("assets")
                 ):

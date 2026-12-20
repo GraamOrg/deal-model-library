@@ -46,6 +46,11 @@ CSV_COLUMNS = [
 ]
 CSV_FILE = "tieout/issuance.csv"
 XLSX_FILE = "tieout/issuance.xlsx"
+# A revolving trust (credit card master trust) is held to its monthly trustee reports, not to an
+# offering document's tables: its tie-out is tieout/trustee.csv, scored on the trustee bands.
+TRUSTEE = POLICY.get("trustee") or {}
+TRUSTEE_CSV = "tieout/trustee.csv"
+TRUSTEE_XLSX = "tieout/trustee.xlsx"
 
 
 class EngineError(Exception):
@@ -231,6 +236,8 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
     run = json.loads((folder / "run.json").read_text())
     if run.get("graamflowsRun") != 1:
         raise ValueError("run.json is not a graam-flows run file, version 1")
+    if is_revolving(run):
+        return run_revolving(run, engine)
     pricing = run.get("pricing") or {}
     wal_field = POLICY.get("wal_field", "balanceWal")
     wal_definition = run.get("walDefinition") or "balance"
@@ -345,6 +352,76 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
     return rows
 
 
+def is_revolving(run: dict) -> bool:
+    return run.get("route") == "revolving"
+
+
+def _revolving_value(res: dict, cell: dict) -> float | None:
+    """The engine's number for one printed trustee figure: a class row (``series/class`` in
+    trancheCashflows), a series row (series[...].periods) or the program row (periods), the one
+    whose distribution date is the cell's date."""
+    date = cell["date"]
+    if cell.get("class"):
+        rows = (res.get("trancheCashflows") or {}).get(f"{cell['series']}/{cell['class']}") or []
+        key = "cashflowDate"
+    elif cell.get("series"):
+        rows = ((res.get("series") or {}).get(cell["series"]) or {}).get("periods") or []
+        key = "distributionDate"
+    else:
+        rows = res.get("periods") or []
+        key = "distributionDate"
+    for r in rows:
+        if str(r.get(key, ""))[:10] == date:
+            v = r
+            for part in cell["figure"].split("."):
+                v = v.get(part) if isinstance(v, dict) else None
+            return None if v is None else float(v)
+    return None
+
+
+def run_revolving(run: dict, engine: "Engine") -> list[dict]:
+    """A revolving trust's scenarios: each is one POST /api/revolving (the file's shared body with
+    the scenario's top-level keys over it) that replays the trust's printed monthly figures; every
+    printed trustee figure the scenario lists is scored against the engine's on the trustee bands
+    in gate.yaml (``usd`` for amounts, ``pct`` for percentages)."""
+    tol = TRUSTEE.get("tolerances") or {}
+    rows: list[dict] = []
+    for sc in run.get("scenarios") or []:
+        cells = sc.get("expected") or []
+        try:
+            res = engine.post("revolving", merge(run.get("revolving"), sc.get("revolving")))
+            error = None
+        except EngineError as e:
+            res, error = {}, str(e)
+        for c in cells:
+            unit = c.get("unit", "usd")
+            # The printed figure, as the report prints it (a string): a figure printed to fewer
+            # places than the band is scored to half its last printed place.
+            printed = str(c["printed"]).replace(",", "")
+            shown = len(printed.split(".")[1]) if "." in printed else 0
+            band = max(float(tol[unit]), 0.5 * 10.0 ** -shown)
+            who = c.get("series") or "program"
+            if c.get("class"):
+                who += "/" + c["class"]
+            r = {"table": "trustee", "basis": c.get("report", "10-D"), "scenario": c["date"],
+                 "class": who, "metric": c["figure"], "printed": printed, "modeled": "",
+                 "diff": "", "tolerance": fmt(band), "status": "not-run", "price": "",
+                 "price_source": "", "page": c.get("page", ""), "note": ""}
+            v = None if error else _revolving_value(res, c)
+            if error:
+                r["note"] = error
+            elif v is None:
+                r["note"] = "the engine reported no such figure for this date"
+            else:
+                places = 2 if unit == "usd" else 6
+                modeled = round(v, places)
+                diff = round(modeled - float(printed), places)
+                r.update(modeled=fmt(modeled, places), diff=fmt(diff, places),
+                         status="tie" if abs(diff) <= band + 1e-9 else "break")
+            rows.append(r)
+    return rows
+
+
 def render_csv(rows: list[dict]) -> str:
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=CSV_COLUMNS, lineterminator="\n")
@@ -416,7 +493,7 @@ def counts_of(rows: list[dict]) -> dict:
     return c
 
 
-def tieout_block(rows: list[dict], old: dict | None) -> dict:
+def tieout_block(rows: list[dict], old: dict | None, revolving: bool = False) -> dict:
     counts = counts_of(rows)
     compared = counts["tie"] + counts["break"]
     if not rows:
@@ -441,8 +518,8 @@ def tieout_block(rows: list[dict], old: dict | None) -> dict:
     block = {
         "status": status,
         "engine": f"{POLICY['engine']['name']} {POLICY['engine']['version']}",
-        "files": [CSV_FILE, XLSX_FILE],
-        "tolerances": dict(TOL),
+        "files": [TRUSTEE_CSV, TRUSTEE_XLSX] if revolving else [CSV_FILE, XLSX_FILE],
+        "tolerances": dict(TRUSTEE.get("tolerances") or {}) if revolving else dict(TOL),
         "counts": counts,
         "breaks": breaks,
     }
@@ -459,16 +536,18 @@ def gate_deal(folder: Path, engine: Engine, check: bool) -> list[str]:
     manifest = yaml.safe_load(mpath.read_text())
     rows = run_deal(folder, engine)
     text = render_csv(rows)
-    block = tieout_block(rows, manifest.get("tieout"))
+    revolving = is_revolving(json.loads((folder / "run.json").read_text()))
+    csv_file, xlsx_file = (TRUSTEE_CSV, TRUSTEE_XLSX) if revolving else (CSV_FILE, XLSX_FILE)
+    block = tieout_block(rows, manifest.get("tieout"), revolving)
     counts = block["counts"]
     tie_str = f"{counts['tie']}/{counts['cells']}" if counts["cells"] else "none"
     problems = []
     if check:
-        csv_path, xlsx_path = folder / CSV_FILE, folder / XLSX_FILE
+        csv_path, xlsx_path = folder / csv_file, folder / xlsx_file
         if not csv_path.is_file() or csv_path.read_text() != text:
-            problems.append(f"{where}: {CSV_FILE} differs from what the gate builds")
+            problems.append(f"{where}: {csv_file} differs from what the gate builds")
         if not xlsx_path.is_file() or not xlsx_matches(xlsx_path, text):
-            problems.append(f"{where}: {XLSX_FILE} differs from what the gate builds")
+            problems.append(f"{where}: {xlsx_file} differs from what the gate builds")
         if comparable(manifest.get("tieout")) != comparable(block):
             problems.append(f"{where}: manifest tieout block differs from what the gate builds")
         if (manifest.get("history") or [{}])[-1].get("tieout") != tie_str:
@@ -477,8 +556,8 @@ def gate_deal(folder: Path, engine: Engine, check: bool) -> list[str]:
             problems.append(f"{where}: model.engine_version should be {POLICY['engine']['version']}")
         return problems
     (folder / "tieout").mkdir(exist_ok=True)
-    (folder / CSV_FILE).write_text(text)
-    write_xlsx(folder / XLSX_FILE, rows, manifest.get("deal_id", ""))
+    (folder / csv_file).write_text(text)
+    write_xlsx(folder / xlsx_file, rows, manifest.get("deal_id", ""))
     old = manifest.get("tieout") or {}
     block["as_of"] = old["as_of"] if comparable(old) == comparable(block) and old.get("as_of") else dt.date.today()
     manifest["tieout"] = {"status": block["status"], "as_of": block["as_of"],
