@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: NAVSL-2014-7
+name: Navient Student Loan Trust 2014-7
+classification:
+  sector: consumer
+  subsector: student-loan
+  shelf: navient
+  vintage: 2014
+  collateral:
+  - ffelp
+offering:
+  type: registered
+  closing_date: 2014-08-14
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1613767/000092963814000661/a63071_424b5.htm
+  sha256: 1ae264953670c8490e67e03476f2ab61ee255c3c5a43c699020439d288be0419
+model:
+  file: run.json
+  builder_version: abs-ffelp-1
+  sha256: ad44c1731534188497c8e5e211b4b2a1309a6767c31c4e1547bb1b5e36f61c62
+  engine: graam-flows
+  engine_version: 2026.12.20-160bfc0
+history:
+- version: 1
+  date: 2026-12-20
+  change: Initial model.
+  tieout: 10/10
+tieout:
+  status: tied
+  as_of: 2026-12-20
+  engine: graam-flows 2026.12.20-160bfc0
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 10
+    tie: 10
+    break: 0
+    not_run: 0
+  breaks: []
