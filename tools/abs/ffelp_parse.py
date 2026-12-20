@@ -239,6 +239,31 @@ def parse(html: str) -> dict:
         m = find(r"of the Pool Balance and \(2\) " + MONEY, ex)
         if m:
             put("reserve_floor", num(m.group(1)), "Exhibit I")
+    with reading("cap_int"):
+        # A capitalized interest account: cash at closing, counted in the Adjusted Pool Balance and
+        # released into Available Funds on the dates Exhibit I gives ("funds on deposit ... in excess
+        # of the amount set forth opposite the related distribution date in such table"), the rest on
+        # one last date ("on the May 2017 distribution date, all funds remaining on deposit").
+        m = find(r"capitalized interest account has an initial balance (?:equal to|of) " + MONEY, ex)
+        if m:
+            put("cap_int_initial", num(m.group(1)), "Exhibit I")
+            rest = ex[m.end():m.end() + 3000]
+            last = find(r"on the (\w+) (\d{4}) distribution date, all funds remaining on deposit in the "
+                        r"capitalized interest account", rest)
+            put("cap_int_final", f"{int(last.group(2)):04d}-{MONTHS[last.group(1).lower()]:02d}", "Exhibit I")
+            steps = []
+            if find(r"in excess of the amount set forth opposite the related distribution date", rest[:last.start() + 400]):
+                tab = rest[rest.find("Capitalized Interest Account Balance"):]
+                tab = tab[:re.search(r"\n|[•·] ;", tab[40:]).start() + 40] if re.search(r"\n|[•·] ;", tab[40:]) else tab
+                for mm in re.finditer(r"(\w+) (\d{4}) ; " + CELL_MONEY, tab):
+                    steps.append([f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}", num(mm.group(3))])
+                if not steps:
+                    raise ValueError("the capitalized interest account's release table is unread")
+            put("cap_int_steps", steps, "Exhibit I: the account's balance after each listed distribution date")
+            r = find(r"capitalized interest account[^.]{0,200}?reinvested in eligible investments at the assumed "
+                     r"reinvestment rate of " + PCT, ex) or find(r"assumed reinvestment rate of " + PCT, ex)
+            if r:
+                put("reinvest_rate", float(r.group(1)), "Exhibit I: the accounts' assumed reinvestment rate")
     with reading("cleanup_pct"):
         m = find(r"falls below " + PCT + r" of the Initial Pool Balance", ex)
         put("cleanup_pct", float(m.group(1)), "Exhibit I")

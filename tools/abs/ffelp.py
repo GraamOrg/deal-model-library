@@ -56,6 +56,34 @@ def note_to_pool_ratio(f: dict, when: dt.date) -> float:
     return (1 + res / 100) * (1 - f["spec_oc_pct"] / 100)
 
 
+def period_of(f: dict, ym: str) -> int:
+    """The collection period (months after the cutoff) a distribution in month `ym` pays from."""
+    y, m = map(int, ym.split("-"))
+    return months_between(d(f["cutoff"]), dt.date(y, m, 1)) - 1
+
+
+def cap_int_releases(f: dict) -> list[tuple[str, float]]:
+    """(distribution month, amount) the capitalized interest account releases into Available
+    Funds: down to each listed balance, then all that is left on its last date."""
+    if not f.get("cap_int_initial"):
+        return []
+    out, bal = [], f["cap_int_initial"]
+    for ym, after in f.get("cap_int_steps") or []:
+        if after < bal:
+            out.append((ym, bal - after))
+            bal = after
+    if bal > 0:
+        out.append((f["cap_int_final"], bal))
+    return out
+
+
+def cap_int_after(f: dict, months) -> np.ndarray:
+    """The capitalized interest account's balance after `months` collection months."""
+    months = np.asarray(months, dtype=float)
+    return sum((np.where(months < period_of(f, ym), amt, 0.0) for ym, amt in cap_int_releases(f)),
+               np.zeros_like(months))
+
+
 def target_pool_path(f: dict) -> tuple[np.ndarray, np.ndarray]:
     """(months after cutoff, pool balance) at 0% CPR, from the printed decrement tables."""
     cutoff = d(f["cutoff"])
@@ -70,7 +98,8 @@ def target_pool_path(f: dict) -> tuple[np.ndarray, np.ndarray]:
         t = months_between(cutoff, dt.date(y, m, 1)) - 1
         # The engine holds one OC target, the one in force at the first distribution, so the
         # pool is read off the notes at that ratio throughout (the reserve's step-down is not run).
-        pool = notes / note_to_pool_ratio(f, d(f["first_dist"]))
+        # The notes stand against the loans and the capitalized interest account's cash.
+        pool = notes / note_to_pool_ratio(f, d(f["first_dist"])) - float(cap_int_after(f, [t])[0])
         if pool < f["pool"] * f["cleanup_pct"] / 100:
             continue
         ts.append(t)
@@ -128,6 +157,23 @@ def build_run(f: dict) -> dict:
             "originalInterestRate": f["borrower_rate"], "currentInterestRate": f["borrower_rate"],
             "originalAmortizationTerm": term, "serviceFee": fee, "dayCount": "30/360",
         })
+    loans = sum(a["currentBalance"] for a in assets)
+    # The capitalized interest account is cash in the Adjusted Pool Balance, released into Available
+    # Funds on its dates: one line per release, earning the reinvestment rate, paying in full in the
+    # collection period before its distribution date, never prepaying and charged no servicing.
+    cap_int = []
+    for ym, amt in cap_int_releases(f):
+        t = period_of(f, ym)
+        cap_int.append({
+            "assetName": f"CapInt-{ym}", "assetId": str(len(assets) + len(cap_int) + 1), "groupNum": "1",
+            **({"ioTerm": t - 1} if t > 1 else {}),
+            "interestRateType": "FRM", "originalDate": f["cutoff"],
+            "originalBalance": round(amt, 2), "currentBalance": round(amt, 2),
+            "originalInterestRate": f.get("reinvest_rate") or 0.0,
+            "currentInterestRate": f.get("reinvest_rate") or 0.0,
+            "originalAmortizationTerm": t, "serviceFee": 0.0, "dayCount": "30/360",
+        })
+    assets += cap_int
     pool = sum(a["currentBalance"] for a in assets)
     first = d(f["first_dist"])
     tranches = []
@@ -187,6 +233,19 @@ def build_run(f: dict) -> dict:
                            "EXCESS_RELEASE"],
     }
     serv_month = f["servicing_per_borrower"] * f["borrowers"]
+    # The servicing fee runs on the loans: the pool less the capitalized interest account's cash,
+    # whose balance at the start of each collection month is a scheduled variable.
+    loan_bal = "(begin_balance - VAR('CapitalizedInterest'))" if cap_int else "begin_balance"
+    sched = []
+    if cap_int:
+        last = max(period_of(f, ym) for ym, _ in cap_int_releases(f))
+        for t in range(1, last + 2):
+            mo = dt.date(cutoff.year + (cutoff.month - 1 + t) // 12, (cutoff.month - 1 + t) % 12 + 1, 1)
+            end = (dt.date(mo.year + mo.month // 12, mo.month % 12 + 1, 1) - dt.timedelta(days=1))
+            sched.append({"variableName": "CapitalizedInterest", "beginDate": mo.isoformat(),
+                          "endDate": (end if t <= last else dt.date(2099, 12, 31)).isoformat(),
+                          "value": round(float(cap_int_after(f, [t - 1])[0]), 2) if t <= last else 0.0,
+                          "groupNum": 1})
     deal = {
         "dealName": f["name"], "dealType": "student_abs", "firstPeriodCollateralPolicy": "Fold", "cutoffDate": f["cutoff"],
         "closingDate": f["closing"], "firstPaymentDate": f["first_dist"],
@@ -194,7 +253,7 @@ def build_run(f: dict) -> dict:
         "tranches": tranches, "unifiedWaterfall": waterfall,
         "expenses": [
             {"expenseName": "ServicingFee", "groupNum": 1,
-             "formula": f"Math.Min(begin_balance / {pool:.2f} * {serv_month:.2f}, begin_balance * {f['servicing_cap_pct']/100:.6f} / 12)",
+             "formula": f"Math.Min({loan_bal} / {loans:.2f} * {serv_month:.2f}, {loan_bal} * {f['servicing_cap_pct']/100:.6f} / 12)",
              "description": f"Primary servicing fee: ${f['servicing_per_borrower']:.2f} a month per borrower on {f['borrowers']:,} borrowers, running off with the pool, capped at 1/12 of {f['servicing_cap_pct']}% of the pool"
                             + (f" (the in-school ${f['servicing_tiers']['in_school']:.2f} and grace ${f['servicing_tiers']['grace']:.2f} tiers are run at the all-other rate)" if f.get("servicing_tiers") else "")
                             + (f" (the cap is {f['servicing_cap_split']['non_consolidation']}% on non-consolidation and {f['servicing_cap_split']['consolidation']}% on consolidation loans, weighted by their shares at the cutoff)" if f.get("servicing_cap_split") else "")},
@@ -202,8 +261,11 @@ def build_run(f: dict) -> dict:
              "description": f"Administration fee: ${f['admin_fee']:,} a month"},
         ],
         "triggers": [{"triggerName": "CleanUp", "triggerType": "COLLATERAL_VALUE", "groupNum": "1",
-                      "isMandatory": False, "triggerParam": str(f["cleanup_pct"]),
-                      "description": "Optional redemption when the pool falls to the clean-up threshold"}],
+                      "isMandatory": False, "triggerParam": str(round(f["cleanup_pct"] * loans / pool, 10)),
+                      "description": "Optional redemption when the pool falls to the clean-up threshold"
+                                     + (f" ({f['cleanup_pct']:g}% of the loans at issuance; the capitalized interest account is"
+                                        " released by then, so the threshold is stated on the pool with its cash)" if cap_int else "")}],
+        **({"scheduledVariables": sched} if sched else {}),
     }
     scenarios = []
     for j, cpr in enumerate(f["cpr"]):
@@ -219,8 +281,10 @@ def build_run(f: dict) -> dict:
         })
     return {
         "graamflowsRun": 1, "dealName": f["name"], "collateralDate": f["cutoff"],
-        "description": "FFELP student loan trust; rep lines fitted to the 0% CPR decrement tables",
-        "calcCollateral": {"assets": assets, "projectionDate": proj, "settleDate": f["closing"]},
+        "description": "FFELP student loan trust; rep lines fitted to the 0% CPR decrement tables"
+                       + ("; the capitalized interest account as cash lines (CapInt-*) released on its dates" if cap_int else ""),
+        "calcCollateral": {"assets": assets, "projectionDate": proj, "settleDate": f["closing"],
+                           **({"assetAssumptions": {a["assetId"]: {"cpr": 0.0} for a in cap_int}} if cap_int else {})},
         "waterfall": {"deal": deal, "projectionDate": proj, "settleDate": f["closing"]},
         "walField": "balanceWal", "walTolerance": 0.15, "walDiffDecimals": 3,
         "scenarios": scenarios,

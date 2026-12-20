@@ -64,23 +64,33 @@ A deal that is filed with breaks is still filed: the library publishes breaks wi
 class's percentages of original principal at 0% to 8% (or 12%) CPR, run on 700 to 1,700 rep lines
 it does not print. The pool here is a set of level-pay lines (non-negative least squares over
 terms of 3 to 360 months) fitted so the engine's own 0% CPR run reproduces the printed 0% note
-run-off and the 0% expected maturity (the 10% optional redemption). `calibrate.py` iterates the
-fit against the engine until the note path converges. So the 0% column ties largely by
-construction and every other CPR column is the test. Structure: notes sequential, interest A pro
+run-off and the expected maturity at every printed speed (each is the 10% optional redemption; the
+pool at a constant CPR is the 0% pool times the survival, so each one pins the 0% pool in its tail,
+where the notes say least about it). `calibrate.py` iterates the fit against the engine and keeps
+the iteration whose calls land on the printed expected maturities and whose notes come closest to
+the printed 0% run-off. So the 0% column ties largely by construction and every other CPR column's
+weighted average lives are the test. Structure: notes sequential, interest A pro
 rata then B, the Exhibit I assumed note rates, servicing at $x per borrower capped at 1/12 of y%,
 the administration fee, the reserve at its first percentage, and the Specified
 Overcollateralization Amount as an OC target on the pool (a fixed-dollar Specified OC, as on the
 2010-2011 trusts, is the engine's `sum_of` target: F less the reserve's share of the pool, since the
 Adjusted Pool Balance includes the reserve). The fit may also use lines that are interest-only for
 3 to 24 months before they amortize (the engine's `ioTerm`): Stafford pools carry loans in school,
-grace, deferment and forbearance that pay no principal until their status ends. The pool earns its special allowance
+grace, deferment and forbearance that pay no principal until their status ends. A capitalized interest
+account (the 2010-2012 SLM trusts) is cash in the Adjusted Pool Balance released into Available
+Funds on the dates Exhibit I gives: it is run as one line per release (`CapInt-<month>`) at the
+assumed reinvestment rate, interest-only until it pays in full in the collection month before its
+distribution date, at 0% CPR and with no servicing fee (the fee formula takes the account's balance,
+a scheduled variable, off the pool), and the clean-up threshold is restated on the pool with its
+cash (the account is empty long before the call). The pool earns its special allowance
 index (one-month LIBOR, or the three-month commercial paper rate on trusts that predate the switch)
 plus margin (floor income is rebated), carried as the borrower rate less a fee so it still
 amortizes at the borrower rate. Servicing tiered by status (in-school, grace, all other) runs every borrower at the all-other rate;
 a cap split between consolidation and other loans is weighted by their shares at the cutoff; both
 are said in the fee's description. Not modelled, and said so: the reserve's step-down date and
-dollar floor, the Specified OC dollar floor on the Adjusted Pool Balance, floor income, the class B
-interest subordination test. Refused: tables printed at a PPC (one CPR for consolidation loans and
+dollar floor, the Specified OC dollar floor on the Adjusted Pool Balance, the Adjusted Pool
+Balance dropping the reserve once the pool is 40% of the Initial Pool Balance or less (the engine
+holds one OC target), floor income, the class B interest subordination test. Refused: tables printed at a PPC (one CPR for consolidation loans and
 another for the rest; the engine runs one prepayment assumption for the pool).
 
 **Auto (Exeter).** The prospectus prints the hypothetical pools its tables were run on, so the pool
@@ -101,26 +111,23 @@ target): the engine measures the target against every note.
 
 ## Results (2026-12-20, engine 2026.12.20-160bfc0, all 47 deals in `deals.csv`)
 
-41 filed, 6 refused. Of the 41 filed, 36 tie every cell and 5 carry breaks (10 cells, the largest
-0.41 years), published with them. Every deal with a fixture reads the fixture's facts exactly.
+41 filed, 6 refused. All 41 filed deals tie every cell (1,550 WAL cells; the largest difference is
+0.144 years, SLMA-2012-6 class A-1). Every deal with a fixture reads the fixture's facts exactly.
 
-| deal | tie-out | |
-|---|---|---|
-| ALLYA-2026-1, CARMS-2024-A | 56/56 each | |
-| DRIVE-2024-2 | 60/60 | |
-| EART-2021-3, 2023-1, 2023-2, 2024-1, 2024-3, 2025-2, 2025-3, 2025-5 | 72/72 each | |
-| HART-2026-B, -C; SDART-2025-1, -4 | 84/84 each | |
-| NAVSL-2014-3, -5, -6, -7 | 10/10 each | |
-| NAVSL-2014-8 | 28/28 | |
-| NAVSL-2015-2 | 16/16 | |
-| SLMA-2010-1, -2, 2011-3, 2012-2 | 10/10 each | |
-| SLMA-2012-1, -5 | 20/20 each | |
-| SLMA-2012-7, 2013-1, -3, -5, -6, 2014-1, -2 | 28/28 each | |
-| SLMA-2013-2, -4 | 14/14 each | |
-| NAVSL-2014-2, -4 | 9/10 each | class B at 8% CPR, -0.16 (the clean-up call lands two months early) |
-| SLMA-2011-1 | 14/15 | class A-2 at 8% CPR, +0.29 |
-| SLMA-2011-2 | 13/15 | class A-2 at 6% and 8% CPR, +0.16 and +0.41 |
-| SLMA-2012-6 | 23/28 | class A-1 at 4% to 12% CPR, -0.15 to -0.17 |
+| deal | tie-out |
+|---|---|
+| ALLYA-2026-1, CARMS-2024-A | 56/56 each |
+| DRIVE-2024-2 | 60/60 |
+| EART-2021-3, 2023-1, 2023-2, 2024-1, 2024-3, 2025-2, 2025-3, 2025-5 | 72/72 each |
+| HART-2026-B, -C; SDART-2025-1, -4 | 84/84 each |
+| NAVSL-2014-2, -3, -4, -5, -6, -7 | 10/10 each |
+| NAVSL-2014-8 | 28/28 |
+| NAVSL-2015-2 | 16/16 |
+| SLMA-2010-1, -2, 2011-3, 2012-2 | 10/10 each |
+| SLMA-2011-1, -2 | 15/15 each |
+| SLMA-2012-1, -5 | 20/20 each |
+| SLMA-2012-6, -7, 2013-1, -3, -5, -6, 2014-1, -2 | 28/28 each |
+| SLMA-2013-2, -4 | 14/14 each |
 
 Refused: NAVSL-2014-1, NAVSL-2015-1 and NAVSL-2015-3 (tables printed at PPC); SLMA-2012-3 (states
 the special allowance spread to the 91-day T-bill only, not to one-month LIBOR, on which 96% of the
