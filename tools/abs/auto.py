@@ -136,8 +136,10 @@ def build_run(f: dict) -> dict:
     if f.get("ysoc"):
         oc_target["ysoc"] = {"schedule": [{"month": m, "amount": a} for m, a in f["ysoc"]]}
         # On a YSOC deal the target's cutoff base is the Adjusted Pool Balance as of the cutoff:
-        # the pool less the first (closing date) YSOC.
-        oc_target["cutoffBalance"] = round(pool - f["ysoc"][0][1], 2)
+        # the pool less the first (closing date) YSOC, unless the document states the target on the
+        # pool itself (oc_cutoff_base "pool", read by auto_parse_prime.py).
+        if f.get("oc_cutoff_base") != "pool":
+            oc_target["cutoffBalance"] = round(pool - f["ysoc"][0][1], 2)
     deal = {
         "dealName": f["name"], "dealType": "auto_abs", "cutoffDate": f["cutoff"],
         "closingDate": f["closing"], "firstPaymentDate": f["first_dist"],

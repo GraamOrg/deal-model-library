@@ -4,13 +4,16 @@
     cd <deal-model-library checkout>
     SEC_USER_AGENT="<Company> <contact email>" GATE_ENGINE=http://127.0.0.1:5200 \
       python tools/abs/build_deals.py [--only NAVSL-2014-7 ...] [--family slm navient eart]
+          [--dump-text DIR] [--parse-only]
 
 For each row of tools/abs/deals.csv:
 
 1. download the 424(b) from EDGAR into tools/abs/.cache/ (git-ignored; SEC asks every client to
    send a User-Agent naming who it is, so SEC_USER_AGENT is required);
 2. read its facts with the family's parser (ffelp_parse.py for SLM / Navient, auto_parse.py for
-   Exeter) and refuse the deal if a fact the model needs is missing;
+   Exeter, auto_parse_prime.py for the captive prime shelves) and refuse the deal if a fact the
+   model needs is missing (--dump-text DIR writes the text each parser saw, and a refused deal's
+   facts, under DIR; --parse-only stops here);
 3. compare the facts with tools/abs/fixtures/<deal>.facts.json where one exists (hand-checked
    facts of the first deals) and print any difference;
 4. build run.json (ffelp: rep lines fitted to the 0% CPR run-off; auto: the printed pools);
@@ -42,6 +45,7 @@ import auto_parse  # noqa: E402
 import auto_parse_ally  # noqa: E402
 import auto_parse_carmax  # noqa: E402
 import auto_parse_hyundai  # noqa: E402
+import auto_parse_prime  # noqa: E402
 import auto_parse_sdart  # noqa: E402
 import calibrate  # noqa: E402
 import export  # noqa: E402
@@ -58,11 +62,14 @@ NEEDS = {
              "servicing_pct", "other_fees", "reserve_pct_cutoff", "oc_target_pct",
              "cleanup_pct", "replines", "abs", "wal_call"],
 }
+# The captive prime shelves share one parser (auto_parse_prime.py); it checks the trust it read
+# against the row's deal_name.
+PRIME = ("ford", "toyota", "honda", "gmcar", "woart", "narot")
 FAMILY = {"slm": "ffelp", "navient": "ffelp", "eart": "auto", "carmax": "auto", "ally": "auto",
-          "hyundai": "auto", "sdart": "auto", "drive": "auto"}
+          "hyundai": "auto", "sdart": "auto", "drive": "auto", **{k: "auto" for k in PRIME}}
 PARSER = {"slm": ffelp_parse, "navient": ffelp_parse, "eart": auto_parse, "carmax": auto_parse_carmax,
           "ally": auto_parse_ally, "hyundai": auto_parse_hyundai, "sdart": auto_parse_sdart,
-          "drive": auto_parse_sdart}
+          "drive": auto_parse_sdart, **{k: auto_parse_prime for k in PRIME}}
 
 
 def download(url: str, ua: str) -> Path:
@@ -148,7 +155,22 @@ def diff_fixture(facts: dict, deal_id: str) -> list[str]:
     return out
 
 
-def one(row: dict, ua: str, engine: str) -> dict:
+def safe_name(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9.-]+", "_", s).strip("_")
+
+
+def dump(dump_dir, stem: str, html: str | None = None, facts: dict | None = None) -> None:
+    """--dump-text: the text the parser saw (Doc.text) and a refused deal's facts, for adapting a parser."""
+    if not dump_dir:
+        return
+    dump_dir.mkdir(parents=True, exist_ok=True)
+    if html is not None:
+        (dump_dir / f"{stem}.txt").write_text(ffelp_parse.Doc(html).text)
+    if facts is not None:
+        (dump_dir / f"{stem}.facts.json").write_text(json.dumps(facts, indent=1, default=str))
+
+
+def one(row: dict, ua: str, engine: str, dump_dir: Path | None = None, parse_only: bool = False) -> dict:
     kind = FAMILY[row["family"]]
     if not row.get("url"):
         row["url"] = resolve_url(row, ua)
@@ -156,8 +178,13 @@ def one(row: dict, ua: str, engine: str) -> dict:
     html = src.read_text(errors="replace")
     facts = PARSER[row["family"]].parse(html)
     deal_id = facts.get("deal_id")
+    stem = deal_id or safe_name(row["deal_name"])
+    dump(dump_dir, stem, html=html)
     out = {"deal_id": deal_id, "url": row["url"]}
+    if row["family"] in PRIME and facts.get("name") and facts["name"].lower() != row["deal_name"].lower():
+        facts["_refuse"] = "; ".join(x for x in (facts.get("_refuse"), f"the document is {facts['name']!r}, not {row['deal_name']!r}") if x)
     if facts.get("_refuse"):
+        dump(dump_dir, stem, facts=facts)
         return {**out, "status": "refused", "reason": facts["_refuse"]}
     missing = check(facts, kind)
     if kind == "auto" and facts.get("oc_floor_pct_cutoff") is None and facts.get("oc_floor_amt") is None \
@@ -165,9 +192,12 @@ def one(row: dict, ua: str, engine: str) -> dict:
         missing.append("oc_floor_pct_cutoff or oc_floor_amt")
     if missing:
         why = facts.get("_unread") or {}
+        dump(dump_dir, stem, facts=facts)
         return {**out, "status": "refused", "reason": "missing: " + ", ".join(missing),
                 **({"unread": why} if why else {})}
     diffs = diff_fixture(facts, deal_id)
+    if parse_only:
+        return {**out, "status": "parsed", "fixture_diffs": diffs}
     work = CACHE / deal_id
     work.mkdir(parents=True, exist_ok=True)
     (work / "facts.json").write_text(json.dumps(facts, indent=1))
@@ -186,6 +216,10 @@ def main(argv=None) -> int:
     ap.add_argument("--list", type=Path, default=HERE / "deals.csv")
     ap.add_argument("--only", nargs="*", help="substrings of deal_name")
     ap.add_argument("--family", nargs="*")
+    ap.add_argument("--dump-text", type=Path, metavar="DIR",
+                    help="write each document's parsed text to DIR/<deal>.txt and a refused deal's facts to DIR/<deal>.facts.json")
+    ap.add_argument("--parse-only", action="store_true",
+                    help="download, parse, check and compare with fixtures; build and file nothing")
     a = ap.parse_args(argv)
     ua = os.environ.get("SEC_USER_AGENT")
     if not ua:
@@ -201,7 +235,7 @@ def main(argv=None) -> int:
     with (CACHE / "status.jsonl").open("a") as log:
         for r in rows:
             try:
-                res = one(r, ua, engine)
+                res = one(r, ua, engine, a.dump_text, a.parse_only)
             except Exception as e:
                 res = {"url": r["url"], "status": "error", "reason": f"{type(e).__name__}: {e}",
                        "trace": traceback.format_exc()[-1500:]}
