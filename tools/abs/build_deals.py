@@ -38,6 +38,8 @@ sys.path.insert(0, str(HERE))
 
 import auto  # noqa: E402
 import auto_parse  # noqa: E402
+import auto_parse_ally  # noqa: E402
+import auto_parse_carmax  # noqa: E402
 import calibrate  # noqa: E402
 import export  # noqa: E402
 import ffelp_parse  # noqa: E402
@@ -51,9 +53,11 @@ NEEDS = {
               "decrement_dates", "expected_maturity"],
     "auto": ["name", "deal_id", "cutoff", "closing", "first_dist", "pay_day", "classes",
              "servicing_pct", "other_fees", "reserve_pct_cutoff", "oc_target_pct",
-             "oc_floor_pct_cutoff", "cleanup_pct", "replines", "abs", "wal_call"],
+             "cleanup_pct", "replines", "abs", "wal_call"],
 }
-FAMILY = {"slm": "ffelp", "navient": "ffelp", "eart": "auto"}
+FAMILY = {"slm": "ffelp", "navient": "ffelp", "eart": "auto", "carmax": "auto", "ally": "auto"}
+PARSER = {"slm": ffelp_parse, "navient": ffelp_parse, "eart": auto_parse, "carmax": auto_parse_carmax,
+          "ally": auto_parse_ally}
 
 
 def download(url: str, ua: str) -> Path:
@@ -65,6 +69,28 @@ def download(url: str, ua: str) -> Path:
             path.write_bytes(r.read())
         time.sleep(0.2)  # SEC's fair-access limit is 10 requests a second
     return path
+
+
+def resolve_url(row: dict, ua: str) -> str:
+    """A row with no URL: find the deal's 424(b) through EDGAR full-text search, by its exact name.
+    Refuses unless exactly one 424(b) filing names the deal."""
+    import urllib.parse
+    q = urllib.parse.urlencode({"q": f'"{row["deal_name"]}"', "forms": "424B2,424B3,424B5"})
+    req = urllib.request.Request(f"https://efts.sec.gov/LATEST/search-index?{q}",
+                                 headers={"User-Agent": ua})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        hits = json.load(r)["hits"]["hits"]
+    found = set()
+    for h in hits:
+        src = h["_source"]
+        if not any(row["deal_name"].lower() in n.lower() for n in src.get("display_names", [])):
+            continue
+        adsh, fname = h["_id"].split(":", 1)
+        cik = str(int(src["ciks"][0]))
+        found.add(f"https://www.sec.gov/Archives/edgar/data/{cik}/{adsh.replace('-', '')}/{fname}")
+    if len(found) != 1:
+        raise ValueError(f"EDGAR search for {row['deal_name']!r} found {len(found)} 424(b) documents: {sorted(found)[:4]}")
+    return found.pop()
 
 
 def check(facts: dict, kind: str) -> list[str]:
@@ -87,7 +113,7 @@ def diff_fixture(facts: dict, deal_id: str) -> list[str]:
             continue
         got = facts.get(k)
         if k == "classes":  # the fixtures carry name, balance and the rate the tables assume
-            got = [{kk: c.get(kk) for kk in v[0]} for c in got or []] if v else got
+            got = [{kk: c.get(kk) for kk in w} for c, w in zip(got or [], v)] if len(got or []) == len(v) else got
         if got != v:
             out.append(f"{k}: parsed {json.dumps(got)[:120]} vs fixture {json.dumps(v)[:120]}")
     return out
@@ -95,12 +121,19 @@ def diff_fixture(facts: dict, deal_id: str) -> list[str]:
 
 def one(row: dict, ua: str, engine: str) -> dict:
     kind = FAMILY[row["family"]]
+    if not row.get("url"):
+        row["url"] = resolve_url(row, ua)
     src = download(row["url"], ua)
     html = src.read_text(errors="replace")
-    facts = (ffelp_parse if kind == "ffelp" else auto_parse).parse(html)
+    facts = PARSER[row["family"]].parse(html)
     deal_id = facts.get("deal_id")
     out = {"deal_id": deal_id, "url": row["url"]}
+    if facts.get("_refuse"):
+        return {**out, "status": "refused", "reason": facts["_refuse"]}
     missing = check(facts, kind)
+    if kind == "auto" and facts.get("oc_floor_pct_cutoff") is None and facts.get("oc_floor_amt") is None \
+            and facts.get("oc_base") != "initial":
+        missing.append("oc_floor_pct_cutoff or oc_floor_amt")
     if missing:
         return {**out, "status": "refused", "reason": "missing: " + ", ".join(missing)}
     diffs = diff_fixture(facts, deal_id)
@@ -109,7 +142,7 @@ def one(row: dict, ua: str, engine: str) -> dict:
     (work / "facts.json").write_text(json.dumps(facts, indent=1))
     run = calibrate.calibrate(facts, verbose=False) if kind == "ffelp" else auto.build_run(facts)
     (work / "run.json").write_text(json.dumps(run, indent=1))
-    kind_name = "prospectus-" + row.get("form", "424B5").lower().replace("424b", "424b")
+    kind_name = "prospectus-" + (row.get("form") or "424B").lower()
     rc = export.main(["--library", str(LIB), "--facts", str(work / "facts.json"),
                       "--run", str(work / "run.json"), "--source-url", row["url"],
                       "--source-file", str(src), "--kind", kind_name,

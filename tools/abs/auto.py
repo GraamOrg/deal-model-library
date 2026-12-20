@@ -30,6 +30,17 @@ def add_months(day: dt.date, n: int) -> dt.date:
 def build_run(f: dict) -> dict:
     cut = d(f["cutoff"])
     proj = month_end(cut.year, cut.month)  # the first collection period ends with the cutoff month
+    # When the first distribution date is k > 1 months after the first payment month of the
+    # hypothetical pools (Ally: payments from February, first distribution in April), the first
+    # distribution carries k collection months. The engine's Fold policy folds collateral rows
+    # dated before the first distribution date into it, and rows are dated from the projection
+    # date, so the projection date moves to the end of the month before the first distribution.
+    fd0 = d(f["first_dist"])
+    fy, fm = map(int, min(r[2] for r in f["replines"]).split("-"))
+    k = (fd0.year - fy) * 12 + fd0.month - fm
+    fold = k > 1
+    if fold:
+        proj = add_months(dt.date(fd0.year, fd0.month, 1), -1)
     assets = []
     for i, (bal, apr, first_pay, orig, rem) in enumerate(f["replines"], 1):
         y, m = map(int, first_pay.split("-"))
@@ -42,7 +53,8 @@ def build_run(f: dict) -> dict:
         # which is the same payment when the original balance is the one that amortizes to the
         # cutoff balance after `age` payments.
         r = apr / 1200.0
-        factor = ((1 + r) ** orig - (1 + r) ** age) / ((1 + r) ** orig - 1)
+        # A 0% APR line amortizes straight-line.
+        factor = ((1 + r) ** orig - (1 + r) ** age) / ((1 + r) ** orig - 1) if r else (orig - age) / orig
         orig_bal = round(bal / factor, 2)
         assets.append({
             "assetName": f"Pool {i}", "assetId": str(i), "groupNum": "1", "interestRateType": "FRM",
@@ -114,6 +126,7 @@ def build_run(f: dict) -> dict:
         "closingDate": f["closing"], "firstPaymentDate": f["first_dist"],
         "balanceAtIssuance": pool, "collateralBalance": pool,
         "tranches": tranches,
+        **({"firstPeriodCollateralPolicy": "Fold"} if fold else {}),
         "expenses": [
             {"expenseName": "ServicingFee", "groupNum": 1, "formula": serv,
              "description": f"Servicing fee: 1/12 of {f['servicing_pct']}% of the Pool Balance"},
@@ -149,8 +162,25 @@ def build_run(f: dict) -> dict:
                                                    "delinquency": 0.0, "advancing": 0.0,
                                                    "prepaymentType": "ABS"}},
                 "waterfall": {},
-                "expectedWal": {c: v[j] for c, v in f.get(key, {}).items()},
+                "expectedWal": {c: v[j] for c, v in f.get(key, {}).items() if v[j] is not None},
             }
+            if f.get("abs_from_origination", True):
+                # Every auto prospectus here defines ABS on the pool's original number of
+                # receivables, so each hypothetical pool prepays from its own origination
+                # (EART-2023-1, CARMS-2024-A, ALLYA-2026-1 all tie on it; EART's drift with speed
+                # goes away). A shelf that counts from the cutoff sets abs_from_origination false.
+                # ABS counted from each receivable's origination: in month n of its life a line
+                # prepays ABS / (1 - ABS * (n - 1)) of its balance, all of it once that reaches 1.
+                a = s / 100.0
+                vec = {}
+                for i, (_, _, _, orig, rem) in enumerate(f["replines"], 1):
+                    v = []
+                    for t in range(1, rem + 1):
+                        den = 1 - a * (orig - rem + t - 1)
+                        v.append(100.0 if den <= a else 100.0 * a / den)
+                    vec[str(i)] = {"cprVector": v}
+                sc["calcCollateral"]["assumptions"].update(prepaymentType="SMM", cpr=0.0)
+                sc["calcCollateral"]["assetAssumptions"] = vec
             if basis == "walToCall":
                 sc["waterfall"] = {"triggerForecasts": [{"alwaysTrigger": True, "groupNum": 1,
                                                          "triggerName": "CleanUp"}]}

@@ -10,6 +10,8 @@ modelling is arithmetic, and the tie-out is `tools/gate.py`.
 | FFELP student loans | SLM Student Loan Trust 2010-1 to 2014-2 | 19 | `ffelp_parse.py` | `calibrate.py` + `ffelp.py` |
 | FFELP student loans | Navient Student Loan Trust 2014-1 to 2015-3 | 11 | `ffelp_parse.py` | `calibrate.py` + `ffelp.py` |
 | Auto loans | Exeter Automobile Receivables Trust | 2 (2023-1, 2026-2) | `auto_parse.py` | `auto.py` |
+| Auto loans | CarMax Select Receivables Trust | 1 (2024-A) | `auto_parse_carmax.py` | `auto.py` |
+| Auto loans | Ally Auto Receivables Trust | 1 (2026-1; URL found by EDGAR full-text search) | `auto_parse_ally.py` | `auto.py` |
 
 `deals.csv` lists each deal's 424(b) on EDGAR (family, name, CIK, accession, form, filing date, URL).
 
@@ -42,8 +44,9 @@ Each deal prints one JSON status line and is appended to `tools/abs/.cache/statu
 - `filed`: the folder is written under `deals/consumer/<subsector>/<shelf>/<vintage>/<deal>/`, the
   gate wrote its tie-out and the validator passed it. The manifest's source records the EDGAR URL
   and the sha256 of the bytes downloaded.
-- `refused`: the parser could not read a fact the model needs (named in `reason`). Nothing is
-  written. Fix the parser for that template; never type a fact in.
+- `refused`: the parser could not read a fact the model needs (named in `reason`), or the deal
+  has a feature its parser does not read yet (e.g. an Ally deal with a YSOC discount rate). Nothing
+  is written. Fix the parser for that template; never type a fact in.
 - `gate-or-validator-failed` / `error`: read the reason and the trace.
 
 A deal that is filed with breaks is still filed: the library publishes breaks with the reason.
@@ -70,13 +73,21 @@ is exactly those lines; every ABS speed is a test. Each line's original balance 
 the engine's level payment amortizes its cutoff balance over its remaining term, as the
 prospectus assumes. Structure: sequential notes at the assumed rates and day counts, the servicing
 fee (with its first-period fraction), other trust fees, the reserve at its percentage of the
-cutoff pool, the overcollateralization target with its floor and the clean-up call. Known
-approximation: lines whose first payment is a month later are run from the first month.
+cutoff pool, the overcollateralization target with its floor and the clean-up call. ABS is counted
+from each pool's origination (the prospectuses define it on the original number of receivables):
+in month n of its life a pool prepays ABS / (1 - ABS x (n - 1)) of its balance, all of it once that
+reaches 1, run as per-asset SMM vectors. Pro rata classes (A-2a/A-2b principal, class A interest),
+an OC target on the cutoff pool, a YSOC schedule, and a first distribution that carries more than
+one collection month (the engine's Fold) are all supported. Known approximation: lines whose
+first payment is a month later than the others are run from the first month.
 
 ## Results so far (on the pinned engine, from hand-checked facts in `fixtures/`)
 
 - NAVSL-2014-7: 10/10 WAL cells tie (class A -0.04 at 0% to -0.13 at 8% CPR; class B within 0.09).
-- EART-2023-1: 60/60 WAL cells tie (to call and to maturity, |diff| at most 0.06).
+- EART-2023-1: 60/60 WAL cells tie (to call and to maturity, |diff| at most 0.03).
+- CARMS-2024-A: 56/56 WAL cells tie (|diff| at most 0.006).
+- ALLYA-2026-1: 52/52 WAL cells tie (|diff| at most 0.006); the 1.80% ABS to-maturity cells were
+  unreadable in the indexed copy and are left out of the fixture.
 
 The parsers were written to these templates but could not be run against the EDGAR HTML from the
 environment they were written in (no route to sec.gov), so expect to adjust a regular expression
@@ -84,7 +95,7 @@ or two on the first real run; `fixtures/` shows the values each should read.
 
 ## Not here yet
 
-- **Other auto shelves** (CarMax, Ford, Toyota, Honda, GM Financial, Ally, Santander Drive, ...):
+- **Other auto shelves** (Hyundai, Santander Drive, Ford, Toyota, Honda, GM Financial, ...):
   the builder is shelf-agnostic; each needs its own reading of the same pieces (pools, ABS
   tables, OC/YSOC, fees) added to `auto_parse.py`. Captive shelves print a yield supplement OC
   schedule, which the engine takes as `ocTarget.ysoc`.
