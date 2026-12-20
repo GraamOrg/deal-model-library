@@ -19,7 +19,7 @@ import re
 import sys
 from pathlib import Path
 
-from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, find, num, to_date
+from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, facts_reader, find, num, to_date
 
 ORDINAL = {w: i for i, w in enumerate(
     "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
@@ -34,34 +34,40 @@ def cls_name(s: str) -> str:
 def parse(html: str) -> dict:
     doc = Doc(html)
     T = doc.text
-    f: dict = {"_found": {}, "collateral_tags": ["auto-loan"]}
+    f, put, reading = facts_reader()
+    put("collateral_tags", ["auto-loan"], "family")
 
-    def put(k, v, how):
-        f[k] = v
-        f["_found"][k] = how
+    with reading("name"):
+        m = find(r"Exeter Automobile Receivables Trust (\d{4})-(\d+)", T)
+        put("name", f"Exeter Automobile Receivables Trust {m.group(1)}-{m.group(2)}", "cover")
+        put("deal_id", f"EART-{m.group(1)}-{m.group(2)}", "cover")
+        put("shelf", "eart", "cover")
 
-    m = find(r"Exeter Automobile Receivables Trust (\d{4})-(\d+)", T)
-    put("name", f"Exeter Automobile Receivables Trust {m.group(1)}-{m.group(2)}", "cover")
-    put("deal_id", f"EART-{m.group(1)}-{m.group(2)}", "cover")
-    put("shelf", "eart", "cover")
-
-    i = T.find("Yield and Prepayment Considerations")
-    ex = T[i:i + 40000] if i >= 0 else T
-    m = find(r"notes are purchased on " + DATE, ex)
-    put("closing", to_date(m), "assumption (d)")
-    m = find(r"payments on the notes are made on the ([\w-]+) day of each month commencing in (\w+) (\d{4})", ex)
-    day = ORDINAL[m.group(1).lower()]
-    put("pay_day", day, "assumption (c)")
-    put("first_dist", dt.date(int(m.group(3)), MONTHS[m.group(2).lower()], day).isoformat(), "assumption (c)")
-    m = find(r"(?:statistical )?cutoff date[^.;]{0,60}?(?:means|is|of|:)\s*(?:the close of business on\s*)?" + DATE, T)
-    put("cutoff", to_date(m), "cutoff date definition")
-    m = find(r"times (\d+\.\d+)% times the aggregate Principal Balance", ex)
-    put("servicing_pct", float(m.group(1)), "assumption (h)")
-    m = find(r"numerator of which is (\d+) and the denominator of which is 360", ex)
-    if m:
-        put("first_period_servicing_days", int(m.group(1)), "assumption (h)")
-    m = find(r"in the amount of approximately " + MONEY + r" per month", ex)
-    put("other_fees", num(m.group(1)), "assumption (i)")
+    # The section's heading is a line of its own; the table of contents and cross-references
+    # ("... under " Yield and Prepayment Considerations "") name it inside other text.
+    m = re.search(r"^Yield and Prepayment Considerations$", T, re.M)
+    ex = T[m.start():m.start() + 40000] if m else T
+    with reading("closing"):
+        m = find(r"notes are purchased on " + DATE, ex)
+        put("closing", to_date(m), "assumption (d)")
+    with reading("first_dist"):
+        m = find(r"payments on the notes are made on the ([\w-]+) day of each month commencing in (\w+) (\d{4})", ex)
+        day = ORDINAL[m.group(1).lower()]
+        put("pay_day", day, "assumption (c)")
+        put("first_dist", dt.date(int(m.group(3)), MONTHS[m.group(2).lower()], day).isoformat(), "assumption (c)")
+    with reading("cutoff"):
+        m = find(r"(?:statistical )?cutoff date[^.;]{0,60}?(?:means|is|of|:)\s*(?:the close of business on\s*)?" + DATE, T)
+        put("cutoff", to_date(m), "cutoff date definition")
+    with reading("servicing_pct"):
+        m = find(r"times (\d+\.\d+)% times the aggregate Principal Balance", ex)
+        put("servicing_pct", float(m.group(1)), "assumption (h)")
+    with reading("first_period_servicing_days"):
+        m = find(r"numerator of which is (\d+) and the denominator of which is 360", ex)
+        if m:
+            put("first_period_servicing_days", int(m.group(1)), "assumption (h)")
+    with reading("other_fees"):
+        m = find(r"in the amount of approximately " + MONEY + r" per month", ex)
+        put("other_fees", num(m.group(1)), "assumption (i)")
     rates, days = {}, {}
     for mm in re.finditer(r"Class ([A-Z](?:-\d+)?) Notes at (\d+\.\d+)% per annum(?:, on an \W?(actual/360|30/360)\W? basis)?", ex, re.I):
         rates[cls_name(mm.group(1))] = float(mm.group(2))
@@ -69,68 +75,95 @@ def parse(html: str) -> dict:
             days[cls_name(mm.group(1))] = mm.group(3)
     # "... (ii) the Class A-2 Notes at x%, ... in each case on a "30/360" basis"
     tail = find(r"in each case on a \W?(30/360|actual/360)\W? basis", ex)
-    m = find(r"reserve account on each distribution date is equal to " + PCT + r" of the Pool Balance as of the cutoff date", ex)
-    put("reserve_pct_cutoff", float(m.group(1)), "assumption (k)")
+    with reading("reserve_pct_cutoff"):
+        m = find(r"reserve account on each distribution date is equal to " + PCT + r" of the Pool Balance as of the cutoff date", ex)
+        put("reserve_pct_cutoff", float(m.group(1)), "assumption (k)")
 
     # Class balances: the first "Class X Notes ... $nnn,nnn,nnn" for each class the assumptions rate.
-    classes = []
-    for c in rates:
-        letter = c[0] + ("-" + c[1:] if len(c) > 1 else "")
-        mm = find(r"Class " + re.escape(letter) + r" Notes[^\d]{0,60}?\$?\s*(\d{1,3}(?:,\d{3}){2,})(?!\.\d|%)", T)
-        if not mm:
-            continue
-        dc = days.get(c) or (tail.group(1) if tail else "30/360")
-        classes.append({"name": c, "balance": num(mm.group(1)), "rate": rates[c],
-                        "dayCount": "Actual/360" if dc.lower() == "actual/360" else "30/360"})
-    put("classes", classes, "cover / summary; rates from assumption (j)")
+    with reading("classes"):
+        classes = []
+        for c in rates:
+            letter = c[0] + ("-" + c[1:] if len(c) > 1 else "")
+            mm = find(r"Class " + re.escape(letter) + r" Notes[^\d]{0,60}?\$?\s*(\d{1,3}(?:,\d{3}){2,})(?!\.\d|%)", T)
+            if not mm:
+                continue
+            dc = days.get(c) or (tail.group(1) if tail else "30/360")
+            classes.append({"name": c, "balance": num(mm.group(1)), "rate": rates[c],
+                            "dayCount": "Actual/360" if dc.lower() == "actual/360" else "30/360"})
+        put("classes", classes, "cover / summary; rates from assumption (j)")
+
+    # The classes the turbo builds overcollateralization on, from assumption (g): "each class of the
+    # notes", or "each class of the publicly offered notes and the Class E Notes" when another class
+    # (a Class N paid from what is left after the target) stands outside it.
+    with reading("oc_classes"):
+        m = find(r"principal will be paid on each class of the (publicly offered notes|notes)((?: and the Class [A-Z](?:-\d+)? Notes)*)"
+                 r"[^;]{0,120}?overcollateralization", ex)
+        if m.group(1).lower() == "notes":
+            put("oc_classes", "all", "assumption (g)")
+        else:
+            public = find(r"The (Class A Notes(?:, the Class [A-Z] Notes)*(?:,)? and the Class [A-Z] Notes) are being offered by this prospectus", T)
+            names = [cls_name(x) for x in re.findall(r"Class ([A-Z](?:-\d+)?) Notes", public.group(1))]
+            names += [cls_name(x) for x in re.findall(r"Class ([A-Z](?:-\d+)?) Notes", m.group(2))]
+            put("oc_classes", names, "assumption (g) and the offered classes")
 
     # Overcollateralization target.
-    m = find(r"(?:target|required) overcollateralization amount[^.]{0,300}?(\d+\.\d+)% of the (?:Pool Balance|aggregate Principal Balance)[^.]{0,300}?(\d+\.\d+)% of the (?:Pool Balance|aggregate Principal Balance)[^.]{0,40}?(?:as of the )?cutoff date", T)
-    if m:
-        put("oc_target_pct", float(m.group(1)), "overcollateralization target")
-        put("oc_floor_pct_cutoff", float(m.group(2)), "overcollateralization target")
-    m = find(r"clean-up call[^.]{0,400}?(\d+(?:\.\d+)?)% of the (?:Pool Balance|aggregate Principal Balance)[^.]{0,60}?cutoff date", T) \
-        or find(r"(\d+(?:\.\d+)?)% of the (?:Pool Balance|aggregate Principal Balance)[^.]{0,60}?cutoff date[^.]{0,300}?(?:purchase|redeem|clean-up)", T)
-    if m:
-        put("cleanup_pct", float(m.group(1)), "clean-up call")
+    with reading("oc_target"):
+        m = find(r"(?:target|required) overcollateralization amount[^.]{0,300}?(\d+\.\d+)% of the (?:Pool Balance|aggregate Principal Balance)[^.]{0,300}?(\d+\.\d+)% of the (?:Pool Balance|aggregate Principal Balance)[^.]{0,40}?(?:as of the )?cutoff date", T)
+        if m:
+            put("oc_target_pct", float(m.group(1)), "overcollateralization target")
+            put("oc_floor_pct_cutoff", float(m.group(2)), "overcollateralization target")
+    with reading("cleanup_pct"):
+        # "... declines to 5% or less of the Pool Balance as of the cutoff date, ... "clean-up call""
+        pct_of = r"(\d+(?:\.\d+)?)% (?:or less )?of the (?:Pool Balance|aggregate Principal Balance)"
+        m = find(r"clean-up call[^.]{0,400}?" + pct_of + r"[^.]{0,60}?cutoff date", T) \
+            or find(pct_of + r"[^.]{0,60}?cutoff date[^.]{0,300}?(?:purchase|redeem|clean-up)", T)
+        if m:
+            put("cleanup_pct", float(m.group(1)), "clean-up call")
 
     # Hypothetical pools.
-    lines = []
-    for k, b in enumerate(doc.blocks):
-        if b[0] != "t":
-            continue
-        rows = b[1]
-        if not rows or not any("Remaining Term" in c for c in rows[0]):
-            continue
-        for r in rows[1:]:
-            if len(r) < 6 or not re.fullmatch(r"\d+", r[0]):
+    with reading("replines"):
+        lines = []
+        for k, b in enumerate(doc.blocks):
+            if b[0] != "t":
                 continue
-            mon = re.match(r"(\w+) (\d{4})", r[3])
-            lines.append([num(r[1]), float(r[2].rstrip("%")),
-                          f"{int(mon.group(2)):04d}-{MONTHS[mon.group(1).lower()]:02d}",
-                          int(r[4]), int(r[5])])
-        if lines:
-            break
-    put("replines", lines, "assumption (l)")
+            rows = b[1]
+            if not rows or not any("Remaining Term" in c for c in rows[0]):
+                continue
+            for r in rows[1:]:
+                if len(r) < 6 or not re.fullmatch(r"\d+", r[0]):
+                    continue
+                mon = re.match(r"(\w+) (\d{4})", r[3])
+                lines.append([num(r[1]), float(r[2].rstrip("%")),
+                              f"{int(mon.group(2)):04d}-{MONTHS[mon.group(1).lower()]:02d}",
+                              int(r[4]), int(r[5])])
+            if lines:
+                break
+        put("replines", lines, "assumption (l)")
 
     # Decrement tables: the class caption, then its table(s) up to the WAL rows.
-    wal_call, wal_mat, speeds, cur = {}, {}, None, None
-    for b in doc.blocks:
-        if b[0] == "p":
-            mm = re.fullmatch(r"Class ([A-Z](?:-\d+)?) Notes", b[1])
-            if mm:
-                cur = cls_name(mm.group(1))
-            continue
-        for r in b[1]:
-            if re.match(r"Distribution Date", r[0], re.I) and speeds is None:
-                speeds = [float(x.rstrip("%")) for x in r[1:]]
-            if cur and re.match(r"Weighted Average Life to Call", r[0], re.I):
-                wal_call[cur] = [float(x) for x in r[1:]]
-            if cur and re.match(r"Weighted Average Life to Maturity", r[0], re.I):
-                wal_mat[cur] = [float(x) for x in r[1:]]
-    put("abs", speeds, "decrement tables")
-    put("wal_call", wal_call, "decrement tables")
-    put("wal_maturity", wal_mat, "decrement tables")
+    with reading("decrement tables"):
+        wal_call, wal_mat, speeds, cur = {}, {}, None, None
+        for b in doc.blocks:
+            if b[0] == "p":
+                mm = re.fullmatch(r"Class ([A-Z](?:-\d+)?) Notes", b[1])
+                if mm:
+                    cur = cls_name(mm.group(1))
+                continue
+            for r in b[1]:
+                # The class caption is often the table's own first row.
+                mm = re.fullmatch(r"Class ([A-Z](?:-\d+)?) Notes", r[0]) if len(r) == 1 else None
+                if mm:
+                    cur = cls_name(mm.group(1))
+                    continue
+                if re.match(r"Distribution Date", r[0], re.I) and speeds is None:
+                    speeds = [float(x.rstrip("%")) for x in r[1:]]
+                if cur and re.match(r"Weighted Average Life to Call", r[0], re.I):
+                    wal_call[cur] = [float(x) for x in r[1:]]
+                if cur and re.match(r"Weighted Average Life to Maturity", r[0], re.I):
+                    wal_mat[cur] = [float(x) for x in r[1:]]
+        put("abs", speeds, "decrement tables")
+        put("wal_call", wal_call, "decrement tables")
+        put("wal_maturity", wal_mat, "decrement tables")
     return f
 
 

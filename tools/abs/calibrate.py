@@ -31,25 +31,26 @@ def engine_paths(run):
 def calibrate(f, iters=6, verbose=True):
     pts=doc_points(f)
     k=np.array([ffelp.note_to_pool_ratio(f, ffelp.d(f['first_dist']))]*len(pts))
-    terms=list(range(3,361,3)); best=None
+    cands=ffelp.candidate_lines(); best=None
     for it in range(iters):
         ts=np.array([p[1] for p in pts]); notes=np.array([p[2] for p in pts])
         pool=notes/k; keep=pool>=f['pool']*f['cleanup_pct']/100
         # The printed 0% expected maturity is the clean-up call: the pool reaches the threshold
-        # in the collection period before it.
+        # in the collection period before it (the engine pays the call at the distribution after
+        # the period whose end balance is at or below the threshold: months tc and tc + 1 here).
         em=f.get('expected_maturity',{}).get('0')
         if em:
             y,m=int(em[:4]),int(em[5:7]); tc=ffelp.months_between(ffelp.d(f['cutoff']),ffelp.dt.date(y,m,1))-1
-            ts=np.append(ts,[tc-1,tc]); pool=np.append(pool,[f['pool']*f['cleanup_pct']/100*1.003, f['pool']*f['cleanup_pct']/100*0.997]); keep=np.append(keep,[True,True])
-        A=np.stack([ffelp.level_pay_balance(m,f['borrower_rate'],ts[keep]) for m in terms],axis=1)
-        A=np.vstack([A,50*np.ones(len(terms))]); b=np.concatenate([pool[keep]/f['pool'],[50.0]])
+            ts=np.append(ts,[tc,tc+1]); pool=np.append(pool,[f['pool']*f['cleanup_pct']/100*1.003, f['pool']*f['cleanup_pct']/100*0.997]); keep=np.append(keep,[True,True])
+        A=np.stack([ffelp.line_balance(m,io,f['borrower_rate'],ts[keep]) for m,io in cands],axis=1)
+        A=np.vstack([A,50*np.ones(len(cands))]); b=np.concatenate([pool[keep]/f['pool'],[50.0]])
         w,_=nnls(A,b); w/=w.sum()
-        lines=[(m,f['pool']*wi) for m,wi in zip(terms,w) if wi*f['pool']>1]
+        lines=[(m,io,f['pool']*wi) for (m,io),wi in zip(cands,w) if wi*f['pool']>1]
         ffelp.fit_replines=lambda f,_l=lines: _l
         run=ffelp.build_run(f)
         en,_=engine_paths(run)
         # engine pool at the same points: pool after t months at 0% (level pay)
-        poolfit=np.array([sum(bal*ffelp.level_pay_balance(m,f['borrower_rate'],np.array([p[1]]))[0] for m,bal in lines) for p in pts])
+        poolfit=np.array([sum(bal*ffelp.line_balance(m,io,f['borrower_rate'],np.array([p[1]]))[0] for m,io,bal in lines) for p in pts])
         ek=np.array([en.get(p[0],np.nan) for p in pts])/poolfit
         err=[(p[0],round(en.get(p[0],0)/1e6,2),round(p[2]/1e6,2)) for p in pts]
         if verbose: print(it, 'max note err $M', max(abs(a-b) for _,a,b in err if b>0))

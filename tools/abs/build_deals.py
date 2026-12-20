@@ -48,8 +48,8 @@ import ffelp_parse  # noqa: E402
 
 CACHE = HERE / ".cache"
 NEEDS = {
-    "ffelp": ["name", "deal_id", "cutoff", "closing", "first_dist", "pay_day", "libor", "classes",
-              "pool", "borrowers", "borrower_rate", "sap_margin_libor", "admin_fee",
+    "ffelp": ["name", "deal_id", "cutoff", "closing", "first_dist", "pay_day", "classes",
+              "pool", "borrowers", "borrower_rate", "admin_fee",
               "servicing_per_borrower", "servicing_cap_pct", "reserve_initial", "reserve_pct",
               "spec_oc_pct", "spec_oc_floor", "cleanup_pct", "cpr", "wal", "decrement",
               "decrement_dates", "expected_maturity"],
@@ -101,6 +101,28 @@ def check(facts: dict, kind: str) -> list[str]:
     missing = [k for k in NEEDS[kind] if facts.get(k) in (None, [], {}, "")]
     if kind == "ffelp" and any(c.get("wal_rate") is None for c in facts.get("classes") or []):
         missing.append("classes[].wal_rate")
+    if kind == "ffelp" and facts.get("speed_basis") != "CPR":
+        # A PPC runs consolidation and non-consolidation loans at different CPRs; the engine runs
+        # one prepayment assumption for the whole pool, so these tables cannot be run as printed.
+        missing.append(f"tables printed at CPR (they are printed at {facts.get('speed_basis') or 'an unread basis'}"
+                       + (f": {facts['ppc']['consolidation_cpr']:g}% CPR on consolidation and "
+                          f"{facts['ppc']['non_consolidation_cpr']:g}% on non-consolidation loans at 100%" if facts.get("ppc") else "")
+                       + "; the pool runs at one CPR)")
+    # The special allowance index: one-month LIBOR, or three-month commercial paper before the switch.
+    if kind == "ffelp" and not (facts.get("libor") is not None and facts.get("sap_margin_libor") is not None) \
+            and not (facts.get("cp") is not None and facts.get("sap_margin_cp") is not None):
+        missing.append("special allowance index level and spread (one-month LIBOR or three-month CP)")
+    if kind == "ffelp" and (facts.get("tbill_share") or 0) > 0 and (facts.get("tbill") is None or facts.get("sap_margin_tbill") is None):
+        missing.append("91-day Treasury bill level and spread")
+    if kind == "auto" and isinstance(facts.get("oc_classes"), list) and facts.get("classes"):
+        # "A" in the offered classes stands for every Class A-n.
+        oc = set(facts["oc_classes"])
+        outside = [c["name"] for c in facts["classes"] if c["name"] not in oc and not ("A" in oc and c["name"].startswith("A"))]
+        if outside:
+            # The engine measures overcollateralization against every note, so a class paid only
+            # from what is left after the target cannot be run as the document pays it.
+            missing.append(f"a structure the builder runs: Class {', '.join(outside)} is paid outside the "
+                           "overcollateralization (from funds left after its target), which the builder does not model")
     if kind == "auto" and facts.get("classes") and set(facts.get("wal_call", {})) - {c["name"] for c in facts["classes"]}:
         missing.append("classes (a class with a WAL table has no balance)")
     return missing
@@ -139,7 +161,9 @@ def one(row: dict, ua: str, engine: str) -> dict:
             and facts.get("oc_base") != "initial":
         missing.append("oc_floor_pct_cutoff or oc_floor_amt")
     if missing:
-        return {**out, "status": "refused", "reason": "missing: " + ", ".join(missing)}
+        why = facts.get("_unread") or {}
+        return {**out, "status": "refused", "reason": "missing: " + ", ".join(missing),
+                **({"unread": why} if why else {})}
     diffs = diff_fixture(facts, deal_id)
     work = CACHE / deal_id
     work.mkdir(parents=True, exist_ok=True)
