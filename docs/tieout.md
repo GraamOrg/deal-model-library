@@ -7,7 +7,7 @@ reading. Both are written by the gate ([docs/gate.md](gate.md)); CI refuses any 
 | file | compares the model against |
 |------|---------------------------|
 | `issuance.csv` / `.xlsx` | the offering document's tables: decrement / weighted average life tables, yield and price tables, sensitivity grids |
-| `trustee.csv` / `.xlsx` | (planned) the trustee's monthly distribution reports (EDGAR 10-D) |
+| `trustee.csv` / `.xlsx` | the trustee's monthly distribution reports (EDGAR 10-D), for revolving trusts such as credit card master trusts ([docs/gate.md](gate.md#revolving-trusts-credit-card-master-trusts)) |
 
 ## Columns
 

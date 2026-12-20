@@ -85,6 +85,46 @@ description of the deal that a reader would have to rebuild:
 - `unscored` (library extension) lists printed numbers the model runs no scenario for, so the
   tie-out counts them as not run instead of leaving them out.
 
+## Revolving trusts (credit card master trusts)
+
+A credit card trust's prospectus prints no weighted average life or yield table: its notes are
+soft bullets on a revolving pool. Such a deal is held to its monthly trustee reports (EDGAR
+10-D) instead, through the engine's revolving route:
+
+```json
+{
+  "graamflowsRun": 1,
+  "route": "revolving",
+  "dealName": "...",
+  "revolving": { "...": "the POST /api/revolving body: program, series, printed pool figures" },
+  "scenarios": [
+    {
+      "name": "trustee 2024-01 to 2025-12",
+      "revolving": { "...": "top-level keys that differ, e.g. actual_periods for this window" },
+      "expected": [
+        { "date": "2025-01-15", "series": "2024-A1", "figure": "floatingPct", "unit": "pct",
+          "printed": "4.1234", "report": "10-D", "page": 3 },
+        { "date": "2025-01-15", "series": "2024-A1", "class": "A", "figure": "interest",
+          "unit": "usd", "printed": "1,234,567.89" }
+      ]
+    }
+  ]
+}
+```
+
+For each scenario the gate posts `POST /api/revolving` (the shared body with the scenario's
+top-level keys over it) and reads each printed figure's modeled value off the response: a class
+figure from `trancheCashflows["<series>/<class>"]`, a series figure from
+`series["<series>"].periods`, a program figure (no series) from `periods`, on the row whose
+distribution date is the cell's `date`; `figure` names the field (dotted for a nested one, such
+as `tranche.numerator`). `printed` is the figure as the report prints it, a string. Amounts are
+scored on `trustee.tolerances.usd` and percentages on `trustee.tolerances.pct` in `gate.yaml`,
+widened to half the last printed place for a figure printed to fewer places. The rows go to
+`tieout/trustee.csv` and `.xlsx` (table `trustee`, basis the report, scenario the distribution
+date, class `series` or `series/class`, metric the figure), and the manifest's tie-out lists
+those files and the trustee bands. The model carries the trust's rules and the printed pool
+figures it replays, never modeled cashflows.
+
 ## What the gate does
 
 For each scenario, exactly as the graam-flows CLI replays a run file:
