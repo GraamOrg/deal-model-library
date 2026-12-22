@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-2449
+name: FHLMC 2449
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2002
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2002-05-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/162101/2449oc
+  sha256: 8db68526f176fcade772704f9d3c8a027b2066af4490a786563f7fb12d54e1d0
+  pages: 89
+model:
+  file: run.json
+  sha256: 55d04b905a8341a293c19a656509788b7fa6a122bedeaa139dda801a13b187ae
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: Group 2's allocation was read with
+    one disclosed rewrite of its three-level step repeat ('as described in step 2.b.i' said as 'step 1
+    above', the first item of the same list), and Class TD's Final Payment Date read as 'December 2012'
+    (same date, 2012-12-15) so its Guaranteed Maturity Class is built. The printed WALs of WI, WW and XB
+    were taken from the S-10 table, as the decrement table's text layer drops digits."
+  tieout: 515/651
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 651
+    tie: 515
+    break: 0
+    not_run: 136
+  breaks: []

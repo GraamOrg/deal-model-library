@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-3510
+name: FHLMC 3510
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2009
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2009-02-27
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/162096/3510oc
+  sha256: b49d0640e651d21a9c962c314592c4647b9453fd57883655ab16e405e865442c
+  pages: 40
+model:
+  file: run.json
+  sha256: 1576d74f1b57962ea14988eee6ca58c2bb03299c6d96b418bdc60840cb5aa56e
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: Group 17's collateral is its S-12 PC Assets Mortgage Characteristics row ($63,797,578, 338 months, age 20, 8.170%, 7.5% PCs), which the reader missed because Group 2's subtotal row prints an unmarked N/A remaining term to amortization and stopped the run of rows; with that derived subtotal row left out of the reader's input, the unchanged pipeline code reads Group 17 and its 0% PSA loan (Modeling Assumption 1) and assembles FB, SB and SA. Groups 3-16 are not modelled (re-REMIC groups, mixed Multiclass and PC groups, and Group 13 whose Mortgages pay interest only for 100 months)."
+  tieout: 40/167
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 167
+    tie: 40
+    break: 0
+    not_run: 127
+  breaks: []
