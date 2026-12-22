@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FNMA-2021-077
+name: FNMA 2021-077
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-10-29
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2226385/FNM_2021-077_SUPPLEMENT
+  sha256: e98af18f019a53e4d54e45b1c5639dbed2fbd5ef6f89edb8dd9961fc068f3462
+  pages: 39
+model:
+  file: run.json
+  sha256: 5a6bab3053ebfdd6d03e3a09f77c3b2878cc619c8121c23040bc3ddd568dbaa0
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the RCR notional classes IO and IT
+    had no notional basis, so their engine WALs matched none of their components. Per the supplement's Notional Classes table
+    (IT = 75% GI + 75.2618569294% EI + 80.2449378546% HI; IO adds 75.0000009355% KI + 100% LI, where GI/EI/HI/KI/LI
+    are 66.67% of G/E/H/K/L), each now carries notionalReference + notionalWeights on G, E, H (K, L), multiplied
+    through; the weighted original notionals equal the issued 168,632,893 and 272,217,777."
+  tieout: 452/452
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 452
+    tie: 452
+    break: 0
+    not_run: 0
+  breaks: []
