@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-2927
+name: FHLMC 2927
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2005
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2005-02-28
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/195764/2927oc
+  sha256: 2412b6bd70810e4f61e8c90cda6e259bfeb263ce8eaf0c61693ec6a1f738242d
+  pages: 62
+model:
+  file: run.json
+  sha256: 725e09eeba4dcdc6fb838aa60ecb9cb9072172ce2d19660bb5edadc7255b71a7
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: Group 7, which the pipeline
+    left out because its Allocation of Principal was not read, is added. The supplement (S-8) prints
+    \"The Group 7 Asset Principal Amount and NZ Accrual Amount\" without the article the reader expects;
+    read as \"and the NZ Accrual Amount\" (one word, disclosed), the unchanged pipeline assembles Group 7
+    (NA and NF pro rata, then NZ) and its 36 WAL cells tie. Groups 3 and 8 are still not modelled."
+  tieout: 386/526
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 526
+    tie: 386
+    break: 0
+    not_run: 140
+  breaks: []

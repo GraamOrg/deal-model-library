@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4386
+name: FHLMC 4386
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2014
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2014-09-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/25205/4386oc
+  sha256: 9da511dd3c42f5d7d76925b07bfc535a8bd0f788595c5f004e573288fec5a405
+  pages: 84
+model:
+  file: run.json
+  sha256: 9a33b3b551b429d211c340c8975525889684c21fcd41a0cbecc723b9ba0b2c0f
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline left Group 2 unmodelled because its Allocation of Principal says 'The Accrual Amount' without naming the class, so the reader could not tell whose accrual it allocates. The supplement defines the Accrual Amount as the interest accrued on DZ (page S-13), so the allocation was re-read as the DZ Accrual Amount: 42.8571428% of the Group 2 principal to FA; the DZ Accrual Amount and 57.1428572% to DG, DN, DP, DQ and DT to their Aggregate Targeted Balance, then DZ, then DG to DT. Group 2 and its MACR classes now tie, except AS and YS, which are not modelled; Groups 5 and 6 (re-REMIC) remain unmodelled."
+  tieout: 720/750
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 750
+    tie: 720
+    break: 0
+    not_run: 30
+  breaks: []

@@ -1,0 +1,53 @@
+schema_version: 1
+deal_id: FHLMC-2460
+name: FHLMC 2460
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2002
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2002-06-28
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/203900/2460oc
+  sha256: 6fad21b972532b4a6d6e96c247ed5d3180c6b76e51acb11e7972691924ad1bae
+  pages: 56
+model:
+  file: run.json
+  sha256: 7574d931c183b56bc505688bc206d141ad9e75349f68ce09effc12f648911f3d
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand: the pipeline refused
+    Group 2 because its reader did not read the supplement's support shares "1/3 as follows:" and
+    "2/3 as follows:", the step "until AA is retired" and the leg "until reduced to $14,100,000
+    in the aggregate". Group 2's Allocation of Principal was re-read by the unchanged reader with
+    the shares written as 33.3333333333% and 66.6666666667%, step 3.a.i ended "until retired"
+    (A and AA retire on the same payment by the printed balances and shares), and FD/SD held at
+    $14,100,000 in the aggregate; every other group is as before, and the deal was assembled from
+    that read by the unchanged code. All 155 Group 2 cells now tie and no other cell moved.
+  tieout: 215/290
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 290
+    tie: 215
+    break: 0
+    not_run: 75
+  breaks: []

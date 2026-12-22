@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-4812
+name: FHLMC 4812
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2018
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2018-06-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/18739/4812oc
+  sha256: 5331d1bd270a888798ebf309725add48a1cf2bc0c437cda6abd0508437c1d6b0
+  pages: 38
+model:
+  file: run.json
+  sha256: 38fea8a1dea925b760daa1d0e21b1bdda9f916ad793e38d3083a2eebcf9dad60
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline refused Group 3
+    because a stray middle-dot glyph before 'The Group 3 Asset Principal Amount' (S-5) hid that bullet, so the
+    group was re-read with the glyph removed and now pays GA, GC, DV and DZ in order with DZ's Accrual Amount
+    to DV then DZ. The Terms Sheet WAL summary's three-line GA class list was read as two lines so the S-19
+    GA/GC decrement table names its 35 classes; with Group 3 modelled, the 0% PSA columns of Groups 1 and 2
+    are scored too."
+  tieout: 465/490
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 490
+    tie: 465
+    break: 0
+    not_run: 25
+  breaks: []

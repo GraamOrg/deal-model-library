@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-3153
+name: FHLMC 3153
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2006
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2006-05-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/128832/3153oc
+  sha256: 5a30746f863653fa7b5042a50aa4dfd7300a39dc8852237d5bf078a9f6a7f2c6
+  pages: 61
+model:
+  file: run.json
+  sha256: 087f57e64a5ab2309dbff75644fe1e4e8b7afb3fba7ee75594ba4397812dbeb3
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: 'Initial model. Built by the agency pipeline and corrected by hand: Group 6 was refused because its Allocation of Principal lead-in prints "and JZ Accrual Amount" without the article the reader expects, so the JZ Accrual Amount was not read as a source. The hand read inserts "the" (one word, no step or class added) and the unchanged assembler then builds Group 6 (PAC/support/JZ accrual waterfall, IJ notional, MACR JD and JM); its 60 printed WALs tie and no other cell moved. Groups 2-5 and 7 remain unmodelled (CPT/SPP classes).'
+  tieout: 220/377
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 377
+    tie: 220
+    break: 0
+    not_run: 157
+  breaks: []

@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-4646
+name: FHLMC 4646
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2017
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2017-01-31
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/80277/4646oc
+  sha256: 126956c44053a02b9d0c5df25833cea580869d26888632021ef2b4c31d449910
+  pages: 147
+model:
+  file: run.json
+  sha256: 89990a38e05b1379817c70c9aede211b192c9e39579216d9209287a1534d2c8c
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. Groups 5 and 12 were refused because
+    their accrual bullets list several Accrual Amounts under one article ("The DZ Accrual Amount, ZD Accrual Amount
+    and ZE Accrual Amount", "The HZ Accrual Amount and ZH Accrual Amount"); the frozen reader was run with "the"
+    inserted before ZD, ZE and ZH (no word otherwise changed) and the unchanged assembler built both groups. The
+    Group 3 and 4 WAL rows the reader dropped (S-8, S-26) were added to the printed WAL table.
+  tieout: 635/768
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 768
+    tie: 635
+    break: 0
+    not_run: 133
+  breaks: []
