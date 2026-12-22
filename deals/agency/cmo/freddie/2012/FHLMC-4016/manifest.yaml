@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: FHLMC-4016
+name: FHLMC 4016
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2012
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2012-03-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/9068/4016oc
+  sha256: b6f85557c95054e066034d9983fae2abbf1480d9b30a1ca4f89d4ec90b0c146e
+  pages: 93
+model:
+  file: run.json
+  sha256: 3c45bc44eb20a7d08ab2601faa12f0b40ecd68b5b8a0e3ae0015640b81e7e7bd
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand: the supplement's text layer is
+    drawn twice, so the duplicated lines were dropped before the unchanged reader re-read the Allocation
+    of Principal, which brings in Groups 1 and 4. Group 1's last support step cites "step 2.a.i.", a
+    reference the reader cannot follow, so it was restated as "step 1" (the first step of its own list,
+    the same Type II PAC classes) before reading; the printed WAL rows of Groups 4, 6 and 8 the
+    decrement reader dropped were added from pages S-10 and S-11. Groups 3 and 7 (re-REMIC) and Group 5
+    (its priority-amount rule changes on a date) stay out of scope.
+  tieout: 430/430
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 430
+    tie: 430
+    break: 0
+    not_run: 0
+  breaks: []
