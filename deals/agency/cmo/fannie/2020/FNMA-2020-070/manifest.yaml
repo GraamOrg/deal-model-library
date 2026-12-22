@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FNMA-2020-070
+name: FNMA 2020-070
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2020
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2020-09-28
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2029051/FNM_2020-070_SUPPLEMENT
+  sha256: 1db1dbf4f8d6b8ec3ad1585937a1a032260039f492097166d8755b2330a21aa9
+  pages: 50
+model:
+  file: run.json
+  sha256: 080051e58d53c57c5c7bd2a3d9898626aa045cd42bfeabd1cd2d117a9c52fe0e
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. RCR Class IK
+    ("100% of the sum of the TI and IT Classes", Schedule 1 Recombination 1) had no notional
+    reference, so it ran on the Group 6 collateral and copied IT's WALs. Its notional now follows
+    the Group 6 principal classes at the TI and IT shares (TA 64.2857138845%, TZ 57.1428569951%),
+    read from the Notional Classes table; every IK cell now ties.
+  tieout: 344/344
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 344
+    tie: 344
+    break: 0
+    not_run: 0
+  breaks: []

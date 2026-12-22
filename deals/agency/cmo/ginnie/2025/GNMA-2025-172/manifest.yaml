@@ -1,0 +1,51 @@
+schema_version: 1
+deal_id: GNMA-2025-172
+name: GNMA 2025-172
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2025
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2025-10-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Oct24-172.pdf
+  sha256: 79b31d7d425a6c092a9c5050e7ce2005021f9c2a04056eae7bfcdc00d33c403d
+  pages: 48
+model:
+  file: run.json
+  sha256: e45b0f4e59ae6a96c024d9083a50e1fd2c4746de23709453949fdd6d9da2ce2f
+  builder_version: harmony-c99d3cc55
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand. The held pools of the
+    Group 10 underlying trusts (2025-150 Group 3 and 2025-156 Group 10) whose characteristics come
+    from Ginnie Mae's published pool file are aged one month older (published WALA + 2, as the
+    loan-level rows already were); before, a pool issued in 2025-08 was modelled as old as one
+    issued in 2025-09. That ties Classes MA and MI (4 WAL and 2 yield cells were off) and changes no other
+    class.
+  tieout: 277/277
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 277
+    tie: 277
+    break: 0
+    not_run: 0
+  breaks: []
