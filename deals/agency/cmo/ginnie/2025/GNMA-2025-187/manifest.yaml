@@ -1,0 +1,51 @@
+schema_version: 1
+deal_id: GNMA-2025-187
+name: GNMA 2025-187
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2025
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2025-11-28
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Nov21-187.pdf
+  sha256: f1ab12728ad36a820ac3d8769dd12432e61da32aa6fbae1be230115bb9a8a8b6
+  pages: 60
+model:
+  file: run.json
+  sha256: 2e0ba0f3eb129e317ecfa4122d15b4ddc354f94d7c0f8231796fd9dd57f3152f
+  builder_version: harmony-c99d3cc55
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. Group 6's held pools
+    that the pipeline aged on Ginnie Mae's published pool file (all 45 of 2025-150 Group 3 and 34 of
+    the 81 of 2025-171 Group 4) are dated one month older (originalDate one month earlier,
+    original term +1, remaining term kept); the pools aged on loan-level data are unchanged. Each
+    held trust's own closing pool ages, rolled to the cut-off, put the published pools one month
+    older, and with it Classes B, BU, BL, D, DY, M, BI and DI tie every printed cell (a calibration
+    of the published-file aging convention, checked against the trusts' own data).
+  tieout: 444/444
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 444
+    tie: 444
+    break: 0
+    not_run: 0
+  breaks: []

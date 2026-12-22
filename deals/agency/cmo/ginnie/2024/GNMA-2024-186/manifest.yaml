@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: GNMA-2024-186
+name: GNMA 2024-186
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2024
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2024-11-29
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2024Nov22-186.pdf
+  sha256: d32c72c1fe0dfae4d037727fff8ae7e236a517c2d9b4fdeb97b55758f5df92cc
+  pages: 35
+model:
+  file: run.json
+  sha256: 6f05cc9323dfd0c79de36bc24101f1ba4329cacd907dd9cff7756acc42cea3c8
+  builder_version: harmony-c99d3cc55
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: MX Classes SM and SP (inverse floaters exchanged from CO+SC and BO+SB) are dated on the Accrual Period table's floating window (20th of the prior month through the 19th, payDelay 0) instead of the calendar month with a 19-day delay carried from their PO components. The pipeline did not read their rate formula, which prints the multiplier before the index (\"78.65000393% - (13.00000065 x 30-day Average SOFR)\"), so their yields were priced with 28 days of accrued interest instead of 9."
+  tieout: 267/267
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 267
+    tie: 267
+    break: 0
+    not_run: 0
+  breaks: []

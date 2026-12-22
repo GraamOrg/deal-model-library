@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FNMA-2013-072
+name: FNMA 2013-072
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2013
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2013-06-28
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/1011317/FNM_2013-072.pdf
+  sha256: 24367ccfa7ecb24cbdc28bcd7afd66e9b64d31635fbeba89fa1a2a77c21076a6
+  pages: 52
+model:
+  file: run.json
+  sha256: 5453442b99dbce6640b29cc98a4843de50981ca1ec204e954102520f7b8722ce
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: RCR Class IW (Recombination 3 = IA + AI)
+    had no notional reference, so its notional followed Group 2 alone and its WAL copied IA's. Per the supplement's
+    Notional Classes table (IW = 14.2857132530% of the Group 2 MBS plus 28.5714283687% of the AB Class), IW's notional
+    is now built on the Group 2 principal classes AB, AY and C with weights 0.428571416217, 0.142857132530 and
+    0.142857132530 (a document read, not a calibration)."
+  tieout: 528/528
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 528
+    tie: 528
+    break: 0
+    not_run: 0
+  breaks: []
