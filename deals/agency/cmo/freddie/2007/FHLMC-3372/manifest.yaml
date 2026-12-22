@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-3372
+name: FHLMC 3372
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2007
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2007-10-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/24485/3372oc
+  sha256: 09988c61daafc62ba2167ba541045e0dc3cb86ee1acd83d623c15cb4124735df
+  pages: 16
+model:
+  file: run.json
+  sha256: 74fc59109f31b93877a61198344de6253d8479f0351c8447d61572adba67a513
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline modelled Group 1
+    only and refused Group 2, its reader running past the Terms Sheet's last Principal step into the REMIC
+    Status heading. Group 2 was added from the supplement (p. S-3): BA and BD (4.5% fixed, $154,000,000 and
+    $21,000,000) paid the Group 2 Asset Principal Amount sequentially, BA then BD, from one loan at the
+    printed Assumed Mortgage Characteristics (175,000,000, 141 months remaining, age 34, 5.018%)."
+  tieout: 20/20
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 20
+    tie: 20
+    break: 0
+    not_run: 0
+  breaks: []

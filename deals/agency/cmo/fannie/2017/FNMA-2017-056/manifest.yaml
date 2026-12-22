@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FNMA-2017-056
+name: FNMA 2017-056
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2017
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2017-06-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/1288653/FNM_2017-056.pdf
+  sha256: c14c29f8ab97905f9d5469efe9182ae6a711c74b0ded4497bd58e83d784170ca
+  pages: 29
+model:
+  file: run.json
+  sha256: 08105c7eef50b03fdf3dfe55a4e64a1953cd707c631b362ab6bbcb56d9943768
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline, which refused Group 2 because the notional row of
+    IO class DI (52.2727266560% of the principal balance of the Group 2 MBS, page S-5) was not read; Group 2
+    was then modelled by hand in the pipeline's own form. DJ is paid the Group 2 Principal Distribution
+    Amount, DI's notional follows the Group 2 collateral (GROUP_2), and the Group 2 MBS are one loan at
+    their printed Assumed Characteristics; all 16 DI/DJ WAL cells tie and no other cell moved.
+  tieout: 58/58
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 58
+    tie: 58
+    break: 0
+    not_run: 0
+  breaks: []
