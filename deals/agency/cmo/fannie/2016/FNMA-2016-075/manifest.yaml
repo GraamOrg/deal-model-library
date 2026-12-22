@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FNMA-2016-075
+name: FNMA 2016-075
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2016
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2016-09-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/1459412/FNM_2016-075.pdf
+  sha256: 5fee443f9de7316e0aecbf292ab5e0ca036fa2945dc54e57b9142f09908be5dc
+  pages: 39
+model:
+  file: run.json
+  sha256: b5027b41f3688c955d74f6290671e3871f5c33a77dfcb71c66e39774d7cd334b
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline, which refused Group 2 because its Allocation of
+    Principal (page S-10) prints the PAC leg as "71.4285714286%% as follows:" (a doubled percent sign) and
+    was not read. Group 2 was modelled by hand, the ZA Accrual Amount to Aggregate Group I (AB, AY) to its
+    Planned Balance then ZA, and the Group 2 Cash Flow Distribution Amount split 71.4285714286% to Aggregate
+    Group I to its Planned Balance, ZA, Aggregate Group I to zero, and 28.5714285714% to FA, written into a copy
+    of the pipeline profile in the form of the deal's own Group 4 and assembled by the unchanged pipeline code.
+  tieout: 378/378
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 378
+    tie: 378
+    break: 0
+    not_run: 0
+  breaks: []
