@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FNMA-2023-063
+name: FNMA 2023-063
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2023
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2023-11-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2650805/FNM_2023-063_SUPPLEMENT
+  sha256: 7e323cf6ad73c7f2acac0d3ac3f73fabb25746c29ea54a23f5749027a4fae065
+  pages: 21
+model:
+  file: run.json
+  sha256: 53da06e3e726a6a56b087e7218c1dae5776bfe0948ee32430c900ca4090c7fa6
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline, which refused Group 2 because its bulleted
+    Allocation of Principal (page S-10) was not read; Group 2 was then modelled by hand in the pipeline's
+    own form. The DZ Accrual Amount goes to DV until retired, then DZ; the Group 2 Cash Flow Distribution
+    Amount goes 66.6666668934% to FB and 33.3333331066% to DA and DN pro rata, then DV and DZ in that
+    order; DI's notional is 21.4285714286% of DA and DN (page S-6), with the RCR classes of Schedule 1.
+    All 90 Group 2 WAL cells tie and no Group 1 cell moved.
+  tieout: 104/104
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 104
+    tie: 104
+    break: 0
+    not_run: 0
+  breaks: []
