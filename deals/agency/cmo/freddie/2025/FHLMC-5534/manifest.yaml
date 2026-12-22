@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-5534
+name: FHLMC 5534
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2025
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2025-04-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2927013/5534OC
+  sha256: 7c4404ca7965ca2ecac292084779cfcfcc8fa3ce9a405196f64101003f362e7a
+  pages: 75
+model:
+  file: run.json
+  sha256: bdc3736d2b69d9db2122c80a8563a1d97685266d82178d1398955f38279ac5cb
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The Group 7 TAC
+    (Aggregate) balances schedule (Appendix E-1) ends with a printed "March 2033 and after ... 0.00"
+    row that the reader dropped, so the engine held the TAC classes at 157,012.07 forever and
+    paid TZ ahead of them; that 0.00 row was added to the schedule as printed, which ties
+    NZ and TZ (and moves NT/TS/TZ closer) with no other cell changed.
+  tieout: 567/567
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 567
+    tie: 567
+    break: 0
+    not_run: 0
+  breaks: []
