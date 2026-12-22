@@ -1,0 +1,51 @@
+schema_version: 1
+deal_id: FHLMC-3057
+name: FHLMC 3057
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2005
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2005-10-28
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/88739/3057oc
+  sha256: b41ead6c66750198c7fa61f4c850c75841dd7464da818ebc69ba5f6542aea39b
+  pages: 46
+model:
+  file: run.json
+  sha256: 6fb90520972c239d305000ef18b04896ae4ab4b4b166cb5fecc560af8daeeb3e
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline refused Group 1
+    because its principal step 2.a.iii repeats a nested step ('To the Type I and Type II TAC Classes as
+    described in Step 2.a.i above, but without regard to the Aggregate Targeted Balance for all such
+    Classes, until retired'). That step was written out as step 2.a.i's own order (FA, SA and XD to their
+    Type I TAC aggregate targeted balance; then ZB, XB and XC; then FA, SA and XD), dropping only the
+    outer Type I and Type II TAC aggregate target, and read and assembled with the unchanged pipeline
+    code; Groups 2-4 are unchanged."
+  tieout: 370/370
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 370
+    tie: 370
+    break: 0
+    not_run: 0
+  breaks: []
