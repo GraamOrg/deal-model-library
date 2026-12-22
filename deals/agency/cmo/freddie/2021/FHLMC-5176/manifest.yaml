@@ -1,0 +1,48 @@
+schema_version: 1
+deal_id: FHLMC-5176
+name: FHLMC 5176
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-11-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2241806/5176oc
+  sha256: 31ea8dd08a4fa3c140e5c72ad8900620803152a57d520f43035b7af4ee6aac0c
+  pages: 37
+model:
+  file: run.json
+  sha256: 41164b0b0127f8149423f067275a28e1792ba3465cf248c93c1eb010ff20055f
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The reader dropped the final row of
+    Class Q's PAC Targeted Balance schedule (Appendix E-1, "November 2029 and after 0.00"), so the engine held
+    Q at 62,500.41 forever and paid support Class QZ ahead of Q's last dollars. The hand model adds that 0.00 row
+    (AGENCY_SCHEDULE_Q, group 3, November 2029), a document read, which ties QZ at 320% PSA (11.051 vs 11.1).
+  tieout: 298/298
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 298
+    tie: 298
+    break: 0
+    not_run: 0
+  breaks: []
