@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2016-082
+name: FNMA 2016-082
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2016
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2016-10-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/826866/FNM_2016-082.pdf
+  sha256: e90a80fecf95f63519ee66ceaa248edcec519cf4d86587034e59af3da36b1512
+  pages: 36
+model:
+  file: run.json
+  sha256: 82288f0351b6f73161c2fa3f363865a430568ebbf324a0eeb50594c7aa7cbd70
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: 'Initial model. Built by the agency pipeline and completed by hand: the reader left Group 7 (the hybrid ARM MBS behind FM and SM) unread because two rows of Exhibit A print the periodic rate cap as "N/A" with a footnote saying the loan has no periodic cap and is bound only by its lifetime cap. Those two rows were read as having no periodic cap, and all 47 assumed loans of Exhibit A (pages A-1 to A-2, $48,416,365.84) were added as Group 7''s ARM pools in the pipeline''s own form, then assembled with the unchanged pipeline code.'
+  tieout: 257/257
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 257
+    tie: 257
+    break: 0
+    not_run: 0
+  breaks: []
