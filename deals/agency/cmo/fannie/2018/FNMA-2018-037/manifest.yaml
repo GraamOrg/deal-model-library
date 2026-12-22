@@ -1,0 +1,51 @@
+schema_version: 1
+deal_id: FNMA-2018-037
+name: FNMA 2018-037
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2018
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2018-05-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/791205/FNM_2018-037.pdf
+  sha256: 5ba2e257ba6a3908523167967c291311f0de42b08481e49eb8836950ddecd22e
+  pages: 61
+model:
+  file: run.json
+  sha256: b8d0a56b7fcf2e2489597d1c02ab976800d7f5c75cbf19674529011f3ff4b06b
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline, which refused Group 10 because the notional row of
+    IB (12.4999983638% of the principal balance of the Group 10 MBS, page S-6) was not read; corrected by
+    hand by adding that row, in the reader's own form for a share of a group's MBS, to a copy of the
+    pipeline's profile and assembling it with the unchanged pipeline code, so Group 10 (BA, BD, BZ, ZB,
+    IB and the RCR class BC) follows its Allocation of Principal and Aggregate Group IV planned balances.
+    The printed WALs of BA, BD, BZ, ZB and IB (decrement tables, pages S-30/S-31), which the table reader
+    did not take, were added from the document so the whole group is scored.
+  tieout: 185/185
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 185
+    tie: 185
+    break: 0
+    not_run: 0
+  breaks: []
