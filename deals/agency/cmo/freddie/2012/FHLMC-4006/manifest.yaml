@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-4006
+name: FHLMC 4006
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2012
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2012-02-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/160030/4006oc
+  sha256: 9724d594e075d267aa304611f929b76884910eaaf45a10fc4c03a0664d235391
+  pages: 37
+model:
+  file: run.json
+  sha256: a6a11bc5ef3412811e838c89b8df52fe8702760010f89b80bb9780cd96fe2e9a
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The pipeline refused
+    Group 2 because its Allocation of Principal prints 'b. 65.4174521507% to DF and DS, until retired'
+    with no 'pro rata'; DF and DS are a floater/inverse pair (one printed WAL row, inverse multiplier
+    = DF/DS balance ratio), so the leg was read as pro rata (PDF's doubled text layer also removed)
+    and the group assembled with the unchanged code. The Group 4 WAL rows (S-22, S-6) the decrement
+    reader dropped were added for scoring; Groups 1 and 3 (re-REMIC) remain unmodelled.
+  tieout: 150/175
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 175
+    tie: 150
+    break: 0
+    not_run: 25
+  breaks: []

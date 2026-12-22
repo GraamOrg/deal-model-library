@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4015
+name: FHLMC 4015
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2012
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2012-03-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/80639/4015oc
+  sha256: 886269462ad9190f355a0ed067659a6e35b8c273abe5ab24fcc2f6dc7447195b
+  pages: 53
+model:
+  file: run.json
+  sha256: dab7c87e416fb1511ff9611dc0e012cc27de4713f72f30d101c5aecb8bc7d868
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the supplement's text layer is drawn twice on several Terms Sheet pages, so the allocation reader grafted Group 4's LZ Accrual steps into Group 7 and Group 7 was refused. The hand read re-runs the unchanged allocation reader on the pages with each repeated line (same text, same position) kept once, with no word changed, and the unchanged assembler then builds Group 7 (BA, BF, BI, BQ, BS, BY and MACR YB). Groups 2, 3, 5 and 9 stay refused, as in the pipeline run."
+  tieout: 170/410
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 410
+    tie: 170
+    break: 0
+    not_run: 240
+  breaks: []
