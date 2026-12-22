@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4778
+name: FHLMC 4778
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2018
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2018-03-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/51377/4778oc
+  sha256: 8fefeb33a41c63c7eaadae9a3df7749752b2946449270c21e6a1e7f96edc60fa
+  pages: 29
+model:
+  file: run.json
+  sha256: 66aae49abf2b1520845d8a4e257d44c80ec694978e9a3ccc9cb6fa097d99d3e3
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The pipeline refused Group 3 (GA, BK, BP, BM, KV, KZ) because its Allocation of Principal opens with a slip ("To Group 3 Asset Principal Amount to GA, ..." where Groups 1 and 2 print "The ... Asset Principal Amount to", Terms Sheet, page S-4); the slip was corrected, the unchanged allocation reader read Group 3 as GA, BK, BP, BM, KV and KZ sequentially with the KZ Accrual Amount to KV then KZ, and the deal was re-assembled with the unchanged pipeline code. The printed Group 3 WAL rows (the six REMIC classes and their 55 MACR classes; Declining Balances tables pages S-15 to S-17, same values in the S-5 summary) that the decrement reader dropped were added from the document.
+  tieout: 685/685
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 685
+    tie: 685
+    break: 0
+    not_run: 0
+  breaks: []

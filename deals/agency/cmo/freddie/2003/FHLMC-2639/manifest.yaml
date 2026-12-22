@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: FHLMC-2639
+name: FHLMC 2639
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2003
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2003-07-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/121179/2639oc
+  sha256: 002cc04974a53f56c5546f763a0fe6e6b08650e116ca438e9bc0799287e51abc
+  pages: 42
+model:
+  file: run.json
+  sha256: 736a942b79c9a4c6b5fbf670320ab5efebe1d00b12b8b5dee735b379fb50d3e8
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand. The pipeline left Group 1
+    unmodelled because its Allocation of Principal step 2.b.iii ("To GA, GB, GC, GD, GE, GM and GN as
+    described in step 2.b.i. above, but without regard to their Aggregate Targeted Balance, until
+    retired", page S-5) points at a nested step. That step was written out as step 2.b.i's own order
+    (GA, GB, GC and GD in that order, then GE, GM and GN pro rata) without the GA-GN aggregate target,
+    read by the unchanged reader and assembler; Groups 2 and 3 are unchanged and the model ties every
+    printed cell of the deal.
+  tieout: 402/402
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 402
+    tie: 402
+    break: 0
+    not_run: 0
+  breaks: []
