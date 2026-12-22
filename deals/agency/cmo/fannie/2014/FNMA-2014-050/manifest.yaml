@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2014-050
+name: FNMA 2014-050
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2014
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2014-07-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/1241686/FNM_2014-050.pdf
+  sha256: fd939b32dc40f4fa7b9713fb33ca8b94ea94779d53b74ac4f5f19b32536658e6
+  pages: 20
+model:
+  file: run.json
+  sha256: 4aaabc9a801debfe2872c17ae47fd27ec893a1b3576fcb34890351d58983faed
+  builder_version: harmony-0b5e325cf
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model.
+  tieout: 41/59
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 59
+    tie: 41
+    break: 0
+    not_run: 18
+  breaks: []
