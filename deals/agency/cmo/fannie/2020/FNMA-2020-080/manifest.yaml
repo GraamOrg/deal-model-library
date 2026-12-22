@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2020-080
+name: FNMA 2020-080
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2020
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2020-10-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2043695/FNM_2020-080_SUPPLEMENT
+  sha256: 88f350a114781dffc934146aa71ac34323c44a05355961f0cc73f562adeb1791
+  pages: 38
+model:
+  file: run.json
+  sha256: ec75636180c1283a21008cd94a01518df16c918e841b0d00e7dd3f103bd2e561
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline refused Group 3 because its Assumed Characteristics table prints two MBS rows at different pass-through rates ($7,161,758 at 4.50% and $8,000,000 at 1.50%). Group 3 is modelled as those two rows, each a loan at its own printed balance, remaining term, age, mortgage rate and pass-through rate, and its 0% PSA column on the footnoted 360-month loans at 7.00% and 4.00% (S-18). KA now ties at every printed speed and no other cell moved."
+  tieout: 434/434
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 434
+    tie: 434
+    break: 0
+    not_run: 0
+  breaks: []

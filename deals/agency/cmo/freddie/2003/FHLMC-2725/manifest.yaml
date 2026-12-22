@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: FHLMC-2725
+name: FHLMC 2725
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2003
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2003-12-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/34886/2725oc
+  sha256: 8690c76fbb277aa2642358c4edcf22acbb89420d9a9a603995a4b5c8b8e7b907
+  pages: 28
+model:
+  file: run.json
+  sha256: 796424b97bb552e6469f234959c81b8e1b9037f9b4e5d4cbe7f8603f30ee48a2
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand. The pipeline left Group 1
+    unmodelled because its Allocation of Principal lets the ZK Accrual Amount enter at a nested
+    step ("beginning in step 2.a.i"), which the reader does not parse; the group's allocation was
+    read by hand from the supplement (S-4) as the ZK Accrual Amount's own priority through steps
+    2-6, followed by the principal's priority through steps 1-6, with the "as described in step
+    2.a / step 2" repeats written out, and assembled with the unchanged pipeline code. Group 2 is
+    unchanged.
+  tieout: 155/155
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 155
+    tie: 155
+    break: 0
+    not_run: 0
+  breaks: []
