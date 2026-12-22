@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-3736
+name: FHLMC 3736
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2010
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2010-10-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/103390/3736oc
+  sha256: 2078628e53d3a09bd96439a2d1f92b9a9510cbc5fe253d0d6831750ddf8a6fcc
+  pages: 54
+model:
+  file: run.json
+  sha256: 0c35a7aed6d29d06b3c3d842a37f630f37e7f8927b8bb2ed652978b034cc28f7
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the supplement's
+    text layer draws the Terms Sheet (S-4..S-6) twice, so the pipeline read Group 1's allocation
+    of the Group 1 Asset Principal Amount twice (the first copy with a stray step) and refused the
+    group. The allocation was re-read by the same reader with each repeated line kept once (no word
+    changed) and the deal assembled with the unchanged pipeline code; Group 3 (backed by another
+    trust's certificates) is still not modelled."
+  tieout: 398/408
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 408
+    tie: 398
+    break: 0
+    not_run: 10
+  breaks: []
