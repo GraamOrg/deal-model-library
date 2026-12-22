@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2025-065
+name: FNMA 2025-065
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2025
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2025-07-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2977255/FNM_2025-065_SUPPLEMENT
+  sha256: 32ea0d1c76e14db74fee4d5ba074bec192ae1198c47ee0eb6b987d612a3aae7f
+  pages: 31
+model:
+  file: run.json
+  sha256: f413c537d7bcac06b1d11921e30dcccfa55abe66566c00ee0cd8ff9707a272f2
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: Group 2's 0% PSA column now runs on the Group 2 UMBS's assumed characteristics (341 months remaining, 6.985%) instead of the S-15 0% PSA restatement (360 months, 8.50%). The S-15 sentence lists Group 2, but the printed Group 2 tables were struck on the Pricing Assumptions: every FG 0% decrement row matches them and Group 2's classes have an October 2054 final distribution date. Groups 1 and 3 keep the restatement."
+  tieout: 186/186
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 186
+    tie: 186
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-5655
+name: FHLMC 5655
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2026
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2026-04-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/3172399/5655OC
+  sha256: 8569db69c638371d1ce6734b2a27b9237159430f9bf606400b79a8067229708b
+  pages: 44
+model:
+  file: run.json
+  sha256: 1e14e8cfd8d65664ac4030b29a4b7f33c6ef341f1de09dbd3b7aace997bf505a
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The pipeline's
+    reading of Appendix E-1 dropped the schedule's last row ("May 2038 and after 0.00"),
+    so the Group 5 PAC (PA and PZ aggregate) schedule held its April 2038 balance
+    ($56,993.37) for every later date and PZ was paid off too late; the row is restored as
+    printed (0.00 from May 2038 on), which ties PZ at 0 to 275% PSA.
+  tieout: 144/144
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 144
+    tie: 144
+    break: 0
+    not_run: 0
+  breaks: []

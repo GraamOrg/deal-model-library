@@ -1,0 +1,51 @@
+schema_version: 1
+deal_id: GNMA-2025-199
+name: GNMA 2025-199
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2025
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2025-11-28
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Nov21-199.pdf
+  sha256: 35986f4c0ad8730f4cb0e013eb11ca5b4dc2a57b48146ab22506e44c4a23d781
+  pages: 40
+model:
+  file: run.json
+  sha256: 10c53f349069ecea9b7e3b81775b78a753b5b759be21e446e8dade56bfacbbd4
+  builder_version: harmony-c99d3cc55
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand. The 89 pools behind
+    Group 3 (held 2025-135 Classes D and N, from its Group 4) are aged one month older than
+    the pipeline set them: Ginnie Mae's published WALA plus two instead of plus one.
+    At the pipeline's age the Group 3 PAC classes broke at 150% PSA, inside their
+    150%-300% structuring range, and LZ and LI missed their tables. At the older age every
+    Group 3 cell ties and no other group's cells change.
+  tieout: 117/117
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 117
+    tie: 117
+    break: 0
+    not_run: 0
+  breaks: []
