@@ -1,0 +1,48 @@
+schema_version: 1
+deal_id: FHLMC-5167
+name: FHLMC 5167
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-10-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2226360/5167oc
+  sha256: 719e5943d4b8ba72e6158189470c0cfe6bca35efb6fa365d37a5d0e37d8acf2c
+  pages: 32
+model:
+  file: run.json
+  sha256: c075410105a3eb8447b46c3d03881ee440becc6561f74cd9460fccdde5debcf7
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The Group 6 PAC (MA)
+    Targeted Balance schedule (Appendix E-1) ends with a "February 2030 and after ... 0.00" row that
+    the reader dropped, so MA was held at its January 2030 balance of 186,605.82 and MZ was paid ahead
+    of it. Appending that 0.00 row, read from the document, ties MZ at 265/295/330% PSA.
+  tieout: 156/156
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 156
+    tie: 156
+    break: 0
+    not_run: 0
+  breaks: []

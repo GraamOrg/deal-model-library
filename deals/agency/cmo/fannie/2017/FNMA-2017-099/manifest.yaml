@@ -1,0 +1,48 @@
+schema_version: 1
+deal_id: FNMA-2017-099
+name: FNMA 2017-099
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2017
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2017-11-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/1271163/FNM_2017-099.pdf
+  sha256: 7e28bea8a94b68b0f05f2abcaa21785604e65ebd707e1365ac3375940cedfe9b
+  pages: 52
+model:
+  file: run.json
+  sha256: 73c3372ce3f931cd011f4fbbec56276eff6e42e6cac774e0547cb538136e5ccc
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The pipeline left RCR
+    interest-only Class IE with no notional, so its balance ran on the Group 2 collateral (its WALs
+    copied NI's). The supplement (S-6) gives IE's notional as 16.6666653095% of the NE Class plus
+    33.3333329262% of the Group 2 MBS, so IE now follows NA, NB and NE at 33.33%, 33.33% and 50%.
+  tieout: 484/484
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 484
+    tie: 484
+    break: 0
+    not_run: 0
+  breaks: []

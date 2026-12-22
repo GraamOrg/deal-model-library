@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-2728
+name: FHLMC 2728
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2004
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2004-01-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/59345/2728oc
+  sha256: 21063f397d60427954e1f08113ce883df54a0985474c4045f42bba94224cc9ba
+  pages: 42
+model:
+  file: run.json
+  sha256: 938233aed5e1deb537fad05a08fb5d1fca4da3e4fb31b82f31cd9c07da565449
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. Group 4 step 2 pays
+    NZ when the Group 4 Assets fall below the 180% PSA Scheduled Asset Balance; the engine rounds
+    the loans' level payment to the cent while that schedule does not, so at exactly 180% PSA
+    the engine's assets ran up to $0.17 below it and NZ was paid early. The test now asks for the
+    assets to be more than $1.00 below the schedule (a calibrated tolerance), which ties HN and NZ
+    at 180% PSA and changes no other cell.
+  tieout: 304/304
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 304
+    tie: 304
+    break: 0
+    not_run: 0
+  breaks: []

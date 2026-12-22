@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2021-058
+name: FNMA 2021-058
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-08-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2194737/FNM_2021-058_SUPPLEMENT
+  sha256: efd2ef2cf9b02117b32e6e62600bcd713e7be0add918c46a61e5fe34314d64e7
+  pages: 44
+model:
+  file: run.json
+  sha256: e84a95662818edf80dfb5f424aaf336a4ea52359bb721dd3f44d050d551ac036
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: RCR Class UI (Recombination 5, MI + KI) had no notional reference, so its notional ran on group collateral. The supplement sets its notional to the sum of the MI and KI notionals (40% of MC and 40% of KC), so UI now references MC and KC at 40% each. This is a document read, not a calibration; no other class changed."
+  tieout: 186/186
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 186
+    tie: 186
+    break: 0
+    not_run: 0
+  breaks: []

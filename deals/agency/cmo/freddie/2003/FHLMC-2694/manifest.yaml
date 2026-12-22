@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-2694
+name: FHLMC 2694
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2003
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2003-10-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/8118/2694oc
+  sha256: 8ab9f6358339b90714883d95d58d70d0e7dbb5e6079bbcd72ce7934decf7111f
+  pages: 61
+model:
+  file: run.json
+  sha256: 980d64c08de1515e50ccb5b7b05cd38869304cee05a5893f3eb1dafa3025b9b4
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand. The pipeline applied the
+    supplement's 0% PSA loans (new 360-month loans at 2.5% over the PC rate) to every group, but
+    the sentence on S-29 reads 'except in the case of Groups 6 and 9, for 0% PSA ...', so the
+    Group 6 and 9 statements were removed and those groups' 0% PSA column runs on the Assumed
+    Mortgage Characteristics (S-12), as every other column does. This ties Classes B, BA, BL and
+    ZB at 0% PSA; nothing else changed."
+  tieout: 404/404
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 404
+    tie: 404
+    break: 0
+    not_run: 0
+  breaks: []
