@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: FHLMC-5139
+name: FHLMC 5139
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-08-31
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2194849/5139oc
+  sha256: f2f2abb7e5d74094cf8b6391c305b84d7b422981925d0b2f7109ed1c1ab5679f
+  pages: 57
+model:
+  file: run.json
+  sha256: 717c93b620bf8447776a987e0b8adca7d3dbaab1b02534f45fdf8ef5acca486c
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand: the pipeline left Group 6
+    unmodelled because its Allocation of Principal (page S-6) names its classes as a category, "To the
+    PAC/TAC and PAC Classes", in steps 1 and 3. Group 6's PAC/TAC and PAC Classes (front cover principal
+    types) are E (PAC/TAC/AD) and EC (PAC/AD), exactly the classes step 1's order a.-c. pays, so both
+    steps were read as "To E and EC" and the unchanged reader and assembler built the group (E and EC to
+    their Aggregate Targeted Balance with E to its own Targeted Balance first, then EZ, then E and EC);
+    the other groups are unchanged and all 251 printed WAL cells tie.
+  tieout: 251/251
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 251
+    tie: 251
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: FHLMC-3171
+name: FHLMC 3171
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2006
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2006-06-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/97024/3171oc
+  sha256: 7b6954f97a600dc4afa666042f80f8a3dbdc3fb2fe3b30def68bbb913ece3dae
+  pages: 58
+model:
+  file: run.json
+  sha256: f65adabc506a6b6aa5aa522e7953b771468ec27dba23bbfedbc9d40ef5c70898
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand: the pipeline left Group 1 out because
+    its Allocation of Principal nests a numbered list ("1. To AS / 2. To CS / 3. To AS") inside another
+    numbered list, and the reader could not tell which list "2. To CS, while outstanding" belongs to. The printed
+    indentation settles it (inside step 1.a.ii), so the group's allocation was rewritten in the supplement's own
+    wording with that nesting and its three "as described in step ... above" repeats made explicit, read by the
+    unchanged reader and assembled by the unchanged code; the Group 1 WAL rows the table reader dropped (AF, AT,
+    CT, HF, JF, LT, SI, ST, AS, CS, FJ; page S-25) were added from the supplement.
+  tieout: 275/275
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 275
+    tie: 275
+    break: 0
+    not_run: 0
+  breaks: []
