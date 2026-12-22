@@ -1,0 +1,51 @@
+schema_version: 1
+deal_id: FHLMC-3013
+name: FHLMC 3013
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2005
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2005-08-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/67198/3013oc
+  sha256: b7a6215d82729d11ffe003b658b731737ad7bbca361feeb0e0c788311116308d
+  pages: 92
+model:
+  file: run.json
+  sha256: f2fc2fc07825db166973e195978e911f883f28f1886bbe14fa6e4b6b77c80fcd
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand. Group 6's two rows in the S-17
+    Assumed Mortgage Characteristics table are printed inside a lettered brace with the group number after
+    them and a subtotal that prints no averages, so the reader gave the first row to Group 5 and Group 6
+    none; the rows were re-read as Group 6's ($152,471,309 and $43,528,691, 5.552% / 5.0%), which models
+    Group 6 and ties its 115 printed WAL cells. Groups 2, 3 and 5 remain unmodelled (a conditional
+    Accrual and principal step, an Appendix B schedule column that rises, and a nested TAC allocation).
+  tieout: 310/730
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 730
+    tie: 310
+    break: 0
+    not_run: 420
+  breaks: []

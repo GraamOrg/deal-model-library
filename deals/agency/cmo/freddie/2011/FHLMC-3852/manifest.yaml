@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-3852
+name: FHLMC 3852
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2011
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2011-05-31
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/124851/3852oc
+  sha256: 854fcb9597b70b0d96fab22a1a22479bc0475defaa7633ae2180bd2b7f2b7f9c
+  pages: 81
+model:
+  file: run.json
+  sha256: 82f6395b672f25392ff2d1be76ad452c0d51318035bc3e2f691f8d2693f03848
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: Groups 2 and 8 (classes HA,
+    and EA with its MACRs EB-EN) were refused because the S-12 'Group 2 and 8 Assets - Mortgage Characteristics'
+    table heads its balance column 'Balance in This Series', a heading the reader did not accept, so the
+    pool rows (E96536, G12010, G14158; G14157) were never read. The groups were re-read from those printed
+    rows with that one heading read as 'Principal Balance' and assembled by the unchanged pipeline code;
+    nothing else changed. Groups 7 and 12 (backed by underlying certificates) remain out of scope."
+  tieout: 520/540
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 540
+    tie: 520
+    break: 0
+    not_run: 20
+  breaks: []

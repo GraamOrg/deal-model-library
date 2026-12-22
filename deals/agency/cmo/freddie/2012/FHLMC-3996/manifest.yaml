@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-3996
+name: FHLMC 3996
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2012
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2012-02-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/174603/3996oc
+  sha256: c75953ab0a45b2866ec2d235d8df33d6fc882a659f7cc3bc7871479313b66594
+  pages: 89
+model:
+  file: run.json
+  sha256: 9c8fddd8ec07adffe497bbf954137c96b13ae26aa1498e95f586bd6b97996472
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The supplement's text layer is
+    drawn twice on the Terms Sheet pages, which grafted Group 7's allocation into Group 11, and Group 7's
+    third bullet prints "ZTAccrual" with no space; the Allocation of Principal was re-read by the unchanged
+    reader with the repeated lines removed and that one space inserted, so Groups 7 and 11 are now modelled.
+    The Group 7 and 11 weighted average lives the decrement-table reader dropped (S-12 summary, equal to the
+    S-34 and S-38 tables) were added to the scored cells.
+  tieout: 625/625
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 625
+    tie: 625
+    break: 0
+    not_run: 0
+  breaks: []

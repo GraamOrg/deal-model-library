@@ -1,0 +1,46 @@
+schema_version: 1
+deal_id: FHLMC-2548
+name: FHLMC 2548
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2003
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2003-01-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/202134/2548oc
+  sha256: 897579a3bae354ebce6246b83419cdfd9af1a40efacace4eab40b9feb7f0970c
+  pages: 24
+model:
+  file: run.json
+  sha256: a7fe0a72af9361f698bd67e22e41c4c79383dbc4b4eafc9869bcf555e5f09f30
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. It was built by the agency pipeline and corrected by hand: Group 4's Assumed Mortgage Characteristics row (S-6: $400,000,000, 178 months, age 1, 5.5%/5.0%) was not read because the scan stopped at Group 2's starred remaining term "83*"; the row was read by hand and Group 4 (ND/NF pro rata, then NJ, with MACRs NA-NG) is now modelled. Groups 2 (7-year Balloon/Reset collateral) and 3 (concurrent steps paid until named classes retire) remain unmodelled.
+  tieout: 56/176
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 176
+    tie: 56
+    break: 0
+    not_run: 120
+  breaks: []

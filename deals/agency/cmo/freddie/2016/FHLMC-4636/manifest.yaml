@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-4636
+name: FHLMC 4636
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2016
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2016-12-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/34897/4636oc
+  sha256: d77afad3e9c984561f1f6e2abe4527954f82c6dda200ad94d3724e82d9f6996e
+  pages: 62
+model:
+  file: run.json
+  sha256: 02e30e25f5ede5af6971c4278fee1ee7e61bbb0b4659b7779d930f981c156b8e
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline's
+    reader stopped reading the S-16/S-17 Mortgage Characteristics table at the first Group 11-16 row
+    (rates printed as footnotes to Appendix B), so Groups 17 and 20, printed readable below them, were
+    refused. Their printed pool rows (21 pools for Group 17, G08728 for Group 20) were read by the
+    unchanged reader and assembled by the unchanged assembler. Groups 11-16 (Step Rate Increase
+    Modified Mortgages, Appendix B) remain unmodelled."
+  tieout: 355/565
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 565
+    tie: 355
+    break: 0
+    not_run: 210
+  breaks: []

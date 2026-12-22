@@ -1,0 +1,51 @@
+schema_version: 1
+deal_id: FHLMC-2820
+name: FHLMC 2820
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2004
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2004-07-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/25203/2820oc
+  sha256: 28d9531206cbdbb77de959c569a76d34fc83320c0226d4674baafc301128887c
+  pages: 126
+model:
+  file: run.json
+  sha256: 15564c8eaabb9a4a4c1fe181f299904fa955e0702ccec831c030aa816e5a0be4
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand: Group 9's PC Assets row of
+    the Mortgage Characteristics table (S-10: $12,581,795, 292 months remaining, 56 months age,
+    9.77151% mortgage rate, 9.0% PC rate) was not read because its rate prints five decimals, so
+    Group 9 (FY, SY) was refused. That row was added to the profile as printed, and the S-25 0% PSA
+    sentence (PC Assets = Groups 4, 6, 8 and 9) was applied to Group 9 too; the unchanged assembler
+    then built Group 9 like Group 8, and FY and SY tie 12/12 with no other cell changed.
+  tieout: 36/146
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 146
+    tie: 36
+    break: 0
+    not_run: 110
+  breaks: []

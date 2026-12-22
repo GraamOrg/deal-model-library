@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4750
+name: FHLMC 4750
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2017
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2017-12-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/106175/4750oc
+  sha256: bcb27bab6bdc4c4c406da3d970a724d57463a28bbca8da6b5b64facc5b5e9d94
+  pages: 46
+model:
+  file: run.json
+  sha256: 9aad71670c7e31f008839ed18c8f717ecf5d12682befbeb117542b10979f9996
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: Group 5's printed Subgroup 5A and 5B Assumed Mortgage Characteristics rows (S-7), which the reader missed because the table's group brace prints a lone '5' label before them, were read by the unchanged reader after removing that label and the derived $160,691,987 subtotal (= 5A + 5B). The 0% PSA sentence's 360-month, +2.5% loans were re-read for 5A and 5B on the same text, and the deal was assembled with the unchanged code (Group 5 as a subgroup split of the printed allocation)."
+  tieout: 110/115
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 115
+    tie: 110
+    break: 0
+    not_run: 5
+  breaks: []
