@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-3867
+name: FHLMC 3867
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2011
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2011-05-27
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/177539/3867oc
+  sha256: 6f16944d06bd8fa4544c76adecb86a53fe93b7e9aa0ca2a9f23c5ca0a77e2898
+  pages: 65
+model:
+  file: run.json
+  sha256: 605d0be249930476dc8a0a334f7237ca8e7966feb0f2299cee3260a2a4b4c078
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: 'Initial model. Built by the agency pipeline and corrected by hand: the supplement''s text layer
+    draws the Terms Sheet pages (S-5 to S-7) twice, so the allocation was re-read with each repeated line
+    kept once (this models Groups 4 and 6), and Group 1''s allocation was read with its two printing slips
+    as the deal''s other steps print them ("a. To PF and PG, pro rata, while outstanding"; "2. To AZ, until
+    retired"), so Group 1 is modelled and its 75 printed WALs tie. Group 2 (interest-only mortgages) and
+    Group 5 (underlying certificates) stay unmodelled.'
+  tieout: 75/145
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 145
+    tie: 75
+    break: 0
+    not_run: 70
+  breaks: []
