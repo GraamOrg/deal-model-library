@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-3848
+name: FHLMC 3848
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2011
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2011-04-28
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/96605/3848oc
+  sha256: cc7f75f79d8863de00436ac3223f366d37902a202f72549c448e3876ea2e57b5
+  pages: 34
+model:
+  file: run.json
+  sha256: 5fe0c52852fa6156ea2cc67ae962d72012ec37eb1b8976d7c9657085dff3bf07
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline refused Groups 1 and 2,
+    so their Allocation of Principal (S-4/S-5) was hand-read into the profile and assembled with the unchanged
+    pipeline code. Group 2's printed 'ZWAccrual Amount' was read as 'ZW Accrual Amount' (a printing slip),
+    and Group 1's unbulleted 'Concurrently:' lead-in over its four principal shares was not passed to the reader,
+    which had made it a bullet that ended the list. The VB, VC and VE WAL rows on S-16, which the reader dropped, were added."
+  tieout: 270/270
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 270
+    tie: 270
+    break: 0
+    not_run: 0
+  breaks: []
