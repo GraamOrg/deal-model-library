@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-3340
+name: FHLMC 3340
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2007
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2007-07-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/34806/3340oc
+  sha256: 2fe1b1e54002e0c3dfd3e953b6ba1feb5ce27440dd3b3c25614c56c1e113e6a9
+  pages: 28
+model:
+  file: run.json
+  sha256: 0c5d380bf918d11c530c6f77b6199deaddb9c6a7fc8e73ec862969f8228cec9c
+  builder_version: harmony-382fc38db
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []
