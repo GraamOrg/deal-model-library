@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-3926
+name: FHLMC 3926
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2011
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2011-09-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/47465/3926oc
+  sha256: cb66de0376b21027aa125bbbdb8c0373df911bffd20390a3a3ead6bfc7eab32d
+  pages: 52
+model:
+  file: run.json
+  sha256: 1fe49f26c221523bab8da6cd66c54eeab87e0b2fef4d982a1921301bf177d627
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the supplement's text layer is drawn twice on the Terms Sheet pages, which made the allocation reader stop after Group 2, so Groups 3, 4 and 5 were refused as stating no Allocation of Principal. The same frozen reader was re-run on the text with each repeated line kept once (no word changed) and the deal re-assembled with unchanged code, so Groups 3-5 now carry the printed PAC/support, sequential and pass-through allocations and tie all 198 of their WAL cells."
+  tieout: 343/403
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 403
+    tie: 343
+    break: 0
+    not_run: 60
+  breaks: []
