@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-3997
+name: FHLMC 3997
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2012
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2012-02-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/94300/3997oc
+  sha256: 0da3f05039d7359930f63ce06fc87b875ab853f53379ce47633bd60885dbab74
+  pages: 142
+model:
+  file: run.json
+  sha256: d2bebdc7d0cfc00351687a0fe777cf10123d415109f1ffd3e63b3faa804d6bd1
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The supplement's
+    text layer is drawn twice, so the pipeline's read of the Allocation of Principal refused Group
+    6; Group 6 (FH, HA, HF, HS, SH, YV, YZ, MACR HB) is now built from the same frozen reader run on
+    the text with each repeated line kept once (no word changed). The Group 5 WAL rows the decrement
+    reader dropped from page S-33 (FT, MA, MF, MS, FW, JN, QA, WF, WS, JB, JK) were added as printed.
+  tieout: 515/1020
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 1020
+    tie: 515
+    break: 0
+    not_run: 505
+  breaks: []

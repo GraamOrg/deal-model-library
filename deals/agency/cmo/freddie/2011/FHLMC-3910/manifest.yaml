@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-3910
+name: FHLMC 3910
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2011
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2011-08-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/121287/3910oc
+  sha256: 15b25817d9aa38b9e9b98b190bc148f4a28f381ae229ccc3d04cc6635cf0d0f2
+  pages: 45
+model:
+  file: run.json
+  sha256: efca4208c63001f4c34e47bd6ad06eaa40e6a1ea2c0413e872d3d936c48d83fb
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand. The supplement's text layer is drawn twice on the Terms Sheet pages S-4 and S-5, so the allocation reader refused Groups 3, 4 and 5. The frozen reader was re-run on the same pages with each repeated line kept once (no word changed), its read replaced the profile's allocation of principal, and the unchanged assembler built those three groups; Group 1 (re-REMIC) stays refused."
+  tieout: 616/626
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 626
+    tie: 616
+    break: 0
+    not_run: 10
+  breaks: []
