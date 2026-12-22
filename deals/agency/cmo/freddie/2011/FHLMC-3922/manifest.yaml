@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-3922
+name: FHLMC 3922
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2011
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2011-09-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/114802/3922oc
+  sha256: 3259e44612af6dbaf35f106ebe98eca3fc616cdd64368a5cad3e08243bcc8839
+  pages: 46
+model:
+  file: run.json
+  sha256: 3c4a9356bda2c168582bcc25d8f17cec4d66317e7e5df39b5b27b36fae39875d
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the supplement's text layer is drawn twice on the Terms Sheet pages, which made the allocation reader refuse Group 6. Group 6's Allocation of Principal was re-read by the unchanged reader from the text with the repeated lines removed (no word changed), and the deal was re-assembled by the unchanged pipeline code; nothing else in the deal changed."
+  tieout: 340/360
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 360
+    tie: 340
+    break: 0
+    not_run: 20
+  breaks: []
