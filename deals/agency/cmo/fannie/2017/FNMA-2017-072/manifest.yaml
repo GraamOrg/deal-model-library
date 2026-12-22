@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FNMA-2017-072
+name: FNMA 2017-072
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2017
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2017-08-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/716835/FNM_2017-072.pdf
+  sha256: d38bf5153786126845fc20f9fa25720ec9bd7547a4dd915ba00a98dbe3884899
+  pages: 39
+model:
+  file: run.json
+  sha256: c8ffd6109c4f86de2266e8c0917a77e7168de897be738698b5fd2072c906a1ac
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: 'Initial model. Built by the agency pipeline and corrected by hand: the pipeline left
+    Group 3 (DA, DZ, ID and the DI combination) unmodelled because the supplement prints "The DZ
+    Accrual amount to DA until retired, and thereafter to DZ" with a lower-case "amount" (p. 13).
+    That sentence was read by hand into the profile in the same form as Group 1''s PZ Accrual Amount,
+    and the printed DA and DZ WAL rows the table reader dropped (p. 23) were added; the deal was then
+    assembled with the unchanged pipeline code.'
+  tieout: 206/206
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 206
+    tie: 206
+    break: 0
+    not_run: 0
+  breaks: []
