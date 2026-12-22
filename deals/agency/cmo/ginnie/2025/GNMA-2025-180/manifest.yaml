@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: GNMA-2025-180
+name: GNMA 2025-180
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2025
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2025-10-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Oct24-180.pdf
+  sha256: d1a5676ed860730ec35dc7d36ef5227e2dbd30356524e8c1137706b66455fbce
+  pages: 48
+model:
+  file: run.json
+  sha256: f5080dc64eeb5250e14aec9aa4dcc93ea535fbc3cec2f3861751dc2911d1c489
+  builder_version: harmony-c99d3cc55
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline, then corrected by hand: Group 3 is paid
+    from 18.02% of 2025-134 Class JT (all of its Group 10), and its 68 pools are aged one
+    month further up the PSA ramp than Ginnie Mae's published WALA + 1. At the pipeline's
+    age the support Class ZJ ran 0.46 years long at 200% and 250% PSA (240/242); one month
+    older, every Group 3 cell ties and no other group changes.
+  tieout: 242/242
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 242
+    tie: 242
+    break: 0
+    not_run: 0
+  breaks: []
