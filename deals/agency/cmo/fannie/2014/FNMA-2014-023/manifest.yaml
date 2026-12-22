@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FNMA-2014-023
+name: FNMA 2014-023
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2014
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2014-04-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/591421/FNM_2014-023.pdf
+  sha256: 8c5038f1610833d1196d8bbf834a1742f9257b141735c1176326d9dd55ad38d5
+  pages: 32
+model:
+  file: run.json
+  sha256: ada2220c29bdfa745cfe97c7fbbd7f888094ea57d01b70c29bdabe5e5791bcc8
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline left Group 1
+    (PB, UP, Z and the PI, PC, PD, PE, PA, PQ exchange classes) out because its PB Planned Balances
+    schedule (page B-1) was not read; its first row prints 'Initial Balance through September 2014'.
+    The schedule was read by hand (the initial balance on each Distribution Date May through September
+    2014, then each printed month to February 2023 and thereafter 0.00), as were Group 1's side-by-side
+    decrement tables (page 22), and the deal re-assembled with the unchanged pipeline code."
+  tieout: 227/227
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 227
+    tie: 227
+    break: 0
+    not_run: 0
+  breaks: []
