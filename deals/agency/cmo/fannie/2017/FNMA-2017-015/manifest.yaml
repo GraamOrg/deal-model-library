@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FNMA-2017-015
+name: FNMA 2017-015
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2017
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2017-02-28
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/783248/FNM_2017-015.pdf
+  sha256: 88f17bfc2f7d799d8b7ebdfe0a07f08bfef851c5eaf732bd23b3c06b7f08d888
+  pages: 38
+model:
+  file: run.json
+  sha256: 9565bcaa6b7f38da3ad5b1a0515dfc25f59d99e8b7fbb9ff275909bb57423425
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The pipeline refused
+    Group 8 because it did not read that the Group 8 Principal Distribution Amount is the
+    Group 8 MBS principal plus the interest accrued and added to CZ (S-12); that accrual is now
+    paid through CD/CA/CB then CZ. The reader also dropped every decrement table whose WAL row
+    starts on its label line (S-20, S-24 and S-25, for MA, VM, MV, LK, LZ, CD, CA, CB, CZ and Group 9),
+    so those 139 printed WALs were added from the supplement, and all tie.
+  tieout: 477/477
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 477
+    tie: 477
+    break: 0
+    not_run: 0
+  breaks: []
