@@ -153,7 +153,7 @@ number in the CSV as `not-run`.
 ## Running it
 
 ```bash
-docker run -d -p 5200:5200 rusted26/graam-flows:2026.12.13-d38d96d   # the version in gate.yaml
+docker run -d -p 5200:5200 rusted26/graam-flows:2026.12.21-d81177a   # the version in gate.yaml
 pip install pyyaml openpyxl
 python tools/gate.py deals/agency/cmo/ginnie/2026/GNMA-2026-172       # write the tie-out
 python tools/gate.py --check --jobs 4                                 # rebuild and compare
