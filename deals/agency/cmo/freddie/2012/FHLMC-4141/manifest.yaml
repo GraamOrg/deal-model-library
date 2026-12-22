@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: FHLMC-4141
+name: FHLMC 4141
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2012
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2012-12-28
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/140923/4141oc
+  sha256: 38b95b380e1b75c5322c992d9e97f29fe8843a001d37f4b5506388761f72ff7b
+  pages: 46
+model:
+  file: run.json
+  sha256: 51431d2e8ac3be387746feb143c35e6cbf96bf5d5dd3c1d70fa5a2a74422a30f
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model. Built by the agency pipeline and corrected by hand. The pipeline's
+    allocation reader refused Group 1 because its step 1 prints "allocated concurrently as
+    follows:" without the comma the reader expects; that one comma was normalised (disclosed),
+    the unchanged reader then read Group 1's Allocation of Principal (S-4/S-5) as printed, and
+    the unchanged assembler built the group, so all 85 Group 1 WAL cells now tie and no other
+    cell moved.
+  tieout: 297/297
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 297
+    tie: 297
+    break: 0
+    not_run: 0
+  breaks: []

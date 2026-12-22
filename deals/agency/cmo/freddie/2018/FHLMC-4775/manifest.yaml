@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4775
+name: FHLMC 4775
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2018
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2018-03-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/126712/4775oc
+  sha256: b213d8e8d62fd89abc2b6d7d410a7abbb4cb44dfe892a1d05df15cff57a33129
+  pages: 56
+model:
+  file: run.json
+  sha256: 895df1447989f58feaf828d268a057a08ce2857ca7d829979097038b4992499d
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: 'Initial model. Built by the agency pipeline and completed by hand: the pipeline left Group 2 unmodelled because its reader does not take the supplement''s list "1. Concurrently: a. The Subgroup 2A Asset Principal Amount to A, until retired b. ... 2B ... to C ... c. ... 2C ... to LA ... 2. To LV, VL and LZ, in that order, until retired" (page S-5). Group 2 was read by hand from that text in the pipeline''s own per-subgroup form (each Subgroup 2A/2B/2C Asset Principal Amount to A, C or LA respectively, then to LV, VL and LZ in that order; the LZ Accrual Amount to LV and VL, then LZ) and assembled by the unchanged pipeline code; no other group changed.'
+  tieout: 293/293
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 293
+    tie: 293
+    break: 0
+    not_run: 0
+  breaks: []
