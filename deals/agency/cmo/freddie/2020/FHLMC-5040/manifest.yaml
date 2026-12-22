@@ -1,0 +1,48 @@
+schema_version: 1
+deal_id: FHLMC-5040
+name: FHLMC 5040
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2020
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2020-10-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2043681/5040oc
+  sha256: a91a55157da6e291305266f674f691f898206894c92e8c7a563258f3b4ab0a6d
+  pages: 67
+model:
+  file: run.json
+  sha256: 873340f13ddfe3d3726232c17246dbd3686f2ac0f3c088dfeeb58c0f6510daac
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline refused Group 11
+    because its Allocation of Principal names a class category ('the PAC/TAC and PAC Classes') instead of
+    classes. That category was resolved from the supplement itself to TA (PAC/TAC/AD) and ZT (PAC/AD), the classes
+    step 1 pays, and the group was read and assembled with the unchanged pipeline code; no other group changed."
+  tieout: 705/705
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 705
+    tie: 705
+    break: 0
+    not_run: 0
+  breaks: []
