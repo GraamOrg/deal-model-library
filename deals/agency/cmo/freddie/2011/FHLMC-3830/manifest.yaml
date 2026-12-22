@@ -1,0 +1,51 @@
+schema_version: 1
+deal_id: FHLMC-3830
+name: FHLMC 3830
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2011
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2011-03-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/54699/3830oc
+  sha256: 59a9261e307a448248d9d14a354ae31056bc7ba615e8468b80b7efbdb6d1bc98
+  pages: 63
+model:
+  file: run.json
+  sha256: 01063eb1638fcacab37498b59e38a1f29660709e6dbe498742320f0a6c77efcc
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline and corrected by hand: Groups 5 and 6 were
+    refused because their Mortgage Characteristics, printed per PC pool in Appendix C (C-1), were not
+    read (the appendix tables name their group only in the title, not before the column header). The
+    33 printed pool rows (24 for Group 5, 9 for Group 6, summing to the printed $60,000,000.71 and
+    $70,000,000.15) were read into the profile and the deal re-assembled with the unchanged pipeline
+    code, so classes CA, CI, DA and DI are now modelled; no other class changed.
+  tieout: 140/230
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 230
+    tie: 140
+    break: 0
+    not_run: 90
+  breaks: []
