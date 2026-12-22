@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: FHLMC-3332
+name: FHLMC 3332
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2007
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2007-06-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/207828/3332oc
+  sha256: 7d0cb9be8355548f08fd4f97d6312d75a5fe00ebdb80b6d731262cb30db6462e
+  pages: 66
+model:
+  file: run.json
+  sha256: 5959055af015c7a920346d976985360031b65e4aae42143145f7615bc380b53f
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: >-
+    Initial model. Built by the agency pipeline, which left Group 4 unmodelled because its
+    Allocation of Principal (the BZ Accrual Amount entering the Group 4 principal priority at step 3,
+    with a fourth-level list numbered 1., 2., 3. inside step 3) was not read; corrected by hand.
+    Group 4's priority was written out in the supplement's own words (S-6/S-7) with the BZ Accrual
+    Amount's own priority made explicit from step 3 on and the fourth-level items marked (1), (2), (3),
+    read by the unchanged reader and assembled by the unchanged assembler; Groups 1, 2, 3 and 5 are
+    identical to the pipeline's build.
+  tieout: 270/270
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 270
+    tie: 270
+    break: 0
+    not_run: 0
+  breaks: []
