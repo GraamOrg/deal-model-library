@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4614
+name: FHLMC 4614
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2016
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2016-09-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/207675/4614oc
+  sha256: e10f348d84db594c129ceae815aee2f66c755a6d2f30061506a289f61297dad4
+  pages: 34
+model:
+  file: run.json
+  sha256: bf7937184cfeb35099f6664fad7ee9a8c9fae10e0b6faeda9dbe02117d2eee42
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: "Initial model. Built by the agency pipeline and corrected by hand: the pipeline refused Group 2 because its S-4 Allocation of Principal prints two typographic slips ('25% of the Group 2 Asset Principal Amount to the FG' and '75% of the Group 2 Asset principal Amount'). Group 2's allocation was read with the unchanged reader from the supplement's own wording with only those slips corrected ('to FG', 'Principal') and assembled with the unchanged assembler; Groups 1 and 3 are unchanged and every printed Group 2 WAL cell ties."
+  tieout: 450/450
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 450
+    tie: 450
+    break: 0
+    not_run: 0
+  breaks: []
