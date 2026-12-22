@@ -1,0 +1,51 @@
+schema_version: 1
+deal_id: FHLMC-5180
+name: FHLMC 5180
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-12-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2257683/5180oc
+  sha256: 0f751916666cdc28d3534bb86597db0ebbedb3ee1e4ff3cba8d6eec314e7374b
+  pages: 46
+model:
+  file: run.json
+  sha256: 4c3dbc439bd89b62855fbb977069561d78754b212eac679c35cc456f128d34ad
+  builder_version: harmony-8d47388cd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: 'Initial model. Built by the agency pipeline, which refused Group 6 because the
+    supplement''s Allocation of Principal misprints its defined terms ("until reduced to their
+    Aggregated Target Balance", "until reduced to its Target Balance"; the Terms Sheet defines
+    "Aggregate Targeted Balances" and "Targeted Balances"). Corrected by hand: the two typographic
+    slips were read as the defined terms by the unchanged allocation reader, and the Appendix E-1
+    row "March 2051 and after 0.00" the schedule reader dropped was added; Group 6 (PE, PH, PM,
+    PU, PZ, IP and MACR PA-PD, PI, PG) now ties all 60 printed WAL cells and no other cell moved.'
+  tieout: 170/170
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 170
+    tie: 170
+    break: 0
+    not_run: 0
+  breaks: []
