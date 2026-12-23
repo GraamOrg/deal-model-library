@@ -102,7 +102,7 @@ def parse(html: str) -> dict:
 
     with reading("servicing_pct"):
         m = find(r"servicing fee for each month is equal to a rate of 1/12\s*th of " + PCT +
-                 r" of the aggregate principal balance of (?:the )?receivables", ex)
+                 r" of the (?:aggregate )?principal balance of (?:the )?receivables", ex)
         put("servicing_pct", float(m.group(1)), "assumption: servicing fee")
 
     with reading("other_fees"):
@@ -131,17 +131,28 @@ def parse(html: str) -> dict:
         for c in list(bal):
             if any(k != c and k.startswith(c) for k in bal):
                 del bal[c]
+        if not bal:
+            # Deals to 2018 state no class sizes in the assumptions: the tables run the summary's
+            # "Class A-1 2.25000% Fixed Rate Asset-Backed Notes in the aggregate initial principal
+            # amount of $161,000,000;".
+            # The summary is the first place the sentence is printed.
+            for mm in re.finditer(r"\bClass " + CLS + r" [\d.]+% Fixed Rate Asset[- ]Backed Notes,? in the aggregate "
+                                  r"initial principal amount of " + MONEY, T):
+                bal.setdefault(cls_name(mm.group(1)), num(mm.group(2)))
+            f["_found"]["classes_note"] = "class sizes from the summary (the assumptions state none)"
         rates: dict[str, float] = {}
         days: dict[str, str] = {}
-        for mm in re.finditer(PCT + r" per annum for the Class " + CLS + r" Notes based on an? (actual/360|30/360) day count", ex, re.I):
+        for mm in re.finditer(PCT + r"(?: per annum)? for the Class " + CLS + r" Notes based on an? (actual/360|30/360) day count", ex, re.I):
             c = cls_name(mm.group(2))
             rates[c] = float(mm.group(1))
             days[c] = "Actual/360" if mm.group(3).lower() == "actual/360" else "30/360"
         # WOSAT's retained Class E: "interest does not accrue and is not paid with respect to the
         # Class E Notes".
-        for mm in re.finditer(r"interest does not accrue and is not paid with respect to the Class " + CLS + r" Notes", ex, re.I):
-            c = cls_name(mm.group(1))
-            rates[c], days[c] = 0.0, "30/360"
+        # (2024-A: "... with respect to the Class D Notes and the Class E Notes").
+        for mm in re.finditer(r"interest does not accrue and is not paid with respect to ((?:(?:,|and)?\s*the Class "
+                              + CLS + r" Notes)+)", ex, re.I):
+            for c in re.findall(r"Class " + CLS + r" Notes", mm.group(1)):
+                rates[cls_name(c)], days[cls_name(c)] = 0.0, "30/360"
         classes = []
         for c in bal:
             if c not in rates:
@@ -160,7 +171,7 @@ def parse(html: str) -> dict:
 
     pool = None
     with reading("pool balance"):
-        m = find(r"the aggregate starting principal balance of the receivables is " + MONEY, ex)
+        m = find(r"the aggregate starting principal balance of the receivables (?:as of the cutoff date )?is " + MONEY, ex)
         pool = num(m.group(1))
 
     with reading("reserve_pct_cutoff"):
@@ -211,7 +222,7 @@ def parse(html: str) -> dict:
         if find(r"on or prior to the payment date on which the Class A-2 Notes are paid in full, to a target amount of", T):
             refuse.append("OC target steps down once the Class A-2 Notes are paid in full")
         if ysoc:
-            m = find(r"to a target amount of " + PCT + r" of the aggregate outstanding principal balance of the receivables "
+            m = find(r"to a target amount of " + PCT + r" of the aggregate (?:outstanding )?principal balance of the receivables "
                      r"as of the end of the related collection period less the YSOC Amount, but not less than " + PCT +
                      r" of the aggregate starting principal balance of the receivables less the YSOC Amount as of the closing date", T)
             put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization target (of the pool less the YSOC Amount)")
