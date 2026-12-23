@@ -87,7 +87,7 @@ def parse(html: str) -> dict:
     if m:
         put("cutoff", to_date(m), "summary / glossary: cut-off date")
 
-    m = find(r"(?:may|will be permitted to) purchase the receivables when the pool balance of the receivables "
+    m = find(r"(?:may|will be permitted to) purchase (?:all )?the receivables when the pool balance of the receivables "
              r"declines to " + PCT + r" or less of the pool balance of the receivables as of the cut-?off date", T)
     if m:
         put("cleanup_pct", float(m.group(1)), "summary: optional early redemption")
@@ -145,10 +145,13 @@ def parse(html: str) -> dict:
         # The summary's "Class | Initial Principal Amount | Interest Rate | ..." or the cover's
         # "Principal Amount | Interest Rate | Final Scheduled Maturity Date" (2017-A and earlier: no
         # "Initial", no class column header).
-        if not rows or not any(re.match(r"(?:Initial )?Principal Amount", c) for c in rows[0]) \
-                or not any(re.match(r"Interest Rate", c) for c in rows[0]):
+        # The header may run over two rows (2016-B: "Final Scheduled" above "... Maturity Date").
+        h = next((k for k, hr in enumerate(rows[:2])
+                  if any(re.match(r"(?:Initial )?Principal Amount", c) for c in hr)
+                  and any(re.match(r"Interest Rate", c) for c in hr)), None)
+        if h is None:
             continue
-        for r in rows[1:]:
+        for r in rows[h + 1:]:
             # "A-1" (2023-A on) or "Class A-1 notes" (2022 and earlier).
             mm = re.fullmatch(r"(?:Class\s+)?" + CLS + r"(?:\s+[Nn]otes)?\s*(?:\(\d\))?", r[0].strip())
             v = cell_num(r[1]) if len(r) > 1 else None
@@ -236,7 +239,8 @@ def parse(html: str) -> dict:
             lines.append([balv, apr, month_key(nm.group(1), nm.group(2)), int(orig), int(rem)])
     if lines:
         put("replines", lines, "hypothetical pools (next payment month per pool)")
-        m = find(r"(?<!Weighted Average )Total\s*(?:;\s*)?" + MONEY, T[T.find("Hypothetical Pool"):])
+        # The total row prints "$" on newer deals, a bare number on 2015-B and earlier.
+        m = find(r"(?<!Weighted Average )Total\s*(?:;\s*)?\$?\s*(\d[\d,]*\.\d\d)\b", T[T.find("Hypothetical Pool"):])
         if m and abs(num(m.group(1)) - sum(x[0] for x in lines)) > 0.005:
             refuse.append("hypothetical pools do not add to their printed total")
 
