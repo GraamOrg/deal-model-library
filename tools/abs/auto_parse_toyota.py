@@ -216,13 +216,22 @@ def parse(html: str) -> dict:
             head = " ".join(rows[0])
             if not ("Pool" in head and "Aggregate Principal Balance" in head and "Remaining Number" in head):
                 continue
+            # Columns by their headers: 2016-A and earlier print Remaining before Original.
+            col = {}
+            for n, h in enumerate(rows[0]):
+                for key, rx in (("bal", r"Aggregate Principal Balance"), ("apr", r"APR"),
+                                ("orig", r"Original Number"), ("rem", r"Remaining Number")):
+                    if re.search(rx, h):
+                        col[key] = n
+            if len(col) != 4:
+                raise ValueError(f"hypothetical pool header unread: {head}")
             for r in rows[1:]:
                 if len(r) == 1 and cell_num(r[0]) is not None:
                     total = cell_num(r[0])
                     continue
                 if len(r) < 5 or not re.fullmatch(r"\d+", r[0]):
                     continue
-                balv, apr, orig, rem = (cell_num(x) for x in r[1:5])
+                balv, apr, orig, rem = (cell_num(r[col[k]]) for k in ("bal", "apr", "orig", "rem"))
                 if None in (balv, apr, orig, rem):
                     raise ValueError(f"hypothetical pool {r[0]} unreadable")
                 lines.append([balv, apr, first_pay, int(orig), int(rem)])
