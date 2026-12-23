@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2022-017
+name: FNMA 2022-017
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2022
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2022-03-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2306357/FNM_2022-017_SUPPLEMENT
+  sha256: 946392b3a17fdbcaf762cd067452c4038d5da9bde3129f2bc4c063feb5e90716
+  pages: 36
+model:
+  file: run.json
+  sha256: 9d4cabf121e77438ee41e8a8c7a6d5155c7a5da02d20326a6682989eaf1a7204
+  builder_version: harmony-b68507cd4
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model.
+  tieout: 456/492
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 492
+    tie: 456
+    break: 0
+    not_run: 36
+  breaks: []

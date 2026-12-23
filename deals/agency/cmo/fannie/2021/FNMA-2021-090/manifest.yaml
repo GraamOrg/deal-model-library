@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2021-090
+name: FNMA 2021-090
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-11-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2242566/FNM_2021-090_SUPPLEMENT
+  sha256: 2632d8302e4c5e56ea3424ff095abbe0d6def4ffc00e17fe943c0ea01fc1d9ee
+  pages: 20
+model:
+  file: run.json
+  sha256: aa6c26f66d53bcf36f3ace462ab981ee445860b0e6424e82de3adc8ab05bf0a8
+  builder_version: harmony-b68507cd4
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model.
+  tieout: 24/38
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 38
+    tie: 24
+    break: 0
+    not_run: 14
+  breaks: []
