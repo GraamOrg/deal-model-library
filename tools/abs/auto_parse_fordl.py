@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Facts for a Ford Credit Auto Lease Trust (FORDL) from its 424B prospectus. Deterministic, no model.
+
+A lease pool is its securitization value: the prospectus prints, in its "Payment Schedule of
+Leases" annex, the base monthly payments and base residual values the reference pool pays each
+month and the securitization value they leave, and its WAL tables run that schedule at percentages
+of a prepayment curve of ABS rates by month of lease life. The facts are those the shared builder
+(`auto.py`, lease branch) takes: see FACTS.md.
+
+A fact the document does not state is left out, and the loop refuses the deal naming it.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from ffelp_parse import DATE, MONTHS, Doc, facts_reader, find, num, to_date
+
+#: |PV of the schedule at its rate - the opening securitization value| / that value.
+PV_TOLERANCE = 0.001
+#: The widest spread (annual percent) between the rates the printed values imply month by month.
+RATE_SPREAD = 0.05
+
+
+def cls_name(s: str) -> str:
+    return s.upper().replace("-", "")
+
+
+def present_value(cash: list[float], annual_pct: float) -> float:
+    i = annual_pct / 1200.0
+    return sum(c / (1 + i) ** t for t, c in enumerate(cash, 1))
+
+
+def read_curve(text: str) -> list[float]:
+    """The 100% prepayment assumption as ABS rates by month of life, month 1 first, from Ford's
+    sentence: "(1) at 0.050% ABS for month 1, (2) increase by 0.037% ABS each month starting with
+    month 2 until reaching 0.605% in month 16, and remain at that level through month 28, ... and
+    (4) decrease by 0.134% ABS to 0.800% ABS in month 39, and remain at that level until the leases
+    are paid in full". Raises ValueError on a wording it does not read whole."""
+    m = find(r"prepayments will occur during the life of the leases (.*?until the leases are paid in full)", text)
+    if not m:
+        raise ValueError("no prepayment curve sentence")
+    s = m.group(1)
+    curve: dict[int, float] = {}
+    pos = 0
+    rx = [
+        ("start", re.compile(r"at ([\d.]+)% ABS (?:for|in) month (\d+)")),
+        ("ramp", re.compile(r"(increase|decrease) by ([\d.]+)% ABS each month starting (?:with|in) month (\d+) until reaching ([\d.]+)%(?: ABS)? in month (\d+)")),
+        ("step", re.compile(r"(?:increase|decrease) by ([\d.]+)% ABS to ([\d.]+)% ABS in month (\d+)")),
+        ("hold", re.compile(r"remain at that level through month (\d+)")),
+        ("end", re.compile(r"remain at that level until the leases are paid in full")),
+    ]
+    last = 0
+    while pos < len(s):
+        best = None
+        for kind, r in rx:
+            mm = r.search(s, pos)
+            if mm and (best is None or mm.start() < best[1].start()):
+                best = (kind, mm)
+        if best is None:
+            break
+        kind, mm = best
+        gap = re.sub(r"[\s,;()\d]|and", "", s[pos:mm.start()])
+        if gap:
+            raise ValueError(f"unread curve wording: {s[pos:mm.start()]!r}")
+        if kind == "start":
+            n = int(mm.group(2))
+            if n != last + 1:
+                raise ValueError(f"curve starts at month {n}")
+            curve[n] = float(mm.group(1))
+            last = n
+        elif kind == "ramp":
+            sign = 1 if mm.group(1) == "increase" else -1
+            step, a, y, b = float(mm.group(2)), int(mm.group(3)), float(mm.group(4)), int(mm.group(5))
+            if a != last + 1:
+                raise ValueError(f"ramp starts at month {a} after month {last}")
+            base = curve[last]
+            for k in range(a, b + 1):
+                curve[k] = round(base + sign * step * (k - a + 1), 6)
+            if abs(curve[b] - y) > 0.0015:
+                raise ValueError(f"ramp reaches {curve[b]} not {y} in month {b}")
+            curve[b] = y
+            last = b
+        elif kind == "step":
+            y, a = float(mm.group(2)), int(mm.group(3))
+            if a != last + 1:
+                raise ValueError(f"step at month {a} after month {last}")
+            curve[a] = y
+            last = a
+        elif kind == "hold":
+            b = int(mm.group(1))
+            for k in range(last + 1, b + 1):
+                curve[k] = curve[last]
+            last = b
+        elif kind == "end":
+            pos = len(s)
+            break
+        pos = mm.end()
+    if not curve or sorted(curve) != list(range(1, last + 1)):
+        raise ValueError("curve has gaps")
+    return [curve[k] for k in range(1, last + 1)]
+
+
+def rows_after(doc: Doc, pattern: str, within: int = 4) -> list[list[str]]:
+    """Table rows after the first paragraph or table row matching pattern, through `within` blocks."""
+    rx = re.compile(pattern, re.I)
+    for i, (k, v) in enumerate(doc.blocks):
+        if k == "p" and rx.search(v):
+            return [r for kk, b in doc.blocks[i + 1:i + 1 + within] if kk == "t" for r in b]
+        if k == "t":
+            for j, r in enumerate(v):
+                if any(rx.search(x) for x in r):
+                    return v[j + 1:] + [r for kk, b in doc.blocks[i + 1:i + 1 + within] if kk == "t" for r in b]
+    return []
+
+
+def amount(cell: str) -> float:
+    """A schedule cell: "$ 29,946,613.24", "29,946,613.24", or "-" / "$ -" for none."""
+    c = cell.replace("$", "").strip()
+    return 0.0 if c in ("-", "") else num(c)
+
+
+def parse(html: str) -> dict:
+    doc = Doc(html)
+    T = doc.text
+    f, put, reading = facts_reader()
+    put("collateral_tags", ["auto-lease"], "family")
+
+    with reading("name"):
+        m = find(r"Ford Credit Auto Lease Trust (\d{4})-([A-Z])", T)
+        put("name", f"Ford Credit Auto Lease Trust {m.group(1)}-{m.group(2)}", "cover")
+        put("deal_id", f"FORDL-{m.group(1)}-{m.group(2)}", "cover")
+
+    with reading("cutoff"):
+        m = find(r"as of " + DATE + r',? or the "cutoff date', T)
+        put("cutoff", to_date(m), "summary")
+    with reading("closing"):
+        m = find(r"on or about " + DATE + r',? or the "closing date', T)
+        put("closing", to_date(m), "summary")
+    with reading("first payment date"):
+        m = find(r"The first payment date will be " + DATE, T)
+        put("first_dist", to_date(m), "summary")
+        m = find(r"on the (\d+)(?:st|nd|rd|th) day of each month", T)
+        put("pay_day", int(m.group(1)), "summary")
+
+    # Classes: the cover's principal amounts, the rates and the A-2 split the ABS tables assume.
+    with reading("classes"):
+        cover = {}
+        for k, v in doc.blocks:
+            if k != "t":
+                continue
+            for r in v:
+                mm = re.fullmatch(r"Class ([A-Z](?:-\d[a-z]?)?) notes(?: \([\d)(]+\))?", r[0]) if r else None
+                if mm and len(r) >= 3 and re.fullmatch(r"[\d,]+", r[1]):
+                    cover.setdefault(cls_name(mm.group(1)), num(r[1]))
+            if cover:
+                break
+        rates = {}
+        for r in rows_after(doc, r"interest accrues on the notes at the following rates", within=4):
+            mm = re.fullmatch(r"Class ([A-Z](?:-\d[a-z]?)?)", r[0]) if len(r) == 2 else None
+            if mm:
+                rates[cls_name(mm.group(1))] = float(r[1].rstrip("%"))
+            elif rates:
+                break
+        if not rates:
+            raise ValueError("no assumed-rate table")
+        split = find(r"the principal amount of the Class A-2 notes is allocated to Class A-2a notes in the amount of \$([\d,]+) "
+                     r"and to Class A-2b notes in the amount of \$([\d,]+)", T)
+        bal = dict(cover)
+        if split:
+            bal["A2A"], bal["A2B"] = num(split.group(1)), num(split.group(2))
+            if abs(bal["A2A"] + bal["A2B"] - cover["A2A"] - cover.get("A2B", 0)) > 1:
+                raise ValueError("A-2 split does not add up to the A-2 notes")
+        day_a360 = {"A1"}
+        floaters = {c for c in cover if find(r"Class " + c[0] + "-" + c[1:].lower() + r" notes \([\d)(]+\) ; [\d,]+ ; 30-day average SOFR", T)}
+        classes = []
+        for name in bal:
+            if name not in rates:
+                raise ValueError(f"no assumed rate for Class {name}")
+            c = {"name": name, "balance": bal[name], "rate": rates[name],
+                 "dayCount": "Actual/360" if name in day_a360 or name in floaters else "30/360"}
+            if name.startswith("A2") and len(name) == 3:
+                c["principal_group"] = "A2"
+            classes.append(c)
+        put("classes", classes, "cover + ABS table assumptions")
+
+    with reading("servicing fee"):
+        m = find(r"a servicing fee equal to 1/12 of ([\d.]+)% of the total securitization value at the beginning", T)
+        put("servicing_pct", float(m.group(1)), "summary")
+    # The ABS tables' assumptions state no trust fees; an unstated fee is 0.
+    put("other_fees", 0, "not stated in the ABS table assumptions")
+    with reading("reserve"):
+        m = find(r"reserve account will be funded on the closing date in an amount equal to at least ([\d.]+)% of the initial total securitization value", T)
+        put("reserve_pct_cutoff", float(m.group(1)), "summary")
+    with reading("targeted overcollateralization"):
+        m = find(r'The "targeted overcollateralization amount" is an amount equal to \$[\d,.]+, or ([\d.]+)% of the initial total securitization value', T)
+        put("oc_target_pct", float(m.group(1)), "credit enhancement")
+        put("oc_base", "initial", "credit enhancement")
+    with reading("clean up call"):
+        m = find(r"if the principal amount of the notes on that payment date will be (\d+)% or less of the initial principal amount of the notes", T)
+        put("cleanup_pct", float(m.group(1)), "summary")
+        put("cleanup_basis", "notes", "summary")
+
+    with reading("payment schedule of leases"):
+        tabs = doc.tables_after(r"^Payment Schedule of Leases$", within=4)
+        rows = [r for _, b in tabs for r in b]
+        opening, year, cash, sv, first_month = None, None, [], [], None
+        for r in rows:
+            if re.fullmatch(r"Initial Balance", r[0]):
+                opening = amount(r[-1])
+                continue
+            if len(r) == 1 and re.fullmatch(r"(19|20)\d{2}", r[0]):
+                year = int(r[0])
+                continue
+            mon = MONTHS.get(r[0].lower())
+            if mon and year and len(r) >= 4:
+                vals = [x for x in r[1:]]
+                # Month ; Securitization Value ; Payments ; % ; Residual ; %
+                pay = amount(vals[1])
+                res = amount(vals[3]) if len(vals) >= 4 else 0.0
+                sv.append(amount(vals[0]))
+                cash.append(pay + res)
+                if first_month is None:
+                    first_month = f"{year:04d}-{mon:02d}"
+        if not opening or len(cash) < 12:
+            raise ValueError("no schedule")
+        prev, implied = opening, []
+        for c, v in zip(cash, sv):
+            if prev > 1e6 and v > 0:
+                implied.append(((v + c) / prev - 1) * 1200)
+            prev = v
+        implied.sort()
+        rate = implied[len(implied) // 2]
+        spread = implied[int(len(implied) * 0.9)] - implied[int(len(implied) * 0.1)]
+        if spread > RATE_SPREAD:
+            raise ValueError(f"the printed values follow no one rate ({implied[0]:.3f}-{implied[-1]:.3f}%)")
+        pv = present_value(cash, rate)
+        if abs(pv - opening) / opening > PV_TOLERANCE:
+            raise ValueError(f"the schedule at {rate:.4f}% is {pv:,.2f}, not the opening {opening:,.2f}")
+        m = find(r"as of the cutoff date, (\d+) months have passed since the origination of the leases", T)
+        put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
+                               "seasoning": int(m.group(1)), "cash": [round(c, 2) for c in cash]},
+            "Annex A Payment Schedule of Leases")
+    with reading("prepayment curve"):
+        put("ppa_curve", read_curve(T), "ABS table assumptions")
+
+    # ABS tables: "Class A-1 ; Class A-2a and A-2b" captions, a speed header, WAL rows.
+    with reading("ABS tables"):
+        wal_call, wal_mat, speeds, cur = {}, {}, None, []
+        for k, v in doc.blocks:
+            if k != "t":
+                continue
+            for r in v:
+                if all(re.fullmatch(r"Class [A-Z](?:-\d[a-z]?)?(?: and [A-Z]?-?\d[a-z])?", x) for x in r) and r:
+                    cur = []
+                    for x in r:
+                        mm = re.fullmatch(r"Class ([A-Z](?:-\d[a-z]?)?)(?: and ([A-Z]?-?\d[a-z]))?", x)
+                        g = [cls_name(mm.group(1))]
+                        if mm.group(2):
+                            g.append(cls_name(mm.group(1)[:-1] + mm.group(2)[-1]))
+                        cur.append(g)
+                    continue
+                if r[0] == "Payment Date" and len(r) > 2 and all(re.fullmatch(r"[\d.]+%", x) for x in r[1:]):
+                    sp = [float(x.rstrip("%")) for x in r[1:]]
+                    n = len(sp) // max(len(cur), 1)
+                    if speeds is None:
+                        speeds = sp[:n]
+                    elif sp[:n] != speeds:
+                        raise ValueError("tables printed at different speeds")
+                    continue
+                for key, out in (("Call", wal_call), ("Maturity", wal_mat)):
+                    if cur and re.match(r"Weighted Average Life to " + key, r[0]):
+                        vals = [float(x) for x in r[1:]]
+                        n = len(speeds)
+                        if len(vals) != n * len(cur):
+                            raise ValueError(f"WAL row of {len(vals)} for {cur}")
+                        for gi, g in enumerate(cur):
+                            for c in g:
+                                out[c] = vals[gi * n:(gi + 1) * n]
+        put("abs", speeds, "ABS tables (percent of the prepayment assumption)")
+        put("wal_call", wal_call, "ABS tables")
+        put("wal_maturity", wal_mat, "ABS tables")
+    return f
+
+
+if __name__ == "__main__":
+    print(json.dumps(parse(Path(sys.argv[1]).read_text(errors="replace")), indent=1))

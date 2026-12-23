@@ -57,6 +57,11 @@ NEEDS = {
     "auto": ["name", "deal_id", "cutoff", "closing", "first_dist", "pay_day", "classes",
              "servicing_pct", "other_fees", "reserve_pct_cutoff", "oc_target_pct",
              "cleanup_pct", "replines", "abs", "wal_call"],
+    # A lease pool: its securitization value schedule in place of rep lines; `abs` lists the
+    # percentages of the prepayment assumption the tables are printed at.
+    "auto-lease": ["name", "deal_id", "cutoff", "closing", "first_dist", "pay_day", "classes",
+                   "servicing_pct", "other_fees", "reserve_pct_cutoff", "oc_target_pct",
+                   "cleanup_pct", "lease_schedule", "abs", "wal_call"],
 }
 FAMILY = {"slm": "ffelp", "navient": "ffelp", "eart": "auto", "carmax": "auto", "ally": "auto",
           "hyundai": "auto", "sdart": "auto", "drive": "auto"}
@@ -117,7 +122,7 @@ def check(facts: dict, kind: str) -> list[str]:
         missing.append("special allowance index level and spread (one-month LIBOR or three-month CP)")
     if kind == "ffelp" and (facts.get("tbill_share") or 0) > 0 and (facts.get("tbill") is None or facts.get("sap_margin_tbill") is None):
         missing.append("91-day Treasury bill level and spread")
-    if kind == "auto" and isinstance(facts.get("oc_classes"), list) and facts.get("classes"):
+    if kind in ("auto", "auto-lease") and isinstance(facts.get("oc_classes"), list) and facts.get("classes"):
         # "A" in the offered classes stands for every Class A-n.
         oc = set(facts["oc_classes"])
         outside = [c["name"] for c in facts["classes"] if c["name"] not in oc and not ("A" in oc and c["name"].startswith("A"))]
@@ -126,7 +131,7 @@ def check(facts: dict, kind: str) -> list[str]:
             # from what is left after the target cannot be run as the document pays it.
             missing.append(f"a structure the builder runs: Class {', '.join(outside)} is paid outside the "
                            "overcollateralization (from funds left after its target), which the builder does not model")
-    if kind == "auto" and facts.get("classes") and set(facts.get("wal_call", {})) - {c["name"] for c in facts["classes"]}:
+    if kind in ("auto", "auto-lease") and facts.get("classes") and set(facts.get("wal_call", {})) - {c["name"] for c in facts["classes"]}:
         missing.append("classes (a class with a WAL table has no balance)")
     return missing
 

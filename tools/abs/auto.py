@@ -36,13 +36,35 @@ def build_run(f: dict) -> dict:
     # dated before the first distribution date into it, and rows are dated from the projection
     # date, so the projection date moves to the end of the month before the first distribution.
     fd0 = d(f["first_dist"])
-    fy, fm = map(int, min(r[2] for r in f["replines"]).split("-"))
+    lease = f.get("lease_schedule")
+    first_month = lease["first_month"] if lease else min(r[2] for r in f["replines"])
+    fy, fm = map(int, first_month.split("-"))
+    if lease:
+        # A lease pool's schedule starts with the collection period the cutoff opens (cutoff January
+        # 1: January's payments), so the projection date is the end of the month before.
+        proj = add_months(dt.date(fy, fm, 1), -1)
     k = (fd0.year - fy) * 12 + fd0.month - fm
     fold = k > 1
     if fold:
         proj = add_months(dt.date(fd0.year, fd0.month, 1), -1)
     assets = []
-    for i, (bal, apr, first_pay, orig, rem) in enumerate(f["replines"], 1):
+    if lease:
+        # A lease pool is its securitization value: the leases' remaining base monthly payments and
+        # base residual values discounted at one rate. One asset whose balance is that value, whose
+        # coupon is the rate and whose stated payments are the printed schedule's (payments plus
+        # residuals) pays exactly the printed cash, and its balance follows the printed
+        # securitization value; a prepaid lease returns its remaining value.
+        cash, seas = lease["cash"], int(lease["seasoning"])
+        first_end = month_end(fy, fm)
+        assets.append({
+            "assetName": "Lease pool", "assetId": "1", "groupNum": "1", "interestRateType": "FRM",
+            "originalDate": add_months(first_end, -(seas + 1)).isoformat(),
+            "originalBalance": lease["balance"], "currentBalance": lease["balance"],
+            "originalInterestRate": lease["rate"], "currentInterestRate": lease["rate"],
+            "originalAmortizationTerm": len(cash) + seas, "serviceFee": 0.0, "dayCount": "30/360",
+            "scheduledPayments": [round(c, 2) for c in cash],
+        })
+    for i, (bal, apr, first_pay, orig, rem) in enumerate([] if lease else f["replines"], 1):
         y, m = map(int, first_pay.split("-"))
         nxt = month_end(y, m)
         age = orig - rem
@@ -188,20 +210,40 @@ def build_run(f: dict) -> dict:
         },
         "triggers": [{"triggerName": "CleanUp", "triggerType": "COLLATERAL_VALUE", "groupNum": "1",
                       "isMandatory": False, "triggerParam": str(f["cleanup_pct"]),
-                      "description": "Clean-up call when the pool falls to the threshold"}],
+                      # A call stated on the notes ("the principal amount of the notes is 10% or
+                      # less of the initial principal amount of the notes") is tested on the notes.
+                      **({"callBasis": "Notes"} if f.get("cleanup_basis") == "notes" else {}),
+                      "description": "Clean-up call when the " + ("notes fall" if f.get("cleanup_basis") == "notes" else "pool falls")
+                                     + " to the threshold"}],
     }
     scenarios = []
     for basis, key in (("walToCall", "wal_call"), ("walToMaturity", "wal_maturity")):
+        unit = "PPA" if f.get("ppa_curve") else "ABS"
         for j, s in enumerate(f["abs"]):
             sc = {
-                "name": f"{basis} {s:g} ABS", "basis": basis, "speed": s, "prepaymentType": "ABS",
+                "name": f"{basis} {s:g} {unit}", "basis": basis, "speed": s, "prepaymentType": unit,
                 "calcCollateral": {"assumptions": {"cpr": s, "cdr": 0.0, "severity": 0.0,
                                                    "delinquency": 0.0, "advancing": 0.0,
                                                    "prepaymentType": "ABS"}},
                 "waterfall": {},
                 "expectedWal": {c: v[j] for c, v in f.get(key, {}).items() if v[j] is not None},
             }
-            if f.get("abs_from_origination", True):
+            if lease:
+                # A prepayment assumption of ABS rates by month of a lease's life (Ford: "0.050%
+                # ABS for month 1, ... 0.800% ABS in month 39"): at s% of it a lease in month n of
+                # its life prepays s% x curve(n) ABS, as an SMM ABS / (1 - ABS * (n - 1)), n counted
+                # from origination (the tables state the months passed at the cutoff).
+                # A lease pool at plain ABS (no curve) is the flat curve.
+                curve = f.get("ppa_curve") or [100.0]
+                v = []
+                for t in range(1, len(f["lease_schedule"]["cash"]) + 1):
+                    n = int(f["lease_schedule"]["seasoning"]) + t
+                    a = s / 100.0 * curve[min(n, len(curve)) - 1] / 100.0
+                    den = 1 - a * (n - 1)
+                    v.append(100.0 if den <= a else 100.0 * a / den)
+                sc["calcCollateral"]["assumptions"].update(prepaymentType="SMM", cpr=0.0)
+                sc["calcCollateral"]["assetAssumptions"] = {"1": {"cprVector": v}}
+            elif f.get("abs_from_origination", True):
                 # Every auto prospectus here defines ABS on the pool's original number of
                 # receivables, so each hypothetical pool prepays from its own origination
                 # (EART-2023-1, CARMS-2024-A, ALLYA-2026-1 all tie on it; EART's drift with speed
@@ -226,7 +268,8 @@ def build_run(f: dict) -> dict:
                 scenarios.append(sc)
     return {
         "graamflowsRun": 1, "dealName": f["name"], "collateralDate": proj.isoformat(),
-        "description": "Auto loan trust; the prospectus's hypothetical pools as rep lines",
+        "description": ("Auto lease trust; the pool's securitization value schedule as one asset" if lease
+                        else "Auto loan trust; the prospectus's hypothetical pools as rep lines"),
         "calcCollateral": {"assets": assets, "projectionDate": proj.isoformat(), "settleDate": f["closing"]},
         "waterfall": {"deal": deal, "projectionDate": proj.isoformat(), "settleDate": f["closing"]},
         "walField": "balanceWal", "walTolerance": 0.15, "walDiffDecimals": 3, "scenarios": scenarios,
