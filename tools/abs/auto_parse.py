@@ -85,7 +85,9 @@ def parse(html: str) -> dict:
             # Older deals' assumptions leave the reserve out; the credit enhancement states its
             # requirement: "... to maintain the amount on deposit at 1.50% or more of the aggregate
             # Principal Balance of the automobile loan contracts as of the cutoff date".
-            m = find(r"reserve account to maintain the amount on deposit at " + PCT
+            # Later deals say "... on deposit therein at 1.00% or more of the Pool Balance as of the
+            # cutoff date" (ESART 2026-2); a "Class N reserve account" serves only the Class N.
+            m = find(r"(?<!Class N )reserve account to maintain the amount on deposit (?:therein )?at " + PCT
                      + r" or more of the (?:Pool Balance|aggregate Principal Balance[^.;]{0,80}?) as of the cutoff date", T)
             how = "reserve account requirement"
         put("reserve_pct_cutoff", float(m.group(1)), how)
@@ -95,7 +97,10 @@ def parse(html: str) -> dict:
         classes = []
         for c in rates:
             letter = c[0] + ("-" + c[1:] if len(c) > 1 else "")
-            mm = find(r"Class " + re.escape(letter) + r" Notes[^\d]{0,60}?\$?\s*(\d{1,3}(?:,\d{3}){2,})(?!\.\d|%)", T)
+            # Same line and row only ("Class A-1 Notes (1) ; $72,000,000"): across a line break the
+            # waterfall's "... Class A-1 Notes, ... due to them." ran into the reserve deposit
+            # "$10,096,928" on the next line (EART 2022-4/-5).
+            mm = find(r"Class " + re.escape(letter) + r" Notes(?:\s*\(\d\))*[^\d\n|]{0,60}?\$?\s*(\d{1,3}(?:,\d{3}){2,})(?!\.\d|%)", T)
             if not mm:
                 continue
             dc = days.get(c) or (tail.group(1) if tail else "30/360")
