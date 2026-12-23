@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-5388
+name: FHLMC 5388
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2024
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2024-02-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2687373/5388OC
+  sha256: 58c3053009dc4386a7ba634cd61d1170ae9aa55ace2b14dffa8ef594d2a0f281
+  pages: 28
+model:
+  file: run.json
+  sha256: db62b86c4fe4118abdcdfda3b9ae1222171e2b490e5834f64f15d0e94d75b0db
+  builder_version: harmony-a7c2bcda0
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model.
+  tieout: 37/42
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 42
+    tie: 37
+    break: 0
+    not_run: 5
+  breaks: []
