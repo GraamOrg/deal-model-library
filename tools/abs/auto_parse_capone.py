@@ -131,7 +131,7 @@ def parse(html: str) -> dict:
         # "the indenture trustee fee, asset representations reviewer fee and owner trustee fee, in
         # the aggregate, equal $1,500 monthly" / "on each payment date, ..., equal $1,125"; the row
         # may break inside the bullet (2021-1: "... indenture trustee" | "fee, ...").
-        m = find(r"indenture trustee[\s|;]*fee, asset representations reviewer fee and owner trustee fee, in the aggregate, equal "
+        m = find(r"indenture trustee[\s|;]*(?:\d+\s+Table of Contents[\s|;]*)?fee, asset representations reviewer fee and owner trustee fee, in the aggregate, equal "
                  + MONEY + r"(?: monthly)?; and all other fees and expenses equal zero", ex)
         put("other_fees", num(m.group(1)), "assumption: indenture trustee, asset representations reviewer and owner trustee fees a payment date")
 
@@ -164,6 +164,17 @@ def parse(html: str) -> dict:
         bal[cls_name(mm.group(3))] = num(mm.group(4))
         split = True
         f["_found"]["classes_note"] = "ABS Tables allocate the Class A-2 notes other than the cover"
+    # 2020-1, 2021-1: minimum / maximum / base case tables for the Class A-2 and A-3 notes ("in the
+    # case of the Class A-2 notes, a minimum initial note balance of $X, a maximum ... and a base
+    # case initial note balance of $Z"); the tables of the other classes use the base case. Read the
+    # base case size (and its tables below).
+    base_case = False
+    for mm in re.finditer(r"in the case of the (?:Class )?" + CLS + r" notes, a minimum initial note balance of " + MONEY +
+                          r", a maximum initial note balance of " + MONEY + r" and a base case initial note balance of "
+                          + MONEY, ex, re.I):
+        bal[cls_name(mm.group(1))] = num(mm.group(4))
+        base_case = True
+        f["_found"]["classes_note"] = "ABS Tables: base case initial note balances"
     order = lambda c: (c[0], int(re.sub(r"\D", "", c) or 0), c)
     classes = []
     for c in sorted(rates, key=order):
@@ -178,8 +189,13 @@ def parse(html: str) -> dict:
             e["principal_group"] = g.group(1)
         classes.append(e)
     if classes:
-        if any("principal_group" in c for c in classes) and not find(
-                r"to the Class A-2-?a noteholders and(?: the)? Class A-2-?b noteholders, pro rata", T):
+        # 2022-2 on: "to the Class A-2-A noteholders and Class A-2-B noteholders, pro rata". 2023-1
+        # issues one Class A-2; its tables assume "the Class A-2 notes consist of Class A-2a notes
+        # and Class A-2b notes", paid as the one Class A-2 ("second, to the Class A-2 noteholders").
+        if any("principal_group" in c for c in classes) and not (
+                find(r"to the Class A-2-?a noteholders and(?: the)? Class A-2-?b noteholders, pro rata", T)
+                or (find(r"the Class A-2 notes consist of Class A-2-?a notes and Class A-2-?b notes", ex)
+                    and find(r"to the Class A-2 noteholders, until the Class A-2 notes are paid in full", T))):
             refuse.append("Class A-2 split without the pro rata principal sentence")
         put("classes", classes, "cover class table / assumed Class A-2 split; assumed rates; day counts")
 
@@ -282,17 +298,30 @@ def parse(html: str) -> dict:
     # Decrement tables: after a "Percent of the Initial Note Balance at Various ABS Percentages"
     # heading, a "Class X Notes" caption, then one table (or a page-break continuation) ending in
     # the WAL rows.
-    wal_call, wal_mat, speeds, cur, in_abs = {}, {}, None, None, False
+    # Captions: "Class A-1 Notes", "Class A-2 Notes (1)" (2020-1), "Class A-2" (2019-1); under a
+    # min/max/base case class a sub-caption "(Minimum Initial Note Balance)": only the base case
+    # table is the deal the tables of the other classes assume.
+    wal_call, wal_mat, speeds, cur, in_abs, skip = {}, {}, None, None, False, False
     for b in doc.blocks:
         if b[0] == "p":
             if re.search(r"Percent of the Initial Note Balance at Various ABS Percentages", b[1], re.I):
-                in_abs = True
+                in_abs, skip = True, False
                 continue
-            mm = re.fullmatch(r"(Class " + CLS + r"(?: Notes)?(?:,? and (?:the )?Class " + CLS + r")?) Notes", b[1].strip(), re.I)
+            mm = re.fullmatch(r"(Class " + CLS + r"(?: Notes)?(?:,? and (?:the )?Class " + CLS + r")?)(?: Notes)?(?:\s*\(\d\))?",
+                              b[1].strip(), re.I)
             if in_abs and mm:
                 cur = [cls_name(x) for x in (mm.group(2), mm.group(3)) if x]
+            mm = re.fullmatch(r"\((Minimum|Maximum|Base Case) Initial Note Balance\)", b[1].strip(), re.I)
+            if in_abs and mm:
+                skip = mm.group(1).lower() != "base case"
+                if not base_case:
+                    refuse.append("min / max / base case tables with no base case size read")
             continue
         if not cur:
+            continue
+        if skip:
+            if any(re.match(r"Weighted Average Life.*to maturity", r[0], re.I) for r in b[1]):
+                cur, in_abs, skip = None, False, False
             continue
         for r in b[1]:
             if re.match(r"Payment Date", r[0]) and len(r) > 1:
