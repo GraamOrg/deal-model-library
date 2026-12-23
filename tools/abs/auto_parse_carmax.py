@@ -161,7 +161,10 @@ def parse(html: str) -> dict:
         if m:
             put("oc_target_pct", float(m.group(1)), "overcollateralization target: fixed share of the cutoff pool")
             put("oc_base", "initial", "overcollateralization target: Pool Balance as of the Cutoff Date")
-    m = find(r"pool balance is " + PCT + r" or less of the pool balance as of the cutoff date", T)
+    # "pool balance is 10% or less of ..."; CAOT 2012-2014: "if the Pool Balance as of the close of
+    # business on the last day of the related Collection Period was 10% or less of ...".
+    m = find(r"pool balance (?:as of the close of business on the last day of the related Collection Period )?"
+             r"(?:is|was) " + PCT + r" or less of the pool balance as of the cutoff date", T)
     if m:
         put("cleanup_pct", float(m.group(1)), "optional purchase")
 
