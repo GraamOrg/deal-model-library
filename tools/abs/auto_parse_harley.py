@@ -129,7 +129,9 @@ def parse(html: str) -> dict:
         m = find(r"the initial principal amount of (the Class [^;]*);", ex)
         for mm in re.finditer(r"Class " + CLS + r" notes is " + MONEY, m.group(1)):
             bal[cls_name(mm.group(1))] = num(mm.group(2))
-        sofr = find(r"30-day average SOFR is " + PCT + r" per annum and remains constant", ex)
+        # "30-day average SOFR is 4.35068% per annum and remains constant" (2023-B on), "... is 0.29%
+        # per annum" (2022-A, 2023-A): one level for every period either way.
+        sofr = find(r"30-day average SOFR is " + PCT + r" per annum(?: and remains constant)?\s*[;,.]", ex)
         rates: dict[str, float] = {}
         m = find(r"the interest rate for (the Class [^;]*);", ex)
         for mm in re.finditer(r"Class " + CLS + r" notes is (30-day average SOFR \+ )?" + PCT + r" per annum", m.group(1)):
@@ -214,24 +216,35 @@ def parse(html: str) -> dict:
                 refuse.append("YSOC schedule's Closing Date row differs from the summary's")
             put("ysoc", ys, "yield supplement overcollateralization amount schedule (first row: Closing Date)")
 
-    def adjusted_share(pct: float) -> float:
-        pool = sum(x[0] for x in f["replines"])
-        return pct * (pool - f["ysoc"][0][1]) / pool
+    def on_base(pct: float, base: str) -> float:
+        """x% of the initial pool balance, or of the initial ADJUSTED pool balance (the pool less
+        the closing date YSOC) re-based on the cut-off pool, the builder's base."""
+        if base.startswith("initial adjusted"):
+            if not f.get("ysoc"):
+                raise ValueError("a share of the initial adjusted pool balance with no YSOC schedule")
+            pool = sum(x[0] for x in f["replines"])
+            return pct * (pool - f["ysoc"][0][1]) / pool
+        return pct
+
+    BASE = r"(initial adjusted pool balance|initial pool balance)"
 
     with reading("oc_target_pct"):
-        m = find(r"overcollateralization target amount for any payment date will be " + PCT +
-                 r" of the initial adjusted pool balance", T)
-        put("oc_target_pct", float(m.group(1)), "summary: overcollateralization target amount (x% of the initial adjusted pool balance)")
-        put("oc_base", "initial", "summary: the target is a share of the initial adjusted pool balance")
+        m = find(r"overcollateralization target amount for any payment date will be " + PCT + r" of the " + BASE, T)
+        put("oc_target_pct", float(m.group(1)), f"summary: overcollateralization target amount (x% of the {m.group(2)})")
+        # With a YSOC the builder's initial base is already the adjusted pool (pool - closing YSOC).
+        if m.group(2).startswith("initial adjusted") and not f.get("ysoc"):
+            raise ValueError("OC target on the initial adjusted pool balance with no YSOC schedule")
+        if f.get("ysoc") and not m.group(2).startswith("initial adjusted"):
+            raise ValueError("OC target on the initial pool balance on a YSOC deal")
+        put("oc_base", "initial", f"summary: the target is a share of the {m.group(2)}")
 
     with reading("reserve_pct_cutoff"):
         m = find(r"amount required to be on deposit in the reserve fund on each payment date will equal the lesser of "
-                 r"\(x\) " + PCT + r" of the initial adjusted pool balance and \(y\) the aggregate outstanding principal "
+                 r"\(x\) " + PCT + r" of the " + BASE + r" and \(y\) the aggregate outstanding principal "
                  r"amount of the notes", T)
         pct = float(m.group(1))
-        # A share of the initial ADJUSTED pool; the builder's base is the cut-off pool.
-        put("reserve_pct_cutoff", adjusted_share(pct),
-            f"summary: reserve fund required amount {pct}% of the initial adjusted pool balance (re-based on the pool)")
+        put("reserve_pct_cutoff", on_base(pct, m.group(2)),
+            f"summary: reserve fund required amount {pct}% of the {m.group(2)} (re-based on the cut-off pool)")
 
     with reading("wal"):
         names = [c["name"] for c in f.get("classes", [])]
