@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4869
+name: FHLMC 4869
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2019
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2019-03-29
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/1729235/4869oc
+  sha256: 23cc29ed394fca8b52a927b1eb754576a660a5a56b1678274e19156096713d9e
+  pages: 41
+model:
+  file: run.json
+  sha256: 88016f22e1534ee6656ddcbc0eca1ed4f5cfaa3dd479ecc35189f2d664d07cc4
+  builder_version: harmony-0841b00db
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model.
+  tieout: 205/220
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 220
+    tie: 205
+    break: 0
+    not_run: 15
+  breaks: []
