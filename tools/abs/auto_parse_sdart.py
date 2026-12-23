@@ -219,7 +219,9 @@ def parse(html: str) -> dict:
     for b in doc.blocks[k0 or 0:]:
         # Cells may carry en spaces ("Assumed&#8194;Cut-off", "71&#8194;", SDART 2026-1): collapse
         # every whitespace run to one space and strip each cell.
-        if b[0] != "t" or "Assumed Cut-off Date" not in re.sub(r"\s+", " ", " ".join(" ".join(r) for r in b[1])):
+        # SDART 2013-2014 head the column "Cut-off Date" (no "Assumed").
+        if b[0] != "t" or not re.search(r"Gross Contract Rate ; (?:Assumed )?Cut-off Date",
+                                        re.sub(r"\s+", " ", " ; ".join(" ; ".join(r) for r in b[1]))):
             continue
         for r in b[1]:
             rm = row_rx.match(" ; ".join(re.sub(r"\s+", " ", x).strip() for x in r))
