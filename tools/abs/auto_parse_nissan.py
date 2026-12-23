@@ -165,8 +165,21 @@ def parse(html: str) -> dict:
             # 2016-A and earlier: the assumptions state no rates; the notes bear the cover's. A
             # floating class there has no assumed index level: refused (builder-queue/
             # floating-class-no-assumed-index.md).
+            summ = next((rows for k, rows in blocks if k == "t" and rows and rows[0] == ["Class", "Interest Rates"]), None)
+            for r in (summ or [])[1:]:
+                # The summary's "Class ; Interest Rates" table (2015 and earlier): "A-1 ; 0.35000%".
+                mm = re.fullmatch(r"([A-Z](?:-\d+[a-z]?)?)", r[0])
+                if not mm or len(r) < 2:
+                    continue
+                if re.search(r"LIBOR|SOFR|Benchmark", r[1], re.I):
+                    refuse.append(f"floating Class {mm.group(1)} ({r[1]}) with no assumed index level")
+                    rates[cls_name(mm.group(1))] = None
+                elif re.fullmatch(r"([\d.]+)\s*%?", r[1].strip()):  # 2013: the "%" in a cell of its own, dropped
+                    rates[cls_name(mm.group(1))] = float(re.fullmatch(r"([\d.]+)\s*%?", r[1].strip()).group(1))
+                else:
+                    raise ValueError(f"Class {mm.group(1)} rate unread: {r[1]}")
             for k, rows in blocks:
-                if k != "t" or not rows or not any(re.match(r"(?:Initial )?Principal Amount", c) for c in rows[0]):
+                if summ or k != "t" or not rows or not any(re.match(r"(?:Initial )?Principal Amount", c) for c in rows[0]):
                     continue
                 # The rate by its header ("Interest Rate"); the row has the class name first. A
                 # lone "%" cell is dropped, so a cell may print "0.23000" for 0.23000%.
@@ -223,7 +236,7 @@ def parse(html: str) -> dict:
                 e["principal_group"] = g.group(1)
             classes.append(e)
         if any("principal_group" in c for c in classes) and not (
-                find(r"to the Class A-2 (?:noteholders|notes) \(pro rata between the Class A-2a (?:noteholders|notes) and "
+                find(r"to the Class A-2 (?:noteholders|notes) \(pro rata (?:between|among) the Class A-2a (?:noteholders|notes) and "
                      r"the Class A-2b (?:noteholders|notes)\)", T)
                 or find(r"amounts to be paid on the Class A-2 notes will be paid pro rata among the Class A-2a notes "
                         r"and the Class A-2b notes", ex)):
