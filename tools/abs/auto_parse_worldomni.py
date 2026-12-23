@@ -259,13 +259,14 @@ def parse(html: str) -> dict:
                 if paired:
                     ysoc.sort(key=lambda x: (x[0] != f["closing"][:7], x[0]))
             if two_rates:
-                refuse.append("YSOC schedule printed at two Required Rates (the rate steps down once the Class A-2 "
-                              "Notes are paid in full; builder-queue/ysoc-steps-at-class-payoff.md)")
-                # Carried for the builder once it can switch schedules: the second Required Rate's
-                # column applies to Payment Dates after the Class A-2 Notes are paid in full.
-                if ysoc2 and find(r"Required Rate is assumed to be [^.]{0,200}?after the (?:date on which the )?Class A-2b? Notes (?:are|being) paid in full", T):
+                # The second Required Rate's column applies to Payment Dates after the Class A-2
+                # Notes are paid in full (builder: `ysoc_after_class`, principal group A2).
+                if ysoc2 and find(r"Required Rate is assumed to be (?:[^.]|\.\d){0,300}?after the (?:date on which the )?Class A-2b? Notes (?:are|being) paid in full", T):
                     put("ysoc_after_class", {"class": "A2", "schedule": ysoc2},
                         "YSOC schedule, second Required Rate column (after the Class A-2 Notes are paid in full)")
+                else:
+                    refuse.append("YSOC schedule printed at two Required Rates, second column or its switch "
+                                  "sentence not read (builder-queue/ysoc-steps-at-class-payoff.md)")
             if not ysoc:
                 raise ValueError("YSOC schedule assumed but not read")
             put("ysoc", ysoc, "YSOC Amount schedule (first row: Closing Date)")
