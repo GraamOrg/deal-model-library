@@ -73,6 +73,13 @@ def parse(html: str) -> dict:
         put("deal_id", f"{pre}-{m.group(2)}-{m.group(3)}", "cover")
         put("shelf", pre.lower(), "cover")
 
+    # Daimler Trucks Retail Trust: "The CPR Tables captioned "Percent of Initial Note Principal Amount
+    # at Various CPR Percentages"", payments "on the actual payment date for each month and accrued
+    # interest is based on actual/365", balloon receivables, and no hypothetical pools printed.
+    if find(r"The CPR Tables captioned \"Percent of Initial Note Principal Amount at Various CPR Percentages\"", T):
+        refuse.append("tables printed at CPR on the actual receivables (no hypothetical pools printed; "
+                      "balloon payments, actual/365 accrual)")
+
     # The ABS Tables' assumptions: from their introduction to the hypothetical pools.
     i = T.find("The ABS Tables captioned")
     j = T.find("Percent of Initial Note Principal Amount at Various ABS Percentages", i + 100) if i >= 0 else -1
@@ -87,10 +94,17 @@ def parse(html: str) -> dict:
         put("closing", to_date(m), "assumption: the Notes are purchased on")
 
     with reading("first_dist"):
-        m = find(r"payments on the Notes are made on each Payment Date commencing " + DATE +
-                 r" \(and each Payment Date is assumed to be the (\d{1,2})(?:st|nd|rd|th) day of the applicable month\)", ex)
-        put("first_dist", to_date(m), "assumption: Payment Dates commencing")
+        # 2022-1 on: "... each Payment Date commencing June 15, 2026 (and each Payment Date is assumed to
+        # be the 15th day ...)"; 2021-1 and earlier name no date there ("Distribution Date" to 2015).
+        m = find(r"payments on the Notes are made on each (?:Payment|Distribution) Date(?: commencing " + DATE +
+                 r")? \(and each (?:Payment|Distribution) Date is assumed to be the (\d{1,2})\s?(?:st|nd|rd|th) day "
+                 r"of the applicable month\)", ex)
         put("pay_day", int(m.group(4)), "assumption: Payment Dates")
+        if m.group(1):
+            put("first_dist", to_date(m), "assumption: Payment Dates commencing")
+        else:
+            m = find(r"The first (?:payment|distribution) date (?:will be|is) " + DATE, T)
+            put("first_dist", to_date(m), "summary: first payment date")
 
     with reading("first_payment_month"):
         m = find(r"each scheduled monthly payment on the Receivables is made on the last day of each month and each "
@@ -140,10 +154,12 @@ def parse(html: str) -> dict:
                                             and any("Initial Note Balance" in c for c in rows[0])):
                 continue
             for r in rows[1:]:
-                mm = re.fullmatch(CLS, r[0].strip())
-                v = cell_num(r[1]) if len(r) > 1 else None
-                if mm and v is not None:
-                    bal.setdefault(cls_name(mm.group(1)), v)
+                # One class a row, or two in one row ("A-2A A-2B ; $244,500,000 $244,500,000").
+                names_ = r[0].split()
+                vals = re.findall(r"\$?\s*([\d,]+(?:\.\d+)?)", r[1]) if len(r) > 1 else []
+                if (names_ and all(re.fullmatch(CLS, x) for x in names_) and len(vals) == len(names_)):
+                    for x, v in zip(names_, vals):
+                        bal.setdefault(cls_name(x), num(v))
             break
         mm = find(r"except for the Class A-2 Notes for which it is assumed that " + MONEY +
                   r" initial principal amount of Class A-2A Notes and " + MONEY +
