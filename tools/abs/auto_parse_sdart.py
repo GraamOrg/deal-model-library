@@ -96,9 +96,18 @@ def parse(html: str) -> dict:
 
     # Note rates the tables assume (they differ from the cover's).
     rates, printed = {}, {}
-    mm = find(r"interest accrues on the notes at the following per annum fixed coupon rates:(.*?)(?:\n|$)", ex)
+    # "interest accrues on the notes at the following ..." or (SDART 2018-5 to 2019-2) "on the Class A
+    # notes, Class B notes, Class C notes and Class D notes at the following ...".
+    mm = find(r"interest accrues on the (?:notes|Class [^:]{0,120}?) at the following per annum fixed coupon rates:(.*?)(?:\n|$)", ex)
+    if find(r"interest accrues on the Class " + CLS + r" notes at the following per annum fixed coupon rates: "
+            + PCT + r" through", ex):
+        # "With respect to the Class E notes, it is assumed that the targeted overcollateralization
+        # amount is reached as of the twentieth payment date ... 0.00% through and including ... and
+        # 4.59% for each subsequent interest accrual period"
+        refuse.append("a class whose assumed coupon steps up on a payment date (builder-queue/coupon-step-up.md)")
     if need(mm, "assumed note rates"):
-        for r in re.finditer(r"Class " + CLS + r" notes, (\d+\.\d+)%", mm.group(1)):
+        # DRIVE 2017-1/-2 drop a comma: "Class C notes 3.29%".
+        for r in re.finditer(r"Class " + CLS + r" notes,? (\d+\.\d+)%", mm.group(1)):
             rates[cls_name(r.group(1))] = float(r.group(2))
             printed[cls_name(r.group(1))] = r.group(1)
     # A split class the tables assume at other balances than the cover's ("except that the initial
@@ -136,7 +145,7 @@ def parse(html: str) -> dict:
     # Class A-2-B noteholders, ratably based on their respective Note Balances").
     seq = find(r"principal payments sequentially to the Class A-1 noteholders[^.]*", T)
     for r in re.finditer(r"to the Class " + CLS + r" noteholders and the Class " + CLS
-                         + r" noteholders, ratably based on their respective Note Balances", seq.group(0) if seq else ""):
+                         + r" noteholders, ratably(?: based on their respective Note Balances)?,? until", seq.group(0) if seq else ""):
         grp = {cls_name(r.group(1)), cls_name(r.group(2))}
         for c in classes:
             if c["name"] in grp:
