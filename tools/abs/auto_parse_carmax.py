@@ -144,6 +144,12 @@ def parse(html: str) -> dict:
     m = find(r"(?:target overcollateralization amount|overcollateralization target amount)[^.]{0,120}?greater of \(x\) " + PCT +
              r" of the Pool Balance as of the last day of the related Collection Period and \(y\) " + PCT +
              r" of the Pool Balance as of the Cutoff Date", T)
+    if not m:
+        # CAOT 2014-2017: "will be the greater of: • 0.60% of the Pool Balance as of the last day of
+        # the related Collection Period; and • 0.50% of the Pool Balance as of the Cutoff Date."
+        m = find(r"Overcollateralization Target Amount will be the greater of:?[^%]{0,40}?" + PCT +
+                 r" of the Pool Balance as of the last day of the related Collection Period;? and[^%]{0,40}?" + PCT +
+                 r" of the Pool Balance as of the Cutoff Date\.", T)
     if m:
         put("oc_target_pct", float(m.group(1)), "overcollateralization target")
         put("oc_floor_pct_cutoff", float(m.group(2)), "overcollateralization target")
