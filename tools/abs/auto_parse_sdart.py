@@ -38,6 +38,24 @@ def cls_name(s: str) -> str:
     return s.upper().replace("-", "")
 
 
+_ORD = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7,
+        "eighth": 8, "ninth": 9, "tenth": 10, "eleventh": 11, "twelfth": 12, "thirteenth": 13,
+        "fourteenth": 14, "fifteenth": 15, "sixteenth": 16, "seventeenth": 17, "eighteenth": 18,
+        "nineteenth": 19, "twentieth": 20, "thirtieth": 30, "fortieth": 40}
+_TENS = {"twenty": 20, "thirty": 30, "forty": 40}
+
+
+def ordinal(w: str) -> int | None:
+    """'twentieth' -> 20, 'twenty-fourth' -> 24."""
+    w = w.lower()
+    if w in _ORD:
+        return _ORD[w]
+    a, _, b = w.partition("-")
+    if a in _TENS and b in _ORD and _ORD[b] < 10:
+        return _TENS[a] + _ORD[b]
+    return None
+
+
 def parse(html: str) -> dict:
     doc = Doc(html)
     T = doc.text
@@ -105,17 +123,31 @@ def parse(html: str) -> dict:
     # "interest accrues on the notes at the following ..." or (SDART 2018-5 to 2019-2) "on the Class A
     # notes, Class B notes, Class C notes and Class D notes at the following ...".
     mm = find(r"interest accrues on the (?:notes|Class [^:]{0,120}?) at the following per annum (?:fixed )?coupon rates:(.*?)(?:\n|$)", ex)
+    # SDART 2018-5 to 2019-2: "With respect to the Class E notes, it is assumed that the targeted
+    # overcollateralization amount is reached as of the twentieth payment date following the closing
+    # date such that interest accrues on the Class E notes at the following per annum fixed coupon
+    # rates: 0.00% through and including the interest accrual period for the twentieth payment date
+    # following the closing date and 4.59% for each subsequent interest accrual period".
+    steps = {}
+    for r in re.finditer(r"interest accrues on the Class " + CLS + r" notes at the following per annum fixed coupon rates: "
+                         + PCT + r" through and including the interest accrual period for the ([a-z]+(?:-[a-z]+)?) payment date"
+                         + r" following the closing date and " + PCT + r" for each subsequent interest accrual period", ex):
+        n = ordinal(r.group(3))
+        if n is None:
+            refuse.append(f"not read: coupon step ordinal {r.group(3)!r}")
+            continue
+        steps[cls_name(r.group(1))] = (float(r.group(2)), {"through_payment": n, "rate": float(r.group(4))}, r.group(1))
     if find(r"interest accrues on the Class " + CLS + r" notes at the following per annum fixed coupon rates: "
-            + PCT + r" through", ex):
-        # "With respect to the Class E notes, it is assumed that the targeted overcollateralization
-        # amount is reached as of the twentieth payment date ... 0.00% through and including ... and
-        # 4.59% for each subsequent interest accrual period"
-        refuse.append("a class whose assumed coupon steps up on a payment date (builder-queue/coupon-step-up.md)")
+            + PCT + r" through", ex) and not steps:
+        refuse.append("a class whose assumed coupon steps up on a payment date (wording not read)")
     if need(mm, "assumed note rates"):
         # DRIVE 2017-1/-2 drop a comma: "Class C notes 3.29%".
         for r in re.finditer(r"Class " + CLS + r" notes,? (\d+\.\d+)%", mm.group(1)):
             rates[cls_name(r.group(1))] = float(r.group(2))
             printed[cls_name(r.group(1))] = r.group(1)
+    for c, (r0, st, letter) in steps.items():
+        rates[c] = r0
+        printed[c] = letter
     # A split class the tables assume at other balances than the cover's ("except that the initial
     # principal balance of the Class A-2-A notes is $141,000,000 and ...").
     assumed_bal = {cls_name(r.group(1)): num(r.group(2)) for r in re.finditer(
@@ -147,6 +179,8 @@ def parse(html: str) -> dict:
             refuse.append(f"not found: Class {letter} day count")
             continue
         classes.append({"name": c, "balance": bal, "rate": rates[c], "dayCount": days[c]})
+        if c in steps:
+            classes[-1]["rate_step"] = steps[c][1]
     # A split class (A-2-A / A-2-B) is paid principal ratably ("to the Class A-2-A noteholders and the
     # Class A-2-B noteholders, ratably based on their respective Note Balances").
     seq = find(r"principal payments sequentially to the Class A-1 noteholders[^.]*", T)
