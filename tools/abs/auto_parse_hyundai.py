@@ -189,6 +189,16 @@ def parse(html: str) -> dict:
     if m:
         put("oc_target_pct", float(m.group(1)), "glossary: Target Overcollateralization Amount")
         put("oc_base", "initial", "glossary: Target Overcollateralization Amount (Adjusted Pool Balance at cut-off)")
+    # 2013-A and earlier: "the greater of (a) 4.00% of the Adjusted Pool Balance on such Payment
+    # Date and (b) 2.00% of the Adjusted Pool Balance as of the Cut-off Date". The floor is set in
+    # dollars below, once the pools and the YSOC give the Adjusted Pool Balance at cut-off.
+    oc_floor_adj = None
+    m = find(r"\"\s*Target Overcollateralization Amount\s*\"\s*means, with respect to any Payment Date, the greater of "
+             r"\(a\) " + PCT + r" of the Adjusted Pool Balance on such Payment Date and \(b\) " + PCT +
+             r" of the Adjusted Pool Balance as of the Cut-?off Date", T)
+    if m:
+        put("oc_target_pct", float(m.group(1)), "glossary: Target Overcollateralization Amount (a), of the current Adjusted Pool Balance")
+        oc_floor_adj = float(m.group(2))
 
     # Yield Supplement Overcollateralization Amount schedule (may run over several tables).
     ysoc: list = []
@@ -243,6 +253,24 @@ def parse(html: str) -> dict:
         m = find(r"(?<!Weighted Average )Total\s*(?:;\s*)?\$?\s*(\d[\d,]*\.\d\d)\b", T[T.find("Hypothetical Pool"):])
         if m and abs(num(m.group(1)) - sum(x[0] for x in lines)) > 0.005:
             refuse.append("hypothetical pools do not add to their printed total")
+
+    if oc_floor_adj is not None:
+        # Adjusted Pool Balance as of the cut-off = the pool less the Closing Date YSOC (the first
+        # "ysoc" row). Checked against the summary's "the adjusted pool balance will exceed the
+        # principal amount of the notes of all classes by $X" (notes + X = the adjusted pool).
+        if not lines:
+            refuse.append("OC floor on the Adjusted Pool Balance with no hypothetical pools")
+        else:
+            adj = sum(x[0] for x in lines) - (ysoc[0][1] if ysoc else 0.0)
+            m = find(r"adjusted pool balance will exceed the (?:initial )?principal amount of the notes of all classes by "
+                     + MONEY, T)
+            notes = sum(c["balance"] for c in classes)
+            if not m or abs(notes + num(m.group(1)) - adj) > 1.0:
+                refuse.append("Adjusted Pool Balance at cut-off (pool less YSOC) does not match notes plus initial OC")
+            else:
+                put("oc_floor_amt", round(adj * oc_floor_adj / 100, 2),
+                    f"glossary: Target Overcollateralization Amount (b), {oc_floor_adj}% of the Adjusted Pool "
+                    "Balance as of the Cut-off Date (pool less Closing Date YSOC)")
 
     # Decrement tables.
     wal_call, wal_mat, speeds, cur = {}, {}, None, None
