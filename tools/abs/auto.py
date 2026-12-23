@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -25,6 +26,17 @@ def month_end(y, m):
 def add_months(day: dt.date, n: int) -> dt.date:
     y, m = divmod(day.month - 1 + n, 12)
     return month_end(day.year + y, m + 1)
+
+
+# Engine releases before the OC target forms (afterPaidInFull, capAmt, subtractAmt, minimumAmt).
+OC_FORMS_TOO_OLD = {"2026.12.21-d81177a", "2026.12.23-3b777c1"}
+
+
+def _engine_pin() -> str:
+    """The engine release gate.yaml pins (the library root is two folders up)."""
+    gy = Path(__file__).resolve().parents[2] / "gate.yaml"
+    m = re.search(r"^\s*version:\s*(\S+)", gy.read_text(), re.M) if gy.exists() else None
+    return m.group(1) if m else ""
 
 
 def build_run(f: dict) -> dict:
@@ -162,11 +174,56 @@ def build_run(f: dict) -> dict:
         floor = round(pool * f.get("oc_floor_pct_cutoff", 0.0) / 100, 2)
     # "max": the larger of the share and the floor (Exeter, CarMax); "sum_of": the share of the
     # current pool plus the floor (SDART: 10.15% of the pool plus 2.00% of the cutoff pool).
+    new_forms = [k for k in ("oc_after_paid", "oc_minus_reserve", "oc_cap_pct_cutoff", "oc_minimum_pct_cutoff")
+                 if f.get(k)] + (["oc_formula max_of_sum"] if f.get("oc_formula") == "max_of_sum" else [])
+    if new_forms and _engine_pin() in OC_FORMS_TOO_OLD:
+        # An engine without these fields ignores them and runs a different target: refuse, so a
+        # model is never tied on a target it does not state.
+        raise ValueError(f"{', '.join(new_forms)} needs an engine with the OC target forms; "
+                         f"gate.yaml pins {_engine_pin()}")
+    formula = f.get("oc_formula", "max")
+    if formula == "max_of_sum":
+        # "the greater of (a) the sum of 16.00% of the Pool Balance and 1.00% of the Pool Balance as
+        # of the cut-off date and (b) 1.50% of the Pool Balance as of the cut-off date": the sum
+        # (share + oc_add_pct_cutoff) with oc_floor_pct_cutoff as its least.
+        formula = "sum_of"
+        floor = round(pool * f["oc_add_pct_cutoff"] / 100, 2)
+        f = {**f, "oc_minimum_pct_cutoff": f.get("oc_floor_pct_cutoff", 0.0)}
+    elif f.get("oc_minus_reserve"):
+        # "(1) 14.75% of the Pool Balance; minus (2) the amount required to be on deposit in the
+        # reserve account", never stepping down below oc_floor_pct_cutoff of the initial pool: the
+        # floor is the least of the result, not a term of the max.
+        floor = 0.0
+        f = {**f, "oc_minimum_pct_cutoff": f.get("oc_floor_pct_cutoff", 0.0)}
     oc_target = {"targetPct": f["oc_target_pct"] / 100, "floorAmt": floor,
-                 "formulaType": f.get("oc_formula", "max"),
+                 "formulaType": formula,
                  "cutoffBalance": pool}
     if f.get("oc_base") == "initial":
         oc_target["useInitialBalance"] = True
+    if f.get("oc_after_paid"):
+        # A target share that steps down once named classes are paid in full ("for each payment
+        # date after the payment date on which the Class A-2-B notes are paid in full, 13.00%"):
+        # the classes, or one class / principal group ("A2" = A-2a and A-2b), and the new share.
+        sd = f["oc_after_paid"]
+        cls = sd.get("classes") or [c["name"] for c in f["classes"]
+                                    if c["name"] == sd["class"] or c.get("principal_group") == sd["class"]]
+        if not cls:
+            raise ValueError(f"oc_after_paid names {sd.get('class')!r}, no class or principal group")
+        oc_target["afterPaidInFull"] = {"classes": cls, "targetPct": sd["pct"] / 100}
+    if f.get("oc_minus_reserve"):
+        # "(1) 14.75% of the Pool Balance; minus (2) the amount required to be on deposit in the
+        # reserve account": the reserve's required amount, its share of the cut-off pool. (Its cap
+        # at the notes binds only once the notes are below it, when the target is below the OC
+        # either way.)
+        oc_target["subtractAmt"] = round(pool * f["reserve_pct_cutoff"] / 100, 2)
+    if f.get("oc_cap_pct_cutoff") is not None:
+        # "the lesser of (i) 8.00% of the pool balance ... and (ii) 4.50% of the initial pool balance"
+        oc_target["capAmt"] = round(pool * f["oc_cap_pct_cutoff"] / 100, 2)
+    if f.get("oc_minimum_pct_cutoff") is not None:
+        # The least the target is: "the greater of (a) ... and (b) 1.50% of the Pool Balance as of
+        # the cut-off date"; "will not be allowed to step down ... below 0.50% of the initial Pool
+        # Balance".
+        oc_target["minimumAmt"] = round(pool * f["oc_minimum_pct_cutoff"] / 100, 2)
     if f.get("ysoc"):
         oc_target["ysoc"] = {"schedule": [{"month": m, "amount": a} for m, a in f["ysoc"]]}
         sw = f.get("ysoc_after_paid")
