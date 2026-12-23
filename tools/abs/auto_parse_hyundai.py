@@ -259,6 +259,16 @@ def parse(html: str) -> dict:
             # The class's table ends with its WAL rows; later tables (the YSOC schedule, the
             # glossary's index) are not decrement tables.
             cur = None
+    # 2018-A and earlier print one "Class A-2 Notes" table for the pro rata A-2-A and A-2-B: each
+    # pro rata class gets that table's WALs (they pay down together, so their WALs are one).
+    groups = {c["principal_group"] for c in f.get("classes", []) if "principal_group" in c}
+    for w in (wal_call, wal_mat):
+        for g in groups:
+            if g in w:
+                for c in f["classes"]:
+                    if c.get("principal_group") == g:
+                        w.setdefault(c["name"], w[g])
+                del w[g]
     if speeds:
         put("abs", speeds, "decrement tables")
         if wal_call:
