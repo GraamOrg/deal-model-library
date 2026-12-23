@@ -115,7 +115,7 @@ def parse(html: str) -> dict:
     # Notes with the initial principal amounts of $398,000,000 and $150,000,000, respectively, and
     # both ... will be treated as a single class for the purpose of principal payments".
     split = find(r"issued (?:the )?Class " + CLS + r" Notes and (?:the )?Class " + CLS +
-                 r" Notes with the initial principal amounts of " + MONEY + r" and " + MONEY +
+                 r" Notes with (?:the )?initial principal amounts of " + MONEY + r" and \$?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?)" +
                  r",? respectively(,? and both[^.;]{0,120}?treated as a single class for the purpose of principal payments)?", ex)
     mm = mm or split
     if mm:
