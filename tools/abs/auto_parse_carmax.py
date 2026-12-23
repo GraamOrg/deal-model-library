@@ -169,7 +169,7 @@ def parse(html: str) -> dict:
         put("cleanup_pct", float(m.group(1)), "optional purchase")
 
     # Hypothetical pools: one first payment month for all of them.
-    m = find(r"scheduled monthly payment on the Receivables is made on the last day of each month[^.;]{0,80}?beginning\s+in (\w+) (\d{4})", ex)
+    m = find(r"scheduled monthly payment on the Receivables is made on the last day of each month[^.;]{0,80}?beginning\s+in (\w+),? (\d{4})", ex)
     first_pay = f"{int(m.group(2)):04d}-{MONTHS[m.group(1).lower()]:02d}" if m and m.group(1).lower() in MONTHS else None
     lines, total = [], None
     for b in doc.blocks:
@@ -182,7 +182,7 @@ def parse(html: str) -> dict:
         for r in rows:
             if len(r) >= 5 and re.fullmatch(r"\d+", r[0]) and re.fullmatch(r"[\d,]+\.\d{2}", r[1].lstrip("$ ")):
                 lines.append([num(r[1]), float(r[2].rstrip("%")), first_pay, int(r[3]), int(r[4])])
-            elif r and r[0].lower() == "total" and len(r) > 1:
+            elif r and r[0].lower().rstrip(":") == "total" and len(r) > 1:
                 total = num(r[1])
         if lines:
             break
