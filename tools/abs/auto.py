@@ -183,10 +183,24 @@ def build_run(f: dict) -> dict:
     first_frac = f.get("first_period_servicing_days")
     # An administration fee charged on the same balance as the servicing fee (SDART: 0.05%) rides
     # in the same expense line.
-    serv_pct = f["servicing_pct"] + f.get("admin_pct", 0.0)
+    # A fee that is the greater of a share and a dollar amount ("the greater of (i) the product of
+    # (1) 0.02%, (2) one-twelfth and (3) the Pool Balance as of the opening of business on the first
+    # day of the related Collection Period ... and (ii) $4,000", Bridgecrest's standby servicer;
+    # Harley's indenture trustee, 0.00225% and $200.00) is its own expense line: MAX of the two.
+    admin_floor = f.get("admin_floor_amt")
+    if admin_floor is not None and not f.get("admin_pct"):
+        raise ValueError("admin_floor_amt is the least of the admin_pct fee: state admin_pct "
+                         "(a dollar fee alone is other_fees)")
+    serv_pct = f["servicing_pct"] + (f.get("admin_pct", 0.0) if admin_floor is None else 0.0)
     serv = f"begin_balance * {serv_pct / 100:.6f} * " + (
         f"((curr_year == {fd.year} && curr_month == {fd.month}) ? {first_frac}.0 / 360 : 1.0 / 12)"
         if first_frac else "1.0 / 12")
+    floored = []
+    if admin_floor is not None:
+        floored = [{"expenseName": "FlooredFee", "groupNum": 1,
+                    "formula": f"MAX(begin_balance * {f['admin_pct'] / 100:.8f} * 1.0 / 12, {float(admin_floor)})",
+                    "description": f"The greater of 1/12 of {f['admin_pct']}% of the Pool Balance "
+                                   f"and ${admin_floor:,} a month"}]
     # Overcollateralization target: a share of the current pool (or of the cutoff pool, when the
     # prospectus fixes it there), with a floor, and the yield supplement OC schedule when printed.
     floor = f.get("oc_floor_amt")
@@ -272,13 +286,15 @@ def build_run(f: dict) -> dict:
         "expenses": [
             {"expenseName": "ServicingFee", "groupNum": 1, "formula": serv,
              "description": f"Servicing fee: 1/12 of {f['servicing_pct']}% of the Pool Balance"
-                            + (f", with the administration fee (1/12 of {f['admin_pct']}%)" if f.get("admin_pct") else "")},
+                            + (f", with the administration fee (1/12 of {f['admin_pct']}%)"
+                               if f.get("admin_pct") and admin_floor is None else "")},
+            *floored,
             {"expenseName": "TrustFees", "groupNum": 1, "formula": f"{f['other_fees']}",
              "description": f"Other trust fees: ${f['other_fees']:,} a month"},
         ],
         "unifiedWaterfall": {
             "steps": [
-                {"type": "EXPENSE", "expenses": ["ServicingFee", "TrustFees"]},
+                {"type": "EXPENSE", "expenses": ["ServicingFee", *[e["expenseName"] for e in floored], "TrustFees"]},
                 {"type": "INTEREST", "structure": grouped("interest_group")},
                 {"type": "PRINCIPAL", "source": "scheduled", "default": grouped("principal_group", ["CERTIFICATE"])},
                 {"type": "PRINCIPAL", "source": "unscheduled", "default": grouped("principal_group", ["CERTIFICATE"])},
