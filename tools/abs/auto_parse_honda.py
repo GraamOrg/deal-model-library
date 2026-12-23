@@ -108,9 +108,11 @@ def parse(html: str) -> dict:
         put("pay_day", int(m.group(1)), "ABS Tables assumption: Payment Dates")
 
     with reading("servicing_pct"):
-        m = find(r"servicing fee rate equal to " + PCT + r" per annum \(or in the case of the first collection period, "
-                 r"the servicing fee rate is equal to one-(sixth|twelfth) of " + PCT + r"\)", T)
+        m = find(r"servicing fee rate equal to " + PCT + r" per annum(?: \(or in the case of the first collection period, "
+                 r"the servicing fee rate is equal to one-(sixth|twelfth) of " + PCT + r"\))?", T)
         put("servicing_pct", float(m.group(1)), "summary: Servicing Fee")
+        if m.group(2) not in (None, "sixth", "twelfth"):
+            raise ValueError("first-period servicing fee unread")
         if m.group(2) == "sixth":
             # One-sixth of the annual rate for the first collection period (cutoff to the month
             # before the first payment date: two months), i.e. 60/360.
