@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Read a World Omni trust's facts off its 424(b) prospectus (EDGAR HTML). Deterministic: no model.
+
+Two shelves, one template (World Omni Financial Corp., sponsor and servicer):
+
+* World Omni Auto Receivables Trust (WOART): prime, with a yield supplement overcollateralization
+  amount (YSOC) schedule the tables assume;
+* World Omni Select Auto Trust (WOSAT): near-prime, no YSOC, a larger OC target.
+
+Written to WOART 2022-A ("PREPAYMENT AND YIELD CONSIDERATIONS-WEIGHTED AVERAGE LIFE OF THE
+SECURITIES"):
+
+* "Each absolute prepayment model table assumes that:" bullets: the class sizes the tables run
+  (A-2 split into A-2a / A-2b, pro rata, on later deals), the assumed note rates with their day
+  counts, the payment day and first Payment Date, the reserve deposit, the aggregate starting
+  principal balance, the Closing Date, the clean-up call, the servicing fee, "the YSOC Amount at
+  each Payment Date is the amount set forth in the table immediately below";
+* the YSOC schedule ("Payment Date ; Yield Supplement Overcollateralization Amount ($)", first row
+  "Closing Date", may run over two tables, last row "... and thereafter");
+* "Assumed Receivables Characteristics": Pool ; Next Payment Date ; Aggregate Starting Principal
+  Balance ; Weighted Average Contract Rate ; Remaining Term ; Seasoning (original = remaining +
+  seasoning);
+* "Percentage of Original Class X Principal Amount at Various Absolute Prepayment Model
+  Percentages" tables ("Class A-2a and A-2b" share one), ending in "Weighted Average Life to
+  Optional Purchase (years)" and "... to Maturity (years)";
+* the summary: the Cutoff Date ("The close of business on <date>") and the Overcollateralization
+  target ("to a target amount of x% of the aggregate outstanding principal balance of the
+  Receivables as of the end of the related Collection Period less the YSOC Amount, but not less
+  than y% of the aggregate starting principal balance of the Receivables less the YSOC Amount as of
+  the Closing Date").
+
+Refused, not approximated: a YSOC schedule printed at two Required Rates (the rate steps down once
+the Class A-2 Notes are paid in full, so the schedule the tables used depends on the speed), and an
+OC target that steps down once the Class A-2 Notes are paid in full (WOSAT).
+
+    python auto_parse_worldomni.py <424b.htm> > facts.json
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, facts_reader, find, num, to_date
+
+MON = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+# Class names as printed: A-1, A-2, A-2a, A-2b, A-3, A-4, B, C, D.
+CLS = r"([A-D](?:[-‑]\d(?:[ab])?)?)"
+
+
+def cls_name(s: str) -> str:
+    return re.sub(r"[-‑]", "", s).upper()
+
+
+def cell_num(s: str):
+    s = s.replace("$", "").replace("%", "").replace(",", "").strip()
+    return float(s) if re.fullmatch(r"-?\d+(?:\.\d+)?", s) else None
+
+
+def month_key(mon: str, year: str) -> str:
+    return f"{int(year):04d}-{MONTHS[mon.lower()]:02d}"
+
+
+def parse(html: str) -> dict:
+    doc = Doc(html)
+    # Word page-number field codes ("Field: Page; Sequence: 15; ...") are lines of their own, often
+    # inside a sentence that runs across the page.
+    T = re.sub(r"\n(?:Field:[^\n]*\n)+", " ", doc.text)
+    f, put, reading = facts_reader()
+    put("collateral_tags", ["auto-loan"], "family")
+    refuse: list[str] = []
+
+    with reading("name"):
+        m = find(r"World Omni (Auto Receivables|Select Auto) Trust (\d{4})-([A-Z])", T)
+        select = m.group(1).lower().startswith("select")
+        put("name", f"World Omni {m.group(1)} Trust {m.group(2)}-{m.group(3)}", "cover")
+        put("deal_id", f"{'WOSAT' if select else 'WOART'}-{m.group(2)}-{m.group(3)}", "cover")
+        put("shelf", "wosat" if select else "woart", "cover")
+
+    with reading("cutoff"):
+        m = find(r"Cutoff Date\s*The close of business on " + DATE, T)
+        put("cutoff", to_date(m), "summary: Cutoff Date")
+
+    # The absolute prepayment model tables' assumptions: from "... table assumes that:" to the first
+    # decrement table.
+    i = T.find("absolute prepayment model table assumes that")
+    j = T.find("Percentage of Original", i) if i >= 0 else -1
+    ex = T[i:j] if 0 <= i < j else ""
+
+    with reading("closing"):
+        m = find(r"the closing date is " + DATE, ex)
+        put("closing", to_date(m), "assumption: Closing Date")
+
+    with reading("first_dist"):
+        m = find(r"each payment date is assumed to be the (\d{1,2})\s*(?:st|nd|rd|th) day of each applicable month"
+                 r"[^;]{0,120}?commencing on " + DATE, ex)
+        put("pay_day", int(m.group(1)), "assumption: Payment Dates")
+        first = dt.date(int(m.group(4)), MONTHS[m.group(2).lower()], int(m.group(3)))
+        put("first_dist", first.isoformat(), "assumption: Payment Dates, first one")
+
+    with reading("servicing_pct"):
+        m = find(r"servicing fee for each month is equal to a rate of 1/12\s*th of " + PCT +
+                 r" of the aggregate principal balance of (?:the )?receivables", ex)
+        put("servicing_pct", float(m.group(1)), "assumption: servicing fee")
+
+    with reading("other_fees"):
+        # The assumptions charge the servicing fee and state that nothing is owed to the Asset
+        # Representations Reviewer; the trustees are paid by the servicer / administrator.
+        m = find(r"no amounts will be owed by the issuing entity to the asset representations reviewer", ex)
+        others = [x for x in re.findall(r"[^;]*\b(?:fees?|expenses?)\b[^;]*", ex, re.I)
+                  if not re.search(r"servicing fee", x, re.I)]
+        if m and not others:
+            put("other_fees", 0, "assumptions: servicing fee only; nothing owed to the Asset Representations Reviewer")
+        elif others:
+            raise ValueError("assumptions name another fee: " + others[0][:120])
+        else:
+            raise ValueError("no sentence on other fees")
+
+    with reading("cleanup_pct"):
+        m = find(r"servicer exercises its option to purchase all of the receivables[^;]{0,200}?is equal to "
+                 + PCT + r" or less of the aggregate starting principal balance", ex)
+        put("cleanup_pct", float(m.group(1)), "assumption: optional purchase")
+
+    with reading("classes"):
+        bal: dict[str, float] = {}
+        for mm in re.finditer(r"Class " + CLS + r" Notes with an initial principal amount of " + MONEY, ex):
+            bal[cls_name(mm.group(1))] = num(mm.group(2))
+        # A class split in two (A-2 = A-2a + A-2b) is run as its parts.
+        for c in list(bal):
+            if any(k != c and k.startswith(c) for k in bal):
+                del bal[c]
+        rates: dict[str, float] = {}
+        days: dict[str, str] = {}
+        for mm in re.finditer(PCT + r" per annum for the Class " + CLS + r" Notes based on an? (actual/360|30/360) day count", ex, re.I):
+            c = cls_name(mm.group(2))
+            rates[c] = float(mm.group(1))
+            days[c] = "Actual/360" if mm.group(3).lower() == "actual/360" else "30/360"
+        classes = []
+        for c in bal:
+            if c not in rates:
+                raise ValueError(f"no assumed rate for Class {c}")
+            e = {"name": c, "balance": bal[c], "rate": rates[c], "dayCount": days[c]}
+            if c.startswith("A"):
+                e["interest_group"] = "A"  # interest on all Class A notes has the same priority
+            g = re.fullmatch(r"(A\d)[AB]", c)
+            if g:
+                e["principal_group"] = g.group(1)
+            classes.append(e)
+        if any("principal_group" in c for c in classes) and not find(
+                r"repay principal to the Class A-2 Notes, pro rata between the Class A-2a Notes and the Class A-2b Notes", ex):
+            refuse.append("Class A-2 split without the pro rata assumption")
+        put("classes", classes, "assumptions: class sizes, assumed rates and day counts")
+
+    pool = None
+    with reading("pool balance"):
+        m = find(r"the aggregate starting principal balance of the receivables is " + MONEY, ex)
+        pool = num(m.group(1))
+
+    with reading("reserve_pct_cutoff"):
+        # The reserve is a fixed amount (WOART: 0.25% of the starting pool less the cutoff YSOC;
+        # WOSAT: 0.50% of the starting pool, capped at the notes); the tables fund it with the
+        # dollar amount they print, stated here as a share of the starting pool.
+        m = find(r"the reserve account is funded with an amount equal to " + MONEY, ex)
+        put("reserve_pct_cutoff", 100.0 * num(m.group(1)) / pool,
+            "assumption: reserve deposit / aggregate starting principal balance")
+
+    # YSOC schedule.
+    ysoc: list = []
+    with reading("ysoc"):
+        if find(r"the YSOC Amount at each payment date is the amount set forth in the table", ex):
+            two_rates = False
+            for b in doc.blocks:
+                if b[0] != "t":
+                    continue
+                rows = b[1]
+                head = " ".join(" ; ".join(r) for r in rows[:2])
+                if not re.search(r"Yield Supplement Overcollateralization Amount", head):
+                    continue
+                if re.search(r"Required Rate", head):
+                    two_rates = True
+                for r in rows:
+                    if len(r) < 2:
+                        continue
+                    v = cell_num(r[1])
+                    if v is None:
+                        continue
+                    if len(r) > 2:
+                        two_rates = True
+                    if re.match(r"Closing Date", r[0], re.I):
+                        ysoc.append([f["closing"][:7], v])
+                        continue
+                    mm = re.match(MON + r"\s+(\d{4})", r[0])
+                    if mm:
+                        ysoc.append([month_key(mm.group(1), mm.group(2)), v])
+            if two_rates:
+                refuse.append("YSOC schedule printed at two Required Rates (the rate steps down once the Class A-2 "
+                              "Notes are paid in full; builder-queue/ysoc-steps-at-class-payoff.md)")
+            if not ysoc:
+                raise ValueError("YSOC schedule assumed but not read")
+            put("ysoc", ysoc, "YSOC Amount schedule (first row: Closing Date)")
+
+    # Overcollateralization target.
+    with reading("oc_target"):
+        if find(r"on or prior to the payment date on which the Class A-2 Notes are paid in full, to a target amount of", T):
+            refuse.append("OC target steps down once the Class A-2 Notes are paid in full")
+        if ysoc:
+            m = find(r"to a target amount of " + PCT + r" of the aggregate outstanding principal balance of the receivables "
+                     r"as of the end of the related collection period less the YSOC Amount, but not less than " + PCT +
+                     r" of the aggregate starting principal balance of the receivables less the YSOC Amount as of the closing date", T)
+            put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization target (of the pool less the YSOC Amount)")
+            # The floor is a share of the starting pool less the Closing Date YSOC Amount.
+            put("oc_floor_amt", round(float(m.group(2)) / 100 * (pool - ysoc[0][1]), 2),
+                "summary: Overcollateralization floor x (starting pool - Closing Date YSOC)")
+        else:
+            m = find(r"to a target amount of " + PCT + r",? of the aggregate outstanding principal balance of the receivables "
+                     r"as of the end of the related collection period;? (?:provided that,? )?(?:the target amount will )?"
+                     r"(?:but )?not (?:be )?less than " + PCT + r" of the aggregate starting principal balance of the receivables", T)
+            put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization target")
+            put("oc_floor_pct_cutoff", float(m.group(2)), "summary: Overcollateralization floor")
+
+    with reading("replines"):
+        lines = []
+        for b in doc.blocks:
+            if b[0] != "t" or lines:
+                continue
+            head = " ".join(b[1][0])
+            if not ("Next Payment Date" in head and "Seasoning" in head and "Remaining Term" in head):
+                continue
+            for r in b[1][1:]:
+                if len(r) < 6 or not re.fullmatch(r"\d+", r[0]):
+                    continue
+                nm = re.fullmatch(MON + r"\s+(\d{4})", r[1])
+                balv, apr, rem, age = cell_num(r[2]), cell_num(r[3]), cell_num(r[4]), cell_num(r[5])
+                if None in (balv, apr, rem, age) or not nm:
+                    raise ValueError(f"hypothetical pool {r[0]} unreadable: {r}")
+                lines.append([balv, apr, month_key(nm.group(1), nm.group(2)), int(rem + age), int(rem)])
+        if not lines:
+            raise ValueError("no Assumed Receivables Characteristics table")
+        if pool is not None and abs(sum(x[0] for x in lines) - pool) > 0.01:
+            refuse.append("hypothetical pools do not add to the aggregate starting principal balance")
+        put("replines", lines, "Assumed Receivables Characteristics (original = remaining + seasoning)")
+
+    with reading("decrement tables"):
+        wal_call, wal_mat, speeds, cur = {}, {}, None, []
+        for b in doc.blocks:
+            if b[0] == "p":
+                mm = re.match(r"Percentage of Original (Class .+?) Principal Amount", b[1])
+                if mm:
+                    cur = [cls_name(x) for x in re.findall(r"\b" + CLS + r"\b", mm.group(1))]
+                continue
+            if not cur:
+                continue
+            for r in b[1]:
+                if re.match(r"Payment Date", r[0]) and len(r) > 1:
+                    sp = [cell_num(x) for x in r[1:]]
+                    if None in sp:
+                        continue
+                    if speeds is None:
+                        speeds = sp
+                    elif sp != speeds:
+                        refuse.append(f"Class {cur[0]} table prints other speeds")
+                if re.match(r"Weighted Average Life to (?:Optional Purchase|Call)", r[0], re.I):
+                    for c in cur:
+                        wal_call[c] = [cell_num(x) for x in r[1:]]
+                if re.match(r"Weighted Average Life to Maturity", r[0], re.I):
+                    for c in cur:
+                        wal_mat[c] = [cell_num(x) for x in r[1:]]
+                    cur = []
+                    break
+        put("abs", speeds, "decrement tables")
+        put("wal_call", wal_call, "decrement tables: to Optional Purchase")
+        put("wal_maturity", wal_mat, "decrement tables")
+
+    if refuse:
+        f["_refuse"] = "; ".join(refuse)
+    return f
+
+
+if __name__ == "__main__":
+    print(json.dumps(parse(Path(sys.argv[1]).read_text(errors="replace")), indent=1))
