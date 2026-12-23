@@ -104,7 +104,7 @@ def parse(html: str) -> dict:
         put("cleanup_pct", float(m.group(1)), "assumption / summary: clean-up call")
 
     with reading("servicing_pct"):
-        m = find(r"the Servicing Fee for each Payment Date is equal to a rate of 1/12 of " + PCT +
+        m = find(r"the Servicing Fee for each (?:Payment Date|month) is equal to a rate of 1/12 of " + PCT +
                  r" times the aggregate Principal Balance of the Receivables as of the first day of the related "
                  r"Collection Period(?:; provided that, in the case of the first Payment Date, the Servicing Fee is "
                  r"equal to a rate of (\d+)/12 of " + PCT + r")?", ex)
@@ -125,7 +125,7 @@ def parse(html: str) -> dict:
             # 2015 and earlier: the assumptions name the servicing fee alone, and the trustees are
             # paid by the servicer ("The fees and expenses of the Owner Trustee will be paid by the
             # Servicer").
-            rest = re.sub(r"the servicing fee for each Payment Date[^;]*;(?: provided that[^;]*;)?", "", ex, flags=re.I)
+            rest = re.sub(r"the servicing fee for each (?:Payment Date|month)[^;]*;(?: provided that[^;]*;)?", "", ex, flags=re.I)
             if re.search(r"\bfees?\b|\bexpenses?\b", rest, re.I):
                 raise ValueError("assumptions name a fee other than the servicing fee")
             if not (find(r"The fees and expenses of the Owner Trustee will be paid by the Servicer", T)
