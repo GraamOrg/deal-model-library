@@ -337,10 +337,15 @@ def parse(html: str) -> dict:
             grp = {c.get("principal_group", c["name"]) for c in fl}
             if len(grp) != 1:
                 raise ValueError("floating rate class unread")
-            put("ysoc_after_class", {"class": grp.pop(), "schedule": [[p[0], p[1]] for p in schedules[1]]},
-                "YSOC schedule assuming the floating rate notes have been paid in full")
+            g = grp.pop()
+            members = [c["name"] for c in f["classes"] if c.get("principal_group", c["name"]) == g]
+            put("ysoc_after_paid", {"classes": members, "schedule": [[p[0], p[1]] for p in schedules[1]]},
+                "YSOC schedule assuming the floating rate notes have been paid in full (they pay pro rata with "
+                "the rest of their class)")
+            # FACTS.md names `ysoc_after_paid`; code/tools/abs/auto.py does not run it yet (the
+            # builder change is in code-builder). Drop this line once it does.
             refuse.append("YSOC stated rate changes after the floating rate notes are paid in full "
-                          "(two schedules; builder-queue/ysoc-steps-at-class-payoff.md)")
+                          "(ysoc_after_paid emitted; code/ builder does not run it yet)")
         put("ysoc", [[p[0], p[1]] for p in schedules[0]],
             "yield supplement overcollateralization amount schedule (first row: closing/cutoff date)")
 
