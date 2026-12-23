@@ -216,6 +216,17 @@ def parse(html: str) -> dict:
                     speeds = sp[:n]
             target = wal_call if re.match(r"Weighted Average Life \(In Years\) to Call", r[0], re.I) else \
                 wal_mat if re.match(r"Weighted Average Life \(In Years\) to Maturity", r[0], re.I) else None
+            if target is not None and any(re.fullmatch(r"\d+\.", x) for x in vals):
+                # A WAL printed with its decimals in a cell of their own ("0. ; 31", CAOT 2025-3).
+                joined, k = [], 0
+                while k < len(vals):
+                    if re.fullmatch(r"\d+\.", vals[k]) and k + 1 < len(vals) and re.fullmatch(r"\d+", vals[k + 1]):
+                        joined.append(vals[k] + vals[k + 1])
+                        k += 2
+                    else:
+                        joined.append(vals[k])
+                        k += 1
+                vals = joined
             if target is not None and speeds and len(vals) == len(speeds) * len(cur):
                 for k, c in enumerate(cur):
                     target[c] = [float(x) for x in vals[k * len(speeds):(k + 1) * len(speeds)]]
