@@ -98,7 +98,7 @@ def parse(html: str) -> dict:
     rates, printed = {}, {}
     # "interest accrues on the notes at the following ..." or (SDART 2018-5 to 2019-2) "on the Class A
     # notes, Class B notes, Class C notes and Class D notes at the following ...".
-    mm = find(r"interest accrues on the (?:notes|Class [^:]{0,120}?) at the following per annum fixed coupon rates:(.*?)(?:\n|$)", ex)
+    mm = find(r"interest accrues on the (?:notes|Class [^:]{0,120}?) at the following per annum (?:fixed )?coupon rates:(.*?)(?:\n|$)", ex)
     if find(r"interest accrues on the Class " + CLS + r" notes at the following per annum fixed coupon rates: "
             + PCT + r" through", ex):
         # "With respect to the Class E notes, it is assumed that the targeted overcollateralization
@@ -170,7 +170,10 @@ def parse(html: str) -> dict:
         refuse.append("not found: sequential principal (pro rata principal not modelled)")
 
     # Overcollateralization target: the sum of a share of the current pool and of the cutoff pool.
-    if re.search(r"yield supplement overcollateralization", T, re.I):
+    # The 2012-2015 424Bs carry the base prospectus, whose generic "excess spread will depend on
+    # factors such as APRs, ..., yield supplement overcollateralization amounts and losses" is no
+    # feature of this deal.
+    if re.search(r"yield supplement overcollateralization(?! amounts and losses)", T, re.I):
         refuse.append("a yield supplement overcollateralization amount (not read for this shelf)")
     # Read the glossary entry itself (it opens its line), never the "provided, however, that ... after
     # a Cumulative Net Loss Trigger ... means the greater of (i) 23.00% ..." clause inside it.
@@ -187,7 +190,7 @@ def parse(html: str) -> dict:
         put("oc_target_pct", float(m.group(2)), "glossary")
         put("oc_floor_pct_cutoff", float(m.group(3)), "glossary")
         put("oc_formula", "sum_of" if m.group(1).lower() == "the sum" else "max", "glossary")
-    elif re.search(r"payment date (?:on or prior to|after) the payment date on which the Class \S+ notes are paid in full", defn):
+    elif re.search(r"payment date (?:on or prior to|after) the payment date on which the Class \S+ notes are paid in full", defn, re.I):
         # "(a)(i) for each payment date on or prior to the payment date on which the Class A-2-B notes
         # are paid in full, 14.00% ... and (ii) for each payment date after ..., 13.00% ..."
         refuse.append("an OC target that steps down when a class is paid in full (builder-queue/oc-step-down.md)")
@@ -245,7 +248,8 @@ def parse(html: str) -> dict:
     for b in doc.blocks[k0 or 0:]:
         if b[0] == "p":
             # "Class A-1 Notes"; a split class shares one table: "Class A-2-A Notes and Class A-2-B Notes".
-            mm = re.fullmatch(r"Class " + CLS + r" Notes(?: and Class " + CLS + r" Notes)?", b[1])
+            # SDART 2015-2016: "Class A-2-A and A-2-B Notes".
+            mm = re.fullmatch(r"Class " + CLS + r"(?: Notes)?(?: and (?:Class )?" + CLS + r")? Notes", b[1])
             if mm:
                 cur = [cls_name(g) for g in mm.groups() if g]
             continue
