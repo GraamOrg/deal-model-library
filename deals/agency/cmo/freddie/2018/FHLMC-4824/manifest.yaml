@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4824
+name: FHLMC 4824
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2018
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2018-08-31
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/153105/4824oc
+  sha256: cb366d4b1263907c0ae394d08454be5c9c6816d185c8e0bcc1fbc948471d4ae6
+  pages: 48
+model:
+  file: run.json
+  sha256: 83ed9b8e5a5a9b7149ff40aed7467179b8a7c18f90fd38d45ad6d43149538692
+  builder_version: harmony-e6a47f0ec
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model.
+  tieout: 255/295
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 295
+    tie: 255
+    break: 0
+    not_run: 40
+  breaks: []
