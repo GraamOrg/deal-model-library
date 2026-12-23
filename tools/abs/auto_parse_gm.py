@@ -42,6 +42,9 @@ ORD = {w: i for i, w in enumerate(
      "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth",
      "eighteenth", "nineteenth", "twentieth"], 1)}
 MDY = r"(\d{1,2})/(\d{1,2})/(\d{4})"
+# The decrement tables' caption: "Percent of Aggregate Initial Principal Amount ..." (2020-4 on),
+# "Percent of Initial Note Principal Amount ..." (2018-1 to 2020-3).
+CAPTION = r"Percent of (?:Aggregate Initial|Initial Note) Principal Amount at Various ABS Percentages"
 
 
 def cls_name(s: str) -> str:
@@ -110,10 +113,10 @@ def parse(html: str) -> dict:
     # The tables' assumptions: the numbered bullets from "following assumptions" to the first table.
     blocks = doc.blocks
     i0 = next((i for i, b in enumerate(blocks) if b[0] == "p" and re.search(
-        r"Percent of Aggregate Initial Principal Amount at Various ABS Percentages\W+are based on ABS and were "
+        CAPTION + r"\W+are based on ABS and were "
         r"prepared using the following assumptions", b[1])), None)
     i1 = next((i for i in range(i0 + 1, len(blocks)) if blocks[i][0] == "p" and re.match(
-        r"Percent of Aggregate Initial Principal Amount at Various ABS Percentages", blocks[i][1])), None) if i0 else None
+        CAPTION, blocks[i][1])), None) if i0 else None
     if i0 is None or i1 is None:
         f["_unread"]["assumptions"] = "the ABS tables' assumptions / first decrement table not found"
         i0, i1 = len(blocks), len(blocks)
@@ -161,8 +164,8 @@ def parse(html: str) -> dict:
                 rates[cls_name(mm.group(1))] = float(mm.group(2))
                 if basis:
                     days[cls_name(mm.group(1))] = basis
-        prorata = bool(find(r"Class A-2-A Notes and the Class A-2-B Notes,?(?: collectively, are the Class A-2 Notes\s*,"
-                            r" and)? constitute a single class having equal rights to payments of principal", ex))
+        prorata = bool(find(r"Class A-2-A Notes and the Class A-2-B Notes,?(?: collectively, are the\W+Class A-2 Notes\W+"
+                            r"and)? constitute a single class having equal rights to payments of principal", ex))
         classes = []
         for c, b in bal.items():
             if c not in rates or c not in days:
@@ -244,7 +247,7 @@ def parse(html: str) -> dict:
             if b[0] == "p":
                 # The decrement tables end at the first paragraph that is not their caption or a
                 # page number.
-                if wal_mat and not re.match(r"(Percent of Aggregate|Table of Contents|\d{1,3}$|Class )", b[1]):
+                if wal_mat and not re.match(r"(Percent of |Table of Contents|\d{1,3}$|Class )", b[1]):
                     break
                 continue
             for r in b[1]:
