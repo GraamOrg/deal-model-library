@@ -136,8 +136,12 @@ def parse(html: str) -> dict:
     i0 = next((i for i, b in enumerate(blocks) if b[0] == "p" and re.search(
         CAPTION + r"\W+are based on ABS and were "
         r"prepared using the following assumptions", b[1])), None)
-    i1 = next((i for i in range(i0 + 1, len(blocks)) if blocks[i][0] == "p" and re.match(
-        CAPTION, blocks[i][1])), None) if i0 else None
+    # The first decrement table's caption: a paragraph, or (2018-2, 2018-4) the table's own first row
+    # "[t] Percent of Initial Note Principal Amount at Various ABS Percentages".
+    i1 = next((i for i in range(i0 + 1, len(blocks)) if (
+        blocks[i][0] == "p" and re.match(CAPTION, blocks[i][1])) or (
+        blocks[i][0] == "t" and blocks[i][1] and blocks[i][1][0] and re.match(CAPTION, blocks[i][1][0][0]))),
+        None) if i0 else None
     if i0 is None or i1 is None:
         f["_unread"]["assumptions"] = "the ABS tables' assumptions / first decrement table not found"
         i0, i1 = len(blocks), len(blocks)
@@ -339,13 +343,15 @@ def parse(html: str) -> dict:
             if b[0] == "p":
                 # The decrement tables end at the first paragraph that is not their caption or a
                 # page number.
-                if wal_mat and not re.match(r"(Percent of |Table of Contents|\d{1,3}$|Class )", b[1]):
+                # The footnote under the A-2 table: "*The Class A-2 Notes consist of ..." (2018-4),
+                # "(1) The Class A-2 Notes consist of ..." (2020-1).
+                if wal_mat and not re.match(r"(Percent of |Table of Contents|\d{1,3}$|Class |\*|\(\d\) The Class )", b[1]):
                     break
                 continue
             for r in b[1]:
                 # The caption row names the table's class (GMCAR) or classes side by side (AMCAR:
                 # "Class A-1 Notes ; Class A-2 Notes", the speeds repeated for each).
-                ms = [re.fullmatch(r"Class " + CLS + r" Notes(?:\s*\(\d\))?", x) for x in r]
+                ms = [re.fullmatch(r"Class " + CLS + r" Notes(?:\s*\(\d\)|\*)?", x) for x in r]
                 if all(ms):
                     cur = []
                     for mm in ms:
