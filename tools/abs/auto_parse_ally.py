@@ -46,7 +46,12 @@ ORDINAL = {w: i for i, w in enumerate(
     "fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth twenty-first "
     "twenty-second twenty-third twenty-fourth twenty-fifth twenty-sixth twenty-seventh "
     "twenty-eighth".split(), 1)}
-CLS = r"([A-Z](?:-\d+)?)"
+CLS = r"([A-Z](?:-\d+[a-z]?)?)"  # CARAT prints "Class A-2a Notes" / "Class A-2b Notes"
+
+
+def cls_parent(c: str) -> str:
+    """A2A -> A2: the class the ABS Tables' assumptions and the one decrement table name."""
+    return c[:-1] if re.fullmatch(r"[A-Z]\d+[A-Z]", c) else c
 
 
 def cls_name(s: str) -> str:
@@ -67,12 +72,18 @@ def parse(html: str) -> dict:
         f[k] = v
         f["_found"][k] = how
 
-    m = find(r"Ally Auto Receivables Trust (\d{4})-(\d+)", T)
-    if not m:
+    # Two shelves: Ally Auto Receivables Trust (AART) and Ally's Capital Auto Receivables Asset Trust
+    # (CARAT, FCRT on EDGAR). The cover names the issuing entity first.
+    hits = [(mm.start(), name, pre) for name, pre in (("Ally Auto Receivables Trust", "ALLYA"),
+                                                     ("Capital Auto Receivables Asset Trust", "FCRT"))
+            for mm in [re.search(name + r" \d{4}-\d+", T, re.I)] if mm]
+    if not hits:
         return f
-    put("name", f"Ally Auto Receivables Trust {m.group(1)}-{m.group(2)}", "cover")
-    put("deal_id", f"ALLYA-{m.group(1)}-{m.group(2)}", "cover")
-    put("shelf", "ally", "cover")
+    _, trust, pre = min(hits)
+    m = re.search(trust + r" (\d{4})-(\d+)", T, re.I)
+    put("name", f"{trust} {m.group(1)}-{m.group(2)}", "cover")
+    put("deal_id", f"{pre}-{m.group(1)}-{m.group(2)}", "cover")
+    put("shelf", "ally" if pre == "ALLYA" else "carat", "cover")
 
     m = find(r'cutoff date\s*"?\s*means\s*' + DATE, T)
     if m:
@@ -145,16 +156,31 @@ def parse(html: str) -> dict:
         put("cleanup_pct", float(m.group(1)), "assumption: clean-up call")
 
     m = find(r'Specified Reserve Account Balance\s*"?\s*will be the lesser of (?:at least )?' + PCT +
-             r" of the initial aggregate receivables principal balance", T)
+             r" of the initial aggregate\s+(?:\d+\s+Table of Contents\s+)?receivables principal balance", T)
+    # (FCRT 2016-1 breaks the sentence over a page: "... the lesser of 0.50% of the initial aggregate
+    # / 81 / Table of Contents / receivables principal balance and the aggregate principal balance of the notes".)
     if m:
         put("reserve_pct_cutoff", float(m.group(1)), "credit enhancement: reserve account")
+    step = find(r"on or prior to the distribution date on which the Class " + CLS + r" Notes are paid in full, the "
+                r"overcollateralization target amount will be " + PCT + r" of the initial aggregate receivables "
+                r"principal balance\. For each distribution date after the distribution date on which the Class "
+                r"[A-Z](?:-\d+[a-z]?)? Notes are paid in full, the overcollateralization target amount will be " + PCT, T)
     m = find(r"overcollateralization target amount\s*\"?\s*will be " + PCT + r" of the initial aggregate receivables principal balance", T)
-    if m:
+    if step:
+        # FCRT 2016-1: 5.00% through the distribution date the Class A-2 Notes are paid in full, 3.00% after.
+        put("oc_target_pct", float(step.group(2)), "overcollateralization target amount (until a class is paid)")
+        put("oc_base", "initial", "overcollateralization target amount")
+        put("oc_target_after_class", {"class": cls_name(step.group(1)), "pct": float(step.group(3))},
+            "overcollateralization target amount (after the class is paid)")
+        f["_refuse"] = ("OC target steps down when Class " + step.group(1) + " is paid in full: "
+                        "builder-queue/oc-target-steps-at-class-payoff.md")
+    elif m:
         put("oc_target_pct", float(m.group(1)), "overcollateralization target amount")
         put("oc_base", "initial", "overcollateralization target amount")
     m = find(r'Discount Rate\s*"?\s*means ' + PCT + r" per annum", T)
     if m and float(m.group(1)) > 0:
-        f["_refuse"] = f"Discount Rate {m.group(1)}%: a YSOC schedule this parser does not read"
+        f["_refuse"] = (f"Discount Rate {m.group(1)}%: pool measured at a discounted Receivables Principal "
+                        "Balance, builder-queue/discounted-receivables-principal-balance.md")
 
     # Class balances: cover / "The Notes" tables (a row of "Class X Notes" headers, then a row of
     # amounts), then the summary's sentences for the classes not offered.
@@ -178,13 +204,23 @@ def parse(html: str) -> dict:
     for mm in re.finditer(r"Class " + CLS + r" Notes with an initial principal balance of " + MONEY, T):
         bal.setdefault(cls_name(mm.group(1)), num(mm.group(2)))
     classes = []
-    order = lambda c: (c[0], int(c[1:]) if c[1:] else 0)
-    for c in sorted(rates, key=order):
-        if c not in bal:
+    order = lambda c: (c[0], int(re.sub(r"\D", "", c) or 0), c)
+    for c in sorted(bal, key=order):
+        # CARAT's A-2a / A-2b: the assumptions name one "Class A-2 Notes" rate ("for the Class A-2
+        # Notes of 1.35% ... none of the notes accrue interest at a floating rate") and the waterfall
+        # pays them "pro rata among the Class A-2a Notes and the Class A-2b Notes".
+        p = cls_parent(c)
+        if c in rates:
+            rate = rates[c]
+        elif p in rates:
+            rate = rates[p]
+        else:
             continue
-        e = {"name": c, "balance": bal[c], "rate": rates[c], "dayCount": days.get(c, "30/360")}
+        e = {"name": c, "balance": bal[c], "rate": rate, "dayCount": days.get(c, days.get(p, "30/360"))}
         if c.startswith("A"):
             e["interest_group"] = "A"  # Class A interest has the same priority, ratable
+        if p != c:
+            e["principal_group"] = p
         classes.append(e)
     if classes:
         put("classes", classes, "cover / summary balances; rates and day counts from the assumptions")
@@ -234,6 +270,15 @@ def parse(html: str) -> dict:
                 wal_call[cur] = [cell_num(x) for x in r[1:]]
             if cur and re.match(r"Weighted Average Life \(Years\) to Maturity", r[0], re.I):
                 wal_mat[cur] = [cell_num(x) for x in r[1:]]
+    # One "Class A-2 Notes" table for the pro rata A-2a / A-2b: each gets its WALs.
+    for e in classes:
+        p = cls_parent(e["name"])
+        for w in (wal_call, wal_mat):
+            if p != e["name"] and p in w and e["name"] not in w:
+                w[e["name"]] = w[p]
+    for w in (wal_call, wal_mat):
+        for p in [k for k in w if any(cls_parent(e["name"]) == k != e["name"] for e in classes)]:
+            del w[p]
     if speeds:
         put("abs", speeds, "decrement tables")
         if wal_call:
