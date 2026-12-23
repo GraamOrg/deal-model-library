@@ -66,7 +66,8 @@ def parse(html: str) -> dict:
     doc = Doc(html)
     # Word page-number field codes ("Field: Page; Sequence: 15; ...") are lines of their own,
     # sometimes inside a sentence that runs across the page.
-    T = re.sub(r"\n(?:(?:- )?Field:[^\n]*\n)+", " ", doc.text)
+    # Older filings print "S- Field: Sequence; ..." (the S- page prefix).
+    T = re.sub(r"\n(?:(?:-|S-)? ?Field:[^\n]*\n)+", " ", doc.text)
     f, put, reading = facts_reader()
     f["collateral_tags"] = ["auto-loan"]
     refuse: list[str] = []
@@ -90,13 +91,17 @@ def parse(html: str) -> dict:
         put("abs_from_origination", True, "ABS definition: relative to the original number of receivables")
 
     with reading("cutoff"):
-        m = (find(r"hypothetical pools each have a cut-?off date as of the (opening|close) of business on " + DATE, ex)
-             or find(r"cut-?off date for the receivables[^.]{0,80}? is the (opening|close) of business on " + DATE, T))
+        m = (find(r"hypothetical pools each have a cut-?off date (?:as )?of (?:the (opening|close) of business on )?" + DATE, ex)
+             or find(r"cut-?off date for the receivables[^.]{0,80}? is (?:the (opening|close) of business on )?" + DATE, T))
         put("cutoff", to_date(re.search(DATE, m.group(0))), "ABS Tables assumption / summary: cutoff date")
-        cut_open = m.group(1).lower() == "opening"
+        # A bare date: the trust takes collections from that day on ("commencing on ... the cutoff
+        # date" for the first collection period), i.e. its opening of business.
+        cut_open = (m.group(1) or "opening").lower() == "opening"
+        if not m.group(1) and not find(r"first collection period, the cut-?off date\)", T):
+            raise ValueError("a bare cutoff date without the collection period sentence")
 
     with reading("closing"):
-        m = (find(r"Closing Date\s*;\s*Expected to be on or about " + DATE, T)
+        m = (find(r"Closing Date\s*;\s*Expected to be (?:on or about )?" + DATE, T)
              or find(r"on or about " + DATE + r"\s*\(which we refer to in this prospectus as the \"\s*Closing Date", T))
         put("closing", to_date(m), "summary: Relevant Dates, Closing Date")
 
@@ -133,7 +138,8 @@ def parse(html: str) -> dict:
 
     with reading("cleanup_pct"):
         m = find(r"(?:purchasing|by means of a purchase of) all remaining receivables when the outstanding aggregate principal balance of the "
-                 r"receivables declines to " + PCT + r" or less of the initial pool balance", T)
+                 r"receivables declines to " + PCT + r" or less of the initial (?:pool balance|aggregate principal "
+                 r"balance of the receivables as of the cutoff date)", T)
         put("cleanup_pct", float(m.group(1)), "summary: Optional Redemption")
 
     with reading("oc_target_pct"):
@@ -149,8 +155,9 @@ def parse(html: str) -> dict:
             raise ValueError("the document names an overcollateralization target")
         # The certificates (pool less notes) are paid only after the notes: the notes' cover is
         # the Initial Certificate Balance in dollars for life, never released.
-        c = (find(r"capitalized with an amount equal to the certificate balance as of the Closing Date, which will "
-                  r"equal " + MONEY, T)
+        # (a page break, with its page number, can fall inside the sentence: "as of 40 the Closing Date")
+        c = (find(r"capitalized with an amount equal to the certificate balance as of\s(?:\d{1,3}\s)?the Closing Date, "
+                  r"(?:which will )?equal(?: to)? " + MONEY, T)
              or find(r"certificates will have an initial principal amount of " + MONEY, T))
         put("oc_target_pct", 0.0, "no OC share: notes take 100% of the pool decline, excess interest to the depositor")
         put("oc_floor_amt", num(c.group(1)), "Initial Certificate Balance: certificates paid only after the notes")
@@ -160,9 +167,10 @@ def parse(html: str) -> dict:
     with reading("day counts"):
         m = find(r"the (class [^.]{0,120}?) accrue interest on an actual/360 basis and the (class [^.]{0,160}?) "
                  r"accrue interest on a 30/360 basis", ex)
-        for c in re.findall(r"class " + CLS + r" notes", m.group(1), re.I):
+        # "the class A-1 notes and class A-2b notes" or "the class A-2, class A-3 and class A-4 notes"
+        for c in re.findall(r"class " + CLS + r"(?= notes|,| and)", m.group(1), re.I):
             days[cls_name(c)] = "Actual/360"
-        for c in re.findall(r"class " + CLS + r" notes", m.group(2), re.I):
+        for c in re.findall(r"class " + CLS + r"(?= notes|,| and)", m.group(2), re.I):
             days[cls_name(c)] = "30/360"
 
     # Classes: the cover table.
@@ -173,7 +181,7 @@ def parse(html: str) -> dict:
         head = tab[0]
         k_rate = next(k for k, c in enumerate(head) if "Interest Rate" in c)
         for r in tab[1:]:
-            mm = re.fullmatch(r"Class " + CLS + r" Notes", r[0])
+            mm = re.fullmatch(r"Class " + CLS + r" Notes(?:\s*\(\d\))?", r[0])
             if not mm:
                 continue
             name = cls_name(mm.group(1))
