@@ -41,6 +41,18 @@ ORD = {w: i for i, w in enumerate(
     ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
      "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth",
      "eighteenth", "nineteenth", "twentieth"], 1)}
+TENS = {"twenty": 20, "thirty": 30, "forty": 40}
+
+
+def ordinal(s: str) -> int:
+    """'sixteenth' -> 16, 'twenty-fourth' -> 24, 'thirtieth' -> 30."""
+    s = s.lower()
+    if s in ORD:
+        return ORD[s]
+    m = re.fullmatch(r"(twenty|thirty|forty)[-‑](\w+)", s)
+    if m:
+        return TENS[m.group(1)] + ORD[m.group(2)]
+    return {"thirtieth": 30, "fortieth": 40}[s]
 MDY = r"(\d{1,2})/(\d{1,2})/(\d{4})"
 # The decrement tables' caption: "Percent of Aggregate Initial Principal Amount ..." (2020-4 on),
 # "Percent of Initial Note Principal Amount ..." (2018-1 to 2020-3).
@@ -211,14 +223,25 @@ def parse(html: str) -> dict:
         bal = dict(sorted(bal.items(), key=lambda kv: order(kv[0])))
         rates: dict[str, float] = {}
         days: dict[str, str] = {}
+        steps: dict[str, dict] = {}
         for bl in bullets:
             if not re.match(r"interest accrues on", bl, re.I):
                 continue
             basis = "Actual/360" if re.search(r"actual/360", bl, re.I) else "30/360" if "30/360" in bl else None
-            st = find(r"Prior to the ([\w-]+) distribution date, interest on the (Class [A-Z0-9-]+ Notes) will accrue at " + PCT, bl)
+            # AMCAR 2017-4 on: "Prior to the twenty-fourth distribution date, interest on the Class E
+            # Notes will accrue at 0.00%. From and after the twenty-fourth distribution date, interest
+            # on the Class E Notes will accrue at 6.34% per annum, on a "30/360" basis".
+            st = find(r"Prior to the ([\w‑-]+) distribution date, interest on the Class " + CLS + r" Notes will accrue at "
+                      + PCT + r"%?\.\s*From and after the ([\w‑-]+) distribution date, interest on the Class " + CLS
+                      + r" Notes will accrue at " + PCT + r"%?,?\s*per annum", bl)
             if st:
-                refuse.append(f"the {st.group(2)} rate steps from {st.group(3)}% at the {st.group(1)} distribution date "
-                              "(a note rate that changes over time)")
+                c = cls_name(st.group(2))
+                if st.group(1) != st.group(4) or cls_name(st.group(5)) != c:
+                    raise ValueError("note rate step: the two sentences name different dates or classes")
+                rates[c] = float(st.group(3))
+                steps[c] = {"through_payment": ordinal(st.group(1)) - 1, "rate": float(st.group(6))}
+                if basis:
+                    days[c] = basis
             elif re.search(r"(?:Prior to|From and after|thereafter)", bl):
                 refuse.append("a class whose assumed note rate steps (" + bl[:120] + ")")
             for mm in re.finditer(r"Class " + CLS + r" Notes at (?:a fixed rate of )?" + PCT + r"%?\s*per annum", bl):
@@ -234,6 +257,8 @@ def parse(html: str) -> dict:
             if c not in rates or c not in days:
                 raise KeyError(f"no assumed rate / day count for Class {c}")
             e = {"name": c, "balance": b, "rate": rates[c], "dayCount": days[c]}
+            if c in steps:
+                e["rate_step"] = steps[c]  # rate through payment n, then rate_step.rate
             if c.startswith("A"):
                 e["interest_group"] = "A"  # Class A interest is paid pari passu
             g = re.fullmatch(r"(A\d+)[A-Z]", c)
