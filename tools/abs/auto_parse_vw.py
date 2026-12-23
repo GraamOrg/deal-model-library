@@ -290,12 +290,6 @@ def parse(html: str) -> dict:
             else:
                 put("ysoc_after_paid", {"classes": [cls_name(m.group(1))], "schedule": ysoc2},
                     f"YSOC schedule, second Required Rate column (after the Class {m.group(1)} notes are paid in full)")
-                # code/tools/abs/auto.py (as of this parser) does not run ysoc_after_paid; the change
-                # is in code-builder (builder-queue/ysoc-rate-step-on-payoff.md). Drop this refusal
-                # once code/ has it.
-                refuse.append("YSOC Required Rate steps down when the Class A-2-B notes are paid in full "
-                              "(ysoc_after_paid emitted; code/ builder does not run it yet: "
-                              "builder-queue/ysoc-rate-step-on-payoff.md)")
 
     pool = sum(x[0] for x in lines)
     adj = pool - (ysoc[0][1] if ysoc else 0.0)
