@@ -83,11 +83,14 @@ def parse(html: str) -> dict:
     # The ABS Assumptions: from the ABS Tables' introduction to the first decrement table.
     m = find(r"\(the \"\s*ABS Tables\s*\"\)", T)
     i = m.end() if m else -1
-    j = T.find("Percent of Initial Principal Amount of Class", i) if i >= 0 else -1
+    # The first decrement table's caption: "... Amount of Class A-1 Notes at ..." or (2017-A and
+    # earlier) "... Amount at Various ABS Percentages".
+    m = re.compile(r"Percent of Initial Principal Amount (?:of Class|at Various)").search(T, i) if i >= 0 else None
+    j = m.start() if m else -1
     ex = T[i:j] if 0 <= i < j else ""
 
     with reading("cutoff"):
-        m = (find(r"each hypothetical pool has an assumed cut-off date of " + DATE, ex)
+        m = (find(r"(?:each hypothetical pool has|the hypothetical pools each have) an assumed cut-off date of " + DATE, ex)
              or find(r"collections on the receivables after the close of business on " + DATE +
                      r", which is referred to as the \"\s*cut-off date", T))
         put("cutoff", to_date(m), "ABS Assumptions: hypothetical pools' assumed cut-off date")
@@ -321,16 +324,28 @@ def parse(html: str) -> dict:
             "reserve (dollars) / the hypothetical pools' balance")
 
     with reading("wal"):
-        wal_call, wal_mat, speeds, cur = {}, {}, None, None
+        # `cur`: the table's classes, one group per side-by-side block of columns; a group lists the
+        # classes that block prints ("Class A-2a and Class A-2b Notes": both).
+        wal_call, wal_mat, speeds, cur, on = {}, {}, None, None, False
+        grp_rx = re.compile(r"Class " + CLS + r"(?: and Class " + CLS + r")? Notes", re.I)
         for k, v in blocks:
             if k == "p":
                 mm = re.search(r"^Percent of Initial Principal Amount of Class " + CLS + r" Notes at Various ABS Percentages(?: \(\d\))?$", v, re.I)
                 if mm:
-                    cur = [cls_name(mm.group(1))]
+                    cur, on = [[cls_name(mm.group(1))]], True
+                elif re.search(r"^Percent of Initial Principal Amount at Various ABS Percentages(?: \(\d\))?$", v, re.I):
+                    cur, on = None, True  # 2017-A and earlier: classes in the table's header row
                 continue
-            if not cur:
+            if not on:
                 continue
             for r in v:
+                # 2017-A and earlier: "[Distribution Date ;] Class A-1 Notes ; Class A-2a and Class A-2b Notes".
+                cells = r[1:] if re.match(r"Distribution Date$", r[0]) else r
+                if cells and all(grp_rx.fullmatch(x) for x in cells):
+                    cur = [[cls_name(x) for x in grp_rx.fullmatch(c).groups() if x] for c in cells]
+                    continue
+                if not cur:
+                    continue
                 # The speeds: after "Distribution Date" in its row, or (2025-A and earlier) a row of
                 # their own under "Distribution Date ; Class A-1 Notes".
                 sp_cells = None
@@ -340,20 +355,26 @@ def parse(html: str) -> dict:
                     sp_cells = r
                 if sp_cells:
                     sp = [cell_num(x) for x in sp_cells]
-                    if None not in sp:
-                        if speeds is None:
-                            speeds = sp
-                        elif sp != speeds:
-                            refuse.append(f"Class {cur[0]} table prints other ABS speeds")
+                    n = len(sp) // len(cur)
+                    if None not in sp and n * len(cur) == len(sp):
+                        for g in range(len(cur)):
+                            part = sp[g * n:(g + 1) * n]
+                            if speeds is None:
+                                speeds = part
+                            elif part != speeds:
+                                refuse.append(f"Class {cur[g][0]} table prints other ABS speeds")
                 row = [cell_num(x) for x in r[1:]]
-                if re.match(r"Weighted Average Life \(years\) to Call", r[0], re.I):
-                    for c in cur:
-                        wal_call[c] = row
-                if re.match(r"Weighted Average Life \(years\) to Maturity", r[0], re.I):
-                    for c in cur:
-                        wal_mat[c] = row
-            if cur[0] in wal_call and cur[0] in wal_mat:
-                cur = None
+                for rx, d in ((r"Weighted Average Life \(years\) to Call", wal_call),
+                              (r"Weighted Average Life \(years\) to Maturity", wal_mat)):
+                    if re.match(rx, r[0], re.I):
+                        n = len(row) // len(cur)
+                        if n * len(cur) != len(row):
+                            raise ValueError(f"WAL row of {len(row)} cells for {len(cur)} classes")
+                        for g, names in enumerate(cur):
+                            for c in names:
+                                d[c] = row[g * n:(g + 1) * n]
+            if cur and all(c in wal_call and c in wal_mat for g in cur for c in g):
+                cur, on = None, False
         # The Class A-2 table prints the A-2a and A-2b notes together (paid principal pro rata).
         for c in list(f.get("classes", [])):
             g = c.get("principal_group")
