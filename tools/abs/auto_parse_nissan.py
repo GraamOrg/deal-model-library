@@ -113,8 +113,7 @@ def parse(html: str) -> dict:
         put("cleanup_pct", float(m.group(1)), "summary: optional purchase")
 
     with reading("servicing_pct"):
-        m = find(r"the Servicing Rate for each calendar month is equal to a rate of one-twelfth of " + PCT +
-                 r" per annum", ex)
+        m = find(r"the Servicing Rate for each calendar month is equal to a rate of one-twelfth of " + PCT, ex)
         put("servicing_pct", float(m.group(1)), "ABS Assumptions: Servicing Rate")
 
     with reading("other_fees"):
@@ -125,7 +124,7 @@ def parse(html: str) -> dict:
             # paid by the administrator, the trust pays only unpaid fees after the notes ("Unpaid
             # indenture trustee fees ... Payable after payments of interest on and principal of the notes").
             asm = ex.split("The ABS Tables indicate")[0]  # the numbered assumptions only
-            rest = re.sub(r"the Servicing Rate for each calendar month is equal to a rate of one-twelfth of [\d.]+\s*% per annum"
+            rest = re.sub(r"the Servicing Rate for each calendar month is equal to a rate of one-twelfth of [\d.]+\s*%(?: per annum)?"
                           r"(?: and the servicer has not collected any Supplemental Servicing Fee)?", "", asm, flags=re.I)
             if re.search(r"\bfees?\b|\bexpenses?\b", rest, re.I):
                 raise ValueError("assumptions name a fee other than the servicing fee")
@@ -224,7 +223,7 @@ def parse(html: str) -> dict:
     with reading("reserve_pct_cutoff"):
         m = (find(r"the Reserve Account is initially funded with an amount equal to " + MONEY, ex)
              or find(r"deposited into the reserve account,? an amount equal to (?:at least )?" + MONEY +
-                     r", which is (?:at least )?" + PCT + r" of the adjusted pool balance as of the cut-off date", T))
+                     r", which is (?:at least |approximately )?" + PCT + r" of the adjusted pool balance as of the cut-off date", T))
         put("reserve_pct_cutoff", round(num(m.group(1)) / pool * 100, 8),
             "reserve initial deposit (dollars) / cut-off pool balance")
 
