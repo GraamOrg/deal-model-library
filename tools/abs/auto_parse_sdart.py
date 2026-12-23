@@ -31,7 +31,7 @@ from pathlib import Path
 
 from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, find, num, to_date
 
-CLS = r"([A-Z](?:-\d+)?)"
+CLS = r"([A-Z](?:-\d+(?:-[A-Z])?)?)"
 
 
 def cls_name(s: str) -> str:
@@ -95,11 +95,16 @@ def parse(html: str) -> dict:
         put("other_fees", num(m.group(3)), "ABS assumptions")
 
     # Note rates the tables assume (they differ from the cover's).
-    rates = {}
+    rates, printed = {}, {}
     mm = find(r"interest accrues on the notes at the following per annum fixed coupon rates:(.*?)(?:\n|$)", ex)
     if need(mm, "assumed note rates"):
         for r in re.finditer(r"Class " + CLS + r" notes, (\d+\.\d+)%", mm.group(1)):
             rates[cls_name(r.group(1))] = float(r.group(2))
+            printed[cls_name(r.group(1))] = r.group(1)
+    # A split class the tables assume at other balances than the cover's ("except that the initial
+    # principal balance of the Class A-2-A notes is $141,000,000 and ...").
+    assumed_bal = {cls_name(r.group(1)): num(r.group(2)) for r in re.finditer(
+        r"the initial principal balance of the Class " + CLS + r" notes is " + MONEY, ex)}
     if re.search(r"SOFR|floating rate notes", ex, re.I):
         refuse.append("a floating-rate class (not modelled)")
     days = {}
@@ -114,15 +119,28 @@ def parse(html: str) -> dict:
     # Initial principal: the glossary's "Class X Note Balance", else the cover row.
     classes = []
     for c in rates:
-        letter = c[0] + ("-" + c[1:] if len(c) > 1 else "")
-        bm = find(r"Class " + re.escape(letter) + r' Note Balance\W*means,? at any time,? ' + MONEY, T) \
-            or find(r"Class " + re.escape(letter) + r" Notes\s*(?:\(\d\))?\s*(?:;\s*)?\$?\s*(\d{1,3}(?:,\d{3}){2,})(?!\.\d|%)", T)
-        if not need(bm, f"Class {letter} initial principal"):
-            continue
+        letter = printed[c]
+        if c in assumed_bal:
+            bal = assumed_bal[c]
+        else:
+            bm = find(r"Class " + re.escape(letter) + r' Note Balance\W*means,? at any time,? ' + MONEY, T) \
+                or find(r"Class " + re.escape(letter) + r" Notes\s*(?:\(\d\))?\s*(?:;\s*)?\$?\s*(\d{1,3}(?:,\d{3}){2,})(?!\.\d|%)", T)
+            if not need(bm, f"Class {letter} initial principal"):
+                continue
+            bal = num(bm.group(1))
         if not days.get(c):
             refuse.append(f"not found: Class {letter} day count")
             continue
-        classes.append({"name": c, "balance": num(bm.group(1)), "rate": rates[c], "dayCount": days[c]})
+        classes.append({"name": c, "balance": bal, "rate": rates[c], "dayCount": days[c]})
+    # A split class (A-2-A / A-2-B) is paid principal ratably ("to the Class A-2-A noteholders and the
+    # Class A-2-B noteholders, ratably based on their respective Note Balances").
+    seq = find(r"principal payments sequentially to the Class A-1 noteholders[^.]*", T)
+    for r in re.finditer(r"to the Class " + CLS + r" noteholders and the Class " + CLS
+                         + r" noteholders, ratably based on their respective Note Balances", seq.group(0) if seq else ""):
+        grp = {cls_name(r.group(1)), cls_name(r.group(2))}
+        for c in classes:
+            if c["name"] in grp:
+                c["principal_group"] = cls_name(r.group(1))[:-1]
     # Class A interest is paid pro rata (priority of payments, clause third).
     if find(r"to the noteholders of the Class A notes, pro rata, the accrued Class A note interest", T):
         for c in classes:
@@ -138,13 +156,31 @@ def parse(html: str) -> dict:
     # Overcollateralization target: the sum of a share of the current pool and of the cutoff pool.
     if re.search(r"yield supplement overcollateralization", T, re.I):
         refuse.append("a yield supplement overcollateralization amount (not read for this shelf)")
-    m = find(r'Targeted Overcollateralization Amount\W*means,? (the sum|the greater) of \(i\) ' + PCT
-             + r" of the Pool Balance as of the last day of the related Collection Period and \(ii\) " + PCT
-             + r" of the Pool Balance as of the cut-off date", T)
-    if need(m, "Targeted Overcollateralization Amount"):
+    # Read the glossary entry itself (it opens its line), never the "provided, however, that ... after
+    # a Cumulative Net Loss Trigger ... means the greater of (i) 23.00% ..." clause inside it.
+    # Forms: "means, the sum of (i) 10.15% of the Pool Balance as of the last day of the related
+    # Collection Period and (ii) 2.00% of the Pool Balance as of the cut-off date" (2021-2 on);
+    # "means, for any payment date, [an amount equal to] the sum of 24.45% ... and|plus 3.50% ..."
+    # (DRIVE 2017-2021, SDART 2018-4); "the greater of (a) 10.00% ... and (b) 1.50% ..." (2019-2).
+    dm = find(r"(?:^|\n)\W*Targeted Overcollateralization Amount\W*means,?([^\n]*)", T)
+    defn = dm.group(1) if dm else ""
+    m = re.match(r"\s*(?:for any payment date, )?(?:an amount equal to )?(the sum|the greater) of (?:\([ia]\) )?" + PCT
+                 + r" of the Pool Balance as of the last day of the related Collection Period,? (?:and|plus) (?:\((?:ii|b)\) )?"
+                 + PCT + r" of the Pool Balance as of the cut-off date", defn, re.I)
+    if m:
         put("oc_target_pct", float(m.group(2)), "glossary")
         put("oc_floor_pct_cutoff", float(m.group(3)), "glossary")
-        put("oc_formula", "sum_of" if m.group(1) == "the sum" else "max", "glossary")
+        put("oc_formula", "sum_of" if m.group(1).lower() == "the sum" else "max", "glossary")
+    elif re.search(r"payment date (?:on or prior to|after) the payment date on which the Class \S+ notes are paid in full", defn):
+        # "(a)(i) for each payment date on or prior to the payment date on which the Class A-2-B notes
+        # are paid in full, 14.00% ... and (ii) for each payment date after ..., 13.00% ..."
+        refuse.append("an OC target that steps down when a class is paid in full (builder-queue/oc-step-down.md)")
+    elif re.match(r"\s*(?:for any payment date, )?the greater of \(a\) the sum of", defn):
+        # "the greater of (a) the sum of 16.00% of the Pool Balance ... and 1.00% of the Pool Balance
+        # as of the cut-off date and (b) 1.50% of the Pool Balance as of the cut-off date"
+        refuse.append("an OC target the greater of (a) a sum of shares and (b) a floor (builder-queue/oc-greater-of-sum.md)")
+    else:
+        need(None, "Targeted Overcollateralization Amount")
     m = need(find(r"Specified Reserve Account Balance\W*(?:will be|means)[^.]{0,80}?" + PCT
                   + r" of the Pool Balance as of the cut-off date", T), "Specified Reserve Account Balance")
     if m:
@@ -189,17 +225,19 @@ def parse(html: str) -> dict:
     wal_call, wal_mat, speeds, cur = {}, {}, None, None
     for b in doc.blocks[k0 or 0:]:
         if b[0] == "p":
-            mm = re.fullmatch(r"Class " + CLS + r" Notes", b[1])
+            # "Class A-1 Notes"; a split class shares one table: "Class A-2-A Notes and Class A-2-B Notes".
+            mm = re.fullmatch(r"Class " + CLS + r" Notes(?: and Class " + CLS + r" Notes)?", b[1])
             if mm:
-                cur = cls_name(mm.group(1))
+                cur = [cls_name(g) for g in mm.groups() if g]
             continue
         for r in b[1]:
             if re.match(r"Payment Date", r[0], re.I) and speeds is None and len(r) > 1:
                 speeds = [float(x.rstrip("%")) for x in r[1:]]
-            if cur and re.match(r"Weighted Average Life \(Years\) to Call", r[0], re.I):
-                wal_call[cur] = vals(r[1:])
-            if cur and re.match(r"Weighted Average Life \(Years\) to Maturity", r[0], re.I):
-                wal_mat[cur] = vals(r[1:])
+            for c in cur or []:
+                if re.match(r"Weighted Average Life \(Years\) to Call", r[0], re.I):
+                    wal_call[c] = vals(r[1:])
+                if re.match(r"Weighted Average Life \(Years\) to Maturity", r[0], re.I):
+                    wal_mat[c] = vals(r[1:])
     if need(speeds and wal_call, "ABS Tables"):
         put("abs", speeds, "ABS Tables")
         put("wal_call", wal_call, "ABS Tables")
