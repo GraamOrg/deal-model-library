@@ -116,7 +116,7 @@ def parse(html: str) -> dict:
     # both ... will be treated as a single class for the purpose of principal payments".
     split = find(r"issued (?:the )?Class " + CLS + r" Notes and (?:the )?Class " + CLS +
                  r" Notes with the initial principal amounts of " + MONEY + r" and " + MONEY +
-                 r",? respectively,? and both[^.;]{0,120}?treated as a single class for the purpose of principal payments", ex)
+                 r",? respectively(,? and both[^.;]{0,120}?treated as a single class for the purpose of principal payments)?", ex)
     mm = mm or split
     if mm:
         bal[cls_name(mm.group(1))] = num(mm.group(3))
@@ -270,6 +270,16 @@ def parse(html: str) -> dict:
             break
     # A class printed as one (A-2) and modelled as its pro rata tranches (A-2a, A-2b): the same WAL.
     names = [c["name"] for c in f.get("classes", [])]
+    if split and not split.group(5) and f.get("classes"):
+        # The split without "treated as a single class for the purpose of principal payments"
+        # (CAOT 2018-2): one principal class only when the tables print the parent as one column.
+        g = cls_name(split.group(1))[:-1]
+        if g not in wal_call:
+            f.pop("classes")
+            f["_found"].pop("classes", None)
+            f.setdefault("_unread", {})["classes"] = (
+                f"Class {g} split into tranches with no principal allocation stated and no single {g} WAL column")
+            names = []
     for w in (wal_call, wal_mat):
         for c in list(w):
             parts = [n for n in names if re.fullmatch(re.escape(c) + r"[A-Z]", n)]
