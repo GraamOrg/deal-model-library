@@ -164,8 +164,11 @@ def parse(html: str) -> dict:
             break
         # "... which for the Class A-2a notes is assumed to be $X and for the Class A-2b notes is
         # assumed to be $Y": the ABS Tables' sizes.
-        for mm in re.finditer(r"for the Class " + CLS + r" notes is assumed to be " + MONEY, ex, re.I):
-            bal[cls_name(mm.group(1))] = num(mm.group(2))
+        # 2019-B: "... except that the Class A-2 notes consist of Class A-2a notes with an original
+        # principal balance of $X and Class A-2b notes with an original principal balance of $Y".
+        for mm in re.finditer(r"(?:for the Class " + CLS + r" notes is assumed to be|Class " + CLS +
+                              r" notes with an original principal balance of) " + MONEY, ex, re.I):
+            bal[cls_name(mm.group(1) or mm.group(2))] = num(mm.group(3))
             f["_found"]["classes_note"] = "ABS Assumptions assume class sizes (the A-2 split) other than the cover"
         order = lambda c: (c[0], int(re.sub(r"\D", "", c) or 0), c)
         classes = []
@@ -179,9 +182,11 @@ def parse(html: str) -> dict:
             if g:
                 e["principal_group"] = g.group(1)
             classes.append(e)
-        if any("principal_group" in c for c in classes) and not find(
-                r"to the Class A-2 (?:noteholders|notes) \(pro rata between the Class A-2a (?:noteholders|notes) and "
-                r"the Class A-2b (?:noteholders|notes)\)", T):
+        if any("principal_group" in c for c in classes) and not (
+                find(r"to the Class A-2 (?:noteholders|notes) \(pro rata between the Class A-2a (?:noteholders|notes) and "
+                     r"the Class A-2b (?:noteholders|notes)\)", T)
+                or find(r"amounts to be paid on the Class A-2 notes will be paid pro rata among the Class A-2a notes "
+                        r"and the Class A-2b notes", ex)):
             refuse.append("Class A-2 split without the pro rata principal sentence")
         put("classes", classes, "cover sizes (ABS Assumptions' sizes where stated); assumed rates; day counts")
 
