@@ -52,7 +52,10 @@ def month_key(mon: str, year: str) -> str:
 
 
 def hy(s: str) -> str:
-    return s.replace("‑", "-").replace("‐", "-")
+    # Non-breaking hyphens; 2015-1 and earlier (prospectus supplement era) say "Distribution Date"
+    # and "Issuing Entity" for the later "Payment Date" and "Issuer".
+    s = s.replace("‑", "-").replace("‐", "-")
+    return s.replace("Distribution Date", "Payment Date").replace("Issuing Entity", "Issuer")
 
 
 def parse(html: str) -> dict:
@@ -86,7 +89,10 @@ def parse(html: str) -> dict:
     ex = T[i:j] if 0 <= i < j else ""
 
     with reading("cutoff"):
-        m = find(r"The cutoff date (?:is|will be) the close of business on " + DATE, T)
+        # 2015-1 and earlier: "The cutoff date with respect to the receivables transferred to the issuing
+        # entity on the closing date will be the close of business on May 31, 2015."
+        m = find(r"The cutoff date (?:with respect to the receivables transferred to the issuing entity on the closing "
+                 r"date )?(?:is|will be) the close of business on " + DATE, T)
         put("cutoff", to_date(m), "summary: cutoff date")
 
     with reading("closing"):
@@ -158,7 +164,8 @@ def parse(html: str) -> dict:
         bal: dict[str, float] = {}
         for k, rows in blocks:
             if k != "t" or not rows or not (rows[0] and re.match(r"Note Class", rows[0][0])
-                                            and any("Initial Note Balance" in c for c in rows[0])):
+                                            and re.search(r"Initial Note Balance|Aggregate Principal Amount",
+                                                          rows[0][1] if len(rows[0]) > 1 else "")):
                 continue
             for r in rows[1:]:
                 # One class a row, or two in one row ("A-2A A-2B ; $244,500,000 $244,500,000").
@@ -220,7 +227,7 @@ def parse(html: str) -> dict:
                 if re.match(r"Closing Date", r[0]):
                     ys.append([f["closing"][:7], v])
                     continue
-                mm = re.match(MON + r",?\s+(\d{4})", r[0])
+                mm = re.match(MON + r"\s+(?:\d{1,2},\s*)?(\d{4})", r[0])  # "June 2026" / "August 15, 2015"
                 if mm:
                     ys.append([month_key(mm.group(1), mm.group(2)), v])
         if not ys:
@@ -273,6 +280,11 @@ def parse(html: str) -> dict:
             put("reserve_pct_cutoff", num(m.group(1)) / pool * 100,
                 f"glossary: Reserve Fund Required Amount ${m.group(1)} ({m.group(2)}% of the Cutoff Date Adjusted Pool "
                 "Balance), re-based on the cutoff pool")
+        elif find(r"the initial amount on deposit in the Reserve Fund is " + MONEY, ex):
+            # 2015-1 and earlier: "the initial amount on deposit in the Reserve Fund is $3,860,470.21".
+            m = find(r"the initial amount on deposit in the Reserve Fund is " + MONEY, ex)
+            put("reserve_pct_cutoff", num(m.group(1)) / pool * 100,
+                f"assumption: Reserve Fund ${m.group(1)}, re-based on the cutoff pool")
         else:
             m = find(r"the initial amount on deposit in the Reserve Fund is " + PCT + r" of the Cutoff Date Adjusted Pool Balance", ex)
             pct = float(m.group(1))
