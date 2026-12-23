@@ -180,7 +180,7 @@ def parse(html: str) -> dict:
         if "Remaining Term" not in head or "Contract Rate" not in head:
             continue
         for r in rows:
-            if len(r) >= 5 and re.fullmatch(r"\d+", r[0]) and re.fullmatch(r"[\d,]+\.\d{2}", r[1].lstrip("$ ")):
+            if len(r) >= 5 and re.fullmatch(r"\d+", r[0]) and re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d{2})?", r[1].lstrip("$ ")):
                 lines.append([num(r[1]), float(r[2].rstrip("%")), first_pay, int(r[3]), int(r[4])])
             elif r and r[0].lower().rstrip(":") == "total" and len(r) > 1:
                 total = num(r[1])
