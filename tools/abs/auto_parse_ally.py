@@ -26,10 +26,11 @@ The hypothetical pools print an average age, not an original term: the original 
 remaining term plus the age. Ally's ABS is counted from each receivable's origination (the tables
 tie only so), which the facts state as abs_from_origination.
 
-Not read: a Discount Rate above zero. Ally measures the pool at the "Receivables Principal Balance",
-the PV of the payments at the greater of the Discount Rate and the APR; no YSOC schedule is printed.
-At 0.00% (2017-1 .. 2022-1, 2024-1 .. 2026-1) that is the face balance; above zero (2013-1 .. 2016-3,
-2022-2 .. 2023-1) the deal is refused: builder-queue/discounted-receivables-principal-balance.md.
+Ally measures the pool at the "Receivables Principal Balance", the PV of the payments at the greater
+of the Discount Rate and the APR; no YSOC schedule is printed. At 0.00% (2017-1 .. 2022-1, 2024-1 ..
+2026-1) that is the face balance; above zero (2013-1 .. 2016-3, 2022-2 .. 2023-1) the facts give
+`discount_rate` (the ABS assumption's precise rate when printed, else the glossary's) and both
+hypothetical pools (discounted and non-discounted, each numbered from 1) at face.
 
 Also reads Ally's Capital Auto Receivables Asset Trust (CARAT, EDGAR FCRT) 2016 template: A-2a / A-2b
 paid pro rata under one "Class A-2 Notes" table and rate. Refused: CARAT 2013-1 .. 2015-4 (revolving
@@ -132,7 +133,8 @@ def parse(html: str) -> dict:
     if m:
         for mm in re.finditer(r"(?:for )?the Class " + CLS + r" Notes of (\d+(?:\.\d+)?)%", m.group(1)):
             rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
-    for mm in re.finditer(r"(?:for )?the Class " + CLS + r" Notes of (\d+(?:\.\d+)?)%", ex):
+    # (2016-1: "fixed rate for Class A-1 Notes of 0.65000%", no "the".)
+    for mm in re.finditer(r"(?:for (?:the )?|the )Class " + CLS + r" Notes of (\d+(?:\.\d+)?)%", ex):
         rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
     days: dict[str, str] = {}
     m = find(r"interest accrues on (the Class[^.]{0,400}?) on each distribution date based on the actual number of days", ex)
@@ -190,10 +192,16 @@ def parse(html: str) -> dict:
     if m and find(r"During the revolving period, the issuing entity will distribute available funds", T):
         f["_refuse"] = (f"revolving period {m.group(1)} through {m.group(2)} {m.group(3)}: "
                         "builder-queue/revolving-period.md")
-    m = find(r'Discount Rate\s*"?\s*means ' + PCT + r" per annum", T)
+    # The pool is the "Receivables Principal Balance": the PV of the payments "at the greater of the
+    # Discount Rate or the APR". 2022-3, 2023-1 print the ABS assumption's precise rate ("each remaining
+    # payment on the receivables in the hypothetical pool of discounted receivables is discounted at a
+    # discount rate of 7.5410117029431%"); else the glossary's "\"Discount Rate\" means 3.00% per annum."
+    m = find(r"hypothetical pool of discounted receivables is discounted at a discount rate of (\d+(?:\.\d+)?)%", ex)
+    g = find(r'Discount Rate\s*"?\s*means ' + PCT + r" per annum", T)
     if m and float(m.group(1)) > 0:
-        f["_refuse"] = (f"Discount Rate {m.group(1)}%: pool measured at a discounted Receivables Principal "
-                        "Balance, builder-queue/discounted-receivables-principal-balance.md")
+        put("discount_rate", float(m.group(1)), "assumption: discount rate of the discounted hypothetical pool")
+    elif g and float(g.group(1)) > 0:
+        put("discount_rate", float(g.group(1)), "glossary: Discount Rate")
 
     # Class balances: cover / "The Notes" tables (a row of "Class X Notes" headers, then a row of
     # amounts), then the summary's sentences for the classes not offered.
@@ -203,7 +211,9 @@ def parse(html: str) -> dict:
             continue
         hdr = None
         for r in b[1]:
-            hs = [re.search(r"Class " + CLS + r" Notes", c) for c in r]
+            # 2013-2's cover drops "Class" under a spanning "Class A-2 Notes": "A-2a Notes ; A-2b Notes ;
+            # Class A-3 Notes ; Class A-4 Notes".
+            hs = [re.search(r"Class " + CLS + r" Notes", c) or re.match(r"([A-Z]-\d+[a-z]) Notes", c) for c in r]
             if sum(1 for h in hs if h) >= 2:
                 hdr = [cls_name(h.group(1)) if h else None for h in hs]
                 continue
@@ -242,7 +252,15 @@ def parse(html: str) -> dict:
     # The table runs across pages: each page repeats its header and carries on the numbering.
     lines: list = []
     seen: set = set()
+    # A Discount Rate above zero splits them in two tables, each numbered from 1: the "hypothetical pool
+    # of discounted receivables" and, after 'The "hypothetical pool of non-discounted receivables" is a
+    # pool ...', the non-discounted one. Both are read, at face (the builder discounts the lines whose
+    # APR is under discount_rate).
     for b in doc.blocks:
+        if b[0] == "p":
+            if re.search(r'hypothetical pool of non-discounted receivables\s*"?\s*is a pool', b[1]):
+                seen = set()
+            continue
         if b[0] != "t":
             continue
         head = " ".join(" ".join(r) for r in b[1][:4])
