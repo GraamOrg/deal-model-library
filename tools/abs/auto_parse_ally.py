@@ -176,10 +176,12 @@ def parse(html: str) -> dict:
         # FCRT 2016-1: 5.00% through the distribution date the Class A-2 Notes are paid in full, 3.00% after.
         put("oc_target_pct", float(step.group(2)), "overcollateralization target amount (until a class is paid)")
         put("oc_base", "initial", "overcollateralization target amount")
-        put("oc_target_after_class", {"class": cls_name(step.group(1)), "pct": float(step.group(3))},
+        put("oc_after_paid", {"class": cls_name(step.group(1)), "pct": float(step.group(3))},
             "overcollateralization target amount (after the class is paid)")
+        # Built (FACTS.md oc_after_paid) but needs the engine pin after 2026.12.21-d81177a: drop this
+        # refusal once code/gate.yaml moves.
         f["_refuse"] = ("OC target steps down when Class " + step.group(1) + " is paid in full: "
-                        "builder-queue/oc-target-steps-at-class-payoff.md")
+                        "builder-queue/oc-target-steps-at-class-payoff.md (waiting on the engine pin)")
     elif m:
         put("oc_target_pct", float(m.group(1)), "overcollateralization target amount")
         put("oc_base", "initial", "overcollateralization target amount")
