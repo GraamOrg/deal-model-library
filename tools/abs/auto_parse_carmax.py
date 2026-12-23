@@ -83,7 +83,9 @@ def parse(html: str) -> dict:
     m = find(r"first distribution date will be " + DATE, T) or find(r"each month[^.]{0,120}?beginning " + DATE, T)
     if m:
         put("first_dist", to_date(m), "summary: distribution dates")
-    m = find(r"cutoff date is (?:the end of day on |the close of business on )?" + DATE, T)
+    # CAOT 2013-3/-4 (statistical calculation date a month earlier): "The cutoff date is the close
+    # of business on or about October 31, 2013." The tables' first payment month follows it.
+    m = find(r"cutoff date is (?:the end of day on |the close of business on )?(?:or about )?" + DATE, T)
     if m:
         put("cutoff", to_date(m), "summary: cutoff date")
     m = find(r"servicing fee for each Collection Period is equal to the product of 1\s*[/⁄]\s*12 of " + PCT, ex)
