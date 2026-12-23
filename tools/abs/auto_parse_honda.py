@@ -132,7 +132,7 @@ def parse(html: str) -> dict:
         put("reserve_pct_cutoff", float(m.group(1)), "glossary: Specified Reserve Fund Balance")
 
     with reading("cleanup_pct"):
-        m = find(r"purchasing all remaining receivables when the outstanding aggregate principal balance of the "
+        m = find(r"(?:purchasing|by means of a purchase of) all remaining receivables when the outstanding aggregate principal balance of the "
                  r"receivables declines to " + PCT + r" or less of the initial pool balance", T)
         put("cleanup_pct", float(m.group(1)), "summary: Optional Redemption")
 
