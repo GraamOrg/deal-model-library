@@ -397,7 +397,7 @@ def parse(html: str) -> dict:
         tab_pool = sum(x[0] for x in f["replines"])  # the pool the ABS Tables run
         m = (find(r"the Reserve Account is initially funded with an amount equal to " + MONEY, ex)
              or find(r"the balance in the Reserve Account on each distribution date is " + MONEY, ex)
-             or find(r"deposited (?:into the reserve account,? )?(?:an amount equal to )?(?:at least )?" + MONEY +
+             or find(r"deposit(?:ed| of) (?:into the reserve account,? )?(?:an amount equal to )?(?:at least )?" + MONEY +
                      r"(?: into the reserve account)?, which is (?:at least |approximately )?" + PCT +
                      r" of the (?:adjusted pool balance as of the cut-off date|initial outstanding principal balance of "
                      r"all of the notes and the certificates)", T))
