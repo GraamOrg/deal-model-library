@@ -73,10 +73,22 @@ def build_run(f: dict) -> dict:
     pool = round(sum(a["currentBalance"] for a in assets), 2)
     names = [c["name"] for c in f["classes"]]
     tranches = []
+    fd_ = d(f["first_dist"])
     for order, c in enumerate(f["classes"]):
+        coupon = {"couponType": "Fixed", "fixedCoupon": c["rate"]}
+        if c.get("rate_step"):
+            # A coupon the tables assume steps on a payment date ("0.00% through and including the
+            # interest accrual period for the twentieth payment date following the closing date and
+            # 4.59% for each subsequent interest accrual period"): `rate` through payment date n,
+            # then rate_step.rate. The engine evaluates a class's coupon formula on each payment date.
+            n = int(c["rate_step"]["through_payment"])
+            y, m = divmod(fd_.year * 12 + fd_.month - 1 + n - 1, 12)
+            last = y * 12 + m + 1
+            coupon = {"couponType": "Formula", "fixedCoupon": c["rate"],
+                      "couponFormula": f"(curr_year * 12 + curr_month) <= {last} ? {c['rate']} : {c['rate_step']['rate']}"}
         tranches.append({
             "trancheName": c["name"], "classReference": c["name"], "groupNum": "1",
-            "originalBalance": c["balance"], "couponType": "Fixed", "fixedCoupon": c["rate"],
+            "originalBalance": c["balance"], **coupon,
             "trancheType": "Offered", "cashflowType": "PI", "kind": "funded_note",
             "firstPayDate": f["first_dist"], "payDay": f["pay_day"], "payDelay": 0,
             "dayCount": c["dayCount"], "subordinationOrder": order,
@@ -135,6 +147,13 @@ def build_run(f: dict) -> dict:
         oc_target["useInitialBalance"] = True
     if f.get("ysoc"):
         oc_target["ysoc"] = {"schedule": [{"month": m, "amount": a} for m, a in f["ysoc"]]}
+        if f.get("ysoc_after_paid"):
+            # A second YSOC schedule in force once every one of the named classes is paid in full
+            # (GM Financial: the Required Rate steps down after the Class A-2-B notes are paid).
+            sw = f["ysoc_after_paid"]
+            oc_target["ysoc"]["afterPaidInFull"] = {
+                "classes": list(sw["classes"]),
+                "schedule": [{"month": m, "amount": a} for m, a in sw["schedule"]]}
         # On a YSOC deal the target's cutoff base is the Adjusted Pool Balance as of the cutoff:
         # the pool less the first (closing date) YSOC.
         oc_target["cutoffBalance"] = round(pool - f["ysoc"][0][1], 2)
