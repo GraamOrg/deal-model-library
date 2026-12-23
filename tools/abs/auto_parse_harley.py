@@ -72,7 +72,8 @@ def parse(html: str) -> dict:
     with reading("cutoff"):
         # "Cutoff Date\nApril 30, 2025." or, the summary in a table (2021-A and earlier), "Cutoff Date ;
         # January 31, 2021." The first one is the deal's; the static pool annex prints prior trusts'.
-        m = find(r"(?:\n|\| |\[t\] )Cutoff Date\s*(?:;\s*)?" + DATE, T)
+        # 2016-A: "Cutoff Date ; On or about May 31, 2016."
+        m = find(r"(?:\n|\| )Cutoff Date\s*(?:;\s*)?(?:On or about\s+)?" + DATE, T)
         put("cutoff", to_date(m), "summary: Cutoff Date")
 
     with reading("cleanup_pct"):
@@ -126,8 +127,9 @@ def parse(html: str) -> dict:
             # greater of (i) one-twelfth of the product of 0.00225% and the pool balance ..., and
             # (ii) $200.00". A share of the pool with a dollar minimum: the builder runs neither the
             # max nor (with the bullets silent) a known assumption.
-            m = find(r"Indenture Trustee Fee\s*(?:\(\d\))?\s*:\s*An amount equal to the greater of \(i\) one-twelfth of "
-                     r"the product of " + PCT + r" and the pool balance[^,]*, and \(ii\) " + MONEY, T)
+            # The fee table: "... and (ii) $200.00" (2019-A, 2020-A), "... or (ii) $200.00" (2013-1).
+            m = find(r"An amount equal to the greater of \(i\) one-twelfth of the product of " + PCT +
+                     r" and the pool balance[^;$]*?,? (?:and|or) \(ii\) " + MONEY, T)
             if m:
                 refuse.append(f"indenture trustee fee paid by the issuing entity: the greater of 1/12 of {m.group(1)}% of "
                               f"the pool and ${m.group(2)} a month: builder-queue/fee-share-with-dollar-minimum.md")
@@ -167,12 +169,14 @@ def parse(html: str) -> dict:
         if not bal and not rates:
             # 2019-A: the assumptions name neither; the cover's sizes and (fixed) rates.
             how = "cover: class sizes and interest rates (the ABS Tables' assumptions state none)"
+            # The cover: "Initial Principal Amount" (2019-A), "Principal Amount" (2016-A).
+            PA = r"(?:Aggregate )?(?:Initial )?Principal Amount"
             for b in blocks:
-                if b[0] == "t" and any(re.match(r"Initial Principal Amount", c) for c in b[1][0]) \
+                if b[0] == "t" and any(re.match(PA, c) for c in b[1][0]) \
                         and any(re.match(r"Interest Rate", c) for c in b[1][0]):
                     h = b[1][0]
                     off = 0 if re.match(r"Class", h[0]) else 1  # the cover's header has no class column
-                    pi = next(k for k, c in enumerate(h) if re.match(r"Initial Principal Amount", c)) + off
+                    pi = next(k for k, c in enumerate(h) if re.match(PA, c)) + off
                     ri = next(k for k, c in enumerate(h) if re.match(r"Interest Rate", c)) + off
                     for r in b[1][1:]:
                         mm = re.fullmatch(r"Class " + CLS + r" Notes", r[0])
@@ -183,26 +187,41 @@ def parse(html: str) -> dict:
                                 refuse.append(f"Class {mm.group(1)} cover rate '{r[3]}' not a fixed rate")
                             else:
                                 rates[cls_name(mm.group(1))] = rt
-                    break
+                    if bal:
+                        break
+        if not bal:
+            raise ValueError("no class sizes in the assumptions or on the cover")
         prorata = find(r"pro rata between the Class A-2a notes and the Class A-2b notes", T)
+        # "Interest payments on all of the notes / the notes / each class of notes will have the same
+        # priority"; 2016-A: "... on each class of Class A notes ..." (Class B after).
+        ip = find(r"Interest payments on (?:all of the|the|each class of|all classes of) (Class A )?notes will have the "
+                  r"same priority", T)
+        if not ip:
+            refuse.append("interest not stated pro rata across the classes")
         classes = []
         for c, b in bal.items():
-            e = {"name": c, "balance": b, "rate": rates[c], "dayCount": days.get(c, "30/360"),
-                 "interest_group": "A"}  # interest on all classes concurrently and pro rata
+            e = {"name": c, "balance": b, "rate": rates[c], "dayCount": days.get(c, "30/360")}
+            if ip and (not ip.group(1) or c.startswith("A")):
+                e["interest_group"] = "A"  # interest concurrently and pro rata
             g = re.fullmatch(r"(A\d+)[A-Z]", c)
             if g:
                 if not prorata:
                     refuse.append(f"Class {c} split without the pro rata principal sentence")
                 e["principal_group"] = g.group(1)
             classes.append(e)
-        if not find(r"Interest payments on all (?:of )?the notes will have the same priority", T):
-            refuse.append("interest not stated pro rata across all classes")
         put("classes", classes, how + " (index level as assumed); summary: day counts")
 
     with reading("replines"):
         m = find(r"each scheduled monthly payment on each contract is scheduled to be made and is made on the last day "
-                 r"of each month commencing in " + MON + r",? (\d{4})", ex)
-        first = month_key(m.group(1), m.group(2))
+                 r"of each month(?: commencing in " + MON + r",? (\d{4}))?", ex)
+        if m.group(1):
+            first = month_key(m.group(1), m.group(2))
+        else:
+            # 2016-A and earlier: "... made on the last day of each month and each month has 30 days":
+            # the first is the month after the cutoff (later deals print exactly that, 2025-A: cutoff
+            # April 30, "commencing in May 2025").
+            y, mo = int(f["cutoff"][:4]), int(f["cutoff"][5:7])
+            first = f"{y + mo // 12:04d}-{mo % 12 + 1:02d}"
         lines, total = [], None
         for b in blocks[i0 + 1:i1]:
             if b[0] != "t":
@@ -213,6 +232,8 @@ def parse(html: str) -> dict:
             for r in b[1][1:]:
                 if re.match(r"Total", r[0]) and len(r) > 1:
                     total = cell_num(r[1])
+                elif len(r) == 1 and cell_num(r[0]) is not None:
+                    total = cell_num(r[0])  # 2016-A: the total row has no label
                 if len(r) < 5 or not re.fullmatch(r"\d+", r[0]):
                     continue
                 balv, apr, orig, rem = (cell_num(x) for x in r[1:5])
@@ -287,12 +308,20 @@ def parse(html: str) -> dict:
         put("oc_base", "initial", f"summary: the target is a share of the {m.group(2)}")
 
     with reading("reserve_pct_cutoff"):
-        m = find(r"amount required to be on deposit in the reserve fund on each payment date will equal the lesser of "
-                 r"\(x\) " + PCT + r" of the " + BASE + r" and \(y\) the aggregate outstanding principal "
-                 r"amount of the notes", T)
-        pct = float(m.group(1))
-        put("reserve_pct_cutoff", on_base(pct, m.group(2)),
-            f"summary: reserve fund required amount {pct}% of the {m.group(2)} (re-based on the cut-off pool)")
+        # "will equal the lesser of (x) 0.25% of the initial adjusted pool balance and (y) the
+        # aggregate outstanding principal amount of the notes" (2020-A on; the builder's reserve is
+        # released as the notes pay off), "will equal 0.25% of the initial pool balance" (2019-A,
+        # 2015-2), "will be $754,527.16" (2016-A).
+        m = find(r"amount required to be on deposit in the reserve fund on each payment date will (?:equal|be) "
+                 r"(?:the lesser of \(x\) )?(?:" + PCT + r" of the " + BASE + r"|" + MONEY + r")[ .]", T)
+        if m.group(3):
+            pool = sum(x[0] for x in f["replines"])
+            put("reserve_pct_cutoff", num(m.group(3)) / pool * 100,
+                f"summary: reserve fund required amount ${m.group(3)} (as a share of the cut-off pool)")
+        else:
+            pct = float(m.group(1))
+            put("reserve_pct_cutoff", on_base(pct, m.group(2)),
+                f"summary: reserve fund required amount {pct}% of the {m.group(2)} (re-based on the cut-off pool)")
 
     with reading("wal"):
         names = [c["name"] for c in f.get("classes", [])]
