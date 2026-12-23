@@ -214,7 +214,8 @@ def parse(html: str) -> dict:
         if b[0] != "t" or lines:
             continue
         head = " ".join(b[1][0])
-        if not ("Hypothetical Pool" in head and "Next Payment" in head and "Remaining Number" in head):
+        if not ("Hypothetical Pool" in head and "Next Payment" in head
+                and re.search(r"Remaining (?:Number|Term)", head)):  # "Remaining Term" in 2021-A and earlier
             continue
         for r in b[1][1:]:
             if len(r) < 7 or not re.fullmatch(r"\d+", r[0]):
