@@ -72,7 +72,7 @@ def parse(html: str) -> dict:
         m = find(r"in the amount of approximately " + MONEY + r" per month", ex)
         put("other_fees", num(m.group(1)), "assumption (i)")
     rates, days = {}, {}
-    for mm in re.finditer(r"Class ([A-Z](?:-\d+)?) Notes at (\d+\.\d+)% per annum(?:, on an \W?(actual/360|30/360)\W? basis)?", ex, re.I):
+    for mm in re.finditer(r"Class ([A-Z](?:-\d+)?) Notes at (\d+\.\d+)\s?% per annum(?:, on an \W?(actual/360|30/360)\W? basis)?", ex, re.I):
         rates[cls_name(mm.group(1))] = float(mm.group(2))
         if mm.group(3):
             days[cls_name(mm.group(1))] = mm.group(3)
