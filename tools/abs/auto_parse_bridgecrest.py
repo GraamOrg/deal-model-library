@@ -37,6 +37,8 @@ from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, facts_reader, find, num, 
 
 MON = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
 CLS = r"([A-Z](?:-\d+)?)"
+# DATE with a space allowed before the comma ("closing date of July 29 , 2025", 2025-3)
+DATE_SP = MON + r"\s+(\d{1,2})\s*,\s*(\d{4})"
 
 
 def cls_name(s: str) -> str:
@@ -63,12 +65,12 @@ def parse(html: str) -> dict:
     asm = T[m.start():m.start() + 15000] if m else ""
 
     with reading("closing"):
-        m = find(r"notes are purchased on the closing date of " + DATE, asm)
+        m = find(r"notes are purchased on the closing date of " + DATE_SP, asm)
         put("closing", to_date(m), "ABS assumptions: closing date")
     with reading("first_dist"):
         # "payments on the notes are paid on each payment date commencing November 15, 2026 and on
         # the 15th calendar day of each subsequent month"
-        m = find(r"payments on the notes are paid on each payment date commencing " + DATE +
+        m = find(r"payments on the notes are paid on each payment date commencing " + DATE_SP +
                  r" and on the (\d+)(?:st|nd|rd|th) calendar day of each subsequent month", asm)
         put("first_dist", to_date(m), "ABS assumptions: payment date commencing")
         put("pay_day", int(m.group(4)), "ABS assumptions: calendar day of each month")
@@ -91,7 +93,7 @@ def parse(html: str) -> dict:
         if m:
             put("other_fees", num(m.group(1)), "ABS assumptions: standby servicing fee; all other fees zero")
         elif g:
-            refuse.append(f"a standby servicing fee the greater of {g.group(1)}% a year of the pool and ${g.group(2)} "
+            refuse.append(f"a standby servicing fee the greater of {g.group(1)}% a year of the pool and ${g.group(2).rstrip(',.')} "
                           "a month (ABS assumptions)")
             f["_unread"]["other_fees"] = "standby servicing fee is the greater of a pool share and a dollar floor"
         else:
@@ -117,7 +119,7 @@ def parse(html: str) -> dict:
         # its "Total" row ("$" may be dropped: 2025-1 prints "Class A-1 Notes ; 85,200,000 ; 4.487%").
         m = find(r"will issue the following asset-backed notes:(.*?)\bTotal ;", T)
         bal = {cls_name(c): num(b) for c, b in
-               re.findall(r"Class " + CLS + r" Notes(?: \(\d\))? ; \$?\s*(\d{1,3}(?:,\d{3}){2,}) ; \d+(?:\.\d+)?%", m.group(1))}
+               re.findall(r"Class " + CLS + r" Notes(?: \(\d\))? ; \$?\s*(\d{1,3}(?:,\d{3}){2,}) ; \d+(?:\.\d+)?\s*%? ;", m.group(1))}
         if not bal:
             raise ValueError("no class on the cover")
         if set(bal) != set(rates):
@@ -164,13 +166,14 @@ def parse(html: str) -> dict:
                  r"of the cut-off date", T)
         put("cleanup_pct", float(m.group(1)), "optional redemption: clean-up call")
 
+    cut: set = set()
     with reading("replines"):
         # "each scheduled payment on the receivables is made on the last day of each month
-        # commencing in October 2026"
+        # commencing in October 2026" (2025-3, -4: "commencing in October 20 25")
         mm = find(r"each scheduled payment on the receivables is made on the last day of each month commencing in "
-                  + MON + r" (\d{4})", asm)
-        first = f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}"
-        lines, total, cut = [], None, set()
+                  + MON + r" (\d{2} ?\d{2})\b", asm)
+        first = f"{int(mm.group(2).replace(' ', '')):04d}-{MONTHS[mm.group(1).lower()]:02d}"
+        lines, total = [], None
         for b in doc.blocks:
             if b[0] != "t" or not b[1]:
                 continue
