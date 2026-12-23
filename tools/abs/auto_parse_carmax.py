@@ -114,7 +114,7 @@ def parse(html: str) -> dict:
     # CAOT 2020-4 (cover prints one A-2): "The trust issued the Class A-2a Notes and the Class A-2b
     # Notes with the initial principal amounts of $398,000,000 and $150,000,000, respectively, and
     # both ... will be treated as a single class for the purpose of principal payments".
-    split = find(r"issued the Class " + CLS + r" Notes and the Class " + CLS +
+    split = find(r"issued (?:the )?Class " + CLS + r" Notes and (?:the )?Class " + CLS +
                  r" Notes with the initial principal amounts of " + MONEY + r" and " + MONEY +
                  r",? respectively,? and both[^.;]{0,120}?treated as a single class for the purpose of principal payments", ex)
     mm = mm or split
