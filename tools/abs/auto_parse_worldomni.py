@@ -29,9 +29,9 @@ SECURITIES"):
   than y% of the aggregate starting principal balance of the Receivables less the YSOC Amount as of
   the Closing Date").
 
-Refused, not approximated: a YSOC schedule printed at two Required Rates (the rate steps down once
-the Class A-2 Notes are paid in full, so the schedule the tables used depends on the speed), and an
-OC target that steps down once the Class A-2 Notes are paid in full (WOSAT).
+A YSOC schedule printed at two Required Rates (the rate steps down once the Class A-2 Notes are paid
+in full) is run as `ysoc` + `ysoc_after_class` (principal group A2). Refused, not approximated: an OC
+target that steps down once the Class A-2 Notes are paid in full (WOSAT; the builder does not run it).
 
     python auto_parse_worldomni.py <424b.htm> > facts.json
 """
