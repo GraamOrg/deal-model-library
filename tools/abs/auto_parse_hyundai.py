@@ -112,9 +112,11 @@ def parse(html: str) -> dict:
         put("closing", to_date(m), "assumption: Closing Date")
 
     rates: dict[str, float] = {}
-    m = find(r"interest accrues on (the Class .*?);", ex)
+    # The whole bullet: 2022 and earlier separate the classes' rates with semicolons.
+    m = find(r"interest accrues on (the Class [^\n]*)", ex)
     if m:
-        for mm in re.finditer(r"Class " + CLS + r" Notes at " + PCT, m.group(1)):
+        # 2022-C prints "Class B Notes at.6.46%" (a stray full stop before the rate).
+        for mm in re.finditer(r"Class " + CLS + r" Notes at\.?\s*" + PCT, m.group(1)):
             rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
 
     m = find(r"Servicing Fee for any Payment Date will be an amount equal to the product of \(1\) " + PCT +
@@ -143,7 +145,8 @@ def parse(html: str) -> dict:
         if not rows or not re.match(r"Class", rows[0][0]) or not any("Initial Principal Amount" in c for c in rows[0]):
             continue
         for r in rows[1:]:
-            mm = re.fullmatch(CLS + r"(?:\(\d\))?", r[0])
+            # "A-1" (2023-A on) or "Class A-1 notes" (2022 and earlier).
+            mm = re.fullmatch(r"(?:Class\s+)?" + CLS + r"(?:\s+[Nn]otes)?\s*(?:\(\d\))?", r[0].strip())
             v = cell_num(r[1]) if len(r) > 1 else None
             if mm and v is not None:
                 bal.setdefault(cls_name(mm.group(1)), v)
