@@ -187,6 +187,8 @@ def parse(html: str) -> dict:
             if None in v or first_pay is None:
                 continue
             bal_, apr, rem, age = v
+            if bal_ <= 0:
+                continue  # an empty pool ("5 ; 0.00 ; 0.000 ; 0 ; 0", 2025-1): nothing to amortize
             lines.append([bal_, apr, first_pay, int(rem + age), int(rem)])
     if lines:
         put("replines", lines, "hypothetical pools; original term = remaining term + average age")
