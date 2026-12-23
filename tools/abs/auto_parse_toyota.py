@@ -169,7 +169,7 @@ def parse(html: str) -> dict:
         put("classes", classes, "assumed sizes (cover table otherwise); assumed rates; day counts")
 
     with reading("reserve_pct_cutoff"):
-        m = find(r"deposited at least " + MONEY + r" into the reserve account, which is approximately " + PCT +
+        m = find(r"deposited (?:at least )?" + MONEY + r" into the reserve account, which is approximately " + PCT +
                  r" of the adjusted pool balance as of the cutoff date", T)
         put("reserve_pct_cutoff", float(m.group(2)), "summary: reserve account initial deposit (of the adjusted pool)")
 
@@ -251,6 +251,20 @@ def parse(html: str) -> dict:
                     wal_mat[cur] = [cell_num(x) for x in r[1:]]
             if cur in wal_mat:
                 cur = None
+        # A "Class A-2 Notes" table (2022-C and earlier) prints the A-2a and A-2b notes together:
+        # they are the "class A-2 notes" collectively and are paid principal pro rata, so each has
+        # the table's weighted average lives.
+        for c in list(f.get("classes", [])):
+            g = c.get("principal_group")
+            if g and c["name"] not in wal_call and g in wal_call:
+                wal_call[c["name"]] = wal_call[g]
+                if g in wal_mat:
+                    wal_mat[c["name"]] = wal_mat[g]
+                f["_found"]["wal_note"] = f"Class {g} table applied to each of its pro rata classes"
+        names = {c["name"] for c in f.get("classes", [])}
+        for d in (wal_call, wal_mat):
+            for g in [k for k in d if k not in names and any(n.startswith(k) and n != k for n in names)]:
+                del d[g]
         put("abs", speeds, "decrement tables")
         put("wal_call", wal_call, "decrement tables")
         if wal_mat:
