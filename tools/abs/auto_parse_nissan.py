@@ -168,16 +168,21 @@ def parse(html: str) -> dict:
             for k, rows in blocks:
                 if k != "t" or not rows or not any(re.match(r"(?:Initial )?Principal Amount", c) for c in rows[0]):
                     continue
+                # The rate by its header ("Interest Rate"); the row has the class name first. A
+                # lone "%" cell is dropped, so a cell may print "0.23000" for 0.23000%.
+                ci = next(n for n, h in enumerate(rows[0]) if re.match(r"Interest Rate", h)) + 1
                 for r in rows[1:]:
                     mm = re.match(r"Class " + CLS + r" notes", r[0], re.I)
-                    if not mm:
+                    if not mm or ci >= len(r):
                         continue
-                    rate = next((x for x in r[1:] if "%" in x), None)
-                    if rate and re.search(r"LIBOR|SOFR|Benchmark", rate, re.I):
+                    rate = r[ci]
+                    if re.search(r"LIBOR|SOFR|Benchmark", rate, re.I):
                         refuse.append(f"floating Class {mm.group(1)} ({rate}) with no assumed index level")
                         rates[cls_name(mm.group(1))] = None
-                    elif rate and re.fullmatch(PCT, rate.strip()):
-                        rates[cls_name(mm.group(1))] = float(re.fullmatch(PCT, rate.strip()).group(1))
+                    elif re.fullmatch(r"([\d.]+)\s*%?", rate.strip()):
+                        rates[cls_name(mm.group(1))] = float(re.fullmatch(r"([\d.]+)\s*%?", rate.strip()).group(1))
+                    else:
+                        raise ValueError(f"Class {mm.group(1)} rate unread: {rate}")
                 break
             f["_found"]["rates_note"] = "ABS Assumptions state no rates: cover rates"
         days: dict[str, str] = {}
