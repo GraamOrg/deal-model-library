@@ -86,7 +86,7 @@ def parse(html: str) -> dict:
     m = find(r"cutoff date is (?:the end of day on |the close of business on )?" + DATE, T)
     if m:
         put("cutoff", to_date(m), "summary: cutoff date")
-    m = find(r"servicing fee for each Collection Period is equal to the product of 1\s*/\s*12 of " + PCT, ex)
+    m = find(r"servicing fee for each Collection Period is equal to the product of 1\s*[/⁄]\s*12 of " + PCT, ex)
     if m:
         put("servicing_pct", float(m.group(1)), "ABS Table assumptions")
         # The assumptions name the servicing fee and no other trust fee.
