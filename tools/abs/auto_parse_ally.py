@@ -204,6 +204,14 @@ def parse(html: str) -> dict:
         put("discount_rate", float(m.group(1)), "assumption: discount rate of the discounted hypothetical pool")
     elif g and float(g.group(1)) > 0:
         put("discount_rate", float(g.group(1)), "glossary: Discount Rate")
+    # 2012-1 .. 2012-3 give no hypothetical pools for the discounted receivables: 'The "hypothetical pool
+    # of discounted receivables" is a pool of uniform receivables with aggregate remaining payments in
+    # each month ... equal to those of the receivables ...', printed as a "Schedule of Scheduled Payments
+    # by Month: Receivables Requiring Discounting" table. Only the non-discounted pools are replines.
+    if find(r'hypothetical pool of discounted receivables\s*"?\s*is a pool of uniform receivables with aggregate '
+            r"remaining payments in each month", T):
+        f["_refuse"] = ("discounted hypothetical pool given as a scheduled-payments-by-month table, not as pools: "
+                        "builder-queue/scheduled-payment-pool.md")
 
     # Class balances: cover / "The Notes" tables (a row of "Class X Notes" headers, then a row of
     # amounts), then the summary's sentences for the classes not offered.
@@ -219,8 +227,12 @@ def parse(html: str) -> dict:
             if sum(1 for h in hs if h) >= 2:
                 hdr = [cls_name(h.group(1)) if h else None for h in hs]
                 continue
-            if hdr and r and re.match(r"(Initial Principal Balance|Principal Amount|Principal Balance$)", r[0], re.I):
-                vals = [cell_num(c) for c in r[1:]]
+            # 2012-1 merges the cover's disclaimer into the label row: "The notes represent obligations of
+            # the issuing entity only. ... ; Principal Balance ; $380,000,000 ; ...": the label is cell 2.
+            lab = next((i for i, c in enumerate(r[:2])
+                        if re.match(r"(Initial Principal Balance|Principal Amount|Principal Balance$)", c.strip(), re.I)), None)
+            if hdr and r and lab is not None:
+                vals = [cell_num(c) for c in r[lab + 1:]]
                 names = [h for h in hdr if h]
                 if len(vals) == len(names):
                     for c, v in zip(names, vals):
