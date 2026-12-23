@@ -26,10 +26,14 @@ The hypothetical pools print an average age, not an original term: the original 
 remaining term plus the age. Ally's ABS is counted from each receivable's origination (the tables
 tie only so), which the facts state as abs_from_origination.
 
-Not read: a yield supplement overcollateralization schedule. Ally 2026-1 sets its Discount Rate at
-0.00%, so the Receivables Principal Balance is undiscounted and there is no YSOC; a deal of this
-shelf that prints a Discount Rate above zero is refused (no "ysoc" and a "_refuse" reason) until
-its schedule's wording is added here.
+Not read: a Discount Rate above zero. Ally measures the pool at the "Receivables Principal Balance",
+the PV of the payments at the greater of the Discount Rate and the APR; no YSOC schedule is printed.
+At 0.00% (2017-1 .. 2022-1, 2024-1 .. 2026-1) that is the face balance; above zero (2013-1 .. 2016-3,
+2022-2 .. 2023-1) the deal is refused: builder-queue/discounted-receivables-principal-balance.md.
+
+Also reads Ally's Capital Auto Receivables Asset Trust (CARAT, EDGAR FCRT) 2016 template: A-2a / A-2b
+paid pro rata under one "Class A-2 Notes" table and rate. Refused: CARAT 2013-1 .. 2015-4 (revolving
+period) and an OC target that steps down once a class is paid (FCRT 2016-1).
 """
 from __future__ import annotations
 
@@ -177,6 +181,15 @@ def parse(html: str) -> dict:
     elif m:
         put("oc_target_pct", float(m.group(1)), "overcollateralization target amount")
         put("oc_base", "initial", "overcollateralization target amount")
+    # CARAT 2013-1 .. 2015-4: "The \"revolving period\" consists of the monthly periods from September
+    # 2015 through September 2016" and "During the revolving period, the issuing entity will distribute
+    # available funds in the following order of priority" (the trust's own waterfall; 2016 deals only
+    # cite prior trusts' revolving periods in the static pool annex).
+    m = find(r'The\s*"\s*revolving period\s*"\s*consists of the monthly periods from (\w+ \d{4}) through (\w+)'
+             r'\s+(?:S?-?\d+\s+Table of Contents\s+)?(\d{4})', T)  # 2013-1: a page break before the year
+    if m and find(r"During the revolving period, the issuing entity will distribute available funds", T):
+        f["_refuse"] = (f"revolving period {m.group(1)} through {m.group(2)} {m.group(3)}: "
+                        "builder-queue/revolving-period.md")
     m = find(r'Discount Rate\s*"?\s*means ' + PCT + r" per annum", T)
     if m and float(m.group(1)) > 0:
         f["_refuse"] = (f"Discount Rate {m.group(1)}%: pool measured at a discounted Receivables Principal "
