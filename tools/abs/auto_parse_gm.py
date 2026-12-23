@@ -44,7 +44,9 @@ ORD = {w: i for i, w in enumerate(
 MDY = r"(\d{1,2})/(\d{1,2})/(\d{4})"
 # The decrement tables' caption: "Percent of Aggregate Initial Principal Amount ..." (2020-4 on),
 # "Percent of Initial Note Principal Amount ..." (2018-1 to 2020-3).
-CAPTION = r"Percent of (?:Aggregate Initial|Initial Note) Principal Amount at Various ABS Percentages"
+# AMCAR: "Percent of Initial Note Principal Balance ...".
+CAPTION = r"Percent of (?:Aggregate Initial|Initial Note) Principal (?:Amount|Balance) at Various ABS Percentages"
+BULLET = r"\([ivx]+\)|[•·●]"
 
 
 def cls_name(s: str) -> str:
@@ -63,7 +65,8 @@ def mdy_month(s: str):
 
 def parse(html: str) -> dict:
     doc = Doc(html)
-    T = re.sub(r"\n(?:Table of Contents|\d{1,3})\n", "\n", doc.text)
+    # Page numbers ("66", "S-5") and "Table of Contents" lines can fall inside a sentence.
+    T = re.sub(r"\n(?:(?:Table of Contents|S-\d+|\d{1,3})\n)+", "\n", doc.text)
     f, put, reading = facts_reader()
     f["collateral_tags"] = ["auto-loan"]
     refuse: list[str] = []
@@ -92,8 +95,25 @@ def parse(html: str) -> dict:
     with reading("oc_target_pct"):
         m = find(r"target amount of overcollateralization on any distribution date will equal " + PCT +
                  r" of the adjusted pool balance of the automobile loan contracts as of the cutoff date", T)
-        put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization (target)")
-        put("oc_base", "initial", "summary: target is a share of the adjusted pool balance as of the cutoff date")
+        if m:
+            put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization (target)")
+            put("oc_base", "initial", "summary: target is a share of the adjusted pool balance as of the cutoff date")
+        else:
+            # AMCAR: "(1) 14.75% of the Pool Balance; minus (2) the amount required to be on deposit in
+            # the reserve account", not stepping down below "0.50% of the initial Pool Balance".
+            m = find(r"target amount of overcollateralization on any distribution date will equal:?\W*(?:\(1\)\W*)?" + PCT +
+                     r" of the (?:Pool Balance|aggregate principal balance of the automobile loan contracts as of the end "
+                     r"of the related collection period)\W*minus\W*(?:\(2\)\W*)?the amount required to be on deposit in "
+                     r"the reserve account", T)
+            put("oc_target_pct", float(m.group(1)), "Overcollateralization: (1) x% of the Pool Balance minus (2) the reserve requirement")
+            put("oc_minus_reserve", True, "Overcollateralization: the target is net of the reserve account requirement")
+            mm = find(r"not be allowed to step down on any distribution date if, as a result of the step down, the "
+                      r"amount of overcollateralization would be less than " + PCT + r" of the initial Pool Balance", T)
+            if mm:
+                put("oc_floor_pct_cutoff", float(mm.group(1)), "Overcollateralization: no step down below x% of the initial Pool Balance")
+            refuse.append(f"OC target = {m.group(1)}% of the current pool MINUS the reserve account requirement"
+                          + (f", not stepping down below {mm.group(1)}% of the initial pool" if mm else "")
+                          + ": builder-queue/oc-target-minus-reserve.md")
 
     with reading("first_period_servicing_days"):
         m = find(r"a fraction equal to the number of days from and including " + DATE +
@@ -104,8 +124,9 @@ def parse(html: str) -> dict:
             "summary: servicing fee, first distribution date (days from and including .. through and including)")
 
     with reading("abs_from_origination"):
-        m = find(r"\"?\s*ABS\s*\"?,? assumes a rate of prepayment each month which is related to the original "
-                 r"number of automobile loan contracts", T)
+        # The sentence can run over a page break ("assumes a rate of / S-45 / prepayment each month").
+        m = find(r"\"?\s*ABS\s*\"?\s*,?\s+assumes\s+a\s+rate\s+of\s+(?:S-\d+\s+)?prepayment\s+each\s+month\s+which\s+is\s+"
+                 r"related\s+to\s+the\s+original\s+number\s+of\s+automobile\s+loan\s+contracts", T)
         if not m:
             raise ValueError("ABS definition (original number of contracts) not found")
         put("abs_from_origination", True, "ABS definition: original number of contracts")
@@ -124,8 +145,12 @@ def parse(html: str) -> dict:
     for b in blocks[i0 + 1:i1]:
         if b[0] == "t":
             for r in b[1]:
-                if len(r) >= 2 and re.fullmatch(r"\([ivx]+\)", r[0]):
+                if len(r) >= 2 and re.fullmatch(BULLET, r[0]):
                     bullets.append(" ".join(r[1:]))
+                elif (len(r) == 1 and bullets and not re.search(r"(?:[;:.]|\band)\s*$", bullets[-1])
+                      and re.match(r"[a-z]", r[0])):
+                    # A bullet that runs over a page break continues in a table of its own.
+                    bullets[-1] += " " + r[0]
     ex = "\n".join(bullets)
 
     with reading("closing"):
@@ -134,10 +159,20 @@ def parse(html: str) -> dict:
 
     with reading("servicing_pct"):
         m = find(r"servicing fee is paid to the servicer monthly that equals " + PCT, ex)
-        put("servicing_pct", float(m.group(1)), "assumption: servicing fee")
+        if m:
+            put("servicing_pct", float(m.group(1)), "assumption: servicing fee")
+        else:
+            # AMCAR 2012-2015: "the servicer receives a monthly servicing fee equal to the product of
+            # 1/12 times 2.25% (or in the case of the first distribution date, the product of 26/360
+            # times 2.25%) times the aggregate principal balance".
+            m = find(r"monthly servicing fee equal to the product of 1/12 times " + PCT +
+                     r"(?: \(or in the case of the first distribution date, the product of (\d+)/360 times)?", ex)
+            put("servicing_pct", float(m.group(1)), "assumption: servicing fee")
+            if m.group(2):
+                put("first_period_servicing_days", int(m.group(2)), "assumption: servicing fee, first distribution date n/360")
 
     with reading("other_fees"):
-        m = find(r"receive monthly fees equal to " + MONEY + r" in the aggregate", ex)
+        m = find(r"receive (?:a )?monthly fees? equal to " + MONEY + r" in the aggregate", ex)
         put("other_fees", num(m.group(1)), "assumption: trustee, trust collateral agent, owner trustee, ARR monthly fees")
 
     with reading("pay_month"):
@@ -152,20 +187,44 @@ def parse(html: str) -> dict:
         bal: dict[str, float] = {}
         for mm in re.finditer(r"Class " + CLS + r" Notes is " + MONEY, m.group(1)):
             bal[cls_name(mm.group(1))] = num(mm.group(2))
+        # AMCAR: "the initial principal amount of the Class A-1 Notes, ... and the Class D Notes is
+        # equal to the initial principal amount set forth on the front cover of this prospectus".
+        mm = find(r"^(the Class .*?) (?:is|are) equal to the initial principal amount set forth on the front cover", m.group(1))
+        if mm:
+            cover: dict[str, float] = {}
+            for b in blocks:
+                if b[0] == "t" and any(re.match(r"Principal (?:Amount|Balance)", c) for c in b[1][0]):
+                    for r in b[1][1:]:
+                        cm = re.fullmatch(r"Class " + CLS + r" Notes", r[0])
+                        if cm and len(r) > 1 and cell_num(r[1]) is not None:
+                            cover[cls_name(cm.group(1))] = cell_num(r[1])
+                    break
+            for c in map(cls_name, re.findall(r"Class " + CLS + r" Notes", mm.group(1))):
+                if c not in cover and any(re.fullmatch(c + r"[A-Z]", k) for k in bal):
+                    continue  # 2013-5: "the Class A-2 Notes" named whole, its A-2-A / A-2-B sizes given
+                bal[c] = cover[c]
+        order = lambda c: (c[0], int(re.sub(r"\D", "", c) or 0), c)
+        bal = dict(sorted(bal.items(), key=lambda kv: order(kv[0])))
         rates: dict[str, float] = {}
         days: dict[str, str] = {}
         for bl in bullets:
             if not re.match(r"interest accrues on", bl, re.I):
                 continue
             basis = "Actual/360" if re.search(r"actual/360", bl, re.I) else "30/360" if "30/360" in bl else None
-            if re.search(r"(?:Prior to|From and after|until|thereafter)", bl):
+            st = find(r"Prior to the ([\w-]+) distribution date, interest on the (Class [A-Z0-9-]+ Notes) will accrue at " + PCT, bl)
+            if st:
+                refuse.append(f"the {st.group(2)} rate steps from {st.group(3)}% at the {st.group(1)} distribution date "
+                              "(a note rate that changes over time)")
+            elif re.search(r"(?:Prior to|From and after|thereafter)", bl):
                 refuse.append("a class whose assumed note rate steps (" + bl[:120] + ")")
-            for mm in re.finditer(r"Class " + CLS + r" Notes at (?:a fixed rate of )?" + PCT + r" per annum", bl):
+            for mm in re.finditer(r"Class " + CLS + r" Notes at (?:a fixed rate of )?" + PCT + r"%?\s*per annum", bl):
                 rates[cls_name(mm.group(1))] = float(mm.group(2))
                 if basis:
                     days[cls_name(mm.group(1))] = basis
+        # In the tables' assumptions (GMCAR) or the description of the notes (AMCAR 2016).
         prorata = bool(find(r"Class A-2-A Notes and the Class A-2-B Notes,?(?: collectively, are the\W+Class A-2 Notes\W+"
-                            r"and)? constitute a single class having equal rights to payments of principal", ex))
+                            r"and)? (?:will )?constitute a single class (?:having|and have) equal rights to payments of "
+                            r"principal and interest, which will be made on a pro rata basis", T))
         classes = []
         for c, b in bal.items():
             if c not in rates or c not in days:
@@ -219,7 +278,8 @@ def parse(html: str) -> dict:
                     ys.append([f["closing"][:7], v])
                 elif mdy_month(r[0]):
                     ys.append([mdy_month(r[0]), v])
-        if not ys:
+        if not ys and find(r"Yield Supplement Overcollateralization Amount schedule", T):
+            refuse.append("a Yield Supplement Overcollateralization Amount schedule this parser could not read")
             raise ValueError("no YSOC schedule")
         if cols and cols > 1:
             m = find(r"Required Rate is assumed to be " + PCT + r" with respect to the cutoff date and any "
@@ -228,17 +288,32 @@ def parse(html: str) -> dict:
             refuse.append("YSOC Required Rate steps down when a class is paid in full (two-column schedule"
                           + (f": {m.group(1)}% until the {m.group(2)} are paid in full, then {m.group(3)}%" if m else "")
                           + "): builder-queue/ysoc-rate-step-on-payoff.md")
-        put("ysoc", ys, "Yield Supplement Overcollateralization Amount schedule (first column; first row: Closing Date)")
+        if ys:  # AMCAR prints no YSOC
+            put("ysoc", ys, "Yield Supplement Overcollateralization Amount schedule (first column; first row: Closing Date)")
 
     with reading("reserve_pct_cutoff"):
         m = find(r"(?:not less than )?" + PCT + r" of the adjusted pool balance of the automobile loan contracts as of "
                  r"the cutoff date will be deposited into the reserve account", T)
-        pct = float(m.group(1))
-        pool = sum(x[0] for x in f["replines"])
-        adj = pool - f["ysoc"][0][1]
-        # The deposit is a share of the ADJUSTED pool as of the cutoff; the builder's base is the pool.
-        put("reserve_pct_cutoff", pct * adj / pool,
-            f"summary: reserve account {pct}% of the adjusted pool balance as of the cutoff date (re-based on the pool)")
+        if m:
+            pct = float(m.group(1))
+            pool = sum(x[0] for x in f["replines"])
+            adj = pool - f["ysoc"][0][1]
+            # The deposit is a share of the ADJUSTED pool as of the cutoff; the builder's base is the pool.
+            put("reserve_pct_cutoff", pct * adj / pool,
+                f"summary: reserve account {pct}% of the adjusted pool balance as of the cutoff date (re-based on the pool)")
+        else:
+            # AMCAR: "not less than 1.00% of the initial aggregate principal balance of the automobile
+            # loan contracts, will be deposited into the reserve account".
+            m = (find(r"(?:not less than |equal to )?" + PCT + r" of the (?:initial aggregate principal balance of the "
+                      r"automobile loan contracts|aggregate principal balance of the automobile loan contracts as of the "
+                      r"cutoff date|initial Pool Balance),? will be deposited into the reserve account", T)
+                 # "... to maintain the amount on deposit at 2.0% of the initial aggregate principal balance"
+                 or find(r"to maintain the amount on deposit at " + PCT + r" of the initial aggregate principal balance "
+                         r"of the automobile loan contracts", T)
+                 # 2012: "approximately $25,330,038 will be deposited into the reserve account, which is
+                 # 2.0% of the initial pool balance."
+                 or find(r"will be deposited into the reserve account, which is " + PCT + r" of the initial pool balance", T))
+            put("reserve_pct_cutoff", float(m.group(1)), "summary: reserve account, % of the initial pool balance")
 
     with reading("wal"):
         names = [c["name"] for c in f.get("classes", [])]
@@ -251,26 +326,40 @@ def parse(html: str) -> dict:
                     break
                 continue
             for r in b[1]:
-                mm = re.fullmatch(r"Class " + CLS + r" Notes", r[0])
-                if mm and len(r) == 1:
-                    c = cls_name(mm.group(1))
-                    cur = [n for n in names if n == c or re.fullmatch(c + r"[A-Z]", n)] or [c]
+                # The caption row names the table's class (GMCAR) or classes side by side (AMCAR:
+                # "Class A-1 Notes ; Class A-2 Notes", the speeds repeated for each).
+                ms = [re.fullmatch(r"Class " + CLS + r" Notes(?:\s*\(\d\))?", x) for x in r]
+                if all(ms):
+                    cur = []
+                    for mm in ms:
+                        c = cls_name(mm.group(1))
+                        cur.append([n for n in names if n == c or re.fullmatch(c + r"[A-Z]", n)] or [c])
                     continue
                 if cur is None:
                     continue
-                if re.match(r"Distribution Date", r[0]) and len(r) > 1:
-                    sp = [cell_num(x) for x in r[1:]]
-                    if None not in sp:
+                k = len(cur)
+                vals = r[1:]
+                if len(vals) % k:
+                    continue
+                w = len(vals) // k
+                parts = [vals[j * w:(j + 1) * w] for j in range(k)]
+                if re.match(r"Distribution Date", r[0]):
+                    for p in parts:
+                        sp = [cell_num(x) for x in p]
+                        if None in sp:
+                            continue
                         if speeds is None:
                             speeds = sp
                         elif sp != speeds:
-                            refuse.append(f"Class {cur[0]} table prints other ABS speeds")
+                            refuse.append(f"Class {cur[0][0]} table prints other ABS speeds")
                 if re.match(r"Weighted Average Life to Call", r[0], re.I):
-                    for c in cur:
-                        wal_call[c] = [cell_num(x) for x in r[1:]]
+                    for cs, p in zip(cur, parts):
+                        for c in cs:
+                            wal_call[c] = [cell_num(x) for x in p]
                 if re.match(r"Weighted Average Life to Maturity", r[0], re.I):
-                    for c in cur:
-                        wal_mat[c] = [cell_num(x) for x in r[1:]]
+                    for cs, p in zip(cur, parts):
+                        for c in cs:
+                            wal_mat[c] = [cell_num(x) for x in p]
                     cur = None
             if wal_mat and all(n in wal_mat for n in names):
                 break
