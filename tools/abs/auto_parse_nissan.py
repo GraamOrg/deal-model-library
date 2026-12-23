@@ -37,6 +37,9 @@ from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, facts_reader, find, num, 
 MON = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
 # Class names as printed: A-1, A-2a, A-2b, A-3, A-4, B, C.
 CLS = r"([A-Z](?:-\d+[a-z]?)?)"
+# Decrement table captions: "Percent of Initial Principal Amount" (2017-A on), "Percent of Initial
+# Note Balance" (2016-B/C), "Percent of Initial Note Principal Amount" (2016-A and earlier).
+CAP = r"Percent of Initial (?:Principal Amount|Note Balance|Note Principal Amount)"
 
 
 def cls_name(s: str) -> str:
@@ -81,11 +84,11 @@ def parse(html: str) -> dict:
         put("shelf", "nissan", "cover")
 
     # The ABS Assumptions: from the ABS Tables' introduction to the first decrement table.
-    m = find(r"\(the \"\s*ABS Tables\s*\"\)", T)
+    m = find(r"\(the \"\s*ABS Tables?\s*\"\)", T)
     i = m.end() if m else -1
     # The first decrement table's caption: "... Amount of Class A-1 Notes at ..." or (2017-A and
     # earlier) "... Amount at Various ABS Percentages".
-    m = re.compile(r"Percent of Initial Principal Amount (?:of Class|at Various)").search(T, i) if i >= 0 else None
+    m = re.compile(CAP + r" (?:of Class|at Various)").search(T, i) if i >= 0 else None
     j = m.start() if m else -1
     ex = T[i:j] if 0 <= i < j else ""
 
@@ -101,10 +104,15 @@ def parse(html: str) -> dict:
 
     with reading("first_dist"):
         m = find(r"payments are made on the notes on each distribution date \(and each such date is assumed to be the "
-                 r"(\d{1,2})(?:st|nd|rd|th) day of each applicable month\),? commencing on " + DATE, ex)
+                 r"(\d{1,2})(?:st|nd|rd|th) day of each applicable month\)(?:,? commencing on " + DATE + ")?", ex)
         put("pay_day", int(m.group(1)), "ABS Assumptions: distribution dates")
-        put("first_dist", f"{int(m.group(4)):04d}-{MONTHS[m.group(2).lower()]:02d}-{int(m.group(3)):02d}",
-            "ABS Assumptions: distribution dates commencing")
+        if m.group(2):
+            put("first_dist", f"{int(m.group(4)):04d}-{MONTHS[m.group(2).lower()]:02d}-{int(m.group(3)):02d}",
+                "ABS Assumptions: distribution dates commencing")
+        else:
+            # 2016-B and earlier: the assumptions name no first date; the cover / summary does.
+            m = find(r"The first distribution date (?:will be|is) " + DATE, T)
+            put("first_dist", to_date(m), "cover: the first distribution date")
 
     with reading("cleanup_pct"):
         # "... the original aggregate principal balance declines to 5.00% or less of ..." (2026) /
@@ -146,8 +154,28 @@ def parse(html: str) -> dict:
     with reading("classes"):
         rates: dict[str, float] = {}
         m = find(r"interest accrues on (the Class .*?);", ex)
-        for mm in re.finditer(r"Class " + CLS + r" notes at " + PCT, m.group(1), re.I):
-            rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
+        if m:
+            for mm in re.finditer(r"Class " + CLS + r" notes at " + PCT, m.group(1), re.I):
+                rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
+        else:
+            # 2016-A and earlier: the assumptions state no rates; the notes bear the cover's. A
+            # floating class there has no assumed index level: refused (builder-queue/
+            # floating-class-no-assumed-index.md).
+            for k, rows in blocks:
+                if k != "t" or not rows or not any(re.match(r"(?:Initial )?Principal Amount", c) for c in rows[0]):
+                    continue
+                for r in rows[1:]:
+                    mm = re.match(r"Class " + CLS + r" notes", r[0], re.I)
+                    if not mm:
+                        continue
+                    rate = next((x for x in r[1:] if "%" in x), None)
+                    if rate and re.search(r"LIBOR|SOFR|Benchmark", rate, re.I):
+                        refuse.append(f"floating Class {mm.group(1)} ({rate}) with no assumed index level")
+                        rates[cls_name(mm.group(1))] = None
+                    elif rate and re.fullmatch(PCT, rate.strip()):
+                        rates[cls_name(mm.group(1))] = float(re.fullmatch(PCT, rate.strip()).group(1))
+                break
+            f["_found"]["rates_note"] = "ABS Assumptions state no rates: cover rates"
         days: dict[str, str] = {}
         m = find(r"(the Class [^;]{0,200}?) will be paid interest on the basis of the actual number of days", ex)
         for c in re.findall(r"Class " + CLS + r" notes", m.group(1), re.I):
@@ -157,7 +185,7 @@ def parse(html: str) -> dict:
         thirty = {cls_name(c) for c in re.findall(r"Class " + CLS + r" notes", m.group(1), re.I)}
         bal: dict[str, float] = {}
         for k, rows in blocks:
-            if k != "t" or not rows or not any("Initial Principal Amount" in c for c in rows[0]):
+            if k != "t" or not rows or not any(re.match(r"(?:Initial )?Principal Amount", c) for c in rows[0]):
                 continue
             for r in rows[1:]:
                 mm = re.match(r"Class " + CLS + r" notes", r[0], re.I)
@@ -198,8 +226,10 @@ def parse(html: str) -> dict:
         # The summary's "Pool Information" (the first statement; the static pool annex prints prior
         # trusts'). 2019-A and earlier print it as of a statistical cut-off date, a month before the
         # cut-off the ABS Tables assume: then the tables' pool is the hypothetical pools' sum.
-        m = find(r"the following characteristics as of the close of business on the (statistical )?cut-off date:\W{0,40}"
-                 r"an aggregate (?:initial )?principal balance of " + MONEY, T)
+        m = (find(r"the following characteristics as of the close of business on the (statistical )?cut-off date:\W{0,40}"
+                  r"an aggregate (?:initial )?principal balance of " + MONEY, T)
+             # 2016-A and earlier
+             or find(r"The principal balance of the receivables as of the (statistical )?cut-off date was " + MONEY, T))
         pool, pool_stat = num(m.group(2)), bool(m.group(1))
 
     with reading("ysoc"):
@@ -211,7 +241,7 @@ def parse(html: str) -> dict:
                 if state == 0 and re.search(r"YSOC Amount Schedule \"?\)? set forth below is utilized to calculate "
                                             r"the weighted average lives", rows):
                     state = 1
-                elif state == 1 and re.match(r"Percent of Initial Principal Amount", rows):
+                elif state == 1 and re.match(CAP, rows):
                     state = 2
                 continue
             if not rows or len(rows[0]) < 2:
@@ -318,7 +348,7 @@ def parse(html: str) -> dict:
         tab_pool = sum(x[0] for x in f["replines"])  # the pool the ABS Tables run
         m = (find(r"the Reserve Account is initially funded with an amount equal to " + MONEY, ex)
              or find(r"the balance in the Reserve Account on each distribution date is " + MONEY, ex)
-             or find(r"deposited (?:into the reserve account,? )?an amount equal to (?:at least )?" + MONEY +
+             or find(r"deposited (?:into the reserve account,? )?(?:an amount equal to )?(?:at least )?" + MONEY +
                      r"(?: into the reserve account)?, which is (?:at least |approximately )?" + PCT + r" of the adjusted pool balance as of the cut-off date", T))
         put("reserve_pct_cutoff", round(num(m.group(1)) / tab_pool * 100, 8),
             "reserve (dollars) / the hypothetical pools' balance")
@@ -330,10 +360,10 @@ def parse(html: str) -> dict:
         grp_rx = re.compile(r"Class " + CLS + r"(?: and Class " + CLS + r")? Notes", re.I)
         for k, v in blocks:
             if k == "p":
-                mm = re.search(r"^Percent of Initial Principal Amount of Class " + CLS + r" Notes at Various ABS Percentages(?: \(\d\))?$", v, re.I)
+                mm = re.search(r"^" + CAP + r" of Class " + CLS + r" Notes at Various ABS Percentages(?: \(\d\))?$", v, re.I)
                 if mm:
                     cur, on = [[cls_name(mm.group(1))]], True
-                elif re.search(r"^Percent of Initial Principal Amount at Various ABS Percentages(?: \(\d\))?$", v, re.I):
+                elif re.search(r"^" + CAP + r" at Various ABS Percentages(?: \(\d\))?$", v, re.I):
                     cur, on = None, True  # 2017-A and earlier: classes in the table's header row
                 continue
             if not on:
