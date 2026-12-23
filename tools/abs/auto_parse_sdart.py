@@ -62,6 +62,12 @@ def parse(html: str) -> dict:
     put("deal_id", f"{'SDART' if sant else 'DRIVE'}-{m.group(2)}-{m.group(3)}", "cover")
     put("shelf", "sdart" if sant else "drive", "cover")
 
+    # SDART 2013-1/-2: "On the closing date, $209,913,902.49 of the proceeds from the sale of the notes
+    # will be deposited in an account, which we refer to as the "pre-funding account"" (subsequent
+    # receivables bought in a funding period): not modelled.
+    if find(r"will be deposited in an account, which we refer to as the\W+pre-funding account", T):
+        refuse.append("a pre-funding account (subsequent receivables in a funding period; builder-queue/pre-funding.md)")
+
     # The ABS Tables assumptions: from the sentence that introduces them to the first class table.
     i = T.find("were prepared using the following assumptions")
     if i < 0:
