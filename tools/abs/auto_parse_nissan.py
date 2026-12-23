@@ -21,6 +21,18 @@ Nissan's principal: the Regular Allocation of Principal is the decline of the ad
 balance (the notes keep the initial overcollateralization in dollars, no turbo): emitted as an OC
 target of 0% with `oc_floor_amt` = the initial overcollateralization.
 
+Older eras read by variants: 2025-A "(i)(x)" principal wording; 2024-B and earlier the
+"noteholders' principal distributable amount" / "in an amount equal to the sum of (i) ..." form, the
+reserve from the summary's deposit, no "other fees $0" (trustees paid by the administrator); 2019-B
+an A-2a/A-2b split stated only in the assumptions; 2019-A and earlier a statistical cut-off (the
+tables' pool = the hypothetical pools; OC and reserve from the assumptions); 2018-C and earlier a
+second YSOC schedule in the risk-retention section (the tables use the one "utilized to calculate
+the weighted average lives"); 2017-C closes in its first distribution's month; 2017-A and earlier
+side-by-side decrement tables with the classes in a header row; 2016-A and earlier pools printed
+with Original (not Age), no assumed rates (cover / summary rates; an unassumed LIBOR floater is
+refused); 2015 and earlier the certificates' balance is the fixed cover ("No distributions on the
+certificates will reduce the certificate balance until ... the notes ... zero").
+
     python auto_parse_nissan.py <424b.htm> > facts.json
 
 A fact the document does not state is left out, never guessed (`_unread` says why).
