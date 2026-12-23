@@ -47,7 +47,8 @@ def cls_name(s: str) -> str:
 
 
 def cell_num(s: str):
-    s = re.sub(r"(?<=\d)\s+(?=[,.\d])", "", s.replace("$", "").replace("%", "").strip()).replace(",", "")
+    # Stray spaces inside numbers: 2014-A "5. 157" (an APR), "1,000, 000 ,000".
+    s = re.sub(r"(?<=[\d.,])\s+(?=[,.\d])", "", s.replace("$", "").replace("%", "").strip()).replace(",", "")
     s = re.sub(r"\s*\(\d\)$", "", s)
     return float(s) if re.fullmatch(r"-?\d+(?:\.\d+)?", s) else None
 
@@ -109,7 +110,9 @@ def parse(html: str) -> dict:
         if find(r"in the case (?:as )?of the first Payment Date, the Servicing Fee will be an amount equal to the sum of \(a\)", ex):
             put("first_period_servicing_days", 60, "assumption: first Payment Date fee = two months (cutoff and next month)")
     with reading("other_fees"):
-        if find(r"there are no fees, expenses, indemnification amounts or other payments due and payable to the Indenture Trustee", ex):
+        # 2016-A: "there are no fees, expenses and indemnification amounts payable to the Indenture Trustee".
+        if find(r"there are no fees, expenses,? (?:and )?indemnification amounts (?:or other payments due and )?payable to "
+                r"the Indenture Trustee", ex):
             put("other_fees", 0, "assumption: no trustee / reviewer fees")
         elif find(r"trustee fees \(and associated costs, expenses and indemnities\) will be paid directly by the servicer", T):
             # 2013-2014: "Such trustee fees ... will be paid directly by the servicer, in its capacity
@@ -234,38 +237,76 @@ def parse(html: str) -> dict:
 
     # Yield supplement overcollateralization schedule: "Payment Date ; Yield Supplement
     # Overcollateralization Amount" pairs, two side by side; first row Closing Date.
+    # 2016-A and 2018-A print two Required Rate columns under a title row ("Payment Date ; 7.25%
+    # Required Rate ; 6.35% Required Rate ; Payment Date ; ..."): the second is in force after the
+    # Class A-2b Notes are paid in full (`ysoc_after_paid`). 2018-A prints no Closing Date row: the
+    # Initial Yield Supplement Overcollateralization Amount is in the text.
     ysoc: list = []
     with reading("ysoc"):
         rows_all = []
+        width = None
+        hdr_rates: list[float] = []
         for b in doc.blocks:
             if b[0] != "t":
                 continue
             rows = b[1]
-            if not (rows and len(rows[0]) >= 2 and re.match(r"Payment Date", rows[0][0])
-                    and re.search(r"Yield Supplement Overcollateralization Amount", rows[0][1], re.I)):
+            h = next((k for k, r in enumerate(rows[:2]) if len(r) >= 2 and re.match(r"Payment Date", r[0])
+                      and re.search(r"Yield Supplement Overcollateralization Amount|Required Rate", r[1], re.I)), None)
+            if h is None:
                 continue
-            rows_all += rows[1:]
-        closing_v = None
-        seen_m: dict[str, float] = {}
+            hr = rows[h]
+            w = next((k for k in range(1, len(hr)) if re.match(r"Payment Date", hr[k])), len(hr))
+            if width is not None and w != width:
+                refuse.append("YSOC tables of different widths")
+            width = w
+            hdr_rates = [float(x) for x in re.findall(r"([\d.]+)\s*% Required Rate", " ; ".join(hr[1:w]))]
+            rows_all += rows[h + 1:]
+        cols = (width or 2) - 1
+        closing_v: list | None = None
+        seen_m: list[dict[str, float]] = [{} for _ in range(cols)]
         for r in rows_all:
-            for k in range(0, len(r) - 1, 2):
-                lab, v = r[k], cell_num(r[k + 1])
-                if v is None:
+            for k in range(0, len(r) - cols, cols + 1):
+                lab, vs = r[k], [cell_num(x) for x in r[k + 1:k + 1 + cols]]
+                if None in vs:
                     continue
                 if re.match(r"Closing Date", lab):
-                    closing_v = v
+                    closing_v = vs
                 elif mm := re.match(MON + r",?\s+(\d{4})", lab):
                     key = month_key(mm.group(1), mm.group(2))
-                    if key in seen_m and seen_m[key] != v:
-                        refuse.append(f"YSOC schedule prints {key} twice")
-                    seen_m[key] = v
-        if closing_v is not None and seen_m and f.get("first_dist"):
+                    for s, v in zip(seen_m, vs):
+                        if key in s and s[key] != v:
+                            refuse.append(f"YSOC schedule prints {key} twice")
+                        s[key] = v
+        if closing_v is None and seen_m[0]:
+            m = find(r"As of the Closing Date, the Yield Supplement Overcollateralization Amount will equal " + MONEY, T)
+            if m:
+                closing_v = [num(m.group(1))] * cols
+        if closing_v is not None and seen_m[0] and f.get("first_dist"):
             # The Closing Date row keys the month before the first payment date.
-            ysoc = [[add_month(f["first_dist"][:7], -1), closing_v]] + sorted(seen_m.items())
-            ysoc = [list(x) for x in ysoc]
+            sch = [[[add_month(f["first_dist"][:7], -1), closing_v[c]]] + [list(x) for x in sorted(seen_m[c].items())]
+                   for c in range(cols)]
+            ysoc = sch[0]
             if ysoc[1][0] != f["first_dist"][:7]:
                 refuse.append("YSOC schedule does not start at the first payment date")
             put("ysoc", ysoc, "ABS Tables: Yield Supplement Overcollateralization Amount schedule (first row: Closing Date)")
+            if cols == 2:
+                # "the Required Rate is assumed to be 7.25% for any Payment Date occurring on or prior to
+                # the date on which the outstanding principal amount of the Class A-2b Notes is reduced to
+                # zero, and 6.35% for any Payment Date occurring after ..." (2016-A: "are paid in full").
+                m = find(r"the Required Rate is assumed to be " + PCT + r" for any Payment Date occurring on or prior to "
+                         r"the date on which\s+(?:\d+\s+)?the (?:outstanding principal amount of the )?Class " + CLS +
+                         r" Notes (?:is reduced to zero|are paid in full), and " + PCT, T)
+                if not m or [float(m.group(1)), float(m.group(3))] != hdr_rates:
+                    refuse.append("two-column YSOC schedule without a matching Required Rate switch sentence")
+                else:
+                    c = cls_name(m.group(2))
+                    g = next((x.get("principal_group") for x in f.get("classes", []) if x["name"] == c), None)
+                    names = [x["name"] for x in f.get("classes", []) if x["name"] == c or (g and x.get("principal_group") == g)]
+                    put("ysoc_after_paid", {"classes": names, "schedule": sch[1]},
+                        f"YSOC schedule, {m.group(3)}% Required Rate column (after the Class {m.group(2)} Notes are paid "
+                        f"in full; pro rata with {names})")
+            elif cols != 1:
+                refuse.append(f"YSOC schedule with {cols} columns")
         elif find(r"Yield Supplement Overcollateralization Amount", T):
             refuse.append("a yield supplement overcollateralization amount whose schedule this parser could not read")
 
