@@ -111,6 +111,13 @@ def parse(html: str) -> dict:
     bal = {}
     mm = find(r"initial principal amounts of the Class " + CLS + r" Notes and the Class " + CLS +
               r" Notes are " + MONEY + r" and " + MONEY + r",? respectively", ex)
+    # CAOT 2020-4 (cover prints one A-2): "The trust issued the Class A-2a Notes and the Class A-2b
+    # Notes with the initial principal amounts of $398,000,000 and $150,000,000, respectively, and
+    # both ... will be treated as a single class for the purpose of principal payments".
+    split = find(r"issued the Class " + CLS + r" Notes and the Class " + CLS +
+                 r" Notes with the initial principal amounts of " + MONEY + r" and " + MONEY +
+                 r",? respectively,? and both[^.;]{0,120}?treated as a single class for the purpose of principal payments", ex)
+    mm = mm or split
     if mm:
         bal[cls_name(mm.group(1))] = num(mm.group(3))
         bal[cls_name(mm.group(2))] = num(mm.group(4))
@@ -137,6 +144,11 @@ def parse(html: str) -> dict:
             g = cls_name(mm.group(1))
             for c in classes:
                 if re.fullmatch(re.escape(g) + r"[A-Z]", c["name"]):
+                    c["principal_group"] = g
+        if split:
+            g = cls_name(split.group(1))[:-1]
+            for c in classes:
+                if c["name"] in (cls_name(split.group(1)), cls_name(split.group(2))):
                     c["principal_group"] = g
         put("classes", classes, "rates, day counts and A-2 split from the ABS Table assumptions; other balances from the cover")
 
