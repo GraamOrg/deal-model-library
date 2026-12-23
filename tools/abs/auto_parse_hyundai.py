@@ -128,6 +128,32 @@ def parse(html: str) -> dict:
         others = re.findall(r"\b(?:fees?|expenses?)\b", ex.replace(m.group(0), ""), re.I)
         if not others:
             put("other_fees", 0, "assumptions name only the Servicing Fee")
+    # 2012-A: the first period's days are a rule, not a number: "(or, in the case of the first
+    # Payment Date, the number of days beginning with the day following the Cut-off Date to and
+    # including the last day of the first Collection Period (assuming 30 day months), divided by
+    # 360)", the glossary giving "the first Collection Period is the period from and including
+    # <date> through and including <date>". Counted on 30-day months from the cut-off to that date.
+    m = None if "servicing_pct" in f else find(
+        r"Servicing Fee for any Payment Date will be an amount equal to the product of \(1\) " + PCT +
+        r" per annum; \(2\) one-twelfth \(or, in the case of the first Payment Date, the number of days beginning with "
+        r"the day following the Cut-?off Date to and including the last day of the first Collection Period "
+        r"\(assuming 30 day months\),?\s*divided by 360\)", ex)
+    mc = find(r"the first Collection Period is the period from and including " + DATE +
+              r" through and including " + DATE, T)
+    if m and mc and f.get("cutoff"):
+        c0 = dt.date.fromisoformat(f["cutoff"])
+        e = dt.date(int(mc.group(6)), MONTHS[mc.group(4).lower()], int(mc.group(5)))
+        if c0 + dt.timedelta(days=1) != dt.date.fromisoformat(to_date(mc)):
+            refuse.append("first Collection Period does not begin the day after the cut-off")
+        else:
+            d360 = (e.year - c0.year) * 360 + (e.month - c0.month) * 30 + min(e.day, 30) - min(c0.day, 30)
+            put("servicing_pct", float(m.group(1)), "assumption: Servicing Fee")
+            put("first_period_servicing_days", d360,
+                "assumption: Servicing Fee, first Payment Date: cut-off to the end of the first Collection "
+                "Period (glossary), 30-day months")
+            others = re.findall(r"\b(?:fees?|expenses?)\b", ex.replace(m.group(0), ""), re.I)
+            if not others:
+                put("other_fees", 0, "assumptions name only the Servicing Fee")
 
     # Day counts.
     days: dict[str, str] = {}
@@ -231,8 +257,11 @@ def parse(html: str) -> dict:
     for b in doc.blocks:
         if b[0] != "t" or lines:
             continue
-        head = " ".join(b[1][0])
-        if not ("Hypothetical Pool" in head and "Next Payment" in head
+        # The header: every row before the first pool row (2012-B and earlier stack it over five
+        # rows: "Original ; Remaining" / "Term To ; Term To" / ... / "Hypothetical ; ..." / "Pool ; ...").
+        k = next((n for n, r in enumerate(b[1]) if r and re.fullmatch(r"\d+", r[0].strip())), len(b[1]))
+        head = " ".join(" ".join(r) for r in b[1][:max(k, 1)])
+        if not (re.search(r"Hypothetical (?:\S+ )*?Pool", head) and "Next Payment" in head
                 and re.search(r"Remaining (?:Number|Term)", head)):  # "Remaining Term" in 2021-A and earlier
             continue
         for r in b[1][1:]:
@@ -301,10 +330,11 @@ def parse(html: str) -> dict:
                             speeds = sp
                         elif sp != speeds:
                             refuse.append(f"Class {'/'.join(cur)} table prints other ABS speeds")
-            if cur and re.match(r"Weighted Average Life to Call", r[0], re.I):
+            # "Weighted Average Life (years) to Call (2)" in 2012-A.
+            if cur and re.match(r"Weighted Average Life (?:\(years\) )?to Call", r[0], re.I):
                 for c, v in zip(cur, split(r[1:])):
                     wal_call[c] = v
-            if cur and re.match(r"Weighted Average Life to Maturity", r[0], re.I):
+            if cur and re.match(r"Weighted Average Life (?:\(years\) )?to Maturity", r[0], re.I):
                 for c, v in zip(cur, split(r[1:])):
                     wal_mat[c] = v
         if cur and cur[-1] in wal_mat:
