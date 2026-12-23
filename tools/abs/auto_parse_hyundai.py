@@ -142,7 +142,11 @@ def parse(html: str) -> dict:
         if b[0] != "t":
             continue
         rows = b[1]
-        if not rows or not re.match(r"Class", rows[0][0]) or not any("Initial Principal Amount" in c for c in rows[0]):
+        # The summary's "Class | Initial Principal Amount | Interest Rate | ..." or the cover's
+        # "Principal Amount | Interest Rate | Final Scheduled Maturity Date" (2017-A and earlier: no
+        # "Initial", no class column header).
+        if not rows or not any(re.match(r"(?:Initial )?Principal Amount", c) for c in rows[0]) \
+                or not any(re.match(r"Interest Rate", c) for c in rows[0]):
             continue
         for r in rows[1:]:
             # "A-1" (2023-A on) or "Class A-1 notes" (2022 and earlier).
@@ -150,7 +154,8 @@ def parse(html: str) -> dict:
             v = cell_num(r[1]) if len(r) > 1 else None
             if mm and v is not None:
                 bal.setdefault(cls_name(mm.group(1)), v)
-        break
+        if bal:
+            break
     for mm in re.finditer(r"original principal amount of the Class " + CLS + r" Notes is " + MONEY, ex):
         bal[cls_name(mm.group(1))] = num(mm.group(2))
         f["_found"].setdefault("classes_note", "ABS Tables assume class sizes that differ from the cover")
@@ -239,23 +244,38 @@ def parse(html: str) -> dict:
     wal_call, wal_mat, speeds, cur = {}, {}, None, None
     for b in doc.blocks:
         if b[0] == "p":
-            mm = re.search(r"Percentage of Class " + CLS + r" Notes Principal at Various ABS Percentages", b[1])
+            # One class a table, or two side by side (2017-A and earlier: "Percentage of Class A-3
+            # and A-4 Notes ...", "Percentage of Class B and Class C Notes ...", the columns of
+            # the first class then those of the second).
+            mm = re.search(r"Percentage of (Class " + CLS + r"(?: and (?:Class )?" + CLS + r")?) Notes "
+                           r"Principal at Various ABS Percentages", b[1])
             if mm:
-                cur = cls_name(mm.group(1))
+                cur = [cls_name(x) for x in (mm.group(2), mm.group(3)) if x]
             continue
+
+        def split(cells):
+            vals = [cell_num(x) for x in cells]
+            n = len(vals) // len(cur)
+            if n * len(cur) != len(vals):
+                refuse.append(f"Class {'/'.join(cur)} table: {len(vals)} columns for {len(cur)} classes")
+                return [vals] * len(cur)
+            return [vals[k * n:(k + 1) * n] for k in range(len(cur))]
+
         for r in b[1]:
             if re.match(r"Payment Date", r[0]) and len(r) > 1 and cur:
-                sp = [cell_num(x) for x in r[1:]]
-                if None not in sp:
-                    if speeds is None:
-                        speeds = sp
-                    elif sp != speeds:
-                        refuse.append(f"Class {cur} table prints other ABS speeds")
+                for sp in split(r[1:]):
+                    if None not in sp:
+                        if speeds is None:
+                            speeds = sp
+                        elif sp != speeds:
+                            refuse.append(f"Class {'/'.join(cur)} table prints other ABS speeds")
             if cur and re.match(r"Weighted Average Life to Call", r[0], re.I):
-                wal_call[cur] = [cell_num(x) for x in r[1:]]
+                for c, v in zip(cur, split(r[1:])):
+                    wal_call[c] = v
             if cur and re.match(r"Weighted Average Life to Maturity", r[0], re.I):
-                wal_mat[cur] = [cell_num(x) for x in r[1:]]
-        if cur in wal_mat:
+                for c, v in zip(cur, split(r[1:])):
+                    wal_mat[c] = v
+        if cur and cur[-1] in wal_mat:
             # The class's table ends with its WAL rows; later tables (the YSOC schedule, the
             # glossary's index) are not decrement tables.
             cur = None
