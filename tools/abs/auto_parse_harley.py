@@ -181,6 +181,16 @@ def parse(html: str) -> dict:
                     pi = next(k for k, c in enumerate(h) if re.match(PA, c)) + off
                     ri = next(k for k, c in enumerate(h) if re.match(r"Interest Rate", c)) + off
                     for r in b[1][1:]:
+                        # 2015-1: "Class A-2a Notes Class A-2b Notes ; $ $ ; 164,000,000 164,000,000 ;
+                        # 0.80% LIBOR + 0.30% ; ..." - two classes merged in one row: never dropped.
+                        mg = re.fullmatch(r"Class " + CLS + r" Notes\s+Class " + CLS + r" Notes", r[0])
+                        if mg:
+                            if re.search(r"LIBOR|SOFR|Benchmark", " ".join(r)):
+                                refuse.append(f"Class {mg.group(2)} floats ({' '.join(r[1:4])}) and the ABS Tables "
+                                              "assume no index level: builder-queue/floating-class-no-assumed-index.md")
+                            else:
+                                refuse.append(f"cover row merges Class {mg.group(1)} and Class {mg.group(2)}: not read")
+                            continue
                         mm = re.fullmatch(r"Class " + CLS + r" Notes", r[0])
                         if mm and len(r) > max(pi, ri):
                             bal[cls_name(mm.group(1))] = cell_num(r[pi])
@@ -308,20 +318,51 @@ def parse(html: str) -> dict:
         # the last day of the related due period; and (ii) 4.50% of the initial pool balance; • 2.00% of
         # the initial pool balance; and • [trigger]"; 2015-1 the same per "If Class A-2b notes are
         # outstanding". A share of the current pool capped then floored at shares of the initial pool.
+        # The third bullet holds the prior target while a cumulative loss trigger is in effect; the
+        # ABS Tables assume no losses, so it never is. -> `oc_target_pct` (current pool),
+        # `oc_cap_pct_cutoff`, `oc_minimum_pct_cutoff`; 2015-1's second regime `oc_after_paid` A2B.
         st = find(r"overcollateralization target amount (?:for any payment date )?will (?:be the greatest of|vary depending)", T)
         if st:
-            refuse.append("OC target = the greatest of (the lesser of x% of the current pool and y% of the initial pool) and "
-                          "z% of the initial pool" + (", by whether the Class A-2b notes are outstanding" if "vary" in st.group(0) else "")
-                          + ": builder-queue/oc-step-down.md")
-            raise ValueError("stepping OC target (refused)")
-        m = find(r"overcollateralization target amount for any payment date will be " + PCT + r" of the " + BASE, T)
-        put("oc_target_pct", float(m.group(1)), f"summary: overcollateralization target amount (x% of the {m.group(2)})")
-        # With a YSOC the builder's initial base is already the adjusted pool (pool - closing YSOC).
-        if m.group(2).startswith("initial adjusted") and not f.get("ysoc"):
-            raise ValueError("OC target on the initial adjusted pool balance with no YSOC schedule")
-        if f.get("ysoc") and not m.group(2).startswith("initial adjusted"):
-            raise ValueError("OC target on the initial pool balance on a YSOC deal")
-        put("oc_base", "initial", f"summary: the target is a share of the {m.group(2)}")
+            # Between the parts: bullets, "(i) ;" cells and the filer's table markup
+            # ('COMMAND=ADD_TABLEWIDTH,"100%"'), hence a bounded gap, not [^%].
+            gap = r".{0,500}?"
+            rx = (r"the greatest of\s*:?" + gap + r"the lesser of" + gap + PCT + r" of the pool balance as of the last "
+                  r"day of the related due period" + gap + r"\(ii\)\W*" + PCT + r" of the initial pool balance" + gap + r"•\s*" + PCT +
+                  r" of the initial pool balance;?\s*(?:and)?" + gap + r"if a cumulative loss trigger is in effect for that "
+                  r"payment date, the overcollateralization target amount for the immediately preceding payment date")
+            regs = list(re.finditer(rx, T[st.start():st.start() + 6000], re.I | re.S))
+            if not regs:
+                raise ValueError("stepping OC target: the greatest of / the lesser of not read")
+            vary = "vary" in st.group(0)
+            if len(regs) != (2 if vary else 1):
+                raise ValueError(f"stepping OC target: {len(regs)} regimes read")
+            if vary:
+                seg = T[st.start():st.start() + 6000]
+                if not (re.search(r"If Class A-2b notes are outstanding on such payment date, the greatest of", seg[:regs[0].end()], re.I)
+                        and re.search(r"If no Class A-2b notes are outstanding on such payment date, the greatest of",
+                                      seg[regs[0].end():regs[1].end()], re.I)):
+                    raise ValueError("stepping OC target: the two regimes are not 'Class A-2b outstanding' / 'no Class A-2b'")
+                if regs[0].group(2, 3) != regs[1].group(2, 3):
+                    raise ValueError("stepping OC target: the cap or the minimum differs between the regimes")
+            r0 = regs[0]
+            put("oc_target_pct", float(r0.group(1)), "summary: OC target, the lesser of (i) x% of the pool balance as of the last day of the related due period")
+            put("oc_cap_pct_cutoff", float(r0.group(2)), "summary: OC target, ... and (ii) x% of the initial pool balance")
+            put("oc_minimum_pct_cutoff", float(r0.group(3)), "summary: OC target, the greatest of ... x% of the initial pool balance")
+            # The builder's target is min(max(share x pool, floor), cap), then the minimum: the
+            # lesser-of has no floor term of its own (the 2.00% is the minimum, applied after the cap).
+            put("oc_floor_pct_cutoff", 0.0, "summary: OC target, the lesser of (i) and (ii) has no floor; the greatest-of term is oc_minimum_pct_cutoff")
+            if vary:
+                put("oc_after_paid", {"class": "A2B", "pct": float(regs[1].group(1))},
+                    "summary: OC target, If no Class A-2b notes are outstanding on such payment date, ... x% of the pool balance")
+        else:
+            m = find(r"overcollateralization target amount for any payment date will be " + PCT + r" of the " + BASE, T)
+            put("oc_target_pct", float(m.group(1)), f"summary: overcollateralization target amount (x% of the {m.group(2)})")
+            # With a YSOC the builder's initial base is already the adjusted pool (pool - closing YSOC).
+            if m.group(2).startswith("initial adjusted") and not f.get("ysoc"):
+                raise ValueError("OC target on the initial adjusted pool balance with no YSOC schedule")
+            if f.get("ysoc") and not m.group(2).startswith("initial adjusted"):
+                raise ValueError("OC target on the initial pool balance on a YSOC deal")
+            put("oc_base", "initial", f"summary: the target is a share of the {m.group(2)}")
 
     with reading("reserve_pct_cutoff"):
         # "will equal the lesser of (x) 0.25% of the initial adjusted pool balance and (y) the
@@ -332,21 +373,29 @@ def parse(html: str) -> dict:
                   + PCT + r" of the pool balance held by the issuing entity as of the last day of the immediately preceding "
                   r"calendar month[^;]*;\W*(?:and\W*)?" + PCT + r" of the initial pool balance", T)
         if st:
-            # 2013-1 .. 2015-1: the reserve follows the current pool down to a floor.
-            refuse.append(f"reserve required amount = the greater of {st.group(1)}% of the current pool and {st.group(2)}% "
-                          "of the initial pool (the builder's reserve is a share of the cut-off pool): "
-                          "builder-queue/reserve-share-of-current-pool.md")
-            raise ValueError("reserve on the current pool (refused)")
-        m = find(r"amount required to be on deposit in the reserve fund on each payment date will (?:equal|be) "
-                 r"(?:the lesser of \(x\) )?(?:" + PCT + r" of the " + BASE + r"|" + MONEY + r")[ .]", T)
-        if m.group(3):
-            pool = sum(x[0] for x in f["replines"])
-            put("reserve_pct_cutoff", num(m.group(3)) / pool * 100,
-                f"summary: reserve fund required amount ${m.group(3)} (as a share of the cut-off pool)")
+            # 2013-1 .. 2015-1: the reserve follows the current pool down to a floor ("(or, if a
+            # reserve fund trigger is in effect ..., 6.00% ...)": a cumulative loss trigger, never in
+            # effect with no losses). The closing deposit: "On the closing date, the depositor will
+            # deposit an amount equal to 1.00% of the initial pool balance into the reserve fund".
+            d = find(r"the depositor will deposit an amount equal to " + PCT + r" of the initial pool balance into the reserve fund", T)
+            if not d:
+                raise ValueError("reserve on the current pool: the closing date deposit not read")
+            put("reserve_pct_cutoff", float(d.group(1)), "reserve fund: the depositor will deposit x% of the initial pool balance (closing)")
+            put("reserve_pct_current", float(st.group(1)), "summary: reserve required amount, the greater of x% of the pool balance ...")
+            put("reserve_floor_pct_cutoff", float(st.group(2)), "summary: reserve required amount, ... and x% of the initial pool balance")
+            if not find(r"in no event shall the reserve fund required amount be greater than the aggregate outstanding principal amount of the notes", T):
+                raise ValueError("reserve on the current pool: the cap at the notes not printed")
         else:
-            pct = float(m.group(1))
-            put("reserve_pct_cutoff", on_base(pct, m.group(2)),
-                f"summary: reserve fund required amount {pct}% of the {m.group(2)} (re-based on the cut-off pool)")
+            m = find(r"amount required to be on deposit in the reserve fund on each payment date will (?:equal|be) "
+                     r"(?:the lesser of \(x\) )?(?:" + PCT + r" of the " + BASE + r"|" + MONEY + r")[ .]", T)
+            if m.group(3):
+                pool = sum(x[0] for x in f["replines"])
+                put("reserve_pct_cutoff", num(m.group(3)) / pool * 100,
+                    f"summary: reserve fund required amount ${m.group(3)} (as a share of the cut-off pool)")
+            else:
+                pct = float(m.group(1))
+                put("reserve_pct_cutoff", on_base(pct, m.group(2)),
+                    f"summary: reserve fund required amount {pct}% of the {m.group(2)} (re-based on the cut-off pool)")
 
     with reading("wal"):
         names = [c["name"] for c in f.get("classes", [])]
