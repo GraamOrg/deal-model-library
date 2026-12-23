@@ -107,13 +107,14 @@ def parse(html: str) -> dict:
     with reading("servicing_pct"):
         m = find(r"the Servicing Fee for each Payment Date is equal to a rate of 1/12 of " + PCT +
                  r" times the aggregate Principal Balance of the Receivables as of the first day of the related "
-                 r"Collection Period; provided that, in the case of the first Payment Date, the Servicing Fee is "
-                 r"equal to a rate of (\d+)/12 of " + PCT, ex)
-        put("servicing_pct", float(m.group(1)), "assumption: Servicing Fee")
-        if float(m.group(3)) != float(m.group(1)):
-            raise ValueError("first-period servicing rate differs from the rate")
-        put("first_period_servicing_days", int(m.group(2)) * 30,
-            f"assumption: first Payment Date Servicing Fee {m.group(2)}/12 (= {int(m.group(2)) * 30}/360)")
+                 r"Collection Period(?:; provided that, in the case of the first Payment Date, the Servicing Fee is "
+                 r"equal to a rate of (\d+)/12 of " + PCT + r")?", ex)
+        if m.group(2):
+            if float(m.group(3)) != float(m.group(1)):
+                raise ValueError("first-period servicing rate differs from the rate")
+            put("first_period_servicing_days", int(m.group(2)) * 30,
+                f"assumption: first Payment Date Servicing Fee {m.group(2)}/12 (= {int(m.group(2)) * 30}/360)")
+        put("servicing_pct", float(m.group(1)), "assumption: Servicing Fee (1/12 every Payment Date unless a first-period proviso)")
 
     with reading("other_fees"):
         m = find(r"the aggregate amount of fees, expenses and indemnification amounts payable to the Indenture Trustee, "
@@ -163,8 +164,11 @@ def parse(html: str) -> dict:
             if g:
                 e["principal_group"] = g.group(1)
             classes.append(e)
-        if any("principal_group" in c for c in classes) and not find(
-                r"to the class A-2a notes and the class A-2b notes, pro rata", T):
+        if any("principal_group" in c for c in classes) and not (
+                find(r"to the class A-2a notes and the class A-2b notes, pro rata", T)
+                or find(r"the Class A-2a Notes and the Class A-2b Notes, collectively, are the \"Class A-2 Notes,\" and "
+                        r"constitute a single class having equal rights to payments of principal, which will be made "
+                        r"on a pro rata basis", T)):
             refuse.append("Class A-2 split without the pro rata principal sentence")
         put("classes", classes, "assumed sizes (cover table otherwise); assumed rates; day counts")
 
