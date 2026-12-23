@@ -104,7 +104,7 @@ def parse(html: str) -> dict:
     # A split class the tables assume at other balances than the cover's ("except that the initial
     # principal balance of the Class A-2-A notes is $141,000,000 and ...").
     assumed_bal = {cls_name(r.group(1)): num(r.group(2)) for r in re.finditer(
-        r"the initial principal balance of the Class " + CLS + r" notes is " + MONEY, ex)}
+        r"the initial principal (?:balance|amount) of the Class " + CLS + r" notes is " + MONEY, ex)}
     if re.search(r"SOFR|floating rate notes", ex, re.I):
         refuse.append("a floating-rate class (not modelled)")
     days = {}
@@ -141,6 +141,13 @@ def parse(html: str) -> dict:
         for c in classes:
             if c["name"] in grp:
                 c["principal_group"] = cls_name(r.group(1))[:-1]
+    # DRIVE 2020-1: the waterfall pays "the Class A-2 noteholders" as one class and the assumptions
+    # split it: "the Class A-2 notes consist of Class A-2-A notes and Class A-2-B notes".
+    for r in re.finditer(r"the Class " + CLS + r" notes consist of Class " + CLS + r" notes and Class " + CLS + r" notes", ex):
+        grp = {cls_name(r.group(2)), cls_name(r.group(3))}
+        for c in classes:
+            if c["name"] in grp:
+                c["principal_group"] = cls_name(r.group(1))
     # Class A interest is paid pro rata (priority of payments, clause third).
     if find(r"to the noteholders of the Class A notes, pro rata, the accrued Class A note interest", T):
         for c in classes:
@@ -238,6 +245,16 @@ def parse(html: str) -> dict:
                     wal_call[c] = vals(r[1:])
                 if re.match(r"Weighted Average Life \(Years\) to Maturity", r[0], re.I):
                     wal_mat[c] = vals(r[1:])
+    # A split A-2 paid ratably may print one "Class A-2 Notes" table (DRIVE 2020-1): it is the table
+    # of both A-2-A and A-2-B.
+    for c in classes:
+        parent = c.get("principal_group")
+        for w in (wal_call, wal_mat):
+            if parent and c["name"] not in w and parent in w:
+                w[c["name"]] = w[parent]
+    for w in (wal_call, wal_mat):
+        for parent in {c.get("principal_group") for c in classes} - {None}:
+            w.pop(parent, None)
     if need(speeds and wal_call, "ABS Tables"):
         put("abs", speeds, "ABS Tables")
         put("wal_call", wal_call, "ABS Tables")
