@@ -216,32 +216,65 @@ def parse(html: str) -> dict:
         put("cleanup_pct", float(m.group(1)), "optional redemption (clean-up call)")
 
     # Yield supplement overcollateralization schedule (runs over several tables).
+    # 2018-1 and 2020-1 print two columns, "Payment Date ; Required Rate of 5.60% ; Required Rate of
+    # 5.10%" under a "Yield Supplement Overcollateralization Amount" title row: the second column is in
+    # force after the Class A-2-B notes are paid in full (`ysoc_after_paid`).
     ysoc: list = []
+    ysoc2: list = []
     with reading("ysoc"):
         for b in doc.blocks:
             if b[0] != "t":
                 continue
             rows = b[1]
-            if not (rows and len(rows[0]) >= 2 and re.match(r"Payment Date", rows[0][0])
-                    and re.search(r"Yield Supplement Overcollateralization Amount", rows[0][1], re.I)):
+            two = (len(rows) > 1 and re.fullmatch(r"Yield Supplement Overcollateralization Amount", rows[0][0], re.I)
+                   and re.match(r"Payment Date", rows[1][0]) and len(rows[1]) == 3
+                   and all(re.match(r"Required Rate of", c) for c in rows[1][1:]))
+            if two:
+                rows = rows[1:]
+            elif not (rows and len(rows[0]) >= 2 and re.match(r"Payment Date", rows[0][0])
+                      and re.search(r"Yield Supplement Overcollateralization Amount|Required Rate of", rows[0][1], re.I)):
                 continue
+            two = two or (len(rows[0]) == 3 and all(re.match(r"Required Rate of", c) for c in rows[0][1:]))
             for r in rows[1:]:
                 if len(r) < 2 or (v := cell_num(r[1])) is None:
                     continue
+                if two and (len(r) < 3 or cell_num(r[2]) is None):
+                    refuse.append(f"YSOC row {r[0]}: second Required Rate column unreadable")
+                    continue
+                v2 = cell_num(r[2]) if two else None
                 # The Closing Date row keys the month before the first payment date: 2023-1 closes
                 # June 13 and pays June 20, 2023 (the closing month is the first payment's month).
+                key = None
                 if re.match(r"Closing Date", r[0]) and f.get("first_dist"):
                     y, mo = int(f["first_dist"][:4]), int(f["first_dist"][5:7])
                     y, mo = (y, mo - 1) if mo > 1 else (y - 1, 12)
-                    ysoc.append([f"{y:04d}-{mo:02d}", v])
-                    continue
-                mm = re.match(MON + r",?\s+(\d{4})", r[0])
-                if mm:
-                    ysoc.append([month_key(mm.group(1), mm.group(2)), v])
+                    key = f"{y:04d}-{mo:02d}"
+                elif mm := re.match(MON + r",?\s+(\d{4})", r[0]):
+                    key = month_key(mm.group(1), mm.group(2))
+                if key:
+                    ysoc.append([key, v])
+                    if v2 is not None:
+                        ysoc2.append([key, v2])
         if ysoc:
             put("ysoc", ysoc, "yield supplement overcollateralization amount schedule (first row: Closing Date)")
         elif find(r"yield supplement overcollateralization amount", T):
             refuse.append("a yield supplement overcollateralization amount whose schedule this parser could not read")
+        if ysoc2:
+            # "Required Rate" means (i) ... on or prior to the payment date on which the outstanding
+            # principal amount of the Class A-2-B notes is reduced to zero, 5.60%, and (ii) ... after ..., 5.10%.
+            m = find(r"\"\s*Required Rate\s*\"\s*means \(i\) with respect to any payment date on or prior to the payment "
+                     r"date on which the outstanding principal amount of the Class " + CLS + r" notes is reduced to zero", T)
+            if not m:
+                refuse.append("two-column YSOC schedule without the Required Rate switch sentence")
+            else:
+                put("ysoc_after_paid", {"classes": [cls_name(m.group(1))], "schedule": ysoc2},
+                    f"YSOC schedule, second Required Rate column (after the Class {m.group(1)} notes are paid in full)")
+                # code/tools/abs/auto.py (as of this parser) does not run ysoc_after_paid; the change
+                # is in code-builder (builder-queue/ysoc-rate-step-on-payoff.md). Drop this refusal
+                # once code/ has it.
+                refuse.append("YSOC Required Rate steps down when the Class A-2-B notes are paid in full "
+                              "(ysoc_after_paid emitted; code/ builder does not run it yet: "
+                              "builder-queue/ysoc-rate-step-on-payoff.md)")
 
     pool = sum(x[0] for x in lines)
     adj = pool - (ysoc[0][1] if ysoc else 0.0)
@@ -274,10 +307,10 @@ def parse(html: str) -> dict:
         if m:
             put("oc_target_pct", float(m.group(1)), "glossary: Target Overcollateralization Amount")
             put("oc_base", "initial", "glossary: Target Overcollateralization Amount (Adjusted Pool Balance at cut-off)")
-        elif find(r"\"\s*Principal Distribution Amount\s*\"\s*means for any payment date, an amount equal to the excess, "
-                  r"if any, of \(i\) the Adjusted Pool Balance as of the last day of the collection period preceding the "
-                  r"related collection period, or as of the cut-?off date, in the case of the first collection period, "
-                  r"over \(ii\) the Adjusted Pool Balance as of the last day of the related collection period", T):
+        elif find(r"\"\s*Principal Distribution Amount\s*\"\s*(?:means|will mean) for any payment date, an amount equal to "
+                  r"the excess, if any, of \(i\) the Adjusted Pool Balance as of the (?:last day|end) of the collection period "
+                  r"preceding the related collection period, or as of the cut-?off date, in the case of the first collection "
+                  r"period, over \(ii\) the Adjusted Pool Balance as of the (?:last day|end) of the related collection period", T):
             put("oc_target_pct", 0.0, "glossary: Principal Distribution Amount = the decline in the Adjusted Pool Balance")
             put("oc_floor_amt", num(init.group(1)), "initial overcollateralization, held in dollars")
 
@@ -308,6 +341,15 @@ def parse(html: str) -> dict:
                     wal_mat[cur] = [cell_num(x) for x in r[1:]]
             if cur in wal_mat:
                 cur = None
+        # 2018-2 and earlier print one "Class A-2 Notes" table for the pro rata A-2-A and A-2-B:
+        # each pro rata class gets that table's WALs.
+        for w in (wal_call, wal_mat):
+            for c in f.get("classes", []):
+                g = c.get("principal_group")
+                if g and g in w:
+                    w.setdefault(c["name"], w[g])
+            for c in f.get("classes", []):
+                w.pop(c.get("principal_group"), None)
         put("abs", speeds, "decrement tables")
         put("wal_call", wal_call, "decrement tables")
         if wal_mat:
