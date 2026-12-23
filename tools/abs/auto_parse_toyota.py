@@ -69,9 +69,8 @@ def parse(html: str) -> dict:
         put("shelf", "toyota", "cover")
 
     # The ABS Tables' assumptions: from their introduction to the first decrement table.
-    i = T.find('(collectively, the "ABS Tables")')
-    if i < 0:
-        i = T.find("ABS Tables")
+    m = find(r"\((?:collectively, )?the \"ABS Tables\"\)", T)
+    i = m.end() if m else -1
     j = T.find("Percent of Initial Note Principal", i) if i >= 0 else -1
     ex = T[i:j] if 0 <= i < j else ""
 
@@ -119,8 +118,20 @@ def parse(html: str) -> dict:
     with reading("other_fees"):
         m = find(r"the aggregate amount of fees, expenses and indemnification amounts payable to the Indenture Trustee, "
                  r"the Owner Trustee and the Asset Representations Reviewer on each Payment Date is equal to " + MONEY, ex)
-        put("other_fees", num(m.group(1)),
-            "assumption: trustees' and reviewer's fees a Payment Date (the first Payment Date's double amount is not modelled)")
+        if m:
+            put("other_fees", num(m.group(1)),
+                "assumption: trustees' and reviewer's fees a Payment Date (the first Payment Date's double amount is not modelled)")
+        else:
+            # 2015 and earlier: the assumptions name the servicing fee alone, and the trustees are
+            # paid by the servicer ("The fees and expenses of the Owner Trustee will be paid by the
+            # Servicer").
+            rest = re.sub(r"the servicing fee for each Payment Date[^;]*;(?: provided that[^;]*;)?", "", ex, flags=re.I)
+            if re.search(r"\bfees?\b|\bexpenses?\b", rest, re.I):
+                raise ValueError("assumptions name a fee other than the servicing fee")
+            if not (find(r"The fees and expenses of the Owner Trustee will be paid by the Servicer", T)
+                    and find(r"The fees and expenses of the Indenture Trustee will be paid by the Servicer", T)):
+                raise ValueError("trustee fees not stated as paid by the servicer")
+            put("other_fees", 0, "assumptions name only the servicing fee; trustee fees paid by the Servicer")
 
     with reading("abs_from_origination"):
         m = find(r"\(\"ABS\"\), represents an assumed rate of prepayment each month relative to the original number of Receivables", T)
@@ -178,7 +189,9 @@ def parse(html: str) -> dict:
         put("reserve_pct_cutoff", float(m.group(2)), "summary: reserve account initial deposit (of the adjusted pool)")
 
     with reading("oc_target_pct"):
-        m = find(r"to a target amount of " + PCT + r" of the adjusted pool balance as of the cutoff date", T)
+        m = (find(r"to a target amount of " + PCT + r" of the adjusted pool balance as of the cutoff date", T)
+             or find(r"The \"Overcollateralization Target Amount\" with respect to any Payment Date is equal to "
+                     r"(?:approximately )?" + PCT + r" of the Adjusted Pool Balance as of the Cutoff Date", T))
         put("oc_target_pct", float(m.group(1)), "summary: overcollateralization target amount")
         put("oc_base", "initial", "summary: overcollateralization target (adjusted pool balance as of the cutoff date)")
 
@@ -243,13 +256,19 @@ def parse(html: str) -> dict:
 
     with reading("wal"):
         wal_call, wal_mat, speeds, cur = {}, {}, None, None
+        # 2015-A and earlier: "Weighted Average Life (Years) (1)" and "... (1) (2)", where (2) is
+        # "This calculation assumes that the Servicer does not exercise its clean-up call option".
+        m = find(r"\((\d)\) ; This calculation assumes that the Servicer does not exercise its clean-up call", T)
+        nocall = m.group(1) if m else None
         for k, rows in blocks:
             if k != "t":
                 continue
             for r in rows:
-                mm = re.fullmatch(r"Class " + CLS + r" Notes", r[0])
+                # The table's class: "Class A-1 Notes", or "Class A-2a Notes and Class A-2b Notes"
+                # (2015-C: the two pro rata classes in one table).
+                mm = re.fullmatch(r"Class " + CLS + r" Notes(?: and Class " + CLS + r" Notes)?", r[0])
                 if mm and len(r) == 1:
-                    cur = cls_name(mm.group(1))
+                    cur = [cls_name(x) for x in mm.groups() if x]
                     continue
                 if cur and re.match(r"Payment Date", r[0]) and len(r) > 1:
                     sp = [cell_num(x) for x in r[1:]]
@@ -257,12 +276,20 @@ def parse(html: str) -> dict:
                         if speeds is None:
                             speeds = sp
                         elif sp != speeds:
-                            refuse.append(f"Class {cur} table prints other ABS speeds")
+                            refuse.append(f"Class {cur[0]} table prints other ABS speeds")
+                row = [cell_num(x) for x in r[1:]]
                 if cur and re.match(r"Weighted Average Life to Call", r[0], re.I):
-                    wal_call[cur] = [cell_num(x) for x in r[1:]]
+                    for c in cur:
+                        wal_call[c] = row
                 if cur and re.match(r"Weighted Average Life to Maturity", r[0], re.I):
-                    wal_mat[cur] = [cell_num(x) for x in r[1:]]
-            if cur in wal_mat:
+                    for c in cur:
+                        wal_mat[c] = row
+                mm = re.fullmatch(r"Weighted Average Life \(Years\)((?:[\s,]*\(\d\))*)", r[0])
+                if cur and mm and nocall:
+                    marks = re.findall(r"\d", mm.group(1))
+                    for c in cur:
+                        (wal_mat if nocall in marks else wal_call)[c] = row
+            if cur and cur[0] in wal_mat:
                 cur = None
         # A "Class A-2 Notes" table (2022-C and earlier) prints the A-2a and A-2b notes together:
         # they are the "class A-2 notes" collectively and are paid principal pro rata, so each has
