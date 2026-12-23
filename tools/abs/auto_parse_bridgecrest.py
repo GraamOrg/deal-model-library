@@ -17,11 +17,9 @@ Written to the BLAST template (2023-1 .. 2026-4):
 * the glossary's Targeted Overcollateralization Amount and Specified Reserve Account Balance, and
   the clean-up call threshold.
 
-Refused (named in `_refuse`), never approximated:
-
-* a standby servicing fee the greater of a share of the pool and a dollar floor ("the standby
-  servicing fee will be the greater of 0.02% per annum and $4,000", 2023-1 .. 2026-3): the
-  builder's other_fees is one amount a month and admin_pct a share with no floor.
+A standby servicing fee the greater of a share of the pool and a dollar floor ("the standby
+servicing fee will be the greater of 0.02% per annum and $4,000", 2023-1 .. 2026-3) is emitted as
+admin_pct + admin_floor_amt (the builder's floored fee); 2026-4's flat "$4,000" is other_fees.
 
     python auto_parse_bridgecrest.py <424b.htm> > facts.json
 """
@@ -89,13 +87,19 @@ def parse(html: str) -> dict:
         m = find(r"the standby servicing fee for any payment date will be an amount equal to " + MONEY +
                  r"(?: \([^)]*\))?, and all other fees and expenses equal zero", asm)
         g = find(r"the standby servicing fee (?:will be|for any payment date will be an amount equal to) the greater of "
-                 r"(?:\(i\) the product of \(1\) )?" + PCT + r"[^$]{0,300}?" + MONEY, asm)
+                 r"(?:\(i\) the product of \(1\) )?" + PCT + r"[^$]{0,300}?" + MONEY +
+                 r"(?: \([^)]*\))?, and all other fees and expenses equal zero", asm)
         if m:
             put("other_fees", num(m.group(1)), "ABS assumptions: standby servicing fee; all other fees zero")
         elif g:
-            refuse.append(f"a standby servicing fee the greater of {g.group(1)}% a year of the pool and ${g.group(2).rstrip(',.')} "
-                          "a month (ABS assumptions)")
-            f["_unread"]["other_fees"] = "standby servicing fee is the greater of a pool share and a dollar floor"
+            # 2023-1 .. 2026-3: "the standby servicing fee will be the greater of 0.02% per annum and
+            # $4,000, and all other fees and expenses equal zero" (2025-4 on: "the greater of (i) the
+            # product of (1) 0.02%, (2) one-twelfth and (3) the Pool Balance as of the opening of
+            # business on the first day of the related Collection Period ... and (ii) $4,000"):
+            # the builder's floored fee, max(1/12 x pct x pool at the start of the period, $).
+            put("admin_pct", float(g.group(1)), "ABS assumptions: standby servicing fee, the pool share")
+            put("admin_floor_amt", num(g.group(2)), "ABS assumptions: standby servicing fee, the dollar floor a month")
+            put("other_fees", 0.0, "ABS assumptions: all other fees and expenses equal zero")
         else:
             raise ValueError("no standby servicing fee assumption")
 
