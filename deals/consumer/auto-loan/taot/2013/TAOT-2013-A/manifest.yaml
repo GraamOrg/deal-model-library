@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: TAOT-2013-A
+name: Toyota Auto Receivables 2013-A Owner Trust
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: taot
+  vintage: 2013
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2013-04-17
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1573600/000092963813000274/a424b5-48291.htm
+  sha256: cb6a0c55a1376ea767fc80b7c217f1d56b88bdf6fb9eed311532a0c29ec978f5
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_toyota 27399fee96dc, auto.py b31caa3e9f31)
+  sha256: d240715afc711718d01cde5c9e706f9007d9d71d432d7df1dba27fcab0754431
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

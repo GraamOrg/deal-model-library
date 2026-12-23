@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MBART-2022-1
+name: Mercedes-Benz Auto Receivables Trust 2022-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: mbart
+  vintage: 2022
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2022-11-22
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1951118/000114036122042067/brhc10044323_424b2.htm
+  sha256: 676634b0c5c0820bd9874d56a78b5996afb74aef533edef2e3518a24119de37d
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_mercedes b2d9f48bd522, auto.py b31caa3e9f31)
+  sha256: 26ee641bef053e305952606830f237f4e8d0a6ef81ebb875efd11d3ebf09c9b3
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

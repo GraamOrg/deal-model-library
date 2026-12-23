@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: GMCAR-2022-2
+name: GM Financial Consumer Automobile Receivables Trust 2022-2
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: gmcar
+  vintage: 2022
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2022-04-13
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1916232/000119312522098843/d307360d424b5.htm
+  sha256: f89f18d7a3545b142cdecd35782f2f7d0f7a041ce09307ef7f4d654ced39cd9f
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gm aaee90127a4c, auto.py b31caa3e9f31)
+  sha256: a4e009ab90038743fdc5cc290807191335365e604c7e9967149665b7304c4f37
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

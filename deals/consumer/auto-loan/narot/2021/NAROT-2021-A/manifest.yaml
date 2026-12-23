@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: NAROT-2021-A
+name: Nissan Auto Receivables 2021-A Owner Trust
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: narot
+  vintage: 2021
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2021-06-23
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1864913/000119312521193345/d330869d424b5.htm
+  sha256: 7bcedbad8fcffb1af92b36c190a29719e3faf117324c32e7d26a7b0983d37dcb
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_nissan 0dcadd72ba93, auto.py b31caa3e9f31)
+  sha256: 6821c7aa0b7b440ad85ebff68c94f476ab719aa7c1a3b173135b21397dd3ac09
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []

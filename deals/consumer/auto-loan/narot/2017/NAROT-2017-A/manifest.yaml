@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: NAROT-2017-A
+name: Nissan Auto Receivables 2017-A Owner Trust
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: narot
+  vintage: 2017
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2017-03-28
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1694423/000119312517093893/d330599d424b5.htm
+  sha256: 616ce6fc9b62c4f9f5a4388d2020109b4681d19b8707ac0f20a3cf86e13df191
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_nissan 0dcadd72ba93, auto.py b31caa3e9f31)
+  sha256: 4142ba0b6abde99ad3752284f59690c2145a33fac493ad55d73ce60b462f735d
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

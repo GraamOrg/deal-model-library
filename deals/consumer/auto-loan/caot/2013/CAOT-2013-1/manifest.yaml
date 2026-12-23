@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CAOT-2013-1
+name: CarMax Auto Owner Trust 2013-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: caot
+  vintage: 2013
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2013-02-14
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1567980/000119312513046403/d480983d424b5.htm
+  sha256: 61d91e62df940274c2969e2f8082f42b0953578b98f3319d034afdb9fd2ae0f1
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_carmax 8faaec023d2b, auto.py b31caa3e9f31)
+  sha256: cf3a4346f3539169183d8ee42ab1dd6ff9def91081288eb79ad067516391cecb
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: TAOT-2023-B
+name: Toyota Auto Receivables 2023-B Owner Trust
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: taot
+  vintage: 2023
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2023-05-23
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1973043/000092963823001525/taot2023b-424b5.htm
+  sha256: a9fe170cb9c9ea3933f4d1e163beb131f3e8d3d4e4ce714fa0f337d24f69122a
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_toyota 27399fee96dc, auto.py b31caa3e9f31)
+  sha256: e06bf8020a5da174a6fc0c020bac9f80b8f273ad13b5f9b4cbb755378538e153
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 72/72
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 72
+    tie: 72
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FORDO-2024-B
+name: Ford Credit Auto Owner Trust 2024-B
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: fordo
+  vintage: 2024
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2024-06-24
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/2023756/000110465924073890/tm2416802d6_424b2.htm
+  sha256: 34dae76cc2dbdfc3dea4a3d0688ea5045ce349b914e1a18f66cb796ac77e0f8c
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ford 79be003e0a5f, auto.py b31caa3e9f31)
+  sha256: dce8823776ccfbfd0765e07f2bbaeff47b27223693d3ecaf2773d52e452c39bc
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 84/84
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 84
+    tie: 84
+    break: 0
+    not_run: 0
+  breaks: []

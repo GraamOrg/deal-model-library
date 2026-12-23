@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HART-2021-C
+name: Hyundai Auto Receivables Trust 2021-C
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: hyundai
+  vintage: 2021
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2021-11-17
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1888347/000110465921137895/tm2131350d8_424b5.htm
+  sha256: fd663f9934af61a412c2e3ab761fba0313839e728654e3158756d37cd7b6be65
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_hyundai 763e8734bd83, auto.py b31caa3e9f31)
+  sha256: 4c925b81bd98e121416cbce9e6759dfd652384739abb36d7cc7520c2479550ca
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 84/84
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 84
+    tie: 84
+    break: 0
+    not_run: 0
+  breaks: []

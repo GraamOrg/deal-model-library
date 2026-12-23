@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: TAOT-2024-B
+name: Toyota Auto Receivables 2024-B Owner Trust
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: taot
+  vintage: 2024
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2024-04-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2012786/000092963824001563/taot2024b-424b5.htm
+  sha256: 50c940bff78e940694954b6c6f134253dc86262accf9384137c13fec155c0162
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_toyota 27399fee96dc, auto.py b31caa3e9f31)
+  sha256: c68013b34b7b325d68e8f76adfb894b5d05b5281f541be8d962cbcea00af69ac
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 72/72
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 72
+    tie: 72
+    break: 0
+    not_run: 0
+  breaks: []

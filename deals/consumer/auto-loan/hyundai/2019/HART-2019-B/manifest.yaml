@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HART-2019-B
+name: Hyundai Auto Receivables Trust 2019-B
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: hyundai
+  vintage: 2019
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2019-11-06
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1789755/000110465919058458/tm1920591d7_424b5.htm
+  sha256: 716093816f5ab21a9969bd740d31ee3f79654c9a3cd4bd6520c5c01bb65ebc99
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_hyundai 763e8734bd83, auto.py b31caa3e9f31)
+  sha256: b1b09b4e0e5d2f29252b5ec7303cffdb26919e940479f73914a78209d32abb3f
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 72/72
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 72
+    tie: 72
+    break: 0
+    not_run: 0
+  breaks: []

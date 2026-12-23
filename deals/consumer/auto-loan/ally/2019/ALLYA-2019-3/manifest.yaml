@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: ALLYA-2019-3
+name: Ally Auto Receivables Trust 2019-3
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: ally
+  vintage: 2019
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2019-09-17
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1785489/000119312519242995/d802430d424b5.htm
+  sha256: f8fcaf89c103f3c951b3afb4ff4c20b342ca3de28fd2fab0e2dac7f1a6c6a9ba
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ally 1d08ecda39a5, auto.py b31caa3e9f31)
+  sha256: d917738f06258e2a687aaf519a59dda2dc70a923be9dc3297aef5b87af3b50e0
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []

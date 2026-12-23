@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: TAOT-2020-A
+name: Toyota Auto Receivables 2020-A Owner Trust
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: taot
+  vintage: 2020
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2020-02-12
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1797057/000092963820000195/a76515_424b5.htm
+  sha256: 138dd133dd505862771c22280a9adf9581af6e0fac82d2ed379c80b6853cb2af
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_toyota 27399fee96dc, auto.py b31caa3e9f31)
+  sha256: 3f8d121e8076305f370b8b9a98fc55f8de2c7b17108f5f028279a7688c1a2143
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

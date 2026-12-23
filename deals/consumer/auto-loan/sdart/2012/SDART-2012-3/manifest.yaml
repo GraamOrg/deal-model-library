@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: SDART-2012-3
+name: Santander Drive Auto Receivables Trust 2012-3
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: sdart
+  vintage: 2012
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2012-05-16
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1548600/000119312512222419/d347124d424b5.htm
+  sha256: 52e680bfe01eb937b5dcadf9129e8363392fb5191fab8808a83775cf6c4351c4
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_sdart 74c916521576, auto.py b31caa3e9f31)
+  sha256: a06a0314f09e71903bb90dc603a7e0898c30df7fe55de9b365b5dd9a339b3ef9
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []

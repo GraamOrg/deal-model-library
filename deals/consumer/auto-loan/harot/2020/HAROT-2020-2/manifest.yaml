@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HAROT-2020-2
+name: Honda Auto Receivables 2020-2 Owner Trust
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: harot
+  vintage: 2020
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2020-05-27
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1810070/000110465920064179/tm2015850-6_424b5.htm
+  sha256: 842d36372286443f17b51295f6528797d00bab2642fe37c6c5461b6904fab8da
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_honda 458e7d01cd8d, auto.py b31caa3e9f31)
+  sha256: 2a0b26f7167f5a0fb690d0dc706d9c5bc4c1fa16c8910d63054d97b2f5936e92
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

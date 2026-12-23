@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CAOT-2019-3
+name: CarMax Auto Owner Trust 2019-3
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: caot
+  vintage: 2019
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2019-07-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1779026/000119312519203712/d763239d424b5.htm
+  sha256: c9edcfedc38c538ffde7b839ab2e8f74cc0f2b5d853ba11d0930566a9829fbd0
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_carmax 8faaec023d2b, auto.py b31caa3e9f31)
+  sha256: 37c8ee048a28b4370caed989856bfdbaf09f6a7ba0bedba4dece7cd6f3658249
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 64/64
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 64
+    tie: 64
+    break: 0
+    not_run: 0
+  breaks: []

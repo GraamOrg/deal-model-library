@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HDMOT-2021-B
+name: Harley-Davidson Motorcycle Trust 2021-B
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: hdmot
+  vintage: 2021
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2021-08-18
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1872446/000110465921103388/tm2123553-7_424b5.htm
+  sha256: b9386d1f150bf1d208c9f1845d083fc643b7dfe9de1ab6ea54c992fa938078e0
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_harley 7cfe3f901ca3, auto.py b31caa3e9f31)
+  sha256: 8b82acddf7e47b5603270ce66f017cfb5f87197dddb0819f10998f05b607cc12
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []

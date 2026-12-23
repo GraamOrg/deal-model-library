@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HDMOT-2023-B
+name: Harley-Davidson Motorcycle Trust 2023-B
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: hdmot
+  vintage: 2023
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2023-09-27
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1989332/000110465923102799/tm2323189-7_424b5.htm
+  sha256: 767d2ec1262b622e565be036aa3a0aab90f1ff9a2edecf71d10ee83527064c3d
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_harley 7cfe3f901ca3, auto.py b31caa3e9f31)
+  sha256: edc79a22d96c42b46886beb49bce0b0fdf5b53e2a93bf453b474474641803aaa
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []

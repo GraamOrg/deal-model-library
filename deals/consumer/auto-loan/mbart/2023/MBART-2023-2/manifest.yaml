@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MBART-2023-2
+name: Mercedes-Benz Auto Receivables Trust 2023-2
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: mbart
+  vintage: 2023
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2023-10-25
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1993977/000114036123049186/ef20012954_424b2.htm
+  sha256: ae8354e5d7b2f390de12099c741a9e7239d8db6ac5a6c07759af760ff1430b8a
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_mercedes b2d9f48bd522, auto.py b31caa3e9f31)
+  sha256: 340c571f5249ff5849ce7aaea0e117e554768cb4c54b02043aa0f7819518c2ac
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

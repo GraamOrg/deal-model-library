@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CARMS-2025-B
+name: CarMax Select Receivables Trust 2025-B
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: carmax
+  vintage: 2025
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2025-09-24
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2083722/000119312525209041/d25239d424b5.htm
+  sha256: 8d9f31722fa73abb3ecd9718a3b59eba5544c0276eb26ba36b725871d875c723
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_carmax 8faaec023d2b, auto.py b31caa3e9f31)
+  sha256: 33a14dfd2af2099f2e3687ea9f254d0a49f8f17f7e5e4b4a95ffd4d1784e815a
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []
