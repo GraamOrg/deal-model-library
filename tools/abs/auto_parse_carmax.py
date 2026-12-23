@@ -126,7 +126,7 @@ def parse(html: str) -> dict:
         if c not in bal:
             letter = c[0] + ("-" + c[1:].lower() if len(c) > 1 else "")
             hit = find(r"Class " + re.escape(letter).replace(r"\-", r"-\s?") +
-                       r" Asset-backed Notes ;?\s*\$?\s*(\d{1,3}(?:,\d{3}){2,})(?!\.\d|%)", T)
+                       r" Asset[- ]backed Notes ;?\s*\$?\s*(\d{1,3}(?:,\d{3}){2,})(?!\.\d|%)", T)
             if not hit:
                 continue
             bal[c] = num(hit.group(1))
