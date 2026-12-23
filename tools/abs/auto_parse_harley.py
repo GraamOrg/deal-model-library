@@ -124,15 +124,18 @@ def parse(html: str) -> dict:
             # 2020-A and earlier: "The indenture trustee fees will be paid by the issuing entity from
             # available amounts prior to any payments to the noteholders", "An amount equal to the
             # greater of (i) one-twelfth of the product of 0.00225% and the pool balance ..., and
-            # (ii) $200.00". A share of the pool with a dollar minimum: the builder runs neither the
-            # max nor (with the bullets silent) a known assumption.
+            # (ii) $200.00". A share of the pool with a dollar minimum: `admin_pct` with
+            # `admin_floor_amt` (FACTS.md), no other fee.
             # The fee table: "... and (ii) $200.00" (2019-A, 2020-A), "... or (ii) $200.00" (2013-1).
+            if not find(r"The indenture trustee fees will be paid by the issuing entity", T):
+                raise ValueError("the ABS Tables' assumptions name no fee and no payer of the trustees' fees is printed")
             m = find(r"An amount equal to the greater of \(i\) one-twelfth of the product of " + PCT +
                      r" and the pool balance[^;$]*?,? (?:and|or) \(ii\) " + MONEY, T)
-            if m:
-                refuse.append(f"indenture trustee fee paid by the issuing entity: the greater of 1/12 of {m.group(1)}% of "
-                              f"the pool and ${m.group(2)} a month: builder-queue/fee-share-with-dollar-minimum.md")
-            raise ValueError("the ABS Tables' assumptions name no fee and the trustees are paid by the issuing entity")
+            if not m:
+                raise ValueError("the trustees are paid by the issuing entity but the indenture trustee fee is not read")
+            put("admin_pct", float(m.group(1)), "fees: Indenture Trustee Fee, the greater of (i) one-twelfth of x% of the pool balance")
+            put("admin_floor_amt", num(m.group(2)), "fees: Indenture Trustee Fee, ... and (ii) $x")
+            put("other_fees", 0, "fees: the indenture trustee fee is the only fee paid by the issuing entity ahead of the notes")
 
     with reading("classes"):
         days: dict[str, str] = {}
