@@ -118,9 +118,22 @@ def parse(html: str) -> dict:
         put("servicing_pct", float(m.group(1)), "ABS Assumptions: Servicing Rate")
 
     with reading("other_fees"):
-        if not find(r"all other fees are assumed to equal \$0", ex):
-            raise ValueError("ABS Assumptions do not state other fees of $0")
-        put("other_fees", 0, "ABS Assumptions: all other fees are assumed to equal $0")
+        if find(r"all other fees are assumed to equal \$0", ex):
+            put("other_fees", 0, "ABS Assumptions: all other fees are assumed to equal $0")
+        else:
+            # 2024-A and earlier: the assumptions name the servicing fee alone; the trustees are
+            # paid by the administrator, the trust pays only unpaid fees after the notes ("Unpaid
+            # indenture trustee fees ... Payable after payments of interest on and principal of the notes").
+            asm = ex.split("The ABS Tables indicate")[0]  # the numbered assumptions only
+            rest = re.sub(r"the Servicing Rate for each calendar month is equal to a rate of one-twelfth of [\d.]+\s*% per annum"
+                          r"(?: and the servicer has not collected any Supplemental Servicing Fee)?", "", asm, flags=re.I)
+            if re.search(r"\bfees?\b|\bexpenses?\b", rest, re.I):
+                raise ValueError("assumptions name a fee other than the servicing fee")
+            if not find(r"Unpaid indenture trustee fees(?: \(\d\))? ;[^|]*; Payable after payments of interest on and "
+                        r"principal of the notes", T):
+                raise ValueError("trustee fees not stated as paid after the notes")
+            put("other_fees", 0, "assumptions name only the servicing fee; trustee fees paid by the administrator "
+                                 "(trust pays unpaid ones after the notes)")
 
     with reading("abs_from_origination"):
         if not find(r"\(\"\s*ABS\s*\"\),? represents an assumed rate of prepayment each month relative to the original "
@@ -168,8 +181,8 @@ def parse(html: str) -> dict:
                 e["principal_group"] = g.group(1)
             classes.append(e)
         if any("principal_group" in c for c in classes) and not find(
-                r"to the Class A-2 noteholders \(pro rata between the Class A-2a noteholders and the Class A-2b "
-                r"noteholders\)", T):
+                r"to the Class A-2 (?:noteholders|notes) \(pro rata between the Class A-2a (?:noteholders|notes) and "
+                r"the Class A-2b (?:noteholders|notes)\)", T):
             refuse.append("Class A-2 split without the pro rata principal sentence")
         put("classes", classes, "cover sizes (ABS Assumptions' sizes where stated); assumed rates; day counts")
 
@@ -209,17 +222,27 @@ def parse(html: str) -> dict:
         put("ysoc", [[p[0], p[1]] for p in pairs], "YSOC Amount Schedule (first row: Closing Date)")
 
     with reading("reserve_pct_cutoff"):
-        m = find(r"the Reserve Account is initially funded with an amount equal to " + MONEY, ex)
+        m = (find(r"the Reserve Account is initially funded with an amount equal to " + MONEY, ex)
+             or find(r"deposited into the reserve account,? an amount equal to (?:at least )?" + MONEY +
+                     r", which is (?:at least )?" + PCT + r" of the adjusted pool balance as of the cut-off date", T))
         put("reserve_pct_cutoff", round(num(m.group(1)) / pool * 100, 8),
-            "ABS Assumptions: reserve initially funded (dollars) / cut-off pool balance")
+            "reserve initial deposit (dollars) / cut-off pool balance")
 
     with reading("oc_target_pct"):
         # Principal is the adjusted pool's decline: the initial overcollateralization is kept in dollars.
         # 2026: "(i) the sum of (x) ..."; 2025-A: "(i)(x) ...".
-        if not find(r"the excess of \(i\) ?(?:the sum of )?\(x\) the adjusted pool balance of the receivables as of the "
-                    r"beginning of the related collection period \(or, in (?:the )?case of the first collection period, as "
-                    r"of the cut-off date\) minus the adjusted pool balance as of the end of the related collection "
-                    r"period", W):
+        # 2024-B and earlier (one class tier): "the noteholders' principal distributable amount will
+        # be an amount equal to the sum of (i) the excess, if any, of (x) the adjusted pool balance
+        # ... over (y) the adjusted pool balance as of the end of the related collection period".
+        if not (find(r"the excess of \(i\) ?(?:the sum of )?\(x\) the adjusted pool balance of the receivables as of the "
+                     r"beginning of the related collection period \(or, in (?:the )?case of the first collection period, as "
+                     r"of the cut-off date\) minus the adjusted pool balance as of the end of the related collection "
+                     r"period", W)
+                or find(r"(?:noteholders' principal distributable amount \" will be|in) an amount equal to the sum of \(i\) the "
+                        r"excess, if any, of \(x\) the adjusted pool balance of the receivables as of the beginning of the "
+                        r"related collection period \(or, in (?:the )?case of the first collection period, as of the "
+                        r"cut-off date\) over \(y\) the adjusted pool balance as of the end of the related collection "
+                        r"period", W)):
             raise ValueError("Regular Allocation of Principal is not the adjusted pool's decline")
         m = find(r"The initial amount of overcollateralization will be (?:at least )?" + MONEY, T)
         put("oc_target_pct", 0.0, "Regular Allocation of Principal = adjusted pool decline (no target, no turbo)")
