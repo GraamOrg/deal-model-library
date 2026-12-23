@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4948
+name: FHLMC 4948
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2020
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2020-01-31
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/1915663/4948oc
+  sha256: 4877562d9137ecfb39c4ec11851818cf77adb5904c3c51d96047b0ff81e3c112
+  pages: 25
+model:
+  file: run.json
+  sha256: 0d544abbe36771da89c68dc380890bc1f7ec97db1367ed3818a3b4912167c010
+  builder_version: harmony-b68507cd4
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model.
+  tieout: 25/35
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 35
+    tie: 25
+    break: 0
+    not_run: 10
+  breaks: []
