@@ -128,8 +128,10 @@ def parse(html: str) -> dict:
 
     with reading("other_fees"):
         if not (find(r"and all other fees and expenses are equal to zero", ex)
-                and find(r"no expenses, fees or indemnified amounts are due or paid to either Trustee or the Asset "
-                         r"Representations Reviewer", ex)):
+                # "to either Trustee or the Asset Representations Reviewer" / "to the Indenture Trustee,
+                # the Owner Trustee or the Asset Representations Reviewer" (2023-1)
+                and find(r"no expenses, fees or indemnified amounts are due or paid to (?:the )?(?:either Trustee|the "
+                         r"Indenture Trustee, the Owner Trustee)[^;]{0,60}? in any Collection Period", ex)):
             raise ValueError("assumptions do not set other fees to zero")
         put("other_fees", 0, "assumption: all other fees and expenses are equal to zero")
 
@@ -140,7 +142,8 @@ def parse(html: str) -> dict:
         put("abs_from_origination", True, "ABS definition: relative to the original number of receivables")
 
     with reading("classes"):
-        m = find(r"the interest rate on the (\(1\) Class .*?);", ex)
+        # "(1) Class A-1 Notes is 0.00%, ..." or "(i) Class A-1 Notes is 0.00 % , ..." (2023-1).
+        m = find(r"the interest rate on the (\((?:\d|[ivx]+)\) Class .*?);", ex)
         rates, days = {}, {}
         for mm in re.finditer(r"Class " + CLS + r" Notes is " + PCT + r"(?: based on an? (actual/360|30/360) day count)?",
                               m.group(1)):
