@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WOART-2012-A
+name: World Omni Auto Receivables Trust 2012-A
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: woart
+  vintage: 2012
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2012-07-18
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1553758/000119312512301936/d372331d424b5.htm
+  sha256: 27434cd60090d642767e25925ef58ef00c2fea10e909ae8ae6937eb2c68f7a02
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_worldomni b61e224d7f24, auto.py 9ec0d90fd74b)
+  sha256: c2d15e391fe8752a42d8a6e188baa0a406a08418efad0493f395c4dd76f70535
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

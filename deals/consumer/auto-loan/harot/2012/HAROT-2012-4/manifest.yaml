@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HAROT-2012-4
+name: Honda Auto Receivables 2012-4 Owner Trust
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: harot
+  vintage: 2012
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2012-10-18
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1559576/000114420412056054/v757256_424b5.htm
+  sha256: f4d7ce246a03b5b85056b244bf550f1ea3a059fde434a0fc0603f4fc11c04309
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_honda e33e3b60ea6d, auto.py 9ec0d90fd74b)
+  sha256: 62c9d41f583653618243202dd640256bba244d4ad1d96d428975c32bd8a34298
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HART-2026-D
+name: Hyundai Auto Receivables Trust 2026-D
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: hyundai
+  vintage: 2026
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2026-11-10
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2160077/000110465926123218/tm2628141d10_424b5.htm
+  sha256: c09f7661f2cd1300b5ed8826030fec0460d8259237a127ca591d14961e195635
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_hyundai 35fe637ebd80, auto.py 9ec0d90fd74b)
+  sha256: 219b9d4275af278da35ab918097b2b979950c949353fc7cac7d05459da64aa8c
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 84/84
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 84
+    tie: 84
+    break: 0
+    not_run: 0
+  breaks: []
