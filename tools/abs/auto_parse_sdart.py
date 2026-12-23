@@ -209,14 +209,17 @@ def parse(html: str) -> dict:
         put("abs_from_origination", True, "ABS definition")
 
     # Hypothetical pools: the table under the assumptions with an "Assumed Cut-off Date" column.
-    row_rx = re.compile(r"^(\d+) ; \$?\s*([\d,]+\.\d{2}) ; ([\d.]+)%? ; " + DATE + r" ; (\d+) ; (\d+)$")
+    # SDART 2026-1 prints three decimals ("26,217,813.540").
+    row_rx = re.compile(r"^(\d+) ; \$?\s*([\d,]+\.\d{2,3}) ; ([\d.]+)%? ; " + DATE + r" ; (\d+) ; (\d+)$")
     lines, assumed = [], set()
     k0 = next((k for k, b in enumerate(doc.blocks) if b[0] == "p" and "were prepared using the following assumptions" in b[1]), None)
     for b in doc.blocks[k0 or 0:]:
-        if b[0] != "t" or "Assumed Cut-off Date" not in " ".join(" ".join(r) for r in b[1]):
+        # Cells may carry en spaces ("Assumed&#8194;Cut-off", "71&#8194;", SDART 2026-1): collapse
+        # every whitespace run to one space and strip each cell.
+        if b[0] != "t" or "Assumed Cut-off Date" not in re.sub(r"\s+", " ", " ".join(" ".join(r) for r in b[1])):
             continue
         for r in b[1]:
-            rm = row_rx.match(" ; ".join(r))
+            rm = row_rx.match(" ; ".join(re.sub(r"\s+", " ", x).strip() for x in r))
             if rm:
                 assumed.add(dt.date(int(rm.group(6)), MONTHS[rm.group(4).lower()], int(rm.group(5))).isoformat())
                 lines.append([num(rm.group(2)), float(rm.group(3)), first_pay, int(rm.group(7)), int(rm.group(8))])
