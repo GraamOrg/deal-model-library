@@ -1,0 +1,3421 @@
+{
+ "calcCollateral": {
+  "assets": [
+   {
+    "_securityGroup": "1",
+    "assetId": "GROUP-2A-CO3556",
+    "assetName": "GROUP-2A-CO3556",
+    "currentBalance": 30586849.04,
+    "currentInterestRate": 6.405,
+    "dayCount": "30/360",
+    "forbearanceAmt": 0,
+    "groupNum": "2A",
+    "interestRateType": "FRM",
+    "ioTerm": 0,
+    "isIo": false,
+    "originalAmortizationTerm": 361,
+    "originalBalance": 30671502.323793788,
+    "originalDate": "2022-08-01",
+    "originalInterestRate": 6.405,
+    "remainingTerm": 358,
+    "serviceFee": 0.405
+   },
+   {
+    "_securityGroup": "1",
+    "assetId": "GROUP-2B-CR1856",
+    "assetName": "GROUP-2B-CR1856",
+    "currentBalance": 27746485.0,
+    "currentInterestRate": 6.57,
+    "dayCount": "30/360",
+    "forbearanceAmt": 0,
+    "groupNum": "2B",
+    "interestRateType": "FRM",
+    "ioTerm": 0,
+    "isIo": false,
+    "originalAmortizationTerm": 359,
+    "originalBalance": 27771408.971615408,
+    "originalDate": "2022-10-01",
+    "originalInterestRate": 6.57,
+    "remainingTerm": 358,
+    "serviceFee": 0.57
+   }
+  ],
+  "projectionDate": "2022-11-30",
+  "settleDate": "2022-11-30"
+ },
+ "collateralDate": "2022-11-01",
+ "collateralSubgroups": {
+  "2A": "1",
+  "2B": "1"
+ },
+ "dealName": "GNMA 2022-200",
+ "description": "GNMA 2022-200: every column of the published tables, posted exactly as Graam's tie-out posted it. expectedWal / expectedYield are the printed tables; referenceWal is what Graam's run of the same request gave.",
+ "graamflowsRun": 1,
+ "pricing": {
+  "DS": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 0,
+   "startAccrualPeriod": "2022-11-20"
+  },
+  "ES": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 0,
+   "startAccrualPeriod": "2022-11-20"
+  },
+  "F": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 0,
+   "startAccrualPeriod": "2022-11-20"
+  },
+  "PO": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 19,
+   "startAccrualPeriod": "2022-11-20"
+  },
+  "SB": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 0,
+   "startAccrualPeriod": "2022-11-20"
+  },
+  "SC": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 0,
+   "startAccrualPeriod": "2022-11-20"
+  }
+ },
+ "scenarios": [
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 0.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "CA": 28.6,
+    "DA": 5.7,
+    "DL": 14.1,
+    "DS": 19.4,
+    "ES": 19.5,
+    "F": 19.5,
+    "FA": 19.3,
+    "IO": 15.6,
+    "PA": 16.2,
+    "PL": 26.6,
+    "PO": 19.5,
+    "PT": 19.3,
+    "SA": 19.3,
+    "SB": 19.5,
+    "SC": 19.5
+   },
+   "name": "walToMaturity 0 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 19.40435554541528,
+    "ES": 19.50636179969215,
+    "F": 19.4528752235148,
+    "PO": 19.45287522351481,
+    "SB": 19.45287522351481,
+    "SC": 19.45287522351481
+   },
+   "speed": 0.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "IO": 11.8
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 12.5,
+     "yield": 13.7
+    }
+   },
+   "name": "walToMaturity 50 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 14.53217338099889,
+    "ES": 14.661378421959945,
+    "F": 14.593630268068189,
+    "PO": 14.593630268068187,
+    "SB": 14.59363026806821,
+    "SC": 14.59363026806821
+   },
+   "speed": 50.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "DA": 3.1,
+    "DL": 11.4,
+    "DS": 11.3,
+    "ES": 11.4,
+    "F": 11.4,
+    "PO": 11.4,
+    "SB": 11.4,
+    "SC": 11.4
+   },
+   "expectedYield": {
+    "PO": {
+     "price": 80.0,
+     "yield": 2.1
+    }
+   },
+   "name": "walToMaturity 100 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 11.301764950581134,
+    "ES": 11.443691040444675,
+    "F": 11.369272653524293,
+    "PO": 11.369272653524295,
+    "SB": 11.36927265352427,
+    "SC": 11.36927265352427
+   },
+   "speed": 100.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 107.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "IO": 8.9
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 12.5,
+     "yield": 10.0
+    }
+   },
+   "name": "walToMaturity 107 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 10.941960431430461,
+    "ES": 11.085004847079242,
+    "F": 11.010000070285821,
+    "PO": 11.01000007028582,
+    "SB": 11.010000070285791,
+    "SC": 11.010000070285791
+   },
+   "speed": 107.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 135.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "CA": 19.5,
+    "FA": 9.6,
+    "PA": 6.0,
+    "PL": 19.0,
+    "PT": 9.6,
+    "SA": 9.6
+   },
+   "name": "walToMaturity 135 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 9.676887102185006,
+    "ES": 9.82335667213031,
+    "F": 9.74655592859387,
+    "PO": 9.746555928593875,
+    "SB": 9.746555928593883,
+    "SC": 9.746555928593883
+   },
+   "speed": 135.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 148.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "DA": 2.5,
+    "DL": 10.1
+   },
+   "name": "walToMaturity 148 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 9.171594540538312,
+    "ES": 9.319207038726862,
+    "F": 9.241807005017757,
+    "PO": 9.24180700501774,
+    "SB": 9.241807005017744,
+    "SC": 9.241807005017744
+   },
+   "speed": 148.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 180.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "CA": 9.2,
+    "FA": 8.0,
+    "PA": 6.0,
+    "PL": 19.0,
+    "PT": 8.0,
+    "SA": 8.0
+   },
+   "name": "walToMaturity 180 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 8.106720654641107,
+    "ES": 8.256315190605966,
+    "F": 8.177875882632648,
+    "PO": 8.177875882632653,
+    "SB": 8.177875882632652,
+    "SC": 8.177875882632652
+   },
+   "speed": 180.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 215.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "CA": 3.1,
+    "FA": 7.1,
+    "PA": 6.0,
+    "PL": 19.0,
+    "PT": 7.1,
+    "SA": 7.1
+   },
+   "name": "walToMaturity 215 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 7.174565346388293,
+    "ES": 7.325425228233132,
+    "F": 7.246322440599154,
+    "PO": 7.246322440599136,
+    "SB": 7.246322440599127,
+    "SC": 7.246322440599127
+   },
+   "speed": 215.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 235.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "DS": 6.7,
+    "ES": 6.9,
+    "F": 6.8,
+    "PO": 6.8,
+    "SB": 6.8,
+    "SC": 6.8
+   },
+   "expectedYield": {
+    "PO": {
+     "price": 80.0,
+     "yield": 3.6
+    }
+   },
+   "name": "walToMaturity 235 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 6.727350376009129,
+    "ES": 6.878667936711159,
+    "F": 6.799325166703018,
+    "PO": 6.79932516670305,
+    "SB": 6.79932516670303,
+    "SC": 6.79932516670303
+   },
+   "speed": 235.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 250.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "DA": 1.6,
+    "DL": 7.4,
+    "IO": 5.1
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 12.5,
+     "yield": 0.3
+    }
+   },
+   "name": "walToMaturity 250 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 6.425611871037806,
+    "ES": 6.57718656804439,
+    "F": 6.497708969442528,
+    "PO": 6.497708969442542,
+    "SB": 6.497708969442553,
+    "SC": 6.497708969442553
+   },
+   "speed": 250.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 253.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 12.5,
+     "yield": 0.1
+    }
+   },
+   "name": "walToMaturity 253 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 6.368394036510136,
+    "ES": 6.520012984907335,
+    "F": 6.440512183227619,
+    "PO": 6.440512183227609,
+    "SB": 6.440512183227613,
+    "SC": 6.440512183227613
+   },
+   "speed": 253.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "DS": 4.9,
+    "ES": 5.1,
+    "F": 5.0,
+    "PO": 5.0,
+    "SB": 5.0,
+    "SC": 5.0
+   },
+   "expectedYield": {
+    "PO": {
+     "price": 80.0,
+     "yield": 4.8
+    }
+   },
+   "name": "walToMaturity 350 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.944995970590023,
+    "ES": 5.097314336025035,
+    "F": 5.017446796859351,
+    "PO": 5.01744679685936,
+    "SB": 5.017446796859356,
+    "SC": 5.017446796859356
+   },
+   "speed": 350.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "CA": 1.2,
+    "DA": 1.0,
+    "DL": 5.2,
+    "FA": 4.3,
+    "IO": 3.3,
+    "PA": 3.8,
+    "PL": 11.6,
+    "PT": 4.3,
+    "SA": 4.3
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 12.5,
+     "yield": -10.5
+    }
+   },
+   "name": "walToMaturity 400 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.439691393733743,
+    "ES": 4.592113957293125,
+    "F": 4.512191781913639,
+    "PO": 4.512191781913647,
+    "SB": 4.5121917819136375,
+    "SC": 4.5121917819136375
+   },
+   "speed": 400.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 500.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "DS": 3.7,
+    "ES": 3.9,
+    "F": 3.8,
+    "PO": 3.8,
+    "SB": 3.8,
+    "SC": 3.8
+   },
+   "expectedYield": {
+    "PO": {
+     "price": 80.0,
+     "yield": 6.4
+    }
+   },
+   "name": "walToMaturity 500 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 3.700605182001237,
+    "ES": 3.8531043424668994,
+    "F": 3.7731420033009755,
+    "PO": 3.7731420033009773,
+    "SB": 3.7731420033009715,
+    "SC": 3.7731420033009715
+   },
+   "speed": 500.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 71.4
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 71.9
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 21.1
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 15.0
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 2.0436%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 11.301764950581134,
+    "ES": 11.443691040444675,
+    "F": 11.369272653524293,
+    "PO": 11.369272653524295,
+    "SB": 11.36927265352427,
+    "SC": 11.36927265352427
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       2.0436
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 235.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 65.3
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 66.4
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 20.2
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 14.9
+    }
+   },
+   "name": "walToMaturity 235 PSA @ Sofr30Avg 2.0436%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 6.727350376009129,
+    "ES": 6.878667936711159,
+    "F": 6.799325166703018,
+    "PO": 6.79932516670305,
+    "SB": 6.79932516670303,
+    "SC": 6.79932516670303
+   },
+   "speed": 235.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       2.0436
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 60.0
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 61.6
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 19.5
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 14.7
+    }
+   },
+   "name": "walToMaturity 350 PSA @ Sofr30Avg 2.0436%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.944995970590023,
+    "ES": 5.097314336025035,
+    "F": 5.017446796859351,
+    "PO": 5.01744679685936,
+    "SB": 5.017446796859356,
+    "SC": 5.017446796859356
+   },
+   "speed": 350.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       2.0436
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 500.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 53.0
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 55.4
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 18.5
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 14.6
+    }
+   },
+   "name": "walToMaturity 500 PSA @ Sofr30Avg 2.0436%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 3.700605182001237,
+    "ES": 3.8531043424668994,
+    "F": 3.7731420033009755,
+    "PO": 3.7731420033009773,
+    "SB": 3.7731420033009715,
+    "SC": 3.7731420033009715
+   },
+   "speed": 500.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       2.0436
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 135.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 30.2
+    }
+   },
+   "name": "walToMaturity 135 PSA @ Sofr30Avg 2.31624%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 9.676887102185006,
+    "ES": 9.82335667213031,
+    "F": 9.74655592859387,
+    "PO": 9.746555928593875,
+    "SB": 9.746555928593883,
+    "SC": 9.746555928593883
+   },
+   "speed": 135.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       2.31624
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 180.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 27.9
+    }
+   },
+   "name": "walToMaturity 180 PSA @ Sofr30Avg 2.31624%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 8.106720654641107,
+    "ES": 8.256315190605966,
+    "F": 8.177875882632648,
+    "PO": 8.177875882632653,
+    "SB": 8.177875882632652,
+    "SC": 8.177875882632652
+   },
+   "speed": 180.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       2.31624
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 215.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 26.0
+    }
+   },
+   "name": "walToMaturity 215 PSA @ Sofr30Avg 2.31624%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 7.174565346388293,
+    "ES": 7.325425228233132,
+    "F": 7.246322440599154,
+    "PO": 7.246322440599136,
+    "SB": 7.246322440599127,
+    "SC": 7.246322440599127
+   },
+   "speed": 215.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       2.31624
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 16.0
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Sofr30Avg 2.31624%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.439691393733743,
+    "ES": 4.592113957293125,
+    "F": 4.512191781913639,
+    "PO": 4.512191781913647,
+    "SB": 4.5121917819136375,
+    "SC": 4.5121917819136375
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       2.31624
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 50.9
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 51.3
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 15.6
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 11.3
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 3.0436%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 11.301764950581134,
+    "ES": 11.443691040444675,
+    "F": 11.369272653524293,
+    "PO": 11.369272653524295,
+    "SB": 11.36927265352427,
+    "SC": 11.36927265352427
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.0436
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 235.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 44.5
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 45.4
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 14.7
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 11.1
+    }
+   },
+   "name": "walToMaturity 235 PSA @ Sofr30Avg 3.0436%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 6.727350376009129,
+    "ES": 6.878667936711159,
+    "F": 6.799325166703018,
+    "PO": 6.79932516670305,
+    "SB": 6.79932516670303,
+    "SC": 6.79932516670303
+   },
+   "speed": 235.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.0436
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 38.9
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 40.3
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 14.0
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 11.0
+    }
+   },
+   "name": "walToMaturity 350 PSA @ Sofr30Avg 3.0436%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.944995970590023,
+    "ES": 5.097314336025035,
+    "F": 5.017446796859351,
+    "PO": 5.01744679685936,
+    "SB": 5.017446796859356,
+    "SC": 5.017446796859356
+   },
+   "speed": 350.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.0436
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 500.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 31.5
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 33.6
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 13.0
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 10.9
+    }
+   },
+   "name": "walToMaturity 500 PSA @ Sofr30Avg 3.0436%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 3.700605182001237,
+    "ES": 3.8531043424668994,
+    "F": 3.7731420033009755,
+    "PO": 3.7731420033009773,
+    "SB": 3.7731420033009715,
+    "SC": 3.7731420033009715
+   },
+   "speed": 500.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.0436
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 135.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 21.1
+    }
+   },
+   "name": "walToMaturity 135 PSA @ Sofr30Avg 3.31624%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 9.676887102185006,
+    "ES": 9.82335667213031,
+    "F": 9.74655592859387,
+    "PO": 9.746555928593875,
+    "SB": 9.746555928593883,
+    "SC": 9.746555928593883
+   },
+   "speed": 135.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.31624
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 180.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 18.7
+    }
+   },
+   "name": "walToMaturity 180 PSA @ Sofr30Avg 3.31624%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 8.106720654641107,
+    "ES": 8.256315190605966,
+    "F": 8.177875882632648,
+    "PO": 8.177875882632653,
+    "SB": 8.177875882632652,
+    "SC": 8.177875882632652
+   },
+   "speed": 180.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.31624
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 215.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 16.8
+    }
+   },
+   "name": "walToMaturity 215 PSA @ Sofr30Avg 3.31624%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 7.174565346388293,
+    "ES": 7.325425228233132,
+    "F": 7.246322440599154,
+    "PO": 7.246322440599136,
+    "SB": 7.246322440599127,
+    "SC": 7.246322440599127
+   },
+   "speed": 215.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.31624
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 6.5
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Sofr30Avg 3.31624%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.439691393733743,
+    "ES": 4.592113957293125,
+    "F": 4.512191781913639,
+    "PO": 4.512191781913647,
+    "SB": 4.5121917819136375,
+    "SC": 4.5121917819136375
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.31624
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 20.5
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 20.8
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 7.1
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 5.5
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 4.5968%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 11.301764950581134,
+    "ES": 11.443691040444675,
+    "F": 11.369272653524293,
+    "PO": 11.369272653524295,
+    "SB": 11.36927265352427,
+    "SC": 11.36927265352427
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.5968
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 235.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 13.4
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 14.0
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 6.3
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 5.4
+    }
+   },
+   "name": "walToMaturity 235 PSA @ Sofr30Avg 4.5968%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 6.727350376009129,
+    "ES": 6.878667936711159,
+    "F": 6.799325166703018,
+    "PO": 6.79932516670305,
+    "SB": 6.79932516670303,
+    "SC": 6.79932516670303
+   },
+   "speed": 235.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.5968
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": 7.2
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 8.1
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 5.5
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 5.3
+    }
+   },
+   "name": "walToMaturity 350 PSA @ Sofr30Avg 4.5968%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.944995970590023,
+    "ES": 5.097314336025035,
+    "F": 5.017446796859351,
+    "PO": 5.01744679685936,
+    "SB": 5.017446796859356,
+    "SC": 5.017446796859356
+   },
+   "speed": 350.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.5968
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 500.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DS": {
+     "price": 6.04271,
+     "yield": -1.2
+    },
+    "ES": {
+     "price": 6.04271,
+     "yield": 0.2
+    },
+    "SB": {
+     "price": 116.25626,
+     "yield": 4.6
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": 5.2
+    }
+   },
+   "name": "walToMaturity 500 PSA @ Sofr30Avg 4.5968%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 3.700605182001237,
+    "ES": 3.8531043424668994,
+    "F": 3.7731420033009755,
+    "PO": 3.7731420033009773,
+    "SB": 3.7731420033009715,
+    "SC": 3.7731420033009715
+   },
+   "speed": 500.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.5968
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 135.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 7.1
+    }
+   },
+   "name": "walToMaturity 135 PSA @ Sofr30Avg 4.85812%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 9.676887102185006,
+    "ES": 9.82335667213031,
+    "F": 9.74655592859387,
+    "PO": 9.746555928593875,
+    "SB": 9.746555928593883,
+    "SC": 9.746555928593883
+   },
+   "speed": 135.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.85812
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 180.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 4.6
+    }
+   },
+   "name": "walToMaturity 180 PSA @ Sofr30Avg 4.85812%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 8.106720654641107,
+    "ES": 8.256315190605966,
+    "F": 8.177875882632648,
+    "PO": 8.177875882632653,
+    "SB": 8.177875882632652,
+    "SC": 8.177875882632652
+   },
+   "speed": 180.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.85812
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 215.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": 2.6
+    }
+   },
+   "name": "walToMaturity 215 PSA @ Sofr30Avg 4.85812%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 7.174565346388293,
+    "ES": 7.325425228233132,
+    "F": 7.246322440599154,
+    "PO": 7.246322440599136,
+    "SB": 7.246322440599127,
+    "SC": 7.246322440599127
+   },
+   "speed": 215.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.85812
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": -8.3
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Sofr30Avg 4.85812%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.439691393733743,
+    "ES": 4.592113957293125,
+    "F": 4.512191781913639,
+    "PO": 4.512191781913647,
+    "SB": 4.5121917819136375,
+    "SC": 4.5121917819136375
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.85812
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SB": {
+     "price": 116.25626,
+     "yield": -1.2
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": -0.1
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 6.15%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 11.301764950581134,
+    "ES": 11.443691040444675,
+    "F": 11.369272653524293,
+    "PO": 11.369272653524295,
+    "SB": 11.36927265352427,
+    "SC": 11.36927265352427
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       6.15
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 235.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SB": {
+     "price": 116.25626,
+     "yield": -2.0
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": -0.2
+    }
+   },
+   "name": "walToMaturity 235 PSA @ Sofr30Avg 6.15%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 6.727350376009129,
+    "ES": 6.878667936711159,
+    "F": 6.799325166703018,
+    "PO": 6.79932516670305,
+    "SB": 6.79932516670303,
+    "SC": 6.79932516670303
+   },
+   "speed": 235.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       6.15
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SB": {
+     "price": 116.25626,
+     "yield": -2.7
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": -0.3
+    }
+   },
+   "name": "walToMaturity 350 PSA @ Sofr30Avg 6.15%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.944995970590023,
+    "ES": 5.097314336025035,
+    "F": 5.017446796859351,
+    "PO": 5.01744679685936,
+    "SB": 5.017446796859356,
+    "SC": 5.017446796859356
+   },
+   "speed": 350.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       6.15
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 500.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SB": {
+     "price": 116.25626,
+     "yield": -3.6
+    },
+    "SC": {
+     "price": 102.1566,
+     "yield": -0.4
+    }
+   },
+   "name": "walToMaturity 500 PSA @ Sofr30Avg 6.15%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 3.700605182001237,
+    "ES": 3.8531043424668994,
+    "F": 3.7731420033009755,
+    "PO": 3.7731420033009773,
+    "SB": 3.7731420033009715,
+    "SC": 3.7731420033009715
+   },
+   "speed": 500.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       6.15
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 135.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": -9.7
+    }
+   },
+   "name": "walToMaturity 135 PSA @ Sofr30Avg 6.4%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 9.676887102185006,
+    "ES": 9.82335667213031,
+    "F": 9.74655592859387,
+    "PO": 9.746555928593875,
+    "SB": 9.746555928593883,
+    "SC": 9.746555928593883
+   },
+   "speed": 135.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       6.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 180.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": -12.3
+    }
+   },
+   "name": "walToMaturity 180 PSA @ Sofr30Avg 6.4%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 8.106720654641107,
+    "ES": 8.256315190605966,
+    "F": 8.177875882632648,
+    "PO": 8.177875882632653,
+    "SB": 8.177875882632652,
+    "SC": 8.177875882632652
+   },
+   "speed": 180.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       6.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 215.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": -14.3
+    }
+   },
+   "name": "walToMaturity 215 PSA @ Sofr30Avg 6.4%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 7.174565346388293,
+    "ES": 7.325425228233132,
+    "F": 7.246322440599154,
+    "PO": 7.246322440599136,
+    "SB": 7.246322440599127,
+    "SC": 7.246322440599127
+   },
+   "speed": 215.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       6.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 12.65625,
+     "yield": -25.5
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Sofr30Avg 6.4%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DS": 4.439691393733743,
+    "ES": 4.592113957293125,
+    "F": 4.512191781913639,
+    "PO": 4.512191781913647,
+    "SB": 4.5121917819136375,
+    "SC": 4.5121917819136375
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       6.4
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "walDiffDecimals": 3,
+ "walField": "balanceWal",
+ "walTolerance": 0.15,
+ "waterfall": {
+  "deal": {
+   "agencyCoverage": {
+    "classes": {
+     "1": [
+      "CA",
+      "FA",
+      "PA",
+      "PL",
+      "SA"
+     ],
+     "3": [
+      "DA",
+      "DL"
+     ],
+     "4": [
+      "IO"
+     ]
+    },
+    "modelled": [
+     "2"
+    ],
+    "refused": {
+     "1": "Group 1 is backed by underlying certificates (2022-171 GF (100%), 2022-171 GS (100%)): 2022-171's Group 2 is modelled from its own supplement; 2022-171 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data)",
+     "3": "Group 3 is backed by underlying certificates (2010-157 GL (97.10899104%), 2010-158 PE (100%), 2011-013 KB (100%), 2011-018 NC (100%) and 13 more): its 15 underlying trusts are modelled from their own supplements; 2010-157 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2010-158 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-013 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-018 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-024 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-037 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-041 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-044 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-051 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-071 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-073 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-082 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-083 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-102 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-107 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data)",
+     "4": "Group 4 is backed by underlying certificates (2020-144 EI (44.76238452%), 2020-144 LI (46.00973189%), 2020-151 HI (0.1687627259%), 2021-006 QI (57.16938922%) and 1 more): its 4 underlying trusts are modelled from their own supplements; 2020-144 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-151 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2021-006 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2021-050 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data)"
+    }
+   },
+   "assemblyDisclosures": [
+    "Agency CMO: classes DS, ES, F bear the floating, inverse floating or toggle rates the Terms Sheet's table states on their index, within their minimum and maximum rates; a yield table printed by index level is run at each level it prints, and every other run holds the index at the engine's level",
+    "Agency CMO: classes are paid on day 20 of each month from 2022-12-20; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2022-11-20, paid 19 days after the period ends)",
+    "Agency CMO: classes DS, ES, F accrue, as the Accrual Period table states, from day 20 of the month before the Distribution Date through day 19 of its month (30 days on 30/360), and are paid on it",
+    "Agency CMO: classes DS, ES, F pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
+    "Agency CMO: Class RR is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
+    "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
+    "Agency CMO: Group 2's principal follows its Allocation of Principal (page 5)",
+    "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 4 classes, $58,333,334.04)",
+    "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
+    "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
+    "Agency CMO: the MX classes SB, SC accrue on the Accrual Period table's floating window, as its Regular floating classes do, not over their components' calendar month",
+    "Agency CMO: the MX classes SB, SC are modelled as exchanges of their REMIC classes (Schedule I, page 30), each paid its components' principal and interest",
+    "Agency CMO: the notionals of classes DS (SUBGROUP_2A), ES (SUBGROUP_2B) follow the share of a group's or a subgroup's Trust Assets the Notional Classes table states (page 5)",
+    "Agency CMO: modelled in Group 2 of 4; Group 1 is not modelled: Group 1 is backed by underlying certificates (2022-171 GF (100%), 2022-171 GS (100%)): 2022-171's Group 2 is modelled from its own supplement; 2022-171 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); Group 3 is not modelled: Group 3 is backed by underlying certificates (2010-157 GL (97.10899104%), 2010-158 PE (100%), 2011-013 KB (100%), 2011-018 NC (100%) and 13 more): its 15 underlying trusts are modelled from their own supplements; 2010-157 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2010-158 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-013 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-018 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-024 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-037 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-041 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-044 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-051 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-071 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-073 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-082 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-083 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-102 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2011-107 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); Group 4 is not modelled: Group 4 is backed by underlying certificates (2020-144 EI (44.76238452%), 2020-144 LI (46.00973189%), 2020-151 HI (0.1687627259%), 2021-006 QI (57.16938922%) and 1 more): its 4 underlying trusts are modelled from their own supplements; 2020-144 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-151 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2021-006 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2021-050 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); MX Class PT exchanges classes of Group 1, which is not modelled"
+   ],
+   "balanceAtIssuance": 58333334.0,
+   "closingDate": "2022-11-30",
+   "collateralBalance": 58333334.0,
+   "collateralSubgroups": {
+    "2A": "1",
+    "2B": "1"
+   },
+   "cutoffDate": "2022-11-01",
+   "dealName": "GNMA 2022-200",
+   "dealType": "agency_cmo",
+   "exchangeShares": [
+    {
+     "exchangeTranche": "SB",
+     "shares": [
+      {
+       "shareAmount": 26217299.0,
+       "trancheName": "DS"
+      },
+      {
+       "shareAmount": 23782701.0,
+       "trancheName": "ES"
+      },
+      {
+       "shareAmount": 8333334.0,
+       "trancheName": "PO"
+      }
+     ]
+    },
+    {
+     "exchangeTranche": "SC",
+     "shares": [
+      {
+       "shareAmount": 16021684.0,
+       "trancheName": "DS"
+      },
+      {
+       "shareAmount": 14533874.0,
+       "trancheName": "ES"
+      },
+      {
+       "shareAmount": 8333334.0,
+       "trancheName": "PO"
+      }
+     ]
+    }
+   ],
+   "fieldProvenance": {
+    "coupon.DS": {
+     "clause": "the class's coupon basis in the capital structure (inverse_floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.ES": {
+     "clause": "the class's coupon basis in the capital structure (inverse_floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.F": {
+     "clause": "the class's coupon basis in the capital structure (floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.PO": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.RR": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.SB": {
+     "from": "the deal's structure (a class the capital structure does not list)",
+     "source": "derived"
+    },
+    "coupon.SC": {
+     "from": "the deal's structure (a class the capital structure does not list)",
+     "source": "derived"
+    },
+    "exchange": {
+     "from": "the class balances (a combination sums to its components)",
+     "source": "derived"
+    },
+    "waterfall.excess": {
+     "assumed": "the excess cash flow order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.interest": {
+     "assumed": "the interest order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.loss_allocation": {
+     "assumed": "losses written down in the reverse of the principal order",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.principal": {
+     "assumed": "the principal order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    }
+   },
+   "firstPaymentDate": "2022-12-20",
+   "interestTreatment": "Guaranteed",
+   "modelGaps": [
+    {
+     "affects": [
+      "principal",
+      "credit_enhancement"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "triggers",
+     "kind": "not_located",
+     "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_DS, AGENCY_FIRST_ACCRUAL_ES, AGENCY_FIRST_ACCRUAL_F \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+    },
+    {
+     "affects": [
+      "interest",
+      "yield"
+     ],
+     "classes": [
+      "DS",
+      "ES",
+      "RR"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "what the class accrues interest on (the read did not run or did not finish)",
+     "kind": "not_located",
+     "model_has": "the build its name and class type give (the read did not run or did not finish)"
+    }
+   ],
+   "poolInformation": {
+    "loanCount": null,
+    "weightedAverageLTV": null,
+    "weightedAverageOriginalTerm": null,
+    "weightedAverageRemainingTerm": null
+   },
+   "poolStratification": {
+    "pools": [
+     {
+      "aggregateBalance": 30586849.04,
+      "grossApr": 6.405,
+      "group": "2A",
+      "originalTermMonths": 361,
+      "poolNum": 1,
+      "remainingTermMonths": 358
+     },
+     {
+      "aggregateBalance": 27746485.0,
+      "grossApr": 6.57,
+      "group": "2B",
+      "originalTermMonths": 359,
+      "poolNum": 2,
+      "remainingTermMonths": 358
+     }
+    ]
+   },
+   "scheduledVariables": [
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2023-01-03",
+     "groupNum": 2,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_DS"
+    },
+    {
+     "beginDate": "2023-01-04",
+     "endDate": "2100-12-31",
+     "groupNum": 2,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_DS"
+    },
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2023-01-03",
+     "groupNum": 2,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_ES"
+    },
+    {
+     "beginDate": "2023-01-04",
+     "endDate": "2100-12-31",
+     "groupNum": 2,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_ES"
+    },
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2023-01-03",
+     "groupNum": 2,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_F"
+    },
+    {
+     "beginDate": "2023-01-04",
+     "endDate": "2100-12-31",
+     "groupNum": 2,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_F"
+    }
+   ],
+   "tranches": [
+    {
+     "_coverTypes": {
+      "interest": [
+       "INV",
+       "IO"
+      ],
+      "page": 1,
+      "principal": [
+       "NTL(PT)"
+      ],
+      "printed": "NTL(PT)/INV/IO"
+     },
+     "cap": 6.15,
+     "cashflowType": "IO",
+     "classReference": "DS",
+     "compounding": "SemiAnnual",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_DS') > 0, 3.1064, MIN(MAX(6.15 + -1 * sofr_30avg, 0), 6.15))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2022-12-20",
+     "firstSettleDate": "2022-11-20",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 615.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 0.0,
+     "groupNum": "1",
+     "kind": "io_strip",
+     "notionalReference": "SUBGROUP_2A",
+     "originalBalance": 26217299.0,
+     "payDay": 20,
+     "payDelay": 0,
+     "resetSlope": -1.0,
+     "subordinationOrder": 0,
+     "trancheName": "DS",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "INV",
+       "IO"
+      ],
+      "page": 1,
+      "principal": [
+       "NTL(PT)"
+      ],
+      "printed": "NTL(PT)/INV/IO"
+     },
+     "cap": 6.15,
+     "cashflowType": "IO",
+     "classReference": "ES",
+     "compounding": "SemiAnnual",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_ES') > 0, 3.1064, MIN(MAX(6.15 + -1 * sofr_30avg, 0), 6.15))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2022-12-20",
+     "firstSettleDate": "2022-11-20",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 615.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 0.0,
+     "groupNum": "1",
+     "kind": "io_strip",
+     "notionalReference": "SUBGROUP_2B",
+     "originalBalance": 23782701.0,
+     "payDay": 20,
+     "payDelay": 0,
+     "resetSlope": -1.0,
+     "subordinationOrder": 1,
+     "trancheName": "ES",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FLT"
+      ],
+      "page": 1,
+      "principal": [
+       "PT"
+      ],
+      "printed": "PT/FLT"
+     },
+     "cap": 7.0,
+     "cashflowType": "PI",
+     "classReference": "F",
+     "compounding": "SemiAnnual",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_F') > 0, 3.8936, MIN(MAX(0.85 + 1 * sofr_30avg, 0.85), 7))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2022-12-20",
+     "firstSettleDate": "2022-11-20",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 85.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 0.85,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 50000000.0,
+     "payDay": 20,
+     "payDelay": 0,
+     "subordinationOrder": 2,
+     "trancheName": "F",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "PO"
+      ],
+      "page": 1,
+      "principal": [
+       "PT"
+      ],
+      "printed": "PT/PO"
+     },
+     "_initialCoupon": 0.0,
+     "cashflowType": "PI",
+     "classReference": "PO",
+     "compounding": "SemiAnnual",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2022-12-20",
+     "firstSettleDate": "2022-11-20",
+     "fixedCoupon": 0.0,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 8333334.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 3,
+     "trancheName": "PO",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "NPR"
+      ],
+      "page": 1,
+      "principal": [
+       "NPR"
+      ],
+      "printed": "NPR/NPR"
+     },
+     "_kindFromName": {
+      "kind": "residual",
+      "reads": [
+       "capital_structure class_type: 'NPR/NPR'"
+      ]
+     },
+     "cashflowType": "PI",
+     "classReference": "RR",
+     "compounding": "SemiAnnual",
+     "couponType": "None",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2022-12-20",
+     "firstSettleDate": "2022-11-20",
+     "fixedCoupon": 0.0,
+     "groupNum": "1",
+     "kind": "residual",
+     "originalBalance": 0.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 4,
+     "trancheName": "RR",
+     "trancheType": "Offered"
+    },
+    {
+     "_exchangeCombination": 2,
+     "cashflowType": "PI",
+     "classReference": "SB",
+     "compounding": "SemiAnnual",
+     "couponType": "None",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2022-12-20",
+     "firstSettleDate": "2022-11-20",
+     "groupNum": "1",
+     "originalBalance": 8333334.0,
+     "payDay": 20,
+     "payDelay": 0,
+     "subordinationOrder": 5,
+     "trancheName": "SB",
+     "trancheType": "Exchanged"
+    },
+    {
+     "_exchangeCombination": 3,
+     "cashflowType": "PI",
+     "classReference": "SC",
+     "compounding": "SemiAnnual",
+     "couponType": "None",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2022-12-20",
+     "firstSettleDate": "2022-11-20",
+     "groupNum": "1",
+     "originalBalance": 8333334.0,
+     "payDay": 20,
+     "payDelay": 0,
+     "subordinationOrder": 6,
+     "trancheName": "SC",
+     "trancheType": "Exchanged"
+    }
+   ],
+   "triggers": [],
+   "unifiedWaterfall": {
+    "executionOrder": [
+     "INTEREST",
+     "PRINCIPAL_SCHEDULED",
+     "PRINCIPAL_UNSCHEDULED",
+     "PRINCIPAL_RECOVERY",
+     "WRITEDOWN"
+    ],
+    "groups": [],
+    "steps": [
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "DS",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "ES",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "F",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "PO",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "INTEREST"
+     },
+     {
+      "default": {
+       "children": [
+        {
+         "tranche": "F",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "PO",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "PRORATA"
+      },
+      "groupNum": 1,
+      "source": "scheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "children": [
+        {
+         "tranche": "F",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "PO",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "PRORATA"
+      },
+      "groupNum": 1,
+      "source": "unscheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "children": [
+        {
+         "tranche": "F",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "PO",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "PRORATA"
+      },
+      "groupNum": 1,
+      "source": "recovery",
+      "type": "PRINCIPAL"
+     },
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "PO",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "F",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "WRITEDOWN"
+     }
+    ]
+   },
+   "walScenarios": {
+    "absPercentages": [
+     0.0,
+     50.0,
+     100.0,
+     107.0,
+     135.0,
+     148.0,
+     180.0,
+     215.0,
+     235.0,
+     250.0,
+     253.0,
+     350.0,
+     400.0,
+     500.0
+    ],
+    "assumptions": {
+     "prepayConvention": "PSA"
+    },
+    "description": "Annex A yield/WAL sensitivity \u2014 walToMaturity from the to-maturity table, walToCall from the to-redemption-date table",
+    "indexSlices": [
+     {
+      "absPercentages": [
+       100.0,
+       235.0,
+       350.0,
+       500.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 2.0436,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         6.04271,
+         6.04271,
+         6.04271,
+         6.04271
+        ],
+        "trancheName": "DS",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         71.4,
+         65.3,
+         60.0,
+         53.0
+        ]
+       },
+       {
+        "priceToMaturity": [
+         6.04271,
+         6.04271,
+         6.04271,
+         6.04271
+        ],
+        "trancheName": "ES",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         71.9,
+         66.4,
+         61.6,
+         55.4
+        ]
+       },
+       {
+        "priceToMaturity": [
+         116.25626,
+         116.25626,
+         116.25626,
+         116.25626
+        ],
+        "trancheName": "SB",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         21.1,
+         20.2,
+         19.5,
+         18.5
+        ]
+       },
+       {
+        "priceToMaturity": [
+         102.1566,
+         102.1566,
+         102.1566,
+         102.1566
+        ],
+        "trancheName": "SC",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         15.0,
+         14.9,
+         14.7,
+         14.6
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       135.0,
+       180.0,
+       215.0,
+       400.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 2.31624,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         12.65625,
+         12.65625,
+         12.65625,
+         12.65625
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         30.2,
+         27.9,
+         26.0,
+         16.0
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       100.0,
+       235.0,
+       350.0,
+       500.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 3.0436,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         6.04271,
+         6.04271,
+         6.04271,
+         6.04271
+        ],
+        "trancheName": "DS",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         50.9,
+         44.5,
+         38.9,
+         31.5
+        ]
+       },
+       {
+        "priceToMaturity": [
+         6.04271,
+         6.04271,
+         6.04271,
+         6.04271
+        ],
+        "trancheName": "ES",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         51.3,
+         45.4,
+         40.3,
+         33.6
+        ]
+       },
+       {
+        "priceToMaturity": [
+         116.25626,
+         116.25626,
+         116.25626,
+         116.25626
+        ],
+        "trancheName": "SB",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         15.6,
+         14.7,
+         14.0,
+         13.0
+        ]
+       },
+       {
+        "priceToMaturity": [
+         102.1566,
+         102.1566,
+         102.1566,
+         102.1566
+        ],
+        "trancheName": "SC",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         11.3,
+         11.1,
+         11.0,
+         10.9
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       135.0,
+       180.0,
+       215.0,
+       400.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 3.31624,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         12.65625,
+         12.65625,
+         12.65625,
+         12.65625
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         21.1,
+         18.7,
+         16.8,
+         6.5
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       100.0,
+       235.0,
+       350.0,
+       500.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 4.5968,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         6.04271,
+         6.04271,
+         6.04271,
+         6.04271
+        ],
+        "trancheName": "DS",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         20.5,
+         13.4,
+         7.2,
+         -1.2
+        ]
+       },
+       {
+        "priceToMaturity": [
+         6.04271,
+         6.04271,
+         6.04271,
+         6.04271
+        ],
+        "trancheName": "ES",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         20.8,
+         14.0,
+         8.1,
+         0.2
+        ]
+       },
+       {
+        "priceToMaturity": [
+         116.25626,
+         116.25626,
+         116.25626,
+         116.25626
+        ],
+        "trancheName": "SB",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         7.1,
+         6.3,
+         5.5,
+         4.6
+        ]
+       },
+       {
+        "priceToMaturity": [
+         102.1566,
+         102.1566,
+         102.1566,
+         102.1566
+        ],
+        "trancheName": "SC",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         5.5,
+         5.4,
+         5.3,
+         5.2
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       135.0,
+       180.0,
+       215.0,
+       400.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 4.85812,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         12.65625,
+         12.65625,
+         12.65625,
+         12.65625
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         7.1,
+         4.6,
+         2.6,
+         -8.3
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       100.0,
+       235.0,
+       350.0,
+       500.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 6.15,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         116.25626,
+         116.25626,
+         116.25626,
+         116.25626
+        ],
+        "trancheName": "SB",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         -1.2,
+         -2.0,
+         -2.7,
+         -3.6
+        ]
+       },
+       {
+        "priceToMaturity": [
+         102.1566,
+         102.1566,
+         102.1566,
+         102.1566
+        ],
+        "trancheName": "SC",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         -0.1,
+         -0.2,
+         -0.3,
+         -0.4
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       135.0,
+       180.0,
+       215.0,
+       400.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 6.4,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         12.65625,
+         12.65625,
+         12.65625,
+         12.65625
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         -9.7,
+         -12.3,
+         -14.3,
+         -25.5
+        ]
+       }
+      ]
+     }
+    ],
+    "tranches": [
+     {
+      "trancheName": "CA",
+      "walToCall": [],
+      "walToMaturity": [
+       28.6,
+       null,
+       null,
+       null,
+       19.5,
+       null,
+       9.2,
+       3.1,
+       null,
+       null,
+       null,
+       null,
+       1.2,
+       null
+      ]
+     },
+     {
+      "trancheName": "FA",
+      "walToCall": [],
+      "walToMaturity": [
+       19.3,
+       null,
+       null,
+       null,
+       9.6,
+       null,
+       8.0,
+       7.1,
+       null,
+       null,
+       null,
+       null,
+       4.3,
+       null
+      ]
+     },
+     {
+      "trancheName": "PT",
+      "walToCall": [],
+      "walToMaturity": [
+       19.3,
+       null,
+       null,
+       null,
+       9.6,
+       null,
+       8.0,
+       7.1,
+       null,
+       null,
+       null,
+       null,
+       4.3,
+       null
+      ]
+     },
+     {
+      "trancheName": "SA",
+      "walToCall": [],
+      "walToMaturity": [
+       19.3,
+       null,
+       null,
+       null,
+       9.6,
+       null,
+       8.0,
+       7.1,
+       null,
+       null,
+       null,
+       null,
+       4.3,
+       null
+      ]
+     },
+     {
+      "trancheName": "PA",
+      "walToCall": [],
+      "walToMaturity": [
+       16.2,
+       null,
+       null,
+       null,
+       6.0,
+       null,
+       6.0,
+       6.0,
+       null,
+       null,
+       null,
+       null,
+       3.8,
+       null
+      ]
+     },
+     {
+      "trancheName": "PL",
+      "walToCall": [],
+      "walToMaturity": [
+       26.6,
+       null,
+       null,
+       null,
+       19.0,
+       null,
+       19.0,
+       19.0,
+       null,
+       null,
+       null,
+       null,
+       11.6,
+       null
+      ]
+     },
+     {
+      "trancheName": "DS",
+      "walToCall": [],
+      "walToMaturity": [
+       19.4,
+       null,
+       11.3,
+       null,
+       null,
+       null,
+       null,
+       null,
+       6.7,
+       null,
+       null,
+       4.9,
+       null,
+       3.7
+      ]
+     },
+     {
+      "trancheName": "ES",
+      "walToCall": [],
+      "walToMaturity": [
+       19.5,
+       null,
+       11.4,
+       null,
+       null,
+       null,
+       null,
+       null,
+       6.9,
+       null,
+       null,
+       5.1,
+       null,
+       3.9
+      ]
+     },
+     {
+      "trancheName": "F",
+      "walToCall": [],
+      "walToMaturity": [
+       19.5,
+       null,
+       11.4,
+       null,
+       null,
+       null,
+       null,
+       null,
+       6.8,
+       null,
+       null,
+       5.0,
+       null,
+       3.8
+      ]
+     },
+     {
+      "priceToMaturity": [
+       null,
+       null,
+       80.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       80.0,
+       null,
+       null,
+       80.0,
+       null,
+       80.0
+      ],
+      "trancheName": "PO",
+      "walToCall": [],
+      "walToMaturity": [
+       19.5,
+       null,
+       11.4,
+       null,
+       null,
+       null,
+       null,
+       null,
+       6.8,
+       null,
+       null,
+       5.0,
+       null,
+       3.8
+      ],
+      "yieldToMaturity": [
+       null,
+       null,
+       2.1,
+       null,
+       null,
+       null,
+       null,
+       null,
+       3.6,
+       null,
+       null,
+       4.8,
+       null,
+       6.4
+      ]
+     },
+     {
+      "trancheName": "SB",
+      "walToCall": [],
+      "walToMaturity": [
+       19.5,
+       null,
+       11.4,
+       null,
+       null,
+       null,
+       null,
+       null,
+       6.8,
+       null,
+       null,
+       5.0,
+       null,
+       3.8
+      ]
+     },
+     {
+      "trancheName": "SC",
+      "walToCall": [],
+      "walToMaturity": [
+       19.5,
+       null,
+       11.4,
+       null,
+       null,
+       null,
+       null,
+       null,
+       6.8,
+       null,
+       null,
+       5.0,
+       null,
+       3.8
+      ]
+     },
+     {
+      "trancheName": "DA",
+      "walToCall": [],
+      "walToMaturity": [
+       5.7,
+       null,
+       3.1,
+       null,
+       null,
+       2.5,
+       null,
+       null,
+       null,
+       1.6,
+       null,
+       null,
+       1.0,
+       null
+      ]
+     },
+     {
+      "trancheName": "DL",
+      "walToCall": [],
+      "walToMaturity": [
+       14.1,
+       null,
+       11.4,
+       null,
+       null,
+       10.1,
+       null,
+       null,
+       null,
+       7.4,
+       null,
+       null,
+       5.2,
+       null
+      ]
+     },
+     {
+      "priceToMaturity": [
+       null,
+       12.5,
+       null,
+       12.5,
+       null,
+       null,
+       null,
+       null,
+       null,
+       12.5,
+       12.5,
+       null,
+       12.5,
+       null
+      ],
+      "trancheName": "IO",
+      "walToCall": [],
+      "walToMaturity": [
+       15.6,
+       11.8,
+       null,
+       8.9,
+       null,
+       null,
+       null,
+       null,
+       null,
+       5.1,
+       null,
+       null,
+       3.3,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       13.7,
+       null,
+       10.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.3,
+       0.1,
+       null,
+       -10.5,
+       null
+      ]
+     }
+    ]
+   }
+  },
+  "projectionDate": "2022-11-30",
+  "settleDate": "2022-11-30"
+ }
+}
