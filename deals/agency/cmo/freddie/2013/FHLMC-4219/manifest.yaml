@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-4219
+name: FHLMC 4219
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2013
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2013-06-28
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/110289/4219oc
+  sha256: 6fdad26578519f984c971d16c2950c7977d86e8538413460d90f494bcf3d8b74
+  pages: 44
+model:
+  file: run.json
+  sha256: b57647c4b8b5e2b8dccc8bbeddb4c965de61d1ffeb40ac77c36aabdecd1f8fb4
+  builder_version: harmony-b68507cd4
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model.
+  tieout: 415/445
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 445
+    tie: 415
+    break: 0
+    not_run: 30
+  breaks: []
