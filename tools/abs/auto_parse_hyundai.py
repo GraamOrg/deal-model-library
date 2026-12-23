@@ -172,7 +172,7 @@ def parse(html: str) -> dict:
             refuse.append("Class A-2 split without the pro rata principal sentence")
         put("classes", classes, "summary class table / assumed sizes; assumed rates; day counts")
 
-    m = find(r"reserve account required amount[^.]{0,80}?is expected to be at least " + PCT +
+    m = find(r"reserve account required amount[^.]{0,80}?is expected to be (?:at least )?" + PCT +
              r" of the adjusted pool balance as of the cut-?off date", T)
     if m:
         put("reserve_pct_cutoff", float(m.group(1)), "summary: reserve account required amount (of the adjusted pool)")
