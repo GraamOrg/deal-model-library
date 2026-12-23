@@ -218,6 +218,7 @@ def parse(html: str) -> dict:
 
     # YSOC schedule.
     ysoc: list = []
+    ysoc2: list = []
     with reading("ysoc"):
         # "... set forth in the table immediately below" / (2016-A) "... in the schedule on the next page"
         if find(r"the YSOC Amount at each payment date is the amount set forth in the (?:table|schedule)", ex):
@@ -236,35 +237,60 @@ def parse(html: str) -> dict:
                 cells = []
                 for r in rows:
                     if paired:
-                        cells += [(r[k], r[k + 1]) for k in range(0, len(r) - 1, 2)]
+                        cells += [(r[k], r[k + 1], None) for k in range(0, len(r) - 1, 2)]
                     elif len(r) >= 2:
                         if len(r) > 2 and cell_num(r[1]) is not None:
                             two_rates = True
-                        cells.append((r[0], r[1]))
-                for label, val in cells:
+                        cells.append((r[0], r[1], r[2] if len(r) > 2 else None))
+                for label, val, val2 in cells:
                     v = cell_num(val)
                     if v is None:
                         continue
                     if re.match(r"Closing Date", label, re.I):
-                        ysoc.append([f["closing"][:7], v])
-                        continue
-                    mm = re.match(MON + r",?\s+(\d{4})", label)
-                    if mm:
-                        ysoc.append([month_key(mm.group(1), mm.group(2)), v])
+                        key = f["closing"][:7]
+                    else:
+                        mm = re.match(MON + r",?\s+(\d{4})", label)
+                        if not mm:
+                            continue
+                        key = month_key(mm.group(1), mm.group(2))
+                    ysoc.append([key, v])
+                    if val2 is not None and cell_num(val2) is not None:
+                        ysoc2.append([key, cell_num(val2)])
                 if paired:
                     ysoc.sort(key=lambda x: (x[0] != f["closing"][:7], x[0]))
             if two_rates:
                 refuse.append("YSOC schedule printed at two Required Rates (the rate steps down once the Class A-2 "
                               "Notes are paid in full; builder-queue/ysoc-steps-at-class-payoff.md)")
+                # Carried for the builder once it can switch schedules: the second Required Rate's
+                # column applies to Payment Dates after the Class A-2 Notes are paid in full.
+                if ysoc2 and find(r"Required Rate is assumed to be [^.]{0,200}?after the (?:date on which the )?Class A-2b? Notes (?:are|being) paid in full", T):
+                    put("ysoc_after_class", {"class": "A2", "schedule": ysoc2},
+                        "YSOC schedule, second Required Rate column (after the Class A-2 Notes are paid in full)")
             if not ysoc:
                 raise ValueError("YSOC schedule assumed but not read")
             put("ysoc", ysoc, "YSOC Amount schedule (first row: Closing Date)")
 
     # Overcollateralization target.
     with reading("oc_target"):
-        if find(r"on or prior to the payment date on which the Class A-2 Notes are paid in full, to a target amount of", T):
-            refuse.append("OC target steps down once the Class A-2 Notes are paid in full")
-        if ysoc:
+        m = find(r"\(i\) on or prior to the payment date on which the Class A-2 Notes are paid in full, to a target amount of "
+                 + PCT + r" and \(ii\) with respect to any payment date after the payment date on which the Class A-2 Notes "
+                 r"are paid in full, to a target amount of " + PCT + r", in each case, of the aggregate outstanding principal "
+                 r"balance of the receivables as of the end of the related collection period(?:; provided that, the target "
+                 r"amount will|, but) not (?:be )?less than " + PCT + r" of the aggregate starting principal balance of the receivables", T)
+        if m:
+            refuse.append("OC target steps down once the Class A-2 Notes are paid in full "
+                          "(builder-queue/oc-target-steps-at-class-payoff.md)")
+            # Carried for the builder once it can step the target.
+            put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization target until the Class A-2 Notes are paid in full")
+            put("oc_target_after_class", {"class": "A2", "pct": float(m.group(2))},
+                "summary: Overcollateralization target after the Class A-2 Notes are paid in full")
+            put("oc_floor_pct_cutoff", float(m.group(3)), "summary: Overcollateralization floor")
+        elif find(r"on or prior to the payment date on which the Class A-2 Notes are paid in full, to a target amount of", T):
+            refuse.append("OC target steps down once the Class A-2 Notes are paid in full "
+                          "(builder-queue/oc-target-steps-at-class-payoff.md)")
+        if "oc_target_after_class" in f:
+            pass  # read above
+        elif ysoc:
             m = find(r"to a target amount of " + PCT + r" of the aggregate (?:outstanding )?principal balance of the receivables "
                      r"as of the end of the related collection period less the YSOC Amount(?: of those receivables)?"
                      r"(?: as of the last day of the related collection period)?, but not less than " + PCT +
