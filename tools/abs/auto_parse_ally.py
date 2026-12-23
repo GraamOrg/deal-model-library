@@ -100,8 +100,23 @@ def parse(html: str) -> dict:
     m = find(r"each payment on the receivables is made on the last day of each month[^.]{0,80}?commencing in "
              r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})", ex)
     first_pay = f"{int(m.group(2)):04d}-{MONTHS[m.group(1).lower()]:02d}" if m else None
+    if first_pay is None and f.get("cutoff") and find(
+            r"each payment on the receivables is made on the last day of each month", ex):
+        # Before 2024 the assumption names no month; the pools are as of the cutoff date and 2024-1 ..
+        # 2026-1 print "commencing in" the cutoff date's own month (February 1, 2024 -> February 2024).
+        first_pay = f["cutoff"][:7]
 
     rates: dict[str, float] = {}
+    # 2017-4 .. 2024-1 print A-2/A-3 tables for a minimum, a maximum and a base case balance, each
+    # with its own assumed rates: "(z) the tables relating to the Class A-2 base case principal
+    # balance and the Class A-3 base case principal balance, interest accrues on the notes at a per
+    # annum fixed rate for the Class A-2 Notes of 2.83% and for the Class A-3 Notes of 3.50%". The
+    # base case tables are the ones read below, so their rates come first.
+    m = find(r"tables relating to the Class [^,]{0,200}?base case principal balance[^,]{0,200}?, interest accrues "
+             r"on the notes at a per annum fixed rate (.{0,300}?)(?:, and none|\(|$)", ex)
+    if m:
+        for mm in re.finditer(r"(?:for )?the Class " + CLS + r" Notes of (\d+(?:\.\d+)?)%", m.group(1)):
+            rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
     for mm in re.finditer(r"(?:for )?the Class " + CLS + r" Notes of (\d+(?:\.\d+)?)%", ex):
         rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
     days: dict[str, str] = {}
@@ -118,10 +133,12 @@ def parse(html: str) -> dict:
     # 2024 prints "of the Aggregate Receivables Face Amount as of the first day of that monthly
     # period": the face amount is the pool balance when the Discount Rate is 0.00% (refused otherwise).
     m = find(r"basic servicing fee is paid monthly and equals " + PCT +
-             r" of the (?:Pool Balance|Aggregate Receivables Face Amount)", ex)
+             r"(?: of the (?:Pool Balance|Aggregate Receivables Face Amount|aggregate receivables principal balance"
+             r"|aggregate outstanding principal balance of the receivables)| per annum)", ex)
+    # (2013-1 .. 2019-2: "equals 1.00% per annum", the base being the pool balance per "Servicing Fees".)
     if m:
         put("servicing_pct", float(m.group(1)), "assumption: basic servicing fee")
-    if find(r"all\s+other fees, expenses and indemnities are equal to zero", ex):
+    if find(r"all\s+other fees(?:, expenses and indemnities| and expenses) are equal to zero", ex):
         put("other_fees", 0, "assumption: all other fees zero")
     m = find(r"its (\d+(?:\.\d+)?)% clean-up call option", ex) or find(r"its (\d+(?:\.\d+)?)% clean-up call option", T)
     if m:
@@ -151,7 +168,7 @@ def parse(html: str) -> dict:
             if sum(1 for h in hs if h) >= 2:
                 hdr = [cls_name(h.group(1)) if h else None for h in hs]
                 continue
-            if hdr and r and re.match(r"(Initial Principal Balance|Principal Amount)", r[0], re.I):
+            if hdr and r and re.match(r"(Initial Principal Balance|Principal Amount|Principal Balance$)", r[0], re.I):
                 vals = [cell_num(c) for c in r[1:]]
                 names = [h for h in hdr if h]
                 if len(vals) == len(names):
@@ -205,6 +222,8 @@ def parse(html: str) -> dict:
             mm = re.search(r"Principal Balance Outstanding\s*-\s*Class " + CLS + r" Notes", b[1])
             if mm:
                 cur = cls_name(mm.group(1))
+            elif cur and re.match(r"\((?:Minimum|Maximum) Principal Balance\)", b[1].strip()):
+                cur = None  # the potential min / max size tables; the base case table follows
             continue
         for r in b[1]:
             if re.match(r"Distribution Date", r[0], re.I) and speeds is None and len(r) > 1:
