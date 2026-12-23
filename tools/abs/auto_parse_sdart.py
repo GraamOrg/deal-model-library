@@ -204,7 +204,9 @@ def parse(html: str) -> dict:
                   + r" of the Pool Balance as of the cut-off date", T), "Specified Reserve Account Balance")
     if m:
         put("reserve_pct_cutoff", float(m.group(1)), "reserve account")
-    m = need(find(r"the Pool Balance has declined to " + PCT + r" or less of the Pool Balance as of the cut-off date", T),
+    # SDART 2013: "the then-outstanding Pool Balance on the last day of any Collection Period has
+    # declined to 10% or less of the Pool Balance as of the cut-off date".
+    m = need(find(r"Pool Balance(?: on the last day of any Collection Period)? has declined to " + PCT + r" or less of the Pool Balance as of the cut-off date", T),
              "clean-up call")
     if m:
         put("cleanup_pct", float(m.group(1)), "optional redemption")
