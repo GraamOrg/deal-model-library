@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: ALLYA-2016-2
+name: Ally Auto Receivables Trust 2016-2
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: ally
+  vintage: 2016
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2016-03-02
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1666947/000119312516482392/d123634d424b5.htm
+  sha256: 410b24b972c665fa501917069f37cd8695a367a7c0a69f426c128c5606785dcb
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ally f1c31e159453, auto.py d40c1bdf6b2d)
+  sha256: d995c5583416b79431705ef94d04057e675972343a0d15ea219754f8688f4ae6
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 98/98
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 98
+    tie: 98
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BLAST-2025-3
+name: Bridgecrest Lending Auto Securitization Trust 2025-3
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: blast
+  vintage: 2025
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2025-07-29
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2075766/000110465925070765/tm2520926d8_424b5.htm
+  sha256: 165ab9a37e1127f6c183f8e9ecf6198f4a259bb6f75d9fdd1830f1f09e2a8c7d
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_bridgecrest 405fabd15b83, auto.py d40c1bdf6b2d)
+  sha256: b39d955a5251bc5941d7e9731538ad595d353c2575bd8b5ac31d7b43e9991f2b
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 70/70
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 70
+    break: 0
+    not_run: 0
+  breaks: []

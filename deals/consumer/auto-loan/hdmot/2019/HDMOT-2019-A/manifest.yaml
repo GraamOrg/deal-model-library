@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HDMOT-2019-A
+name: Harley-Davidson Motorcycle Trust 2019-A
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: hdmot
+  vintage: 2019
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2019-06-26
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1778781/000104746919003751/a2239076z424b5.htm
+  sha256: f79c87a51f3c356e72bdedd7e1fee5828a92e9512e15b4e24fc8399d77a5e73c
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_harley ac2bbfa7c9e6, auto.py d40c1bdf6b2d)
+  sha256: f0e509292d4645c4412f4a40989eff25b4a8f12559b53104d6cd255348bbb2bd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

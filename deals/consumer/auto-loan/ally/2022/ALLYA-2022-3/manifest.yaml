@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: ALLYA-2022-3
+name: Ally Auto Receivables Trust 2022-3
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: ally
+  vintage: 2022
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2022-12-14
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1954336/000119312522300997/d368777d424b5.htm
+  sha256: b5d27c5a0c1c437e3bfaf2250e80ff54039cceaeaa399ec0c9a27ce1e01c02c1
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ally f1c31e159453, auto.py d40c1bdf6b2d)
+  sha256: 80825a92f171643f075ca0dcf7ad61828068443f864e2f785a2bc2e4cd5f1814
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []
