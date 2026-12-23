@@ -124,23 +124,57 @@ def parse(html: str) -> dict:
                  + PCT + r" or less of the aggregate starting principal balance", ex)
         put("cleanup_pct", float(m.group(1)), "assumption: optional purchase")
 
+    zero_classes: set[str] = set()
     with reading("classes"):
         bal: dict[str, float] = {}
         for mm in re.finditer(r"Class " + CLS + r" Notes with an initial principal amount of " + MONEY, ex):
             bal[cls_name(mm.group(1))] = num(mm.group(2))
+        # 2014-B .. 2017-A: "(k) the principal amount of the Class A-2 Notes is allocated to Class A-2a
+        # Notes in the amount of $320,000,000 and to Class A-2b Notes in the amount of $0".
+        mm = find(r"the principal amount of the Class " + CLS + r" Notes is allocated to Class " + CLS
+                  + r" Notes in the amount of " + MONEY + r" and to Class " + CLS + r" Notes in the amount of " + MONEY, ex)
+        if mm:
+            bal[cls_name(mm.group(2))] = num(mm.group(3))
+            bal[cls_name(mm.group(4))] = num(mm.group(5))
+        # A class the tables assume at $0 is not run.
+        assumed = set(bal)
+        for c in [k for k, v in bal.items() if v == 0]:
+            del bal[c]
+            zero_classes.add(c)
         # A class split in two (A-2 = A-2a + A-2b) is run as its parts.
         for c in list(bal):
             if any(k != c and k.startswith(c) for k in bal):
                 del bal[c]
-        if not bal:
+        if not bal or not any(k.startswith("A1") for k in bal):
             # Deals to 2018 state no class sizes in the assumptions: the tables run the summary's
             # "Class A-1 2.25000% Fixed Rate Asset-Backed Notes in the aggregate initial principal
-            # amount of $161,000,000;".
+            # amount of $161,000,000;". 2018-D states only the A-2 split it assumes ("the issuing
+            # entity issues Class A-2 Notes with an initial principal amount of $392,000,000
+            # consisting of Class A-2a Notes ... $196,000,000 and Class A-2b Notes ... $196,000,000",
+            # cover 322/70): the assumption's classes stand, the summary gives the rest.
             # The summary is the first place the sentence is printed.
+            summ: dict[str, float] = {}
             for mm in re.finditer(r"\bClass " + CLS + r" [\d.]+% (?:Fixed Rate )?Asset[- ]Backed Notes,? in the aggregate "
                                   r"(?:initial|original) principal amount of " + MONEY, T):
-                bal.setdefault(cls_name(mm.group(1)), num(mm.group(2)))
-            f["_found"]["classes_note"] = "class sizes from the summary (the assumptions state none)"
+                summ.setdefault(cls_name(mm.group(1)), num(mm.group(2)))
+            # The split A-2: "Class A-2 Asset-Backed Notes in the aggregate original principal amount of
+            # $262,000,000, comprised of $131,000,000 Class A-2a 0.79% Fixed Rate Asset-Backed Notes and
+            # $131,000,000 Class A-2b One-Month LIBOR plus 0.28% Floating Rate Asset-Backed Notes".
+            mm = find(r"\bClass " + CLS + r" Asset[- ]Backed Notes,? in the aggregate (?:initial|original) principal amount of "
+                      + MONEY + r",? (?:which (?:will be|is) )?comprised of " + MONEY + r" Class " + CLS + r" [^;]{0,120}? and "
+                      + MONEY + r" Class " + CLS + r" ", T)
+            if mm and num(mm.group(3)) + num(mm.group(5)) == num(mm.group(2)):
+                summ.setdefault(cls_name(mm.group(4)), num(mm.group(3)))
+                summ.setdefault(cls_name(mm.group(6)), num(mm.group(5)))
+            def base(x: str) -> str:
+                return re.match(r"A\d|[A-E]", x).group()
+            for c, v in summ.items():
+                # a class the assumptions size (or split, or assume at $0) stands as assumed
+                if any(base(k) == base(c) for k in assumed):
+                    continue
+                bal[c] = v
+            bal = dict(sorted(bal.items()))
+            f["_found"]["classes_note"] = "class sizes from the summary (the assumptions state none, or only the A-2 split)"
         rates: dict[str, float] = {}
         days: dict[str, str] = {}
         for mm in re.finditer(PCT + r"(?: per annum)? for the Class " + CLS + r" Notes based on an? (actual/360|30/360) day count", ex, re.I):
@@ -183,8 +217,9 @@ def parse(html: str) -> dict:
         # The assumptions' "... will (re)pay principal to the Class A-2 Notes, pro rata between the
         # Class A-2a Notes and the Class A-2b Notes"; 2018-D states it only in the principal order
         # ("(2) to the Class A-2 Notes, pro rata between the Class A-2a Notes and the Class A-2b Notes").
-        if any("principal_group" in c for c in classes) and not find(
-                r"to the Class A-2 Notes, pro rata between the Class A-2a Notes and the Class A-2b Notes", T):
+        # (2015-A: "pro rata among"; 2014-B assumes the A-2b at $0, so the A-2a runs alone.)
+        if len([c for c in classes if "principal_group" in c]) > 1 and not find(
+                r"to the Class A-2 Notes, pro rata (?:between|among) the Class A-2a Notes and the Class A-2b Notes", T):
             refuse.append("Class A-2 split without the pro rata assumption")
         put("classes", classes, "assumptions: class sizes, assumed rates and day counts")
 
@@ -365,6 +400,22 @@ def parse(html: str) -> dict:
                         wal_mat[c] = [cell_num(x) for x in r[1:]]
                     cur = []
                     break
+        # One table for pro rata classes (2014-B .. 2019-A: "Percentage of Original Class A-2 Notes
+        # Principal Amount" with A-2a / A-2b paid pro rata): each member gets that table's WALs.
+        for g in [k for k in wal_call if k not in {c["name"] for c in f.get("classes", [])}]:
+            members = [c["name"] for c in f.get("classes", []) if c.get("principal_group") == g]
+            if members:
+                for c in members:
+                    wal_call[c] = wal_call[g]
+                    if g in wal_mat:
+                        wal_mat[c] = wal_mat[g]
+                del wal_call[g]
+                wal_mat.pop(g, None)
+        # A class the tables assume at $0 shares its table's caption ("Class A-2a Notes and Class
+        # A-2b Notes", 2014-B) but is not run.
+        for c in zero_classes:
+            wal_call.pop(c, None)
+            wal_mat.pop(c, None)
         put("abs", speeds, "decrement tables")
         put("wal_call", wal_call, "decrement tables: to Optional Purchase")
         put("wal_maturity", wal_mat, "decrement tables")
