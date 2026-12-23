@@ -352,7 +352,8 @@ def parse(html: str) -> dict:
                      r"(?:held by the issuing entity )?"
                      r"as of the end of the related collection period less the YSOC Amount(?: of those receivables)?"
                      r"(?: as of the last day of the related collection period)?, but not less than " + PCT +
-                     r" of the aggregate starting principal balance of the receivables less the YSOC Amount as "
+                     r" of the aggregate starting principal balance of the receivables (?:as of the closing date )?"
+                     r"less the YSOC Amount (?:of those receivables )?as "
                      r"(?:of the closing date|calculated as of the cutoff date)", T)
             put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization target (of the pool less the YSOC Amount)")
             # The floor is a share of the starting pool less the Closing Date YSOC Amount.
@@ -378,15 +379,30 @@ def parse(html: str) -> dict:
             if b[0] != "t" or lines:
                 continue
             head = " ".join(b[1][0])
-            if not ("Next Payment Date" in head and "Seasoning" in head and "Remaining Term" in head):
+            # 2012: "Pool ; Assumed Cutoff Date ; ..." with "10/1/2012" in place of the Next Payment Date.
+            by_cutoff = "Assumed Cutoff Date" in head
+            if not (("Next Payment Date" in head or by_cutoff) and "Seasoning" in head and "Remaining Term" in head):
                 continue
+            if by_cutoff and not find(r"each scheduled monthly payment on the receivables is made on the last day of each month", ex):
+                raise ValueError("pools dated by an assumed cutoff date, no payment day assumed")
             for r in b[1][1:]:
                 if len(r) < 6 or not re.fullmatch(r"\d+", r[0]):
+                    continue
+                balv, apr, rem, age = cell_num(r[2]), cell_num(r[3]), cell_num(r[4]), cell_num(r[5])
+                if by_cutoff:
+                    # "(b) each scheduled monthly payment on the receivables is made on the last day of
+                    # each month": the first one after an assumed cutoff date of 10/1/2012 is October 2012.
+                    dm = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", r[1])
+                    if None in (balv, apr, rem, age) or not dm:
+                        raise ValueError(f"hypothetical pool {r[0]} unreadable: {r}")
+                    d0 = dt.date(int(dm.group(3)), int(dm.group(1)), int(dm.group(2)))
+                    if (d0 + dt.timedelta(days=1)).month != d0.month:
+                        raise ValueError(f"assumed cutoff date {r[1]} is a month end: first payment month ambiguous")
+                    lines.append([balv, apr, f"{d0.year:04d}-{d0.month:02d}", int(rem + age), int(rem)])
                     continue
                 # "April 2026" / "April, 2014" / (2025-D) "Oct 2025"
                 nm = re.fullmatch(r"([A-Z][a-z]{2})[a-z]*\.?,?\s+(\d{4})", r[1])
                 mon = next((k for k in MONTHS if nm and k.startswith(nm.group(1).lower())), None)
-                balv, apr, rem, age = cell_num(r[2]), cell_num(r[3]), cell_num(r[4]), cell_num(r[5])
                 if None in (balv, apr, rem, age) or not mon:
                     raise ValueError(f"hypothetical pool {r[0]} unreadable: {r}")
                 lines.append([balv, apr, month_key(mon, nm.group(2)), int(rem + age), int(rem)])
