@@ -48,7 +48,7 @@ MON = r"(January|February|March|April|May|June|July|August|September|October|Nov
 # Class names as printed: A-1, A-2, A-2a, A-2b, A-3, A-4, B, C.
 CLS = r"([A-Z](?:-\d+[a-z]?)?)"
 # Page furniture that can fall inside a sentence: Word field codes, old EDGAR folio lines.
-FURNITURE = r"\n(?:(?:Field:[^\n]*|\d{1,3}|SEQ\.=[^\n]*|Table of Contents)\n)+"
+FURNITURE = r"\n(?:(?:Field:[^\n]*|(?:S-)?\d{1,3}|SEQ\.=[^\n]*|Table of Contents)\n)+"
 
 
 def cls_name(s: str) -> str:
@@ -98,7 +98,8 @@ def parse(html: str) -> dict:
         put("closing", to_date(m), "summary: Closing Date")
 
     with reading("cutoff"):
-        m = find(r"will purchase the receivables as of " + DATE + r",? or the \"cutoff date", T)
+        m = (find(r"will purchase the receivables as of " + DATE + r",? or the \"cutoff date", T)
+             or find(r"will be entitled to collections on the receivables applied on or after " + DATE + r",? (?:or )?the \"cutoff date", T))
         put("cutoff", to_date(m), "summary: Cutoff Date")
 
     with reading("first_dist"):
@@ -109,19 +110,19 @@ def parse(html: str) -> dict:
         put("pay_day", int(m.group(1)), "ABS tables assumption: payment day")
 
     with reading("abs_from_origination"):
-        if not find(r"\"ABS\s*,?\"\s*,? which uses an assumed rate of prepayment each month relative to the original "
+        if not find(r"\"ABS\s*,?\"\s*,? which uses an assumed rate of prepayment each month (?:relative to|based on) the original "
                     r"number of receivables", T):
             raise ValueError("ABS definition not found")
         put("abs_from_origination", True, "ABS definition: relative to the original number of receivables")
 
     with reading("cleanup_pct"):
-        m = find(r"clean up call\"? option to purchase all of the receivables on any payment date if the pool balance as of "
-                 r"the end of the related collection period is " + PCT + r" or less of the initial pool balance", T)
+        m = find(r"clean up call\"? option to purchase all of the receivables on any payment date (?:if|that) the pool balance "
+                 r"(?:(?:as of|at) the end of the (?:related collection period|prior month) )?is " + PCT + r" or less of the initial pool balance", T)
         put("cleanup_pct", float(m.group(1)), "summary: clean up call")
 
     with reading("servicing_pct"):
         m = find(r"servicing fee on each payment date equal to 1/12 of " + PCT + r" of the pool balance at the beginning of "
-                 r"the (?:related collection period|prior month)", T)
+                 r"the (?:related collection period|prior month|preceding month)", T)
         put("servicing_pct", float(m.group(1)), "summary: servicing fee (1/12 a month)")
 
     with reading("other_fees"):
@@ -136,25 +137,41 @@ def parse(html: str) -> dict:
     floating: set[str] = set()
     with reading("classes"):
         # Assumed rates: the first "Class ; Interest Rate" table after the assumptions open.
+        # 2015 and earlier print them inline ("interest accrues on the Class A-1 notes at 0.40%, the
+        # Class A-2a notes at 0.96%, ... the Class A-4 notes as 1.76%, ...").
         rates: dict[str, float] = {}
-        k0 = next(n for n, (k, v) in enumerate(blocks) if k == "p" and "ABS tables below were prepared" in v)
-        tab = next(v for k, v in blocks[k0:] if k == "t" and v and v[0][:2] == ["Class", "Interest Rate"])
-        for r in tab[1:]:
-            mm = re.fullmatch(r"Class " + CLS, r[0])
-            v = cell_num(r[1]) if len(r) > 1 else None
-            if mm and v is not None:
-                rates[cls_name(mm.group(1))] = v
+        m = find(r"interest accrues on (the Class [^\n]*?)(?:,|;)\s*\n", ex)
+        if m:
+            for mm in re.finditer(r"Class " + CLS + r" notes a[ts] " + PCT, m.group(1)):
+                rates[cls_name(mm.group(1))] = float(mm.group(2))
+        elif not re.search(r"interest accrues", ex):
+            # 2012-2014: the assumptions name no rates; the tables run the notes' own (cover) rates.
+            rates = {}
+            f["_found"]["rates_note"] = "ABS tables' assumptions name no interest rates: cover rates"
+        else:
+            # The first "Class ; Interest Rate" table between the assumptions and the sub-pools.
+            k0 = next(n for n, (k, v) in enumerate(blocks) if k == "p" and "ABS tables below were prepared" in v)
+            k1 = next(n for n, (k, v) in enumerate(blocks) if n > k0 and k == "t" and v and v[0][0] == "Pool")
+            tab = next(v for k, v in blocks[k0:k1] if k == "t" and v and v[0][:2] == ["Class", "Interest Rate"])
+            for r in tab[1:]:
+                mm = re.fullmatch(r"Class " + CLS, r[0])
+                v = cell_num(r[1]) if len(r) > 1 else None
+                if mm and v is not None:
+                    rates[cls_name(mm.group(1))] = v
+        if not rates and "rates_note" not in f["_found"]:
+            raise ValueError("assumed interest rates unread")
         # Sizes and floating flags: the cover table, or the summary's "Notes" table when the cover's
         # cells run together (2025-B: "325,000,000 217,400,000" in one cell).
         bal: dict[str, float] = {}
         for tab in (v for k, v in blocks if k == "t" and v and v[0][:2] == ["Principal Amount", "Interest Rate"]):
-            b, fl = {}, set()
+            b, fl, cr = {}, set(), {}
             for r in tab[1:]:
                 mm = re.match(r"Class " + CLS + r" notes", r[0], re.I)
                 if not mm:
                     continue
                 c = cls_name(mm.group(1))
                 b[c] = cell_num(r[1]) if len(r) > 2 else None
+                cr[c] = cell_num(r[2]) if len(r) > 2 else None
                 if len(r) > 2 and re.search(r"SOFR|LIBOR", r[2]):
                     fl.add(c)
             if b and None not in b.values():
@@ -162,6 +179,10 @@ def parse(html: str) -> dict:
                 break
         if not bal:
             raise ValueError("no class table with every class's principal amount")
+        if not rates:
+            if None in cr.values():
+                raise ValueError("cover rate unread (floating?) and no assumed rate printed")
+            rates = cr
         for mm in re.finditer(r"allocated to (?:the )?Class " + CLS + r" notes in the amount of " + MONEY +
                               r" and to (?:the )?Class " + CLS + r" notes in the amount of " + MONEY, ex, re.I):
             bal[cls_name(mm.group(1))] = num(mm.group(2))
@@ -173,10 +194,10 @@ def parse(html: str) -> dict:
         act = set(cls_name(c) for c in re.findall(r"Class " + CLS + r"\b", m.group(1)))
         if re.search(r"floating rate notes", m.group(1)):
             act |= floating
-        elif floating:
+        if not floating <= act:
             raise ValueError("floating rate notes without a day count")
-        if not find(r"The notes, except the Class A-1 notes(?: and the floating rate notes)?, will accrue interest on a "
-                    r"\"30/360\" basis", T):
+        if not find(r"The notes, except the Class A-1(?: and Class A-2b)? notes(?: and the floating rate notes)?, will accrue "
+                    r"interest on a \"30/360\" basis", T):
             raise ValueError("30/360 sentence not found")
         order = lambda c: (c[0], int(re.sub(r"\D", "", c) or 0), c)
         classes = []
@@ -237,21 +258,40 @@ def parse(html: str) -> dict:
             f"summary: reserve account deposit ${m.group(1)} over the initial pool balance")
 
     with reading("oc_target_pct"):
-        m = find(r"\"targeted overcollateralization amount\" for each payment date will be equal to the sum of:?\s*(?:\(1\)(?: ;)? )?"
-                 r"the yield supplement overcollateralization amount, plus\s*(?:\(2\)(?: ;)? )?" + PCT +
-                 r" of the initial adjusted pool balance(, plus\s*(?:\(3\)(?: ;)? )?the excess, if any, of \(a\) " + PCT +
-                 r" of the current pool balance over \(b\) (?:at least )?" + PCT + r" of the initial adjusted pool balance)?", T)
-        if not m.group(2) and re.match(r"\s*,? plus", T[m.end():]):
-            raise ValueError("targeted overcollateralization amount has a further term, unread")
-        if m.group(2):
-            # 2022-A and earlier: a third term, the excess of a share of the CURRENT pool over the
-            # reserve's share of the initial adjusted pool.
-            put("oc_excess_term", {"pct_of_current_pool": float(m.group(3)),
-                                   "less_pct_of_initial_adjusted_pool": float(m.group(4))},
-                "targeted overcollateralization amount, term (3) (not run by the builder)")
-            refuse.append(f"OC target adds the excess of {m.group(3)}% of the current pool over {m.group(4)}% of the "
-                          "initial adjusted pool (builder-queue/oc-greater-of-sum.md, Ford section)")
-        put("oc_target_pct", float(m.group(1)), "Credit Enhancement: targeted overcollateralization amount (YSOC plus a share)")
+        # The definition is a list of terms, "(1) ; ...", "(1) ..." or "· ...", each ending "plus":
+        #   the yield supplement overcollateralization amount             (every era)
+        #   x% of the initial adjusted pool balance                       (2016-C and later)
+        #   the excess, if any, of (a) 1.50% of the current pool balance
+        #     over (b) r% of the initial [adjusted] pool balance          (2024-A and earlier)
+        m = find(r"\"targeted overcollateralization amount\" for each payment date will be equal to the sum of:?\s*"
+                 r"(.{0,700}?\.)(?:\s*\(the amount required to be deposited in the reserve account\)\.)?\s*\n", T)
+        terms = [t.strip() for t in re.split(r"(?:^|\s)(?:\(\d\)(?: ;)?|·(?: ;)?)\s", m.group(1)) if t.strip()]
+        ys, fixed, excess = False, None, None
+        for t in terms:
+            t = re.sub(r",? plus$|\.$", "", t).strip()
+            if re.fullmatch(r"the yield supplement overcollateralization amount", t, re.I):
+                ys = True
+            elif (mm := re.fullmatch(PCT + r" of the initial adjusted pool balance", t, re.I)):
+                fixed = float(mm.group(1))
+            elif (mm := re.fullmatch(r"the excess, if any, of \(a\) " + PCT + r" of the current pool balance over \(b\) "
+                                     r"(?:at least )?" + PCT + r" of the initial ((?:adjusted )?pool balance)"
+                                     r"(?: \(the amount required to be deposited in the reserve account\))?", t, re.I)):
+                excess = (float(mm.group(1)), float(mm.group(2)), mm.group(3))
+            else:
+                raise ValueError(f"targeted overcollateralization amount term unread: {t[:120]}")
+        if not ys:
+            raise ValueError("targeted overcollateralization amount without the YSOC term")
+        if excess:
+            # The excess of a share of the CURRENT pool over the reserve's share of the initial
+            # (adjusted) pool: max(fixed x IAPB, 1.5% x pool + (fixed - r) x IAPB) on top of the YSOC.
+            base = "initial_adjusted_pool" if excess[2].lower().startswith("adjusted") else "initial_pool"
+            put("oc_excess_term", {"pct_of_current_pool": excess[0], f"less_pct_of_{base}": excess[1]},
+                "targeted overcollateralization amount: the excess term (not run by the builder)")
+            refuse.append(f"OC target = YSOC + {fixed or 0:.2f}% of the initial adjusted pool + the excess of {excess[0]:.2f}% of the current pool over {excess[1]:.2f}% of the "
+                          f"initial {excess[2]} (builder-queue/oc-greater-of-sum.md, Ford section)")
+        put("oc_target_pct", fixed or 0.0,
+            "Credit Enhancement: targeted overcollateralization amount (YSOC plus a share of the initial adjusted pool)"
+            + ("" if fixed else "; no fixed share printed"))
         put("oc_base", "initial", "targeted overcollateralization amount: share of the initial adjusted pool balance")
 
     with reading("ysoc"):
