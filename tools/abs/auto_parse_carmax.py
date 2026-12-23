@@ -147,6 +147,14 @@ def parse(html: str) -> dict:
     if m:
         put("oc_target_pct", float(m.group(1)), "overcollateralization target")
         put("oc_floor_pct_cutoff", float(m.group(2)), "overcollateralization target")
+    else:
+        # CarMax Auto Owner Trust: a fixed dollar target, "will be [an amount equal to] 0.25% of the
+        # Pool Balance as of the Cutoff Date." (a step-down form "(i) with respect to ..." does not match).
+        m = find(r"Overcollateralization Target Amount will be (?:an amount )?(?:equal to )?" + PCT +
+                 r" of the Pool Balance as of the Cutoff Date\.", T)
+        if m:
+            put("oc_target_pct", float(m.group(1)), "overcollateralization target: fixed share of the cutoff pool")
+            put("oc_base", "initial", "overcollateralization target: Pool Balance as of the Cutoff Date")
     m = find(r"pool balance is " + PCT + r" or less of the pool balance as of the cutoff date", T)
     if m:
         put("cleanup_pct", float(m.group(1)), "optional purchase")
