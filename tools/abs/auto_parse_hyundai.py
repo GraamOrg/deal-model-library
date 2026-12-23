@@ -120,7 +120,7 @@ def parse(html: str) -> dict:
             rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
 
     m = find(r"Servicing Fee for any Payment Date will be an amount equal to the product of \(1\) " + PCT +
-             r" per annum; \(2\) one-twelfth \(or, in the case of the first Payment Date, (\d+),? divided by 360\)", ex)
+             r" per annum; \(2\) one-twelfth \(or, in the case of the first Payment Date, (\d+)\s*,?\s*divided by 360\)", ex)
     if m:
         put("servicing_pct", float(m.group(1)), "assumption: Servicing Fee")
         put("first_period_servicing_days", int(m.group(2)), "assumption: Servicing Fee, first Payment Date")
@@ -172,7 +172,7 @@ def parse(html: str) -> dict:
             refuse.append("Class A-2 split without the pro rata principal sentence")
         put("classes", classes, "summary class table / assumed sizes; assumed rates; day counts")
 
-    m = find(r"reserve account required amount[^.]{0,80}?is expected to be (?:at least )?" + PCT +
+    m = find(r"reserve account required amount[^.]{0,80}?is (?:expected to be (?:at least )?|equal to )" + PCT +
              r" of the adjusted pool balance as of the cut-?off date", T)
     if m:
         put("reserve_pct_cutoff", float(m.group(1)), "summary: reserve account required amount (of the adjusted pool)")
