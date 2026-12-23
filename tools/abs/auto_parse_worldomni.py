@@ -236,6 +236,7 @@ def parse(html: str) -> dict:
                          r"issuing entity on the closing date will be " + MONEY, T))
         pool = num(m.group(1))
 
+    reserve_pct_net = None
     with reading("reserve_pct_cutoff"):
         # The reserve is a fixed amount (WOART: 0.25% of the starting pool less the cutoff YSOC;
         # WOSAT: 0.50% of the starting pool, capped at the notes); the tables fund it with the
@@ -249,7 +250,17 @@ def parse(html: str) -> dict:
         if not m:
             m = find(r"On the closing date, " + MONEY + r" will be deposited into the reserve account", T)
             how = "summary: reserve deposit / aggregate starting principal balance"
-        put("reserve_pct_cutoff", 100.0 * num(m.group(1)) / pool, how)
+        if m:
+            put("reserve_pct_cutoff", 100.0 * num(m.group(1)) / pool, how)
+        else:
+            # 2015-B prints no dollar deposit ("approximately 0.25% of ..."); its glossary: ""Required
+            # Reserve Amount" means ... the lesser of (a) 0.25% of the aggregate starting principal
+            # balance less the YSOC Amount as of the cutoff date of all receivables ... and (b) the
+            # Outstanding Amount". Computed below on the YSOC schedule's Closing Date row (on 2015-A
+            # that gives the printed deposit, 0.23982% of the pool).
+            m = find(r"Required Reserve Amount\"? means, with respect to any payment date, the lesser of \(a\) " + PCT
+                     + r" of the aggregate starting principal balance less the YSOC Amount as of the cutoff date", T)
+            reserve_pct_net = float(m.group(1))
 
     # YSOC schedule.
     ysoc: list = []
@@ -306,6 +317,13 @@ def parse(html: str) -> dict:
                 raise ValueError("YSOC schedule assumed but not read")
             put("ysoc", ysoc, "YSOC Amount schedule (first row: Closing Date)")
 
+    if reserve_pct_net is not None and "reserve_pct_cutoff" not in f:
+        with reading("reserve_pct_cutoff"):
+            if not ysoc:
+                raise ValueError("Required Reserve Amount is net of the YSOC, no YSOC schedule read")
+            put("reserve_pct_cutoff", reserve_pct_net * (pool - ysoc[0][1]) / pool,
+                "glossary: Required Reserve Amount x (starting pool - Closing Date YSOC) / starting pool")
+
     # Overcollateralization target.
     with reading("oc_target"):
         m = find(r"\(i\) on or prior to the payment date on which the Class A-2 Notes are paid in full, to a target amount of "
@@ -327,10 +345,15 @@ def parse(html: str) -> dict:
         if "oc_target_after_class" in f:
             pass  # read above
         elif ysoc:
+            # (2015-B: "... of the receivables held by the issuing entity as of the end of ... less the
+            # YSOC Amount, but not less than 1.00% of ... less the YSOC Amount as calculated as of the
+            # cutoff date": the cutoff YSOC is the schedule's Closing Date row.)
             m = find(r"to a target amount of " + PCT + r" of the aggregate (?:outstanding )?principal balance of the receivables "
+                     r"(?:held by the issuing entity )?"
                      r"as of the end of the related collection period less the YSOC Amount(?: of those receivables)?"
                      r"(?: as of the last day of the related collection period)?, but not less than " + PCT +
-                     r" of the aggregate starting principal balance of the receivables less the YSOC Amount as of the closing date", T)
+                     r" of the aggregate starting principal balance of the receivables less the YSOC Amount as "
+                     r"(?:of the closing date|calculated as of the cutoff date)", T)
             put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization target (of the pool less the YSOC Amount)")
             # The floor is a share of the starting pool less the Closing Date YSOC Amount.
             put("oc_floor_amt", round(float(m.group(2)) / 100 * (pool - ysoc[0][1]), 2),
