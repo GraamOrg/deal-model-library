@@ -137,7 +137,7 @@ def parse(html: str) -> dict:
             # amount of $161,000,000;".
             # The summary is the first place the sentence is printed.
             for mm in re.finditer(r"\bClass " + CLS + r" [\d.]+% Fixed Rate Asset[- ]Backed Notes,? in the aggregate "
-                                  r"initial principal amount of " + MONEY, T):
+                                  r"(?:initial|original) principal amount of " + MONEY, T):
                 bal.setdefault(cls_name(mm.group(1)), num(mm.group(2)))
             f["_found"]["classes_note"] = "class sizes from the summary (the assumptions state none)"
         rates: dict[str, float] = {}
@@ -172,6 +172,10 @@ def parse(html: str) -> dict:
     pool = None
     with reading("pool balance"):
         m = find(r"the aggregate starting principal balance of the receivables (?:as of the cutoff date )?is " + MONEY, ex)
+        if not m:
+            # Deals to 2016 leave it out of the assumptions; the summary's pool table prints it
+            # ("Aggregate Starting Principal Balance ; $1,000,000,000.00").
+            m = find(r"Aggregate Starting Principal Balance\s*;\s*\$?\s*([\d,]+\.\d\d)", T)
         pool = num(m.group(1))
 
     with reading("reserve_pct_cutoff"):
@@ -179,13 +183,18 @@ def parse(html: str) -> dict:
         # WOSAT: 0.50% of the starting pool, capped at the notes); the tables fund it with the
         # dollar amount they print, stated here as a share of the starting pool.
         m = find(r"the reserve account is funded with an amount equal to " + MONEY, ex)
-        put("reserve_pct_cutoff", 100.0 * num(m.group(1)) / pool,
-            "assumption: reserve deposit / aggregate starting principal balance")
+        how = "assumption: reserve deposit / aggregate starting principal balance"
+        if not m:
+            # Deals to 2016: the cover's "A reserve account with an initial balance of $2,407,920.41."
+            m = find(r"reserve account with an initial balance of " + MONEY, T)
+            how = "cover: reserve initial balance / aggregate starting principal balance"
+        put("reserve_pct_cutoff", 100.0 * num(m.group(1)) / pool, how)
 
     # YSOC schedule.
     ysoc: list = []
     with reading("ysoc"):
-        if find(r"the YSOC Amount at each payment date is the amount set forth in the table", ex):
+        # "... set forth in the table immediately below" / (2016-A) "... in the schedule on the next page"
+        if find(r"the YSOC Amount at each payment date is the amount set forth in the (?:table|schedule)", ex):
             two_rates = False
             for b in doc.blocks:
                 if b[0] != "t":
