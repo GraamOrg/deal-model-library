@@ -103,6 +103,26 @@ def build_run(f: dict) -> dict:
         if lag > 0:
             level = bal * r / (1 - (1 + r) ** -rem) if r else bal / rem
             asset["scheduledPayments"] = [round(bal * r, 6)] * lag + [round(level, 6)] * rem
+        # A pool measured at a discounted balance (Ally: the "Receivables Principal Balance" is "the
+        # present value of the scheduled monthly payments on the receivable ... discounted ... at
+        # the greater of the Discount Rate or the APR"): a line whose APR is under the rate is the
+        # PV of its level payments at the rate, and an asset whose balance is that PV, whose coupon
+        # is the rate and whose stated payments are the line's pays exactly the line's scheduled
+        # cash while its balance stays the PV of what remains, at any speed. The pool, the OC
+        # target and reserve on the initial pool, the certificate and the clean-up call are then
+        # all on the discounted balance, as the documents state them. A line at or above the rate
+        # is its face. Two simplifications, both under the tables' print (13 Ally deals tie with
+        # every WAL within 0.011 years): a prepaid line returns its PV, not its face, and the
+        # servicing fee, stated on the face amount, is taken on the discounted pool.
+        dr = f.get("discount_rate")
+        if dr and dr > apr:
+            level = bal * r / (1 - (1 + r) ** -rem) if r else bal / rem
+            pays = [bal * r] * max(lag, 0) + [level] * rem
+            j = dr / 1200.0
+            pv = sum(p / (1 + j) ** (t + 1) for t, p in enumerate(pays))
+            asset.update(originalBalance=round(pv, 2), currentBalance=round(pv, 2),
+                         originalInterestRate=dr, currentInterestRate=dr,
+                         scheduledPayments=[round(p, 6) for p in pays])
         assets.append(asset)
     pool = round(sum(a["currentBalance"] for a in assets), 2)
     names = [c["name"] for c in f["classes"]]
