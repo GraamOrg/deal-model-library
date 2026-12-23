@@ -121,7 +121,7 @@ def parse(html: str) -> dict:
 
     with reading("servicing_pct"):
         m = find(r"servicing fee on each payment date equal to 1/12 of " + PCT + r" of the pool balance at the beginning of "
-                 r"the related collection period", T)
+                 r"the (?:related collection period|prior month)", T)
         put("servicing_pct", float(m.group(1)), "summary: servicing fee (1/12 a month)")
 
     with reading("other_fees"):
@@ -133,6 +133,7 @@ def parse(html: str) -> dict:
             raise ValueError("the ABS tables' assumptions name a fee")
         put("other_fees", 0, "the ABS tables' assumptions name no fee or expense")
 
+    floating: set[str] = set()
     with reading("classes"):
         # Assumed rates: the first "Class ; Interest Rate" table after the assumptions open.
         rates: dict[str, float] = {}
@@ -143,18 +144,24 @@ def parse(html: str) -> dict:
             v = cell_num(r[1]) if len(r) > 1 else None
             if mm and v is not None:
                 rates[cls_name(mm.group(1))] = v
-        # Sizes and floating flags: the cover table.
-        cover = next(v for k, v in blocks if k == "t" and v and v[0][:2] == ["Principal Amount", "Interest Rate"])
+        # Sizes and floating flags: the cover table, or the summary's "Notes" table when the cover's
+        # cells run together (2025-B: "325,000,000 217,400,000" in one cell).
         bal: dict[str, float] = {}
-        floating: set[str] = set()
-        for r in cover[1:]:
-            mm = re.match(r"Class " + CLS + r" notes", r[0], re.I)
-            if not mm or len(r) < 3:
-                continue
-            c = cls_name(mm.group(1))
-            bal[c] = cell_num(r[1])
-            if re.search(r"SOFR|LIBOR", r[2]):
-                floating.add(c)
+        for tab in (v for k, v in blocks if k == "t" and v and v[0][:2] == ["Principal Amount", "Interest Rate"]):
+            b, fl = {}, set()
+            for r in tab[1:]:
+                mm = re.match(r"Class " + CLS + r" notes", r[0], re.I)
+                if not mm:
+                    continue
+                c = cls_name(mm.group(1))
+                b[c] = cell_num(r[1]) if len(r) > 2 else None
+                if len(r) > 2 and re.search(r"SOFR|LIBOR", r[2]):
+                    fl.add(c)
+            if b and None not in b.values():
+                bal, floating = b, fl
+                break
+        if not bal:
+            raise ValueError("no class table with every class's principal amount")
         for mm in re.finditer(r"allocated to (?:the )?Class " + CLS + r" notes in the amount of " + MONEY +
                               r" and to (?:the )?Class " + CLS + r" notes in the amount of " + MONEY, ex, re.I):
             bal[cls_name(mm.group(1))] = num(mm.group(2))
@@ -224,21 +231,34 @@ def parse(html: str) -> dict:
 
     with reading("reserve_pct_cutoff"):
         m = find(r"will deposit(?:, or cause to be deposited,)? (?:in the reserve account from the net proceeds of the sale "
-                 r"of the notes an amount equal to )?at least " + MONEY, T)
+                 r"of the notes an amount equal to )?(?:at least )?" + MONEY + r",? in the reserve account", T)
         pool = sum(x[0] for x in f["replines"])
         put("reserve_pct_cutoff", round(num(m.group(1)) / pool * 100, 6),
             f"summary: reserve account deposit ${m.group(1)} over the initial pool balance")
 
     with reading("oc_target_pct"):
-        m = find(r"\"targeted overcollateralization amount\" for each payment date will be equal to the sum of:?\s*(?:\(1\) ; )?"
-                 r"the yield supplement overcollateralization amount, plus\s*(?:\| )?(?:\(2\) ; )?" + PCT +
-                 r" of the initial adjusted pool balance", T)
+        m = find(r"\"targeted overcollateralization amount\" for each payment date will be equal to the sum of:?\s*(?:\(1\)(?: ;)? )?"
+                 r"the yield supplement overcollateralization amount, plus\s*(?:\(2\)(?: ;)? )?" + PCT +
+                 r" of the initial adjusted pool balance(, plus\s*(?:\(3\)(?: ;)? )?the excess, if any, of \(a\) " + PCT +
+                 r" of the current pool balance over \(b\) (?:at least )?" + PCT + r" of the initial adjusted pool balance)?", T)
+        if not m.group(2) and re.match(r"\s*,? plus", T[m.end():]):
+            raise ValueError("targeted overcollateralization amount has a further term, unread")
+        if m.group(2):
+            # 2022-A and earlier: a third term, the excess of a share of the CURRENT pool over the
+            # reserve's share of the initial adjusted pool.
+            put("oc_excess_term", {"pct_of_current_pool": float(m.group(3)),
+                                   "less_pct_of_initial_adjusted_pool": float(m.group(4))},
+                "targeted overcollateralization amount, term (3) (not run by the builder)")
+            refuse.append(f"OC target adds the excess of {m.group(3)}% of the current pool over {m.group(4)}% of the "
+                          "initial adjusted pool (builder-queue/oc-greater-of-sum.md, Ford section)")
         put("oc_target_pct", float(m.group(1)), "Credit Enhancement: targeted overcollateralization amount (YSOC plus a share)")
         put("oc_base", "initial", "targeted overcollateralization amount: share of the initial adjusted pool balance")
 
     with reading("ysoc"):
-        sched: list[list] = []
-        n_sched = 0
+        # Each schedule starts with a "Closing Date" / "Cutoff Date" row; page-break continuations
+        # start with a month. 2024-C and later print a second schedule (the stated rate after the
+        # floating rate notes are paid in full).
+        schedules: list[list[list]] = []
         lab = r"(Closing Date|Cutoff Date|" + MON + r"\s+(\d{4}))"
         for k, rows in blocks:
             if k != "t" or not rows or len(rows[0]) < 2:
@@ -247,11 +267,10 @@ def parse(html: str) -> dict:
                                                for a in range(0, len(r), 2)) for r in rows):
                 continue
             if re.fullmatch(r"Closing Date|Cutoff Date", rows[0][0]):
-                n_sched += 1
-                if n_sched > 1:
-                    continue
-            elif n_sched != 1 or not sched:
+                schedules.append([])
+            elif not schedules:
                 continue
+            sched = schedules[-1]
             for r in rows:
                 for a in range(0, len(r), 2):
                     v = cell_num(r[a + 1])
@@ -262,15 +281,28 @@ def parse(html: str) -> dict:
                     else:
                         mm = re.fullmatch(MON + r"\s+(\d{4})", r[a])
                         sched.append([month_key(mm.group(1), mm.group(2)), v, 1])
-        if not sched:
+        if not schedules:
             raise ValueError("no yield supplement overcollateralization amount schedule")
-        if n_sched > 1:
-            if find(r"assuming that the floating rate notes have been paid in full", T):
-                refuse.append("YSOC stated rate changes after the floating rate notes are paid in full (two schedules)")
-            else:
-                raise ValueError("more than one YSOC schedule")
-        sched.sort(key=lambda p: (p[2], p[0]))
-        put("ysoc", [[p[0], p[1]] for p in sched], "yield supplement overcollateralization amount schedule (first row: closing/cutoff date)")
+        for s in schedules:
+            s.sort(key=lambda p: (p[2], p[0]))
+        if len(schedules) > 2:
+            raise ValueError("more than two YSOC schedules")
+        if len(schedules) == 2:
+            if not (find(r"assuming that the floating rate notes have not yet been paid in full", T)
+                    and find(r"assuming that the floating rate notes have been paid in full", T)):
+                raise ValueError("two YSOC schedules without the floating rate notes captions")
+            # The floating rate notes (A-2b) are paid pro rata with the A-2a: the switch is the
+            # Class A-2 payoff.
+            fl = [c for c in f.get("classes", []) if c["name"] in floating]
+            grp = {c.get("principal_group", c["name"]) for c in fl}
+            if len(grp) != 1:
+                raise ValueError("floating rate class unread")
+            put("ysoc_after_class", {"class": grp.pop(), "schedule": [[p[0], p[1]] for p in schedules[1]]},
+                "YSOC schedule assuming the floating rate notes have been paid in full")
+            refuse.append("YSOC stated rate changes after the floating rate notes are paid in full "
+                          "(two schedules; builder-queue/ysoc-steps-at-class-payoff.md)")
+        put("ysoc", [[p[0], p[1]] for p in schedules[0]],
+            "yield supplement overcollateralization amount schedule (first row: closing/cutoff date)")
 
     with reading("wal"):
         wal_call, wal_mat, speeds = {}, {}, None
@@ -318,6 +350,10 @@ def parse(html: str) -> dict:
         if wal_mat:
             put("wal_maturity", wal_mat, "decrement tables: Weighted Average Life to Maturity")
 
+    # The targeted overcollateralization amount includes the YSOC amount: without its schedule the
+    # builder would run another target (2025-B once tied that way, the turbo never reaching target).
+    if "ysoc" not in f:
+        refuse.append("YSOC schedule unread (the OC target includes it)")
     if refuse:
         f["_refuse"] = "; ".join(refuse)
     return f
