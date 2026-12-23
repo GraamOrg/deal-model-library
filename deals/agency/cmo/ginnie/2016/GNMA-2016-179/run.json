@@ -1,0 +1,1082 @@
+{
+ "calcCollateral": {
+  "projectionDate": "2016-12-30",
+  "settleDate": "2016-12-30"
+ },
+ "collateralDate": "2016-12-01",
+ "dealName": "GNMA 2016-179",
+ "description": "GNMA 2016-179: every column of the published tables, posted exactly as Graam's tie-out posted it. expectedWal / expectedYield are the printed tables; referenceWal is what Graam's run of the same request gave.",
+ "graamflowsRun": 1,
+ "pricing": {
+  "A": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 19,
+   "startAccrualPeriod": "2016-12-20"
+  },
+  "AB": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 19,
+   "startAccrualPeriod": "2016-12-20"
+  },
+  "AC": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 19,
+   "startAccrualPeriod": "2016-12-20"
+  },
+  "AI": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 19,
+   "startAccrualPeriod": "2016-12-20"
+  },
+  "VA": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 19,
+   "startAccrualPeriod": "2016-12-20"
+  },
+  "VB": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 19,
+   "startAccrualPeriod": "2016-12-20"
+  },
+  "Z": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 19,
+   "startAccrualPeriod": "2016-12-20"
+  }
+ },
+ "scenarios": [
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 110164915.0,
+      "currentInterestRate": 4.5,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 361,
+      "originalBalance": 110309444.02579044,
+      "originalDate": "2016-11-01",
+      "originalInterestRate": 4.5,
+      "remainingTerm": 360,
+      "serviceFee": 1.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 0.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 15.0,
+    "AB": 15.0,
+    "AC": 15.0,
+    "AI": 15.0,
+    "VA": 7.0,
+    "VB": 18.4,
+    "Z": 27.7
+   },
+   "name": "walToMaturity 0 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 14.969992662854466,
+    "AB": 14.969992662854466,
+    "AC": 14.969992662854466,
+    "AI": 14.96999266285445,
+    "VA": 6.982453322112132,
+    "VB": 18.374829785731546,
+    "Z": 27.719347213301393
+   },
+   "speed": 0.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 110164915.0,
+      "currentInterestRate": 3.423,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 110521152.24253474,
+      "originalDate": "2016-10-01",
+      "originalInterestRate": 3.423,
+      "remainingTerm": 356,
+      "serviceFee": 0.423
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 150.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 5.3,
+    "AB": 5.3,
+    "AC": 5.3,
+    "AI": 5.3,
+    "VA": 6.9,
+    "VB": 12.9,
+    "Z": 19.3
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 10.375,
+     "yield": 13.5
+    }
+   },
+   "name": "walToMaturity 150 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 5.328524732403516,
+    "AB": 5.3285247324035225,
+    "AC": 5.3285247324035225,
+    "AI": 5.328524732403514,
+    "VA": 6.924959235314862,
+    "VB": 12.94872905269089,
+    "Z": 19.336949941699945
+   },
+   "speed": 150.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 110164915.0,
+      "currentInterestRate": 3.423,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 110521152.24253474,
+      "originalDate": "2016-10-01",
+      "originalInterestRate": 3.423,
+      "remainingTerm": 356,
+      "serviceFee": 0.423
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 282.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 10.375,
+     "yield": 0.1
+    }
+   },
+   "name": "walToMaturity 282 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 3.517731171875969,
+    "AB": 3.517731171875964,
+    "AC": 3.517731171875964,
+    "AI": 3.5177311718759663,
+    "VA": 5.7201651728210265,
+    "VB": 8.649474878908661,
+    "Z": 13.608161638590357
+   },
+   "speed": 282.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 110164915.0,
+      "currentInterestRate": 3.423,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 110521152.24253474,
+      "originalDate": "2016-10-01",
+      "originalInterestRate": 3.423,
+      "remainingTerm": 356,
+      "serviceFee": 0.423
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 285.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 3.5,
+    "AB": 3.5,
+    "AC": 3.5,
+    "AI": 3.5,
+    "VA": 5.7,
+    "VB": 8.6,
+    "Z": 13.5
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 10.375,
+     "yield": -0.2
+    }
+   },
+   "name": "walToMaturity 285 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 3.4928587118832035,
+    "AB": 3.4928587118832044,
+    "AC": 3.4928587118832044,
+    "AI": 3.492858711883203,
+    "VA": 5.691365080903903,
+    "VB": 8.584319295413533,
+    "Z": 13.509203094009756
+   },
+   "speed": 285.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 110164915.0,
+      "currentInterestRate": 3.423,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 110521152.24253474,
+      "originalDate": "2016-10-01",
+      "originalInterestRate": 3.423,
+      "remainingTerm": 356,
+      "serviceFee": 0.423
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 450.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 2.6,
+    "AB": 2.6,
+    "AC": 2.6,
+    "AI": 2.6,
+    "VA": 4.4,
+    "VB": 6.1,
+    "Z": 9.4
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 10.375,
+     "yield": -16.8
+    }
+   },
+   "name": "walToMaturity 450 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 2.5821705883619264,
+    "AB": 2.582170588361925,
+    "AC": 2.582170588361925,
+    "AI": 2.582170588361924,
+    "VA": 4.414645659016536,
+    "VB": 6.0602490875585096,
+    "Z": 9.435568615450936
+   },
+   "speed": 450.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 110164915.0,
+      "currentInterestRate": 3.423,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 110521152.24253474,
+      "originalDate": "2016-10-01",
+      "originalInterestRate": 3.423,
+      "remainingTerm": 356,
+      "serviceFee": 0.423
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 600.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 2.2,
+    "AB": 2.2,
+    "AC": 2.2,
+    "AI": 2.2,
+    "VA": 3.7,
+    "VB": 4.8,
+    "Z": 7.3
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 10.375,
+     "yield": -30.4
+    }
+   },
+   "name": "walToMaturity 600 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 2.151137374031468,
+    "AB": 2.1511373740314657,
+    "AC": 2.1511373740314657,
+    "AI": 2.1511373740314657,
+    "VA": 3.6629330839308114,
+    "VB": 4.8009147791897275,
+    "Z": 7.295223363839433
+   },
+   "speed": 600.0,
+   "waterfall": {}
+  }
+ ],
+ "walDiffDecimals": 3,
+ "walField": "balanceWal",
+ "walTolerance": 0.15,
+ "waterfall": {
+  "deal": {
+   "assemblyDisclosures": [
+    "Agency CMO: classes are paid on day 20 of each month from 2017-01-20; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2016-12-20, paid 19 days after the period ends)",
+    "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
+    "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
+    "Agency CMO: Group 1's principal follows its Allocation of Principal (page 4); classes Z accrue and their Accrual Amounts pay the classes it directs them to",
+    "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 1: 4 classes, $110,164,915.00)",
+    "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
+    "Agency CMO: Groups 1 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
+    "Agency CMO: the MX classes AB, AC, AI are modelled as exchanges of their REMIC classes (Schedule I, page 22), each paid its components' principal and interest",
+    "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 4)"
+   ],
+   "balanceAtIssuance": 110164915.0,
+   "closingDate": "2016-12-30",
+   "collateralBalance": 110164915.0,
+   "cutoffDate": "2016-12-01",
+   "dealName": "GNMA 2016-179",
+   "dealType": "agency_cmo",
+   "exchangeShares": [
+    {
+     "exchangeTranche": "AB",
+     "shares": [
+      {
+       "shareAmount": 81522037.0,
+       "trancheName": "A"
+      }
+     ]
+    },
+    {
+     "exchangeTranche": "AC",
+     "shares": [
+      {
+       "shareAmount": 81522037.0,
+       "trancheName": "A"
+      }
+     ]
+    },
+    {
+     "exchangeTranche": "AI",
+     "shares": [
+      {
+       "shareAmount": 81522037.0,
+       "trancheName": "A"
+      }
+     ]
+    }
+   ],
+   "fieldProvenance": {
+    "coupon.A": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.AB": {
+     "from": "the deal's structure (a class the capital structure does not list)",
+     "source": "derived"
+    },
+    "coupon.AC": {
+     "from": "the deal's structure (a class the capital structure does not list)",
+     "source": "derived"
+    },
+    "coupon.AI": {
+     "from": "the deal's structure (a class the capital structure does not list)",
+     "source": "derived"
+    },
+    "coupon.R": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.VA": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.VB": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.Z": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "exchange": {
+     "from": "the class balances (a combination sums to its components)",
+     "source": "derived"
+    },
+    "waterfall.excess": {
+     "assumed": "the excess cash flow order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.interest": {
+     "assumed": "the interest order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.loss_allocation": {
+     "assumed": "losses written down in the reverse of the principal order",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.principal": {
+     "assumed": "the principal order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    }
+   },
+   "firstPaymentDate": "2017-01-20",
+   "interestTreatment": "Guaranteed",
+   "modelGaps": [
+    {
+     "affects": [
+      "interest",
+      "yield"
+     ],
+     "classes": [
+      "R"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "what the class accrues interest on (the read did not run or did not finish)",
+     "kind": "not_located",
+     "model_has": "the build its name and class type give (the read did not run or did not finish)"
+    }
+   ],
+   "poolInformation": {
+    "loanCount": null,
+    "weightedAverageLTV": null,
+    "weightedAverageOriginalTerm": null,
+    "weightedAverageRemainingTerm": null
+   },
+   "poolStratification": {
+    "pools": [
+     {
+      "aggregateBalance": 110164915.0,
+      "grossApr": 3.423,
+      "group": "1",
+      "originalTermMonths": 358,
+      "poolNum": 1,
+      "remainingTermMonths": 356
+     }
+    ]
+   },
+   "scheduledVariables": [],
+   "tranches": [
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX"
+      ],
+      "page": 1,
+      "principal": [
+       "SEQ"
+      ],
+      "printed": "SEQ/FIX"
+     },
+     "_initialCoupon": 3.0,
+     "cashflowType": "PI",
+     "classReference": "A",
+     "compounding": "SemiAnnual",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2017-01-20",
+     "firstSettleDate": "2016-12-20",
+     "fixedCoupon": 3.0,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 81522037.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 0,
+     "trancheName": "A",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX"
+      ],
+      "page": 1,
+      "principal": [
+       "SEQ",
+       "AD"
+      ],
+      "printed": "SEQ/AD/FIX"
+     },
+     "_initialCoupon": 3.0,
+     "cashflowType": "PI",
+     "classReference": "VA",
+     "compounding": "SemiAnnual",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2017-01-20",
+     "firstSettleDate": "2016-12-20",
+     "fixedCoupon": 3.0,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 6874291.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 1,
+     "trancheName": "VA",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX"
+      ],
+      "page": 1,
+      "principal": [
+       "SEQ",
+       "AD"
+      ],
+      "printed": "SEQ/AD/FIX"
+     },
+     "_initialCoupon": 3.0,
+     "cashflowType": "PI",
+     "classReference": "VB",
+     "compounding": "SemiAnnual",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2017-01-20",
+     "firstSettleDate": "2016-12-20",
+     "fixedCoupon": 3.0,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 7447148.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 2,
+     "trancheName": "VB",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX",
+       "Z"
+      ],
+      "page": 1,
+      "principal": [
+       "SEQ"
+      ],
+      "printed": "SEQ/FIX/Z"
+     },
+     "_initialCoupon": 3.0,
+     "cashflowType": "PI",
+     "classReference": "Z",
+     "compounding": "SemiAnnual",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2017-01-20",
+     "firstSettleDate": "2016-12-20",
+     "fixedCoupon": 3.0,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 14321439.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 3,
+     "trancheName": "Z",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "NPR"
+      ],
+      "page": 1,
+      "principal": [
+       "NPR"
+      ],
+      "printed": "NPR/NPR"
+     },
+     "_kindFromName": {
+      "kind": "residual",
+      "reads": [
+       "capital_structure class_type: 'NPR/NPR'"
+      ]
+     },
+     "cashflowType": "PI",
+     "classReference": "R",
+     "compounding": "SemiAnnual",
+     "couponType": "None",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2017-01-20",
+     "firstSettleDate": "2016-12-20",
+     "fixedCoupon": 0.0,
+     "groupNum": "1",
+     "kind": "residual",
+     "originalBalance": 0.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 4,
+     "trancheName": "R",
+     "trancheType": "Offered"
+    },
+    {
+     "_exchangeCombination": 1,
+     "cashflowType": "PI",
+     "classReference": "AB",
+     "compounding": "SemiAnnual",
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2017-01-20",
+     "firstSettleDate": "2016-12-20",
+     "fixedCoupon": 2.5,
+     "groupNum": "1",
+     "originalBalance": 81522037.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 5,
+     "trancheName": "AB",
+     "trancheType": "Exchanged"
+    },
+    {
+     "_exchangeCombination": 1,
+     "cashflowType": "PI",
+     "classReference": "AC",
+     "compounding": "SemiAnnual",
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2017-01-20",
+     "firstSettleDate": "2016-12-20",
+     "fixedCoupon": 2.0,
+     "groupNum": "1",
+     "originalBalance": 81522037.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 6,
+     "trancheName": "AC",
+     "trancheType": "Exchanged"
+    },
+    {
+     "_exchangeCombination": 1,
+     "cashflowType": "IO",
+     "classReference": "AI",
+     "compounding": "SemiAnnual",
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2017-01-20",
+     "firstSettleDate": "2016-12-20",
+     "fixedCoupon": 3.0,
+     "groupNum": "1",
+     "notionalReference": "A",
+     "originalBalance": 27174012.0,
+     "payDay": 20,
+     "payDelay": 19,
+     "subordinationOrder": 7,
+     "trancheName": "AI",
+     "trancheType": "Exchanged"
+    }
+   ],
+   "triggers": [],
+   "unifiedWaterfall": {
+    "executionOrder": [
+     "INTEREST",
+     "PRINCIPAL_SCHEDULED",
+     "PRINCIPAL_UNSCHEDULED",
+     "PRINCIPAL_RECOVERY",
+     "ACCRUAL",
+     "WRITEDOWN"
+    ],
+    "groups": [],
+    "steps": [
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "A",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VA",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VB",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "Z",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "INTEREST"
+     },
+     {
+      "default": {
+       "children": [
+        {
+         "tranche": "A",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VA",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VB",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "Z",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "groupNum": 1,
+      "source": "scheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "children": [
+        {
+         "tranche": "A",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VA",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VB",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "Z",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "groupNum": 1,
+      "source": "unscheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "children": [
+        {
+         "tranche": "A",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VA",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VB",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "Z",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "groupNum": 1,
+      "source": "recovery",
+      "type": "PRINCIPAL"
+     },
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "VA",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VB",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "Z",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "tranche": "Z",
+      "type": "ACCRUAL"
+     },
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "Z",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VB",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "VA",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "A",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "WRITEDOWN"
+     }
+    ]
+   },
+   "walScenarios": {
+    "absPercentages": [
+     0.0,
+     150.0,
+     282.0,
+     285.0,
+     450.0,
+     600.0
+    ],
+    "assumptions": {
+     "prepayConvention": "PSA",
+     "zeroPsaLoans": {
+      "statements": [
+       {
+        "groups": null,
+        "rate_over_certificate_pct": 1.5,
+        "term_months": 360
+       }
+      ],
+      "status": "read"
+     }
+    },
+    "description": "Annex A yield/WAL sensitivity \u2014 walToMaturity from the to-maturity table, walToCall from the to-redemption-date table",
+    "tranches": [
+     {
+      "trancheName": "A",
+      "walToCall": [],
+      "walToMaturity": [
+       15.0,
+       5.3,
+       null,
+       3.5,
+       2.6,
+       2.2
+      ]
+     },
+     {
+      "trancheName": "AB",
+      "walToCall": [],
+      "walToMaturity": [
+       15.0,
+       5.3,
+       null,
+       3.5,
+       2.6,
+       2.2
+      ]
+     },
+     {
+      "trancheName": "AC",
+      "walToCall": [],
+      "walToMaturity": [
+       15.0,
+       5.3,
+       null,
+       3.5,
+       2.6,
+       2.2
+      ]
+     },
+     {
+      "priceToMaturity": [
+       null,
+       10.375,
+       10.375,
+       10.375,
+       10.375,
+       10.375
+      ],
+      "trancheName": "AI",
+      "walToCall": [],
+      "walToMaturity": [
+       15.0,
+       5.3,
+       null,
+       3.5,
+       2.6,
+       2.2
+      ],
+      "yieldToMaturity": [
+       null,
+       13.5,
+       0.1,
+       -0.2,
+       -16.8,
+       -30.4
+      ]
+     },
+     {
+      "trancheName": "VA",
+      "walToCall": [],
+      "walToMaturity": [
+       7.0,
+       6.9,
+       null,
+       5.7,
+       4.4,
+       3.7
+      ]
+     },
+     {
+      "trancheName": "VB",
+      "walToCall": [],
+      "walToMaturity": [
+       18.4,
+       12.9,
+       null,
+       8.6,
+       6.1,
+       4.8
+      ]
+     },
+     {
+      "trancheName": "Z",
+      "walToCall": [],
+      "walToMaturity": [
+       27.7,
+       19.3,
+       null,
+       13.5,
+       9.4,
+       7.3
+      ]
+     }
+    ]
+   }
+  },
+  "projectionDate": "2016-12-30",
+  "settleDate": "2016-12-30"
+ }
+}

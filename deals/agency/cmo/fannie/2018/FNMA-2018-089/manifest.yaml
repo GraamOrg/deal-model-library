@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2018-089
+name: FNMA 2018-089
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2018
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2018-11-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/1613165/FNM_2018-089_SUPPLEMENT
+  sha256: 2f666cfcfc7982ac2faff948edff5f589e73138119c1cae85d913ec5da313a2c
+  pages: 31
+model:
+  file: run.json
+  sha256: 949b3682c2507e7e254bb6578ed66810073e017701bd715b2e422010c31c8d65
+  builder_version: harmony-d47dbc4fb
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model.
+  tieout: 42/70
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 42
+    break: 0
+    not_run: 28
+  breaks: []

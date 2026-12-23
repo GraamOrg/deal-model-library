@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2023-070
+name: FNMA 2023-070
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2023
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2023-12-28
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2662318/FNM_2023-070_SUPPLEMENT
+  sha256: 4373cd1e6a49edb8628dc405775115f763d38b24c1a59df701b436c09f8ff1a5
+  pages: 25
+model:
+  file: run.json
+  sha256: 8dbf26d56e9c401d4b759bc9ae50b1fd5bb56aeb1fd1caa258e4b5548a5dd92c
+  builder_version: harmony-d47dbc4fb
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-22
+  change: Initial model.
+  tieout: 78/96
+tieout:
+  status: tied
+  as_of: 2026-12-22
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 96
+    tie: 78
+    break: 0
+    not_run: 18
+  breaks: []
