@@ -224,6 +224,14 @@ def parse(html: str) -> dict:
             sched = tables
         else:
             raise ValueError(f"{len(tables)} YSOC schedules and none introduced as the ABS Tables'")
+        # The Closing Date row is the amount before the first distribution. When the deal closes in
+        # the month of its first distribution (2017-C: closes December 13, pays December 15), key
+        # that row to the month before, so the schedule states each month once.
+        close_key = f["closing"][:7]
+        if close_key == f["first_dist"][:7]:
+            y, mo = int(close_key[:4]), int(close_key[5:7])
+            close_key = f"{y - 1:04d}-12" if mo == 1 else f"{y:04d}-{mo - 1:02d}"
+            f["_found"]["ysoc_note"] = "closing in the first distribution's month: Closing Date row keyed to the month before"
         pairs = []
         for rows in sched:
             for r in rows[1:]:
@@ -232,7 +240,7 @@ def parse(html: str) -> dict:
                     if v is None:
                         continue
                     if re.match(r"Closing Date", r[a]):
-                        pairs.append([f["closing"][:7], v, 0])
+                        pairs.append([close_key, v, 0])
                         continue
                     mm = re.match(MON + r"\s+(\d{4})", r[a])
                     if mm:
@@ -307,8 +315,8 @@ def parse(html: str) -> dict:
         tab_pool = sum(x[0] for x in f["replines"])  # the pool the ABS Tables run
         m = (find(r"the Reserve Account is initially funded with an amount equal to " + MONEY, ex)
              or find(r"the balance in the Reserve Account on each distribution date is " + MONEY, ex)
-             or find(r"deposited into the reserve account,? an amount equal to (?:at least )?" + MONEY +
-                     r", which is (?:at least |approximately )?" + PCT + r" of the adjusted pool balance as of the cut-off date", T))
+             or find(r"deposited (?:into the reserve account,? )?an amount equal to (?:at least )?" + MONEY +
+                     r"(?: into the reserve account)?, which is (?:at least |approximately )?" + PCT + r" of the adjusted pool balance as of the cut-off date", T))
         put("reserve_pct_cutoff", round(num(m.group(1)) / tab_pool * 100, 8),
             "reserve (dollars) / the hypothetical pools' balance")
 
