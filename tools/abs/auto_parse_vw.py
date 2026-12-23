@@ -45,7 +45,8 @@ def cls_name(s: str) -> str:
 
 
 def cell_num(s: str):
-    s = s.replace("$", "").replace("%", "").replace(",", "").strip()
+    # 2024-1 prints "7 ,370,765.04" (a space inside the number).
+    s = re.sub(r"(?<=\d)\s+(?=[,.\d])", "", s.replace("$", "").replace("%", "").strip()).replace(",", "")
     return float(s) if re.fullmatch(r"-?\d+(?:\.\d+)?", s) else None
 
 
@@ -92,11 +93,23 @@ def parse(html: str) -> dict:
         put("pay_day", int(m.group(4)), "assumption: payment dates")
 
     with reading("servicing_pct"):
+        # 2018-2 on: "the product of (1) 1.00%, (2) one-twelfth (or, in the case of the first payment
+        # date, one-sixth) and (3) ..."; 2023-1 "(2) one-twelfth and (3)" (no first-period fraction);
+        # 2018-1 "1.00% per annum and the servicing fee for the first payment date will be ... the
+        # product of (1) 1.00%, (2) one-sixth and (3) ..."; 2013-2014 "1.00% per annum." alone.
         m = find(r"the servicing fee will be an amount equal to the product of \(1\) " + PCT +
-                 r",\s*\(2\) one-twelfth \(or, in the case of the first payment date, ([a-z-]+)\)", ex)
-        put("servicing_pct", float(m.group(1)), "assumption: servicing fee")
-        put("first_period_servicing_days", FRACTION[m.group(2).lower()],
-            f"assumption: servicing fee, {m.group(2)} on the first payment date")
+                 r",\s*\(2\) one-twelfth(?: \(or, in the case of the first payment date, ([a-z-]+)\))?", ex)
+        if m:
+            put("servicing_pct", float(m.group(1)), "assumption: servicing fee")
+            first = m.group(2)
+        else:
+            m = find(r"the servicing fee will be " + PCT + r" per annum(?: and the servicing fee for the first payment "
+                     r"date will be an amount equal to the product of \(1\) [\d.]+\s*%,\s*\(2\) ([a-z-]+) and)?", ex)
+            put("servicing_pct", float(m.group(1)), "assumption: servicing fee")
+            first = m.group(2)
+        if first:
+            put("first_period_servicing_days", FRACTION[first.lower()],
+                f"assumption: servicing fee, {first} on the first payment date")
     with reading("other_fees"):
         m = find(r"the owner trustee fees, indenture trustee fees and asset representations reviewer fees are zero", ex) \
             or find(r"the owner trustee fees(?:,| and) (?:the )?indenture trustee fees[^;]{0,60}? are zero", ex)
@@ -215,8 +228,12 @@ def parse(html: str) -> dict:
             for r in rows[1:]:
                 if len(r) < 2 or (v := cell_num(r[1])) is None:
                     continue
-                if re.match(r"Closing Date", r[0]) and f.get("closing"):
-                    ysoc.append([f["closing"][:7], v])
+                # The Closing Date row keys the month before the first payment date: 2023-1 closes
+                # June 13 and pays June 20, 2023 (the closing month is the first payment's month).
+                if re.match(r"Closing Date", r[0]) and f.get("first_dist"):
+                    y, mo = int(f["first_dist"][:4]), int(f["first_dist"][5:7])
+                    y, mo = (y, mo - 1) if mo > 1 else (y - 1, 12)
+                    ysoc.append([f"{y:04d}-{mo:02d}", v])
                     continue
                 mm = re.match(MON + r",?\s+(\d{4})", r[0])
                 if mm:
