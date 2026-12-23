@@ -67,8 +67,9 @@ def parse(html: str) -> dict:
     blocks = [(k, hy(v) if k == "p" else [[hy(c) for c in r] for r in v]) for k, v in doc.blocks]
     T = hy(doc.text)
     # Page numbers and "Table of Contents" lines can fall inside a sentence.
-    T = re.sub(r"\n(?:\d{1,3}|Table of Contents)\n", " ", T)
-    T = re.sub(r"\n(?:\d{1,3}|Table of Contents)\n", " ", T)
+    T = re.sub(r"\n(?:\d{1,3}|Table of Contents)(?=\n)", "", T)
+    # One sentence can run over two blocks (a page break): match across them.
+    W = T = re.sub(r"\s+", " ", T)
     f, put, reading = facts_reader()
     f["collateral_tags"] = ["auto-loan"]
     refuse: list[str] = []
@@ -103,8 +104,12 @@ def parse(html: str) -> dict:
             "ABS Assumptions: distribution dates commencing")
 
     with reading("cleanup_pct"):
-        m = find(r"as of which the original aggregate principal balance declines to " + PCT + r" or less of the "
-                 r"original aggregate principal balance of the receivables on the cut-off date", T)
+        # "... the original aggregate principal balance declines to 5.00% or less of ..." (2026) /
+        # "... the outstanding aggregate principal balance of the receivables, as of the last day of
+        # the related collection period, declines to 5% or less of ..." (2025-A).
+        m = find(r"principal balance(?: of the receivables, as of the last day of the related collection period,)? "
+                 r"declines to " + PCT + r" or less of the original aggregate principal balance of the receivables "
+                 r"on the cut-off date", T)
         put("cleanup_pct", float(m.group(1)), "summary: optional purchase")
 
     with reading("servicing_pct"):
@@ -210,10 +215,11 @@ def parse(html: str) -> dict:
 
     with reading("oc_target_pct"):
         # Principal is the adjusted pool's decline: the initial overcollateralization is kept in dollars.
-        if not find(r"the excess of \(i\) the sum of \(x\) the adjusted pool balance of the receivables as of the "
-                    r"beginning of the related collection period \(or, in the case of the first collection period, as "
+        # 2026: "(i) the sum of (x) ..."; 2025-A: "(i)(x) ...".
+        if not find(r"the excess of \(i\) ?(?:the sum of )?\(x\) the adjusted pool balance of the receivables as of the "
+                    r"beginning of the related collection period \(or, in (?:the )?case of the first collection period, as "
                     r"of the cut-off date\) minus the adjusted pool balance as of the end of the related collection "
-                    r"period", T):
+                    r"period", W):
             raise ValueError("Regular Allocation of Principal is not the adjusted pool's decline")
         m = find(r"The initial amount of overcollateralization will be (?:at least )?" + MONEY, T)
         put("oc_target_pct", 0.0, "Regular Allocation of Principal = adjusted pool decline (no target, no turbo)")
@@ -257,15 +263,22 @@ def parse(html: str) -> dict:
         wal_call, wal_mat, speeds, cur = {}, {}, None, None
         for k, v in blocks:
             if k == "p":
-                mm = re.search(r"^Percent of Initial Principal Amount of Class " + CLS + r" Notes at Various ABS Percentages$", v, re.I)
+                mm = re.search(r"^Percent of Initial Principal Amount of Class " + CLS + r" Notes at Various ABS Percentages(?: \(\d\))?$", v, re.I)
                 if mm:
                     cur = [cls_name(mm.group(1))]
                 continue
             if not cur:
                 continue
             for r in v:
-                if re.match(r"Distribution Date", r[0]) and len(r) > 1:
-                    sp = [cell_num(x) for x in r[1:]]
+                # The speeds: after "Distribution Date" in its row, or (2025-A and earlier) a row of
+                # their own under "Distribution Date ; Class A-1 Notes".
+                sp_cells = None
+                if re.match(r"Distribution Date", r[0]) and len(r) > 1 and cell_num(r[1]) is not None:
+                    sp_cells = r[1:]
+                elif len(r) > 1 and all(re.fullmatch(r"\d+(?:\.\d+)?\s*%", x) for x in r):
+                    sp_cells = r
+                if sp_cells:
+                    sp = [cell_num(x) for x in sp_cells]
                     if None not in sp:
                         if speeds is None:
                             speeds = sp
