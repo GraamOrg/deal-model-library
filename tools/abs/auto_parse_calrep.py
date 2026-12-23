@@ -212,6 +212,10 @@ def parse(html: str) -> dict:
                 if r[0] == "Total" and len(r) > 1:
                     total = cell_num(r[1])
                     continue
+                # 2016-1 .. 2017-1: the total row is one unlabelled cell ("421,053,018.86").
+                if len(r) == 1 and re.fullmatch(r"\$?\s*\d{1,3}(?:,\d{3})+\.\d\d", r[0]):
+                    total = cell_num(r[0])
+                    continue
                 if not re.fullmatch(r"\d+", r[0]):
                     continue
                 v = [cell_num(x) for x in r[1:5]]
