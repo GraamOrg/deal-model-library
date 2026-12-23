@@ -190,12 +190,14 @@ def parse(html: str) -> dict:
             refuse.append("Class A-2 split without the pro rata principal sentence")
         put("classes", classes, "cover sizes (ABS Assumptions' sizes where stated); assumed rates; day counts")
 
-    pool = None
+    pool, pool_stat = None, None
     with reading("pool_balance"):
-        # The summary's "Pool Information" (the first statement; the static pool annex prints prior trusts').
-        m = find(r"the following characteristics as of the close of business on the cut-off date:\W{0,40}"
+        # The summary's "Pool Information" (the first statement; the static pool annex prints prior
+        # trusts'). 2019-A and earlier print it as of a statistical cut-off date, a month before the
+        # cut-off the ABS Tables assume: then the tables' pool is the hypothetical pools' sum.
+        m = find(r"the following characteristics as of the close of business on the (statistical )?cut-off date:\W{0,40}"
                  r"an aggregate (?:initial )?principal balance of " + MONEY, T)
-        pool = num(m.group(1))
+        pool, pool_stat = num(m.group(2)), bool(m.group(1))
 
     with reading("ysoc"):
         pairs = []
@@ -225,13 +227,6 @@ def parse(html: str) -> dict:
             raise ValueError("schedule's Closing Date row differs from the summary's YSOC amount")
         put("ysoc", [[p[0], p[1]] for p in pairs], "YSOC Amount Schedule (first row: Closing Date)")
 
-    with reading("reserve_pct_cutoff"):
-        m = (find(r"the Reserve Account is initially funded with an amount equal to " + MONEY, ex)
-             or find(r"deposited into the reserve account,? an amount equal to (?:at least )?" + MONEY +
-                     r", which is (?:at least |approximately )?" + PCT + r" of the adjusted pool balance as of the cut-off date", T))
-        put("reserve_pct_cutoff", round(num(m.group(1)) / pool * 100, 8),
-            "reserve initial deposit (dollars) / cut-off pool balance")
-
     with reading("oc_target_pct"):
         # Principal is the adjusted pool's decline: the initial overcollateralization is kept in dollars.
         # 2026: "(i) the sum of (x) ..."; 2025-A: "(i)(x) ...".
@@ -248,9 +243,11 @@ def parse(html: str) -> dict:
                         r"cut-off date\) over \(y\) the adjusted pool balance as of the end of the related collection "
                         r"period", W)):
             raise ValueError("Regular Allocation of Principal is not the adjusted pool's decline")
-        m = find(r"The initial amount of overcollateralization will be (?:at least )?" + MONEY, T)
+        # The ABS Assumptions' figure where they state one (2019-A and earlier), else the summary's.
+        m = (find(r"the initial amount of overcollateralization is " + MONEY, ex)
+             or find(r"The initial amount of overcollateralization will be (?:at least )?" + MONEY, T))
         put("oc_target_pct", 0.0, "Regular Allocation of Principal = adjusted pool decline (no target, no turbo)")
-        put("oc_floor_amt", num(m.group(1)), "summary: initial amount of overcollateralization (kept in dollars)")
+        put("oc_floor_amt", num(m.group(1)), "initial amount of overcollateralization (kept in dollars)")
 
     with reading("replines"):
         lines = []
@@ -282,9 +279,18 @@ def parse(html: str) -> dict:
                 lines.append([vals["bal"], vals["apr"], first_pay, int(orig), int(vals["rem"])])
         if not lines:
             raise ValueError("no hypothetical pool table")
-        if abs(pool - sum(x[0] for x in lines)) > 0.05:
+        if not pool_stat and abs(pool - sum(x[0] for x in lines)) > 0.05:
             refuse.append("hypothetical pools do not add to the cut-off pool balance")
         put("replines", lines, "hypothetical pools (original term = remaining + age; first payment the month after the cut-off)")
+
+    with reading("reserve_pct_cutoff"):
+        tab_pool = sum(x[0] for x in f["replines"])  # the pool the ABS Tables run
+        m = (find(r"the Reserve Account is initially funded with an amount equal to " + MONEY, ex)
+             or find(r"the balance in the Reserve Account on each distribution date is " + MONEY, ex)
+             or find(r"deposited into the reserve account,? an amount equal to (?:at least )?" + MONEY +
+                     r", which is (?:at least |approximately )?" + PCT + r" of the adjusted pool balance as of the cut-off date", T))
+        put("reserve_pct_cutoff", round(num(m.group(1)) / tab_pool * 100, 8),
+            "reserve (dollars) / the hypothetical pools' balance")
 
     with reading("wal"):
         wal_call, wal_mat, speeds, cur = {}, {}, None, None
