@@ -47,6 +47,8 @@ from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, facts_reader, find, num, 
 MON = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
 # Class names as printed: A-1, A-2, A-2a, A-2b, A-3, A-4 (hyphens may be non-breaking).
 CLS = r"([A-Z](?:[-‑]\d+[a-z]?)?)"
+# A page break inside a sentence once the Field lines are gone: the bare page number ("notes 14 has").
+PAGE_GAP = r"\s+(?:\d{1,3}\s+)?"
 
 
 def cls_name(s: str) -> str:
@@ -145,8 +147,10 @@ def parse(html: str) -> dict:
     with reading("oc_target_pct"):
         # No overcollateralization target: principal is the pool decline (Noteholders'
         # Percentage 100%), the certificates wait for the notes, excess interest goes out.
+        # The sentence may run across a page (2026-4: "... of the notes 14 has been
+        # paid in full"): the page-number block between the words is skipped.
         a = find(r"noteholders' percentage of the principal distributable amount will equal 100% until the "
-                 r"aggregate principal amount of the notes has been paid in full", T)
+                 r"aggregate principal amount of the notes" + PAGE_GAP + r"has been paid in full", T)
         b = find(r"depositor is entitled to receive payments of interest collected on the receivables which are "
                  r"not used by the trust to make other required payments", T)
         if not (a and b):
