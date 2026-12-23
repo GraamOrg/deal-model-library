@@ -111,8 +111,10 @@ def parse(html: str) -> dict:
                 "ABS Assumptions: distribution dates commencing")
         else:
             # 2016-B and earlier: the assumptions name no first date; the cover / summary does.
-            m = find(r"The first distribution date (?:will be|is) " + DATE, T)
-            put("first_dist", to_date(m), "cover: the first distribution date")
+            m = (find(r"The first distribution date (?:will be|is) " + DATE, T)
+                 # 2015 and earlier: "... (each a "Distribution Date"), commencing May 15, 2015"
+                 or find(r"\(each a \"\s*Distribution Date\s*\"\),? commencing " + DATE, T))
+            put("first_dist", to_date(m), "cover / interest section: the first distribution date")
 
     with reading("cleanup_pct"):
         # "... the original aggregate principal balance declines to 5.00% or less of ..." (2026) /
@@ -139,8 +141,10 @@ def parse(html: str) -> dict:
                           r"(?: and the servicer has not collected any Supplemental Servicing Fee)?", "", asm, flags=re.I)
             if re.search(r"\bfees?\b|\bexpenses?\b", rest, re.I):
                 raise ValueError("assumptions name a fee other than the servicing fee")
-            if not find(r"Unpaid indenture trustee fees(?: \(\d\))? ;[^|]*; Payable after payments of interest on and "
-                        r"principal of the notes", T):
+            if not (find(r"Unpaid indenture trustee fees(?: \(\d\))? ;[^|]*; Payable after payments of interest on and "
+                         r"principal of the notes", T)
+                    or find(r"The fees and expenses and indemnity payments of the Indenture Trustee due pursuant to the "
+                            r"Indenture will be paid by the Administrator", T)):
                 raise ValueError("trustee fees not stated as paid after the notes")
             put("other_fees", 0, "assumptions name only the servicing fee; trustee fees paid by the administrator "
                                  "(trust pays unpaid ones after the notes)")
@@ -294,7 +298,21 @@ def parse(html: str) -> dict:
         # 2024-B and earlier (one class tier): "the noteholders' principal distributable amount will
         # be an amount equal to the sum of (i) the excess, if any, of (x) the adjusted pool balance
         # ... over (y) the adjusted pool balance as of the end of the related collection period".
-        if not (find(r"the excess of \(i\) ?(?:the sum of )?\(x\) the adjusted pool balance of the receivables as of the "
+        # 2015 and earlier: the notes take the excess of (notes + certificate balance) over the
+        # adjusted pool, and "No distributions on the certificates will reduce the certificate
+        # balance until the principal amount of each class of notes has been reduced to zero": the
+        # certificates' initial balance is the cover kept in dollars.
+        cert = (find(r"in an amount equal to the excess, if any, of \(a\) the sum of \(i\) the aggregate outstanding "
+                     r"principal balance of the notes and \(ii\) the aggregate balance of certificates as of the preceding "
+                     r"distribution date .{0,200}? over \(b\) the adjusted pool balance as of the end of the related "
+                     r"collection period", W)
+                and find(r"No distributions on the certificates will reduce the certificate balance until the principal "
+                         r"amount of each class of notes has been reduced to zero", W))
+        if cert:
+            m = find(r"The certificates have an initial (?:certificate )?balance of (?:at least )?" + MONEY, T)
+            put("oc_target_pct", 0.0, "principal = (notes + certificates) less the adjusted pool (no target, no turbo)")
+            put("oc_floor_amt", num(m.group(1)), "summary: the certificates' initial balance (kept until the notes are paid)")
+        elif not (find(r"the excess of \(i\) ?(?:the sum of )?\(x\) the adjusted pool balance of the receivables as of the "
                      r"beginning of the related collection period \(or, in (?:the )?case of the first collection period, as "
                      r"of the cut-off date\) minus the adjusted pool balance as of the end of the related collection "
                      r"period", W)
@@ -304,11 +322,12 @@ def parse(html: str) -> dict:
                         r"cut-off date\) over \(y\) the adjusted pool balance as of the end of the related collection "
                         r"period", W)):
             raise ValueError("Regular Allocation of Principal is not the adjusted pool's decline")
-        # The ABS Assumptions' figure where they state one (2019-A and earlier), else the summary's.
-        m = (find(r"the initial amount of overcollateralization is " + MONEY, ex)
-             or find(r"The initial amount of overcollateralization will be (?:at least )?" + MONEY, T))
-        put("oc_target_pct", 0.0, "Regular Allocation of Principal = adjusted pool decline (no target, no turbo)")
-        put("oc_floor_amt", num(m.group(1)), "initial amount of overcollateralization (kept in dollars)")
+        if not cert:
+            # The ABS Assumptions' figure where they state one (2019-A and earlier), else the summary's.
+            m = (find(r"the initial amount of overcollateralization is " + MONEY, ex)
+                 or find(r"The initial amount of overcollateralization will be (?:at least )?" + MONEY, T))
+            put("oc_target_pct", 0.0, "Regular Allocation of Principal = adjusted pool decline (no target, no turbo)")
+            put("oc_floor_amt", num(m.group(1)), "initial amount of overcollateralization (kept in dollars)")
 
     with reading("replines"):
         lines = []
@@ -349,7 +368,9 @@ def parse(html: str) -> dict:
         m = (find(r"the Reserve Account is initially funded with an amount equal to " + MONEY, ex)
              or find(r"the balance in the Reserve Account on each distribution date is " + MONEY, ex)
              or find(r"deposited (?:into the reserve account,? )?(?:an amount equal to )?(?:at least )?" + MONEY +
-                     r"(?: into the reserve account)?, which is (?:at least |approximately )?" + PCT + r" of the adjusted pool balance as of the cut-off date", T))
+                     r"(?: into the reserve account)?, which is (?:at least |approximately )?" + PCT +
+                     r" of the (?:adjusted pool balance as of the cut-off date|initial outstanding principal balance of "
+                     r"all of the notes and the certificates)", T))
         put("reserve_pct_cutoff", round(num(m.group(1)) / tab_pool * 100, 8),
             "reserve (dollars) / the hypothetical pools' balance")
 
