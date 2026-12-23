@@ -165,7 +165,7 @@ def parse(html: str) -> dict:
         # WOSAT's retained Class E: "interest does not accrue and is not paid with respect to the
         # Class E Notes".
         # (2024-A: "... with respect to the Class D Notes and the Class E Notes").
-        for mm in re.finditer(r"interest does not accrue and is not paid with respect to ((?:(?:,|and)?\s*the Class "
+        for mm in re.finditer(r"interest does not accrue and is not paid with respect to ((?:,?\s*(?:and\s+)?the Class "
                               + CLS + r" Notes)+)", ex, re.I):
             for c in re.findall(r"Class " + CLS + r" Notes", mm.group(1)):
                 rates[cls_name(c)], days[cls_name(c)] = 0.0, "30/360"
@@ -180,8 +180,11 @@ def parse(html: str) -> dict:
             if g:
                 e["principal_group"] = g.group(1)
             classes.append(e)
+        # The assumptions' "... will (re)pay principal to the Class A-2 Notes, pro rata between the
+        # Class A-2a Notes and the Class A-2b Notes"; 2018-D states it only in the principal order
+        # ("(2) to the Class A-2 Notes, pro rata between the Class A-2a Notes and the Class A-2b Notes").
         if any("principal_group" in c for c in classes) and not find(
-                r"repay principal to the Class A-2 Notes, pro rata between the Class A-2a Notes and the Class A-2b Notes", ex):
+                r"to the Class A-2 Notes, pro rata between the Class A-2a Notes and the Class A-2b Notes", T):
             refuse.append("Class A-2 split without the pro rata assumption")
         put("classes", classes, "assumptions: class sizes, assumed rates and day counts")
 
@@ -295,11 +298,13 @@ def parse(html: str) -> dict:
             for r in b[1][1:]:
                 if len(r) < 6 or not re.fullmatch(r"\d+", r[0]):
                     continue
-                nm = re.fullmatch(MON + r",?\s+(\d{4})", r[1])  # "April 2026" / "April, 2014"
+                # "April 2026" / "April, 2014" / (2025-D) "Oct 2025"
+                nm = re.fullmatch(r"([A-Z][a-z]{2})[a-z]*\.?,?\s+(\d{4})", r[1])
+                mon = next((k for k in MONTHS if nm and k.startswith(nm.group(1).lower())), None)
                 balv, apr, rem, age = cell_num(r[2]), cell_num(r[3]), cell_num(r[4]), cell_num(r[5])
-                if None in (balv, apr, rem, age) or not nm:
+                if None in (balv, apr, rem, age) or not mon:
                     raise ValueError(f"hypothetical pool {r[0]} unreadable: {r}")
-                lines.append([balv, apr, month_key(nm.group(1), nm.group(2)), int(rem + age), int(rem)])
+                lines.append([balv, apr, month_key(mon, nm.group(2)), int(rem + age), int(rem)])
         if not lines:
             raise ValueError("no Assumed Receivables Characteristics table")
         if pool is not None and abs(sum(x[0] for x in lines) - pool) > 0.01:
