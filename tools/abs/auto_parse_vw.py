@@ -26,6 +26,7 @@ in the Adjusted Pool Balance, so the overcollateralization stays at its initial 
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import sys
@@ -82,15 +83,30 @@ def parse(html: str) -> dict:
 
     with reading("cutoff"):
         m = find(r"the cut-?off date is (?:the close of business on )?" + DATE, ex)
-        put("cutoff", to_date(m), "assumption: cut-off date")
+        how = "assumption: cut-off date"
+        if not m:
+            # 2013-2014: the summary's "collections on the receivables after September 27, 2014, which
+            # we refer to as the "cut-off date"".
+            m = find(r"collections on the receivables after " + DATE + r",? which we refer to as the \"\s*cut-?off date", T)
+            how = "summary: cut-off date"
+        put("cutoff", to_date(m), how)
     with reading("closing"):
         m = find(r"the notes are purchased on " + DATE, ex)
         put("closing", to_date(m), "assumption: notes purchased on")
     with reading("first_dist"):
         m = find(r"payments on the notes are paid in cash on each payment date commencing " + DATE +
                  r",?\s*and on the (\d{1,2})\s*(?:st|nd|rd|th) calendar day of each subsequent month", ex)
-        put("first_dist", to_date(m), "assumption: payment dates")
-        put("pay_day", int(m.group(4)), "assumption: payment dates")
+        if m:
+            put("first_dist", to_date(m), "assumption: payment dates")
+            put("pay_day", int(m.group(4)), "assumption: payment dates")
+        else:
+            # 2013-2014: "paid in cash on the 20 th calendar day of each month whether or not that day
+            # is a business day commencing on November 20, 2014".
+            m = find(r"payments on the notes are paid in cash on the (\d{1,2})\s*(?:st|nd|rd|th) calendar day of each month"
+                     r"[^;]{0,80}?commencing on " + DATE, ex)
+            put("first_dist", dt.date(int(m.group(4)), MONTHS[m.group(2).lower()], int(m.group(3))).isoformat(),
+                "assumption: payment dates")
+            put("pay_day", int(m.group(1)), "assumption: payment dates")
 
     with reading("servicing_pct"):
         # 2018-2 on: "the product of (1) 1.00%, (2) one-twelfth (or, in the case of the first payment
@@ -113,9 +129,13 @@ def parse(html: str) -> dict:
     with reading("other_fees"):
         m = find(r"the owner trustee fees, indenture trustee fees and asset representations reviewer fees are zero", ex) \
             or find(r"the owner trustee fees(?:,| and) (?:the )?indenture trustee fees[^;]{0,60}? are zero", ex)
-        if not m:
-            raise ValueError("no trustee fee assumption")
-        put("other_fees", 0, "assumption: trustee fees are zero")
+        if m:
+            put("other_fees", 0, "assumption: trustee fees are zero")
+        elif not re.search(r"\b(?:fees?|expenses?)\b", re.sub(r"servicing fee", "", ex, flags=re.I), re.I):
+            # 2013-2014: the bullets name the servicing fee alone ("the servicing fee will be 1.00% per annum").
+            put("other_fees", 0, "assumptions name only the servicing fee")
+        else:
+            raise ValueError("assumptions name a fee other than the servicing fee")
 
     # Rates the tables assume: "Class A-1 notes, 4.310%; Class A-2-A notes, 4.28%; ... and Class A-4
     # notes, 4.33%" (2013-2014 drop the comma before the last).
@@ -189,11 +209,12 @@ def parse(html: str) -> dict:
             if b[0] != "t" or lines:
                 continue
             head = " ".join(b[1][0])
-            if not (re.match(r"Pool", head) and "Contract Rate" in head and "Remaining Term" in head):
+            # "Gross Contract Rate" (2018 on) or "Gross APR" (2013-2014).
+            if not (re.match(r"Pool", head) and re.search(r"Contract Rate|\bAPR\b", head) and "Remaining Term" in head):
                 continue
             hdr = b[1][0]
             ci = lambda rx: next(k for k, c in enumerate(hdr) if re.search(rx, c, re.I))
-            kb, kr = ci(r"Principal Balance"), ci(r"Contract Rate")
+            kb, kr = ci(r"Principal Balance"), ci(r"Contract Rate|\bAPR\b")
             ko, km = ci(r"Original Term"), ci(r"Remaining Term")
             for r in b[1][1:]:
                 if len(r) < len(hdr) or not re.fullmatch(r"\d+", r[0]):
@@ -291,11 +312,15 @@ def parse(html: str) -> dict:
                 put("reserve_pct_cutoff", num(m.group(1)) / pool * 100,
                     f"glossary: Specified Reserve Account Balance ${m.group(1)} (capped at the notes) over the cut-off pool")
             elif m:
-                # Closing deposit below the specified balance: the reserve builds from excess spread.
-                put("reserve_pct_cutoff", num(m.group(1)) / pool * 100,
-                    f"glossary: Specified Reserve Account Balance as of the closing date ${m.group(1)} over the "
-                    f"cut-off pool (later ${m.group(2)}: built from excess, after the notes' principal)")
-                f["_found"]["reserve_note"] = "reserve builds from the closing deposit to a larger specified balance"
+                # 2013-2018-1: "as of the closing date, $1,030,941.16, and for any payment date, the lesser
+                # of $5,154,705.79 and the aggregate outstanding balance of the notes". The deposit
+                # builds to the payment-date balance from what is left after the Principal Distribution
+                # Amount (the Adjusted Pool Balance decline: no turbo), so it never reaches the notes
+                # before the call; the requirement read is the payment-date balance (the builder
+                # starts it funded).
+                put("reserve_pct_cutoff", num(m.group(2)) / pool * 100,
+                    f"glossary: Specified Reserve Account Balance for any payment date ${m.group(2)} (capped at the "
+                    f"notes) over the cut-off pool; closing deposit ${m.group(1)} builds to it from excess after principal")
 
     notes = sum(c["balance"] for c in f.get("classes", []))
     with reading("oc_target"):
@@ -318,10 +343,14 @@ def parse(html: str) -> dict:
     # Class A-1 Notes" captions one table each.
     with reading("decrement tables"):
         wal_call, wal_mat, speeds, cur = {}, {}, None, None
+        caption = False  # 2013-2014: the caption, then "Class A-1 Notes" as a paragraph of its own
         for b in doc.blocks:
             if b[0] == "p":
                 mm = re.search(r"Percent of the Initial Outstanding Balance at Various ABS Percentages,?\s*Class " + CLS +
                                r" Notes", b[1], re.I)
+                if not mm and caption:
+                    mm = re.fullmatch(r"Class " + CLS + r" Notes", b[1], re.I)
+                caption = bool(re.fullmatch(r"Percent of the Initial Outstanding Balance at Various ABS Percentages", b[1], re.I))
                 if mm:
                     cur = cls_name(mm.group(1))
                 continue
