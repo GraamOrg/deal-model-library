@@ -72,7 +72,10 @@ def parse(html: str) -> dict:
         put("cutoff", to_date(m), "summary: ... which we refer to as the cut-off date")
 
     with reading("cleanup_pct"):
-        m = find(r"net pool balance (?:on that payment date )?has declined to " + PCT +
+        # 2012: "the then-outstanding Net Pool Balance as of the last day of the related collection
+        # period has declined to 10% or less of the Net Pool Balance as of the cut-off date".
+        m = find(r"net pool balance (?:on that payment date |as of the last day of the related collection period )?"
+                 r"has declined to " + PCT +
                  r" or less of the (?:initial net pool balance|net pool balance as of the cut-off date)", T)
         put("cleanup_pct", float(m.group(1)), "Optional Redemption: net pool balance declined to x% or less")
 
@@ -107,25 +110,39 @@ def parse(html: str) -> dict:
         # 2015-1: "the indenture trustee fee will be $0.00 and the owner trustee fee will be $0.00."
         m = find(r"the indenture trustee fee will be [^\n]*", ex)
         if not m:
-            raise ValueError("no trustee fee bullet")
-        bullet = m.group(0)
-        n_fee = len(re.findall(r"\bfee will be\b", bullet))
-        monthly = []
-        for mm in re.finditer(r"fee will be " + MONEY + r"(\s+per (?:annum|month))?", bullet):
-            v, unit = num(mm.group(1)), (mm.group(2) or "").strip()
+            # 2012: "the servicing fee rate will be 1.00% per annum and all other fees and expenses are
+            # equal to $0.00".
+            m0 = find(r"servicing fee rate will be " + PCT + r" per annum and all other fees and expenses are equal to "
+                      + MONEY + r"(\s+per (?:annum|month))?", ex)
+            if not m0:
+                raise ValueError("no trustee fee bullet")
+            v, unit = num(m0.group(2)), (m0.group(3) or "").strip()
             if unit == "per annum":
-                monthly.append(v / 12)
-            elif unit == "per month" or v == 0:
-                monthly.append(v)
-            else:
-                raise ValueError(f"trust fee ${mm.group(1)} with no period")
-        if len(monthly) != n_fee:
-            raise ValueError("trust fee bullet: a fee not stated in dollars")
-        put("other_fees", round(sum(monthly), 2), "assumption: trustee / reviewer fees (per annum / 12, summed)")
+                v /= 12
+            elif unit != "per month" and v != 0:
+                raise ValueError(f"other fees ${m0.group(2)} with no period")
+            put("other_fees", round(v, 2), "assumption: all other fees and expenses are equal to")
+        else:
+            bullet = m.group(0)
+            n_fee = len(re.findall(r"\bfee will be\b", bullet))
+            monthly = []
+            for mm in re.finditer(r"fee will be " + MONEY + r"(\s+per (?:annum|month))?", bullet):
+                v, unit = num(mm.group(1)), (mm.group(2) or "").strip()
+                if unit == "per annum":
+                    monthly.append(v / 12)
+                elif unit == "per month" or v == 0:
+                    monthly.append(v)
+                else:
+                    raise ValueError(f"trust fee ${mm.group(1)} with no period")
+            if len(monthly) != n_fee:
+                raise ValueError("trust fee bullet: a fee not stated in dollars")
+            put("other_fees", round(sum(monthly), 2), "assumption: trustee / reviewer fees (per annum / 12, summed)")
 
+    pay_month = None
     with reading("pay_month"):
+        # 2012-1: "commencing in February, 2012"; 2012-2: "commencing in September 2012".
         m = find(r"each scheduled payment on the receivables is made on the last day of each month commencing in "
-                 + MON + r"\s+(?:\d{1,2},\s*)?(\d{4})", ex)
+                 + MON + r",?\s+(?:\d{1,2},\s*)?(\d{4})", ex)
         pay_month = month_key(m.group(1), m.group(2))
 
     rates: dict[str, float] = {}
@@ -169,7 +186,8 @@ def parse(html: str) -> dict:
             raise ValueError("no class table")
         if total is None or abs(sum(amts) - total) > 0.5:
             raise ValueError("class amounts do not add to the Total row")
-        if not find(r"Interest payments on all Class A notes will have the same priority", T):
+        # 2012: "Interest payments on all classes of Class A notes will have the same priority."
+        if not find(r"Interest payments on all (?:classes of )?Class A notes will have the same priority", T):
             raise ValueError("Class A interest priority not stated")
         classes = []
         for c, a in zip(names, amts):
@@ -211,33 +229,62 @@ def parse(html: str) -> dict:
                 raise ValueError("hypothetical pools do not add to their printed Total")
         if not lines:
             raise ValueError("no hypothetical pool table")
+        if pay_month is None:
+            raise ValueError("no month the receivables' scheduled payments commence")
         put("replines", lines, "hypothetical pools (payments commence in the assumption's month)")
     pool = sum(x[0] for x in f.get("replines", []))
 
-    if find(r"yield supplement overcollateralization", T):
+    # The 2012 424Bs bundle the base prospectus, whose generic "excess spread will depend on factors such
+    # as ..., yield supplement overcollateralization amounts and losses" is not a feature of the deal.
+    if any(not re.match(r"yield supplement overcollateralization amounts and losses", T[mm.start():], re.I)
+           for mm in re.finditer(r"yield supplement overcollateralization", T, re.I)):
         refuse.append("a yield supplement overcollateralization amount this parser does not read")
-
-    with reading("oc_target_pct"):
-        m = find(r"\"\s*Target Overcollateralization Amount\s*\"\s*means, for any payment date, " + PCT +
-                 r" of (?:the )?net pool balance as of the cut-off date\.", T)
-        put("oc_target_pct", float(m.group(1)), "glossary: Target Overcollateralization Amount")
-        put("oc_base", "initial", "glossary: Target Overcollateralization Amount (net pool balance as of the cut-off date)")
 
     with reading("reserve_pct_cutoff"):
         # 2016-1: "means $3,750,000 (which is approximately 0.25% of the initial net pool balance)";
         # 2015-1: "means $1,875,000, which is approximately 0.25% of the net pool balance as of the
-        # cut-off date".
+        # cut-off date"; 2012: "means 0.25% of the Net Pool Balance as of the cut-off date."
         m = find(r"\"\s*Specified Reserve Account Balance\s*\"\s*means " + MONEY +
                  r",?\s*\(?which is approximately " + PCT +
                  r" of the (?:initial net pool balance|net pool balance as of the cut-off date)", T)
-        put("reserve_pct_cutoff", num(m.group(1)) / pool * 100,
-            f"glossary: Specified Reserve Account Balance ${m.group(1)} (~{m.group(2)}% of the initial net pool balance)")
+        if m:
+            put("reserve_pct_cutoff", num(m.group(1)) / pool * 100,
+                f"glossary: Specified Reserve Account Balance ${m.group(1)} (~{m.group(2)}% of the initial net pool balance)")
+        else:
+            m = find(r"\"\s*Specified Reserve Account Balance\s*\"\s*means " + PCT +
+                     r" of the net pool balance as of the cut-off date\.", T)
+            put("reserve_pct_cutoff", float(m.group(1)),
+                "glossary: Specified Reserve Account Balance means x% of the Net Pool Balance as of the cut-off date")
+
+    with reading("oc_target_pct"):
+        m = find(r"\"\s*Target Overcollateralization Amount\s*\"\s*means, for any payment date, " + PCT +
+                 r" of (?:the )?net pool balance as of the cut-off date\.", T)
+        if m:
+            put("oc_target_pct", float(m.group(1)), "glossary: Target Overcollateralization Amount")
+        else:
+            # 2012: "" Target Credit Enhancement Overcollateralization Amount " means, with respect to any
+            # payment date, the excess, if any, of: (1) 0.90% of the initial Net Pool Balance over (2)
+            # 0.25% of the Net Pool Balance as of the cut-off date (which is the Specified Reserve Account
+            # Balance)." Both terms are fixed on the cut-off pool (the reserve requirement is a fixed
+            # share of it), so the target is their difference, constant.
+            m = find(r"\"\s*Target Credit Enhancement Overcollateralization Amount\s*\"\s*means, with respect to any "
+                     r"payment date, the excess, if any, of:?\s*\(1\)\s*" + PCT + r" of the initial Net Pool Balance "
+                     r"over \(2\)\s*" + PCT + r" of the Net Pool Balance as of the cut-off date \(which is the "
+                     r"Specified Reserve Account Balance\)", T)
+            if "reserve_pct_cutoff" not in f or abs(float(m.group(2)) - f["reserve_pct_cutoff"]) > 1e-9:
+                raise ValueError("OC target's reserve term is not the Specified Reserve Account Balance read")
+            put("oc_target_pct", round(float(m.group(1)) - float(m.group(2)), 6),
+                "glossary: Target Credit Enhancement Overcollateralization Amount (x% of initial minus the "
+                "Specified Reserve Account Balance, y% of the cut-off pool)")
+        put("oc_base", "initial", "glossary: Target Overcollateralization Amount (net pool balance as of the cut-off date)")
 
     with reading("wal"):
         wal_call, wal_mat, speeds, cur, armed = {}, {}, None, None, False
         for b in doc.blocks:
             if b[0] == "p":
-                if "Percent of the Initial Outstanding Balance at Various ABS Percentages" in b[1]:
+                # 2012: "Percent of the Initial Outstanding Principal Amount at Various ABS Percentages".
+                if re.search(r"Percent of the Initial Outstanding (?:Balance|Principal Amount) at Various ABS "
+                             r"Percentages", b[1]):
                     armed, cur = True, None
                 if armed:
                     cs = re.findall(r"Class " + CLS + r" Notes", b[1])
