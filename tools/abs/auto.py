@@ -30,6 +30,9 @@ def add_months(day: dt.date, n: int) -> dt.date:
 
 # Engine releases before the OC target forms (afterPaidInFull, capAmt, subtractAmt, minimumAmt).
 OC_FORMS_TOO_OLD = {"2026.12.21-d81177a", "2026.12.23-3b777c1"}
+# Engine releases before the auto ABS batch: ocTarget.targetPctOfPool (a share of the pool, not the
+# Adjusted Pool Balance), reserveConfig.floorAmt and reserveConfig.stepDown.
+AUTO_BATCH_TOO_OLD = OC_FORMS_TOO_OLD | {"2026.12.23-6a44909"}
 
 
 def _engine_pin() -> str:
@@ -76,6 +79,18 @@ def build_run(f: dict) -> dict:
             "originalAmortizationTerm": len(cash) + seas, "serviceFee": 0.0, "dayCount": "30/360",
             "scheduledPayments": [round(c, 2) for c in cash],
         })
+    # Subsequent receivables bought with the pre-funding account (`prefunded_lines`, 1-based rep line
+    # numbers): the ABS Tables assume all of the account buys them, each line on its own subsequent
+    # cut-off date (the month-end before its first scheduled payment). Until then the line earns
+    # nothing ("investment income amounts equal zero"), pays nothing, prepays nothing and bears no
+    # servicing fee. A line opens at its stated balance discounted at its APR over those months and
+    # states no payment for them: the engine accretes a month's interest that is not paid into the
+    # balance, so the line is its stated balance, with no cash, on its cut-off date.
+    prefunded = {int(i) for i in f.get("prefunded_lines") or []}
+    if prefunded and (lease or fold or not f.get("abs_from_origination", True)):
+        raise ValueError("prefunded_lines on a lease pool, a folded first distribution or ABS counted from the "
+                         "cut-off is not built")
+    open_bal = {}
     for i, (bal, apr, first_pay, orig, rem) in enumerate([] if lease else f["replines"], 1):
         y, m = map(int, first_pay.split("-"))
         nxt = month_end(y, m)
@@ -100,7 +115,16 @@ def build_run(f: dict) -> dict:
         # (Hyundai: May and June 2026 lines) pays its interest only until then, and then the level
         # payment that amortizes its cutoff balance over its remaining term, as stated payments.
         lag = (y - fy) * 12 + m - fm
-        if lag > 0:
+        if i in prefunded:
+            if lag < 1 or orig != rem:
+                raise ValueError(f"prefunded line {i} must be new receivables (original term = remaining) whose "
+                                 f"first payment is after the pool's first payment month")
+            level = bal * r / (1 - (1 + r) ** -rem) if r else bal / rem
+            opening = round(bal / (1 + r) ** lag, 2)
+            asset.update(currentBalance=opening, originalBalance=opening,
+                         scheduledPayments=[0.0] * lag + [round(level, 6)] * rem)
+            open_bal[i] = (opening, r, lag)
+        elif lag > 0:
             level = bal * r / (1 - (1 + r) ** -rem) if r else bal / rem
             asset["scheduledPayments"] = [round(bal * r, 6)] * lag + [round(level, 6)] * rem
         # A pool measured at a discounted balance (Ally: the "Receivables Principal Balance" is "the
@@ -124,7 +148,14 @@ def build_run(f: dict) -> dict:
                          originalInterestRate=dr, currentInterestRate=dr,
                          scheduledPayments=[round(p, 6) for p in pays])
         assets.append(asset)
-    pool = round(sum(a["currentBalance"] for a in assets), 2)
+    if prefunded - set(open_bal):
+        raise ValueError(f"prefunded_lines names lines {sorted(prefunded - set(open_bal))}, which are not rep lines")
+    # The pool the document states its percentages on: the stated balances, the subsequent
+    # receivables' included ("the sum of (i) the Pool Balance as of the initial cut-off date and
+    # (ii) each Subsequent Pool Balance").
+    pool = round(sum(a["currentBalance"] for a in assets) if lease or not prefunded
+                 else sum(r_[0] for r_ in f["replines"]), 2)
+    initial_pool = round(pool - sum(f["replines"][i - 1][0] for i in prefunded), 2)
     names = [c["name"] for c in f["classes"]]
     tranches = []
     fd_ = d(f["first_dist"])
@@ -148,14 +179,45 @@ def build_run(f: dict) -> dict:
             "dayCount": c["dayCount"], "subordinationOrder": order,
         })
     notes = sum(c["balance"] for c in f["classes"])
+    batch = [k for k in ("oc_excess_term", "reserve_pct_current", "reserve_floor_pct_cutoff", "reserve_step_down")
+             if f.get(k) is not None]
+    if batch and _engine_pin() in AUTO_BATCH_TOO_OLD:
+        # An engine without targetPctOfPool / floorAmt / stepDown ignores them and runs a different
+        # target: refuse, so a model is never tied on a target it does not state.
+        raise ValueError(f"{', '.join(batch)} needs an engine with the auto ABS batch "
+                         f"(ocTarget.targetPctOfPool, reserveConfig.floorAmt / stepDown); gate.yaml pins {_engine_pin()}")
+    # The reserve's initial deposit: its share of the cut-off pool (on a pre-funded deal, of the
+    # initial cut-off pool: "an initial amount equal to approximately 2.00% of the pool balance as of
+    # the initial cut-off date"). Its required amount is the same share of the (whole) cut-off pool,
+    # or, with `reserve_pct_current`, a share of the current pool.
+    reserve_cfg = {"targetPct": f["reserve_pct_cutoff"] / 100, "targetBase": "CutoffPoolBalance",
+                   "cutoffPoolBalance": pool, "capAtNoteBalance": True}
+    if f.get("reserve_pct_current") is not None:
+        # "the greater of 1.50% of the pool balance ... as of the last day of the immediately preceding
+        # calendar month and 0.50% of the initial pool balance": the share of the current pool, with
+        # `reserve_floor_pct_cutoff` as its least; the initial deposit stays reserve_pct_cutoff.
+        reserve_cfg.update(targetPct=f["reserve_pct_current"] / 100, targetBase="CurrentPoolBalance")
+    if f.get("reserve_floor_pct_cutoff") is not None:
+        reserve_cfg["floorAmt"] = round(pool * f["reserve_floor_pct_cutoff"] / 100, 2)
+    if f.get("reserve_step_down"):
+        # "if the Adjusted Pool Balance ... is (i) greater than 50% of the Adjusted Pool Balance with
+        # respect to the Closing Date, 1.00% of [it], or (ii) less than or equal to 50% ..., 0.50%":
+        # once the Adjusted Pool Balance (the pool, without YSOC) is at or below at_or_below_pct_initial
+        # % of its initial amount, the reserve is pct_cutoff % of the cut-off pool. The engine tests
+        # the Adjusted Pool Balance against a share of the reserve's cut-off base, the pool.
+        sd = f["reserve_step_down"]
+        if f.get("reserve_pct_current") is not None:
+            raise ValueError("reserve_step_down with reserve_pct_current is not built")
+        initial_adj = pool - (f["ysoc"][0][1] if f.get("ysoc") else 0.0)
+        reserve_cfg["stepDown"] = {"poolPctAtOrBelow": sd["at_or_below_pct_initial"] / 100 * initial_adj / pool,
+                                   "targetPct": sd["pct_cutoff"] / 100}
     tranches.append({
         "trancheName": "RESERVE", "classReference": "RESERVE", "groupNum": "1",
-        "originalBalance": round(pool * f["reserve_pct_cutoff"] / 100, 2), "couponType": "None",
+        "originalBalance": round(initial_pool * f["reserve_pct_cutoff"] / 100, 2), "couponType": "None",
         "trancheType": "CapFundsReserve", "cashflowType": "Reserve", "kind": "reserve",
         "firstPayDate": f["first_dist"], "payDay": f["pay_day"], "payDelay": 0, "dayCount": "30/360",
         "subordinationOrder": len(names) + 1,
-        "reserveConfig": {"targetPct": f["reserve_pct_cutoff"] / 100, "targetBase": "CutoffPoolBalance",
-                          "cutoffPoolBalance": pool, "capAtNoteBalance": True},
+        "reserveConfig": reserve_cfg,
     })
     tranches.append({
         "trancheName": "CERTIFICATE", "classReference": "CERTIFICATE", "groupNum": "1",
@@ -192,7 +254,22 @@ def build_run(f: dict) -> dict:
         raise ValueError("admin_floor_amt is the least of the admin_pct fee: state admin_pct "
                          "(a dollar fee alone is other_fees)")
     serv_pct = f["servicing_pct"] + (f.get("admin_pct", 0.0) if admin_floor is None else 0.0)
-    serv = f"begin_balance * {serv_pct / 100:.6f} * " + (
+    base = "begin_balance"
+    if open_bal:
+        # The servicing fee skips a subsequent line before its cut-off date ("the servicing fee for
+        # March 2013 for the assumed pool described in line 7 ... will be zero"): on the j-th payment
+        # date of its lag, the pool's begin balance less the line's (accreting) balance then.
+        lag_max = max(lag for _, _, lag in open_bal.values())
+        terms = []
+        for j in range(lag_max):
+            off = sum(o * (1 + r) ** j for o, r, lag in open_bal.values() if j < lag)
+            y, m = divmod(fd.year * 12 + fd.month - 1 + j, 12)
+            terms.append((y, m + 1, round(off, 2)))
+        expr = "0"
+        for y, m, off in reversed(terms):
+            expr = f"((curr_year == {y} && curr_month == {m}) ? {off} : {expr})"
+        base = f"(begin_balance - {expr})"
+    serv = f"{base} * {serv_pct / 100:.6f} * " + (
         f"((curr_year == {fd.year} && curr_month == {fd.month}) ? {first_frac}.0 / 360 : 1.0 / 12)"
         if first_frac else "1.0 / 12")
     floored = []
@@ -258,6 +335,36 @@ def build_run(f: dict) -> dict:
         # the cut-off date"; "will not be allowed to step down ... below 0.50% of the initial Pool
         # Balance".
         oc_target["minimumAmt"] = round(pool * f["oc_minimum_pct_cutoff"] / 100, 2)
+    if f.get("oc_excess_term"):
+        # Ford: "the sum of (1) the yield supplement overcollateralization amount, plus (2) 2.00% of the
+        # initial adjusted pool balance, plus (3) the excess, if any, of (a) 1.50% of the current pool
+        # balance over (b) 0.25% of the initial adjusted pool balance". The engine measures the OC on
+        # the Adjusted Pool Balance, so the YSOC (1) is in the measure and the target is (2) + (3):
+        # the greater of T% of the IAPB and 1.50% of the current POOL plus (T - r)% of the IAPB (r of
+        # the initial pool when the document says so). The share is of the pool before the YSOC.
+        et = f["oc_excess_term"]
+        clash = [k for k in ("oc_after_paid", "oc_minus_reserve", "oc_cap_pct_cutoff", "oc_minimum_pct_cutoff",
+                             "oc_floor_pct_cutoff", "oc_floor_amt") if f.get(k) is not None]
+        if clash or f.get("oc_formula") not in (None, "max") or f.get("oc_base") not in (None, "initial"):
+            raise ValueError(f"oc_excess_term with {clash or f.get('oc_formula') or f.get('oc_base')} is not built")
+        iapb = pool - (f["ysoc"][0][1] if f.get("ysoc") else 0.0)
+        if "less_pct_of_initial_adjusted_pool" in et:
+            less = et["less_pct_of_initial_adjusted_pool"] / 100 * iapb
+        elif "less_pct_of_initial_pool" in et:
+            less = et["less_pct_of_initial_pool"] / 100 * pool
+        else:
+            raise ValueError(f"oc_excess_term names no base for the amount it is less: {sorted(et)}")
+        fixed = f["oc_target_pct"] / 100 * iapb
+        oc_target = {"targetPct": et["pct_of_current_pool"] / 100, "targetPctOfPool": True,
+                     "cutoffBalance": oc_target["cutoffBalance"]}
+        if fixed > 0:
+            # T% x IAPB + max(0, s x pool - less) = max(s x pool + (T% x IAPB - less), T% x IAPB)
+            if fixed < less:
+                raise ValueError("oc_excess_term: the fixed share is below the amount the excess is over")
+            oc_target.update(formulaType="sum_of", floorAmt=round(fixed - less, 2), minimumAmt=round(fixed, 2))
+        else:
+            # max(0, s x pool - less): the share less an amount, never below zero.
+            oc_target.update(formulaType="max", floorAmt=0.0, subtractAmt=round(less, 2))
     if f.get("ysoc"):
         oc_target["ysoc"] = {"schedule": [{"month": m, "amount": a} for m, a in f["ysoc"]]}
         sw = f.get("ysoc_after_paid")
@@ -354,8 +461,11 @@ def build_run(f: dict) -> dict:
                 vec = {}
                 for i, (_, _, first_pay, orig, rem) in enumerate(f["replines"], 1):
                     py, pm = map(int, first_pay.split("-"))
-                    v = []
-                    for t in range(1, rem + (py - fy) * 12 + pm - fm + 1):
+                    lag = (py - fy) * 12 + pm - fm
+                    # A pre-funded line is not in the pool before its cut-off date: it prepays
+                    # nothing then, and from its first payment month on as a receivable that age.
+                    v = [0.0] * lag if i in prefunded else []
+                    for t in range(1, rem + (0 if i in prefunded else lag) + 1):
                         den = 1 - a * (orig - rem + t - 1)
                         v.append(100.0 if den <= a else 100.0 * a / den)
                     vec[str(i)] = {"cprVector": v}
