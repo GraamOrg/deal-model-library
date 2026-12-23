@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COPAR-2026-1
+name: Capital One Prime Auto Receivables Trust 2026-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: copar
+  vintage: 2026
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2026-09-17
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2149906/000119312526389225/d100423d424b5.htm
+  sha256: da4fa10094bc335831b62ee9430c5bbd408a1ea7ada7184121c1718d6b73fa36
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_capone baaea00ac68d, auto.py 587a911bc29a)
+  sha256: 165a767e64883903741023edc3144542ee6c247d0e8acce477d97b5c278e5a06
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 112/112
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 112
+    tie: 112
+    break: 0
+    not_run: 0
+  breaks: []

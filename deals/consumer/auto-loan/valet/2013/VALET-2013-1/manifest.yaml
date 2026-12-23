@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: VALET-2013-1
+name: Volkswagen Auto Loan Enhanced Trust 2013-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: valet
+  vintage: 2013
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2013-02-27
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1569601/000119312513073816/d486231d424b5.htm
+  sha256: d3f3d1d5dec9fcca601c36e7c92fe57e91567b0657964c6836d4f09e6f010f3b
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_vw edf70439185e, auto.py 587a911bc29a)
+  sha256: d028e7d1b8cd815a556f554b68b53264d4347d66736a4b96f678f3b034b7e60e
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []

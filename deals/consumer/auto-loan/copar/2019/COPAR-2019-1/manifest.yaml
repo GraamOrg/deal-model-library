@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COPAR-2019-1
+name: Capital One Prime Auto Receivables Trust 2019-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: copar
+  vintage: 2019
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2019-05-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1766004/000119312519154148/d745736d424b5.htm
+  sha256: 1937dd7035e50cc1d184fed336b7181e2a12cf9d3cd9c5b3d8014047e6b2026a
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_capone baaea00ac68d, auto.py 587a911bc29a)
+  sha256: 53320bb5d2c3d72045a399ab800a5d25c4863cf6b3dd121aed299c0144bb5836
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 98/98
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 98
+    tie: 98
+    break: 0
+    not_run: 0
+  breaks: []

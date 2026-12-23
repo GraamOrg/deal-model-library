@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MBART-2016-1
+name: Mercedes-Benz Auto Receivables Trust 2016-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: mbart
+  vintage: 2016
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2016-09-14
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1682524/000114036116079663/form424b2.htm
+  sha256: a4758a35205c6cad7faa95ea77cd0e22d1a3e38edbd4e6204da5576f618a54d0
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_mercedes b901575e3c3e, auto.py 587a911bc29a)
+  sha256: 3ac9c44fc3af2ca3f1d02ccbe00384c652384030dc6fed1654e5a3386c37aa5c
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

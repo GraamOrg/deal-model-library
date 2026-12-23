@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WOART-2022-B
+name: World Omni Auto Receivables Trust 2022-B
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: woart
+  vintage: 2022
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2022-06-01
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1926999/000110465922065335/tm2215590d9_424b5.htm
+  sha256: 7b675caf738c6b45bbb1e31affa9a0c2c37892044f8edcbcc7af0c84c7071018
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_worldomni 3bef0e4b2c50, auto.py 587a911bc29a)
+  sha256: c8c5828dbead7fc11a1d9683b78f114adb53a53702baa7f5aee618bdd8a24950
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 70/70
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 70
+    break: 0
+    not_run: 0
+  breaks: []

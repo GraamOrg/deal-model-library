@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WOART-2023-D
+name: World Omni Auto Receivables Trust 2023-D
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: woart
+  vintage: 2023
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2023-11-08
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1994845/000110465923113796/tm2329581d1_424b5.htm
+  sha256: 4c6776d9adc47a49d7070822a00b56891504970cad8c2ea0bc403088692262c2
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_worldomni 3bef0e4b2c50, auto.py 587a911bc29a)
+  sha256: b8d5b9464dba49a7a9ee377b489c3f20c8401101eaae35d476fa62bc49ddde4d
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 70/70
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 70
+    break: 0
+    not_run: 0
+  breaks: []

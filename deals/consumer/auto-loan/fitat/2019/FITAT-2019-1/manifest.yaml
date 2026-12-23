@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FITAT-2019-1
+name: Fifth Third Auto Trust 2019-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: fitat
+  vintage: 2019
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2019-05-08
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1772608/000119312519135136/d738362d424b5.htm
+  sha256: 182354b2a3c2cae76d02ac99a45ed056e02540b2258b333848ad8569ae8d30c2
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_fifththird 2fb31186238a, auto.py 587a911bc29a)
+  sha256: b83f2941aed4e759e6102c7d657840f20a97dc0b0caaa594c92bd8f802efdb0b
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

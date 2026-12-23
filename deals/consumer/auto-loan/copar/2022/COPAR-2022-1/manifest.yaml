@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COPAR-2022-1
+name: Capital One Prime Auto Receivables Trust 2022-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: copar
+  vintage: 2022
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2022-05-04
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1924168/000119312522127898/d336406d424b5.htm
+  sha256: ce53eb8cc29faa8d4e96f81173f4eec2e2fca16d29a1928633d82fead1fce40a
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_capone baaea00ac68d, auto.py 587a911bc29a)
+  sha256: f8767e8b8381a7c3fe7cfc56306b2d8da0c27ea1c98b44141e1229ec83b44d34
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 98/98
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 98
+    tie: 98
+    break: 0
+    not_run: 0
+  breaks: []

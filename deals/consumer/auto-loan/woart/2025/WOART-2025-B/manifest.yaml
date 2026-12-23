@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WOART-2025-B
+name: World Omni Auto Receivables Trust 2025-B
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: woart
+  vintage: 2025
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2025-05-14
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2065415/000110465925046072/tm2513003d10_424b5.htm
+  sha256: 7c96e4a00f6309febf768853d6223a0fb1808be32a75e26fdb2ae0bcceb50001
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_worldomni 3bef0e4b2c50, auto.py 587a911bc29a)
+  sha256: 03b6200e693c313f814197547b37f0e646fd2b6175115a1d0273719044f23e85
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 70/70
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 70
+    break: 0
+    not_run: 0
+  breaks: []

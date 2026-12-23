@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMWOT-2018-A
+name: BMW Vehicle Owner Trust 2018-A
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: bmwot
+  vintage: 2018
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2018-01-24
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1725617/000092963818000053/bmw2018a424b5.htm
+  sha256: a376d3518661c2e34375529117b530985911d072ce1bbf3ff11094d8476a7576
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_bmw 51f2084d2bd4, auto.py 587a911bc29a)
+  sha256: df86d4c3df1a78051227b0faa7e5a809e29c3ef12dd83e2ebcd4ba504b442e44
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

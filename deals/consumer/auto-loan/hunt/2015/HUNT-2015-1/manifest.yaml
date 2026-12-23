@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HUNT-2015-1
+name: Huntington Auto Trust 2015-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: hunt
+  vintage: 2015
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2015-06-10
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1643508/000119312515215133/d930933d424b5.htm
+  sha256: e24dd2566989f39d8225e2f1683224e4fb0d703c5014ec60abc6d86978e4653f
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_huntington e27af51608e3, auto.py 587a911bc29a)
+  sha256: 7fd59f73d84111f55616f40b1aa316489d4b2fb01ac0fd940035564a401b9b5b
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 98/98
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 98
+    tie: 98
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FITAT-2014-1
+name: Fifth Third Auto Trust 2014-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: fitat
+  vintage: 2014
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2014-02-20
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1595122/000119312514047712/d642345d424b5.htm
+  sha256: b1fc8042c37eb287732ec13cec8af08c32b134cac3b26a7179fe5d74a7f1ca32
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_fifththird 2fb31186238a, auto.py 587a911bc29a)
+  sha256: 3c84c75e54662f4be5dadb58a9d0680d93c37be512137b0a81794d7d978dcb11
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

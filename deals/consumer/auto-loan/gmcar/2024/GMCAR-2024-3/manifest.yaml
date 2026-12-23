@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: GMCAR-2024-3
+name: GM Financial Consumer Automobile Receivables Trust 2024-3
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: gmcar
+  vintage: 2024
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2024-07-10
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2026197/000119312524175608/d861094d424b5.htm
+  sha256: 1dd0eff6c67575e640f192c43bb10b34a8dbcbcebb81bcbc74f77e31d9b07d3c
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gm c5dd679208b8, auto.py 587a911bc29a)
+  sha256: 109072bbf835d0c3b521bbaf9a6baf5ab27b25959d9b215972bdab038ebdbfdd
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 84/84
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 84
+    tie: 84
+    break: 0
+    not_run: 0
+  breaks: []

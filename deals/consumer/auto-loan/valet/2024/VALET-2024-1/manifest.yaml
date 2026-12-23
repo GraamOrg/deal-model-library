@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: VALET-2024-1
+name: Volkswagen Auto Loan Enhanced Trust 2024-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: valet
+  vintage: 2024
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2024-11-26
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2043149/000110465924121590/tm2428127d11_424b5.htm
+  sha256: 700357eb2cede39164751467d14a63cf7b05cee03ac289ebaa5b70ba2738dc3e
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_vw edf70439185e, auto.py 587a911bc29a)
+  sha256: c9ad04509cb9ded6e3b379f89453183c6224151456c2c376c51759009c6bd23b
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 70/70
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 70
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: PFAST-2026-1
+name: Porsche Financial Auto Securitization Trust 2026-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: pfast
+  vintage: 2026
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2026-09-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2149768/000110465926110795/tm2625528d10_424b5.htm
+  sha256: 2c0c665fc5d4ede65222dce9ddb440787596cdc5de37d1cc62e47b90975c46bb
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_porsche 96a12773c814, auto.py 587a911bc29a)
+  sha256: ec4381abe3303cd0442c30f8733a1ee0911415c045a60fb4e5655de245a668f0
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 70/70
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 70
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CRART-2014-4
+name: California Republic Auto Receivables Trust 2014-4
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: crart
+  vintage: 2014
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2014-12-18
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1626937/000119312514438772/d829298d424b2.htm
+  sha256: 9f54fabab0e34fa84c43e4fe4678562648e652ebb99fb5fdd993db60a11f822f
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_calrep 35a2daa17a2e, auto.py 587a911bc29a)
+  sha256: b4ac5f5c3923fc2baf818b2331614b62d800f80ebd7b473820e31701909abacf
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 72/72
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 72
+    tie: 72
+    break: 0
+    not_run: 0
+  breaks: []
