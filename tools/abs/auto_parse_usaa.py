@@ -24,9 +24,8 @@ Written to the USAA Auto Owner Trust 2019-1 template; 2014-1 .. 2017-1 print the
 Every USAA deal's Targeted Overcollateralization Amount is "the greater of (a) [the result of (i)]
 1.50% of the Net Pool Balance on such Payment Date [minus (ii)] / [, less] the Specified Reserve
 Account Balance and (b) 0.75% of the Net Pool Balance as of the Cut-off Date": a share of the
-current pool MINUS the reserve requirement, with a floor. The builder's "max" / "sum_of" cannot state
-it (builder-queue/oc-target-minus-reserve.md), so the parser reads the share and the floor and
-refuses the deal naming the feature.
+current pool MINUS the reserve requirement, with a floor: `oc_minus_reserve` (FACTS.md;
+builder-queue/oc-target-minus-reserve.md) with oc_target_pct, reserve_pct_cutoff, oc_floor_pct_cutoff.
 
     python auto_parse_usaa.py <424b.htm> > facts.json
 
@@ -180,8 +179,10 @@ def parse(html: str) -> dict:
                  r" of the Net Pool Balance as of the Cut-?off Date", T)
         put("oc_target_pct", float(m.group(1)), "glossary: Targeted Overcollateralization Amount (a)(i)")
         put("oc_floor_pct_cutoff", float(m.group(2)), "glossary: Targeted Overcollateralization Amount (b)")
-        refuse.append("OC target is a share of the pool minus the Specified Reserve Account Balance, with a floor "
-                      "(builder-queue/oc-target-minus-reserve.md)")
+        # (a) is the share MINUS the Specified Reserve Account Balance (a fixed reserve_pct_cutoff
+        # of the cut-off pool), (b) its least: FACTS.md oc_minus_reserve.
+        put("oc_minus_reserve", True, "glossary: Targeted Overcollateralization Amount (a)(i) minus (ii) the "
+                                      "Specified Reserve Account Balance")
 
     with reading("replines"):
         lines: list = []
@@ -238,12 +239,18 @@ def parse(html: str) -> dict:
                 elif re.match(r"Weighted Average Life \(years\) to Maturity", r[0], re.I):
                     wal_mat[cur] = [cell_num(x) for x in r[1:]]
                     cur = None  # the class's table ends with its WAL rows
+                elif re.match(r"Weighted Average Life \(years\)\s*(?:\(\d\))*$", r[0].strip(), re.I):
+                    # 2012-1: classes paid before the call print one row, "Weighted Average Life
+                    # (years) (1)", under the assumption "except as otherwise specified in the ABS
+                    # Tables, the servicer does not exercise its option to purchase": to maturity.
+                    wal_mat[cur] = [cell_num(x) for x in r[1:]]
+                    cur = None
         put("abs", speeds, "decrement tables")
         put("wal_call", wal_call, "decrement tables: Weighted Average Life (years) to Call")
         put("wal_maturity", wal_mat, "decrement tables: Weighted Average Life (years) to Maturity")
         names = [c["name"] for c in f.get("classes", [])]
-        if names and sorted(wal_call) != sorted(names):
-            refuse.append(f"WAL tables for {sorted(wal_call)}, classes {sorted(names)}")
+        if names and sorted(set(wal_call) | set(wal_mat)) != sorted(names):
+            refuse.append(f"WAL tables for {sorted(set(wal_call) | set(wal_mat))}, classes {sorted(names)}")
 
     if refuse:
         f["_refuse"] = "; ".join(refuse)
