@@ -70,7 +70,9 @@ def parse(html: str) -> dict:
         put("deal_id", f"HDMOT-{m.group(1)}-{m.group(2)}", "cover")
 
     with reading("cutoff"):
-        m = find(r"\nCutoff Date\s*(?:;\s*)?" + DATE, T)
+        # "Cutoff Date\nApril 30, 2025." or, the summary in a table (2021-A and earlier), "Cutoff Date ;
+        # January 31, 2021." The first one is the deal's; the static pool annex prints prior trusts'.
+        m = find(r"(?:\n|\| |\[t\] )Cutoff Date\s*(?:;\s*)?" + DATE, T)
         put("cutoff", to_date(m), "summary: Cutoff Date")
 
     with reading("cleanup_pct"):
@@ -108,14 +110,28 @@ def parse(html: str) -> dict:
             "assumption: first payment date")
 
     with reading("closing"):
-        m = find(r"the notes are purchased on a closing date of " + DATE, ex)
+        m = find(r"the notes are purchased on (?:a|an assumed) closing date of " + DATE, ex)
         put("closing", to_date(m), "assumption: closing date")
 
     with reading("other_fees"):
-        m = find(r"all fees and expenses, other than the servicing fee, are equal to zero", ex)
-        if not m:
-            raise ValueError("no assumption on fees other than the servicing fee")
-        put("other_fees", 0, "assumption: all fees and expenses, other than the servicing fee, are equal to zero")
+        if find(r"all fees and expenses, other than the servicing fee, are equal to zero", ex):
+            put("other_fees", 0, "assumption: all fees and expenses, other than the servicing fee, are equal to zero")
+        elif find(r"The indenture trustee fees will be paid by the administrator on behalf of the issuing entity", T) \
+                and find(r"The administrator will separately pay the fees of the owner trustee", T):
+            # 2021-A: the bullets name no fee; the trustees are paid by the administrator.
+            put("other_fees", 0, "summary: the indenture trustee and owner trustee fees are paid by the administrator")
+        else:
+            # 2020-A and earlier: "The indenture trustee fees will be paid by the issuing entity from
+            # available amounts prior to any payments to the noteholders", "An amount equal to the
+            # greater of (i) one-twelfth of the product of 0.00225% and the pool balance ..., and
+            # (ii) $200.00". A share of the pool with a dollar minimum: the builder runs neither the
+            # max nor (with the bullets silent) a known assumption.
+            m = find(r"Indenture Trustee Fee\s*(?:\(\d\))?\s*:\s*An amount equal to the greater of \(i\) one-twelfth of "
+                     r"the product of " + PCT + r" and the pool balance[^,]*, and \(ii\) " + MONEY, T)
+            if m:
+                refuse.append(f"indenture trustee fee paid by the issuing entity: the greater of 1/12 of {m.group(1)}% of "
+                              f"the pool and ${m.group(2)} a month: builder-queue/fee-share-with-dollar-minimum.md")
+            raise ValueError("the ABS Tables' assumptions name no fee and the trustees are paid by the issuing entity")
 
     with reading("classes"):
         days: dict[str, str] = {}
@@ -126,22 +142,48 @@ def parse(html: str) -> dict:
                     r"consisting of twelve 30-day months", T):
             raise ValueError("30/360 sentence for the remaining classes not found")
         bal: dict[str, float] = {}
-        m = find(r"the initial principal amount of (the Class [^;]*);", ex)
-        for mm in re.finditer(r"Class " + CLS + r" notes is " + MONEY, m.group(1)):
-            bal[cls_name(mm.group(1))] = num(mm.group(2))
-        # "30-day average SOFR is 4.35068% per annum and remains constant" (2023-B on), "... is 0.29%
-        # per annum" (2022-A, 2023-A): one level for every period either way.
-        sofr = find(r"30-day average SOFR is " + PCT + r" per annum(?: and remains constant)?\s*[;,.]", ex)
         rates: dict[str, float] = {}
+        how = "assumptions: class sizes and interest rates"
+        m = find(r"the initial principal amount of (the Class [^;]*);", ex)
+        if m:
+            for mm in re.finditer(r"Class " + CLS + r" notes is " + MONEY, m.group(1)):
+                bal[cls_name(mm.group(1))] = num(mm.group(2))
+        # The index level the tables assume: "30-day average SOFR is 4.35068% per annum and remains
+        # constant" (2023-B on), "... is 0.29% per annum" (2022-A, 2023-A), "one-month LIBOR is
+        # equal at all times to 1.73438%" (2020-A): one level for every period.
+        idx = find(r"(?:30-day average SOFR|one-month LIBOR) is (?:equal at all times to )?" + PCT +
+                   r"(?: per annum)?(?: and remains constant)?\s*[;,.]", ex)
         m = find(r"the interest rate for (the Class [^;]*);", ex)
-        for mm in re.finditer(r"Class " + CLS + r" notes is (30-day average SOFR \+ )?" + PCT + r" per annum", m.group(1)):
-            r = float(mm.group(3))
-            if mm.group(2):
-                if not sofr:
-                    refuse.append(f"Class {mm.group(1)} floats with no assumed SOFR")
-                    continue
-                r = round(float(sofr.group(1)) + r, 6)
-            rates[cls_name(mm.group(1))] = r
+        if m:
+            for mm in re.finditer(r"Class " + CLS + r" notes is (30-day average SOFR \+ |one-month LIBOR plus )?" + PCT,
+                                  m.group(1)):
+                r = float(mm.group(3))
+                if mm.group(2):
+                    if not idx:
+                        refuse.append(f"Class {mm.group(1)} floats with no assumed index level")
+                        continue
+                    r = round(float(idx.group(1)) + r, 6)
+                rates[cls_name(mm.group(1))] = r
+        if not bal and not rates:
+            # 2019-A: the assumptions name neither; the cover's sizes and (fixed) rates.
+            how = "cover: class sizes and interest rates (the ABS Tables' assumptions state none)"
+            for b in blocks:
+                if b[0] == "t" and any(re.match(r"Initial Principal Amount", c) for c in b[1][0]) \
+                        and any(re.match(r"Interest Rate", c) for c in b[1][0]):
+                    h = b[1][0]
+                    off = 0 if re.match(r"Class", h[0]) else 1  # the cover's header has no class column
+                    pi = next(k for k, c in enumerate(h) if re.match(r"Initial Principal Amount", c)) + off
+                    ri = next(k for k, c in enumerate(h) if re.match(r"Interest Rate", c)) + off
+                    for r in b[1][1:]:
+                        mm = re.fullmatch(r"Class " + CLS + r" Notes", r[0])
+                        if mm and len(r) > max(pi, ri):
+                            bal[cls_name(mm.group(1))] = cell_num(r[pi])
+                            rt = cell_num(r[ri])
+                            if rt is None:
+                                refuse.append(f"Class {mm.group(1)} cover rate '{r[3]}' not a fixed rate")
+                            else:
+                                rates[cls_name(mm.group(1))] = rt
+                    break
         prorata = find(r"pro rata between the Class A-2a notes and the Class A-2b notes", T)
         classes = []
         for c, b in bal.items():
@@ -155,13 +197,13 @@ def parse(html: str) -> dict:
             classes.append(e)
         if not find(r"Interest payments on all (?:of )?the notes will have the same priority", T):
             refuse.append("interest not stated pro rata across all classes")
-        put("classes", classes, "assumptions: class sizes and interest rates (SOFR as assumed); summary: day counts")
+        put("classes", classes, how + " (index level as assumed); summary: day counts")
 
     with reading("replines"):
         m = find(r"each scheduled monthly payment on each contract is scheduled to be made and is made on the last day "
                  r"of each month commencing in " + MON + r",? (\d{4})", ex)
         first = month_key(m.group(1), m.group(2))
-        lines = []
+        lines, total = [], None
         for b in blocks[i0 + 1:i1]:
             if b[0] != "t":
                 continue
@@ -169,6 +211,8 @@ def parse(html: str) -> dict:
             if not (re.match(r"Pool", head) and "Original Term" in head and "Remaining Term" in head):
                 continue
             for r in b[1][1:]:
+                if re.match(r"Total", r[0]) and len(r) > 1:
+                    total = cell_num(r[1])
                 if len(r) < 5 or not re.fullmatch(r"\d+", r[0]):
                     continue
                 balv, apr, orig, rem = (cell_num(x) for x in r[1:5])
@@ -179,9 +223,13 @@ def parse(html: str) -> dict:
                 lines.append([balv, apr, first, int(orig), int(rem)])
         if not lines:
             raise ValueError("no hypothetical pool table")
+        # Checked against the bullet "the initial pool balance is $X" (2021-B on), else the table's
+        # total row (2025-A's "Total/Weighted Average" misprints 574,404,940.11 for 584,404,940.11,
+        # the bullet's figure and the rows' sum).
         mm = find(r"the initial pool balance is " + MONEY, ex)
-        if mm and abs(num(mm.group(1)) - sum(x[0] for x in lines)) > 0.02:
-            refuse.append("hypothetical pools do not add to the assumed initial pool balance")
+        check = num(mm.group(1)) if mm else total
+        if check is None or abs(check - sum(x[0] for x in lines)) > 0.02:
+            refuse.append("hypothetical pools do not add to the assumed initial pool balance / printed total")
         put("replines", lines, "hypothetical pools (first payment: the assumption's commencing month)")
 
     with reading("ysoc"):
@@ -266,12 +314,14 @@ def parse(html: str) -> dict:
                             speeds = sp
                         elif sp != speeds:
                             refuse.append(f"Class {cur[0]} table prints other ABS speeds")
+                # The two WAL rows end the class's table, in either order (2019-A: Maturity first).
                 if re.match(r"Weighted Average Life to Call", r[0], re.I):
                     for c in cur:
                         wal_call[c] = [cell_num(x) for x in r[1:]]
                 if re.match(r"Weighted Average Life to Maturity", r[0], re.I):
                     for c in cur:
                         wal_mat[c] = [cell_num(x) for x in r[1:]]
+                if all(c in wal_call and c in wal_mat for c in cur):
                     cur = None
             if names and all(n in wal_mat for n in names):
                 break
