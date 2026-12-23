@@ -357,8 +357,9 @@ def parse(html: str) -> dict:
                  or find(r"to maintain the amount on deposit at " + PCT + r" of the initial aggregate principal balance "
                          r"of the automobile loan contracts", T)
                  # 2012: "approximately $25,330,038 will be deposited into the reserve account, which is
-                 # 2.0% of the initial pool balance."
-                 or find(r"will be deposited into the reserve account, which is " + PCT + r" of the initial pool balance", T))
+                 # 2.0% of the initial pool balance." (2012-1/2: "... of the expected initial pool balance.")
+                 or find(r"will be deposited into the reserve account, which is " + PCT + r" of the (?:expected )?initial "
+                         r"pool balance", T))
             put("reserve_pct_cutoff", float(m.group(1)), "summary: reserve account, % of the initial pool balance")
 
     with reading("wal"):
@@ -370,7 +371,8 @@ def parse(html: str) -> dict:
                 # page number.
                 # The footnote under the A-2 table: "*The Class A-2 Notes consist of ..." (2018-4),
                 # "(1) The Class A-2 Notes consist of ..." (2020-1).
-                if wal_mat and not re.match(r"(Percent of |Table of Contents|\d{1,3}$|Class |\*|\(\d\) The Class )", b[1]):
+                # 2012-1/2 page numbers print as "S-45".
+                if wal_mat and not re.match(r"(Percent of |Table of Contents|(?:S-)?\d{1,3}$|Class |\*|\(\d\) The Class )", b[1]):
                     break
                 continue
             for r in b[1]:
