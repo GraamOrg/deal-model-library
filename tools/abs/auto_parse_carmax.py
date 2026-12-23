@@ -182,7 +182,20 @@ def parse(html: str) -> dict:
 
     # Reserve: a fixed dollar balance, carried as its share of the cutoff pool.
     m = find(r"balance in the Reserve Account is initially, and on each Distribution Date, " + MONEY, ex)
-    pool = total if total is not None else (round(sum(x[0] for x in lines), 2) if lines else None)
+    if not m:
+        # CAOT 2012-2019: "is initially $3,759,375.01, and on each Distribution Date is equal to the
+        # Required Reserve Account Amount", defined in the glossary as the same dollars ("for any
+        # Distribution Date, $3,759,375.01; provided ...", or through 2016 "the lesser of [(i)]
+        # $2,500,000.06 and [(ii)] the aggregate principal amount of the Notes").
+        mi = find(r"balance in the Reserve Account is initially " + MONEY +
+                  r",? and on each Distribution Date is equal to the Required Reserve Account Amount", ex)
+        if mi:
+            md = find(r"Required Reserve Account Amount\W{0,4} means, for any Distribution Date, "
+                      r"(?:the lesser of (?:\(i\) )?)?" + MONEY + r"(?: \([^)]{0,250}\))?"
+                      r"(?: and (?:\(ii\) )?the aggregate principal amount of the Notes)?;", T)
+            if md and num(md.group(1)) == num(mi.group(1)):
+                m = mi
+    pool =total if total is not None else (round(sum(x[0] for x in lines), 2) if lines else None)
     if m and pool:
         amt = num(m.group(1))
         # The shortest percentage that gives back the printed dollars to the cent.
