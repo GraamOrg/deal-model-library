@@ -169,10 +169,17 @@ def build_run(f: dict) -> dict:
         oc_target["useInitialBalance"] = True
     if f.get("ysoc"):
         oc_target["ysoc"] = {"schedule": [{"month": m, "amount": a} for m, a in f["ysoc"]]}
-        if f.get("ysoc_after_paid"):
+        sw = f.get("ysoc_after_paid")
+        if not sw and f.get("ysoc_after_class"):
+            # The same, naming one class or principal group ("A2" = A-2a and A-2b; World Omni).
+            g = f["ysoc_after_class"]["class"]
+            sw = {"classes": [c["name"] for c in f["classes"] if c["name"] == g or c.get("principal_group") == g],
+                  "schedule": f["ysoc_after_class"]["schedule"]}
+            if not sw["classes"]:
+                raise ValueError(f"ysoc_after_class names {g!r}, no class or principal group")
+        if sw:
             # A second YSOC schedule in force once every one of the named classes is paid in full
             # (GM Financial: the Required Rate steps down after the Class A-2-B notes are paid).
-            sw = f["ysoc_after_paid"]
             oc_target["ysoc"]["afterPaidInFull"] = {
                 "classes": list(sw["classes"]),
                 "schedule": [{"month": m, "amount": a} for m, a in sw["schedule"]]}
