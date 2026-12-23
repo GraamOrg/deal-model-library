@@ -200,12 +200,32 @@ def parse(html: str) -> dict:
         pool, pool_stat = num(m.group(2)), bool(m.group(1))
 
     with reading("ysoc"):
-        pairs = []
+        # The schedule the ABS Tables use: the one after "... is utilized to calculate the weighted
+        # average lives" (2018-C and earlier also print one in the credit risk retention section).
+        tables, wal_use, state = [], [], 0  # state 1: after the introduction; 2: past the ABS Tables
         for k, rows in blocks:
-            if k != "t" or not rows or len(rows[0]) < 2:
+            if k == "p":
+                if state == 0 and re.search(r"YSOC Amount Schedule \"?\)? set forth below is utilized to calculate "
+                                            r"the weighted average lives", rows):
+                    state = 1
+                elif state == 1 and re.match(r"Percent of Initial Principal Amount", rows):
+                    state = 2
+                continue
+            if not rows or len(rows[0]) < 2:
                 continue
             if not (re.match(r"Distribution Date", rows[0][0]) and "Yield Supplement Overcollateralization Amount" in rows[0][1]):
                 continue
+            tables.append(rows)
+            if state == 1:
+                wal_use.append(rows)  # the schedule and its page-break continuations
+        if wal_use:
+            sched = wal_use
+        elif len(tables) == 1:
+            sched = tables
+        else:
+            raise ValueError(f"{len(tables)} YSOC schedules and none introduced as the ABS Tables'")
+        pairs = []
+        for rows in sched:
             for r in rows[1:]:
                 for a in range(0, len(r) - 1, 2):
                     v = cell_num(r[a + 1])
