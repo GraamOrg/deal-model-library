@@ -128,6 +128,15 @@ def parse(html: str) -> dict:
         if m:
             put("oc_target_pct", float(m.group(1)), "overcollateralization target")
             put("oc_floor_pct_cutoff", float(m.group(2)), "overcollateralization target")
+        else:
+            # Older deals (EART 2021-4) print a target with no floor: "The target
+            # overcollateralization amount will equal 4.25% of the aggregate principal balance of
+            # the automobile loan contracts as of the end of the related collection period."
+            m = find(r"target overcollateralization amount will equal (\d+\.\d+)% of the (?:Pool Balance|aggregate principal balance"
+                     r" of the automobile loan contracts) as of the end of the related collection period\.", T)
+            if m:
+                put("oc_target_pct", float(m.group(1)), "overcollateralization target (no floor printed)")
+                put("oc_floor_pct_cutoff", 0.0, "overcollateralization target (no floor printed)")
     with reading("cleanup_pct"):
         # "... declines to 5% or less of the Pool Balance as of the cutoff date, ... "clean-up call""
         pct_of = r"(\d+(?:\.\d+)?)% (?:or less )?of the (?:Pool Balance|aggregate Principal Balance)"
