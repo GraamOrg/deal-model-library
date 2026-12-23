@@ -130,6 +130,12 @@ def parse(html: str) -> dict:
             hit = find(r"Class " + re.escape(letter).replace(r"\-", r"-\s?") +
                        r" Asset[- ]backed Notes ;?\s*\$?\s*(\d{1,3}(?:,\d{3}){2,})(?!\.\d|%)", T)
             if not hit:
+                # A class not offered (CarMax Select Class E) is off the cover; the issuing
+                # entity's liabilities table prints it: "Class E Notes (1) ; 11,760,000.00".
+                hit = find(r"expected liabilities of the Issuing Entity[^\n]{0,80}\n[^\n]{0,600}?Class " +
+                           re.escape(letter).replace(r"\-", r"-\s?") +
+                           r" Notes(?: \(\d\))? ;\s*\$?\s*(\d{1,3}(?:,\d{3}){2,}(?:\.\d{2})?)(?!\.\d|%)", T)
+            if not hit:
                 continue
             bal[c] = num(hit.group(1))
         if c not in days:
