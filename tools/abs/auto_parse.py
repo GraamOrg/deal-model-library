@@ -38,10 +38,13 @@ def parse(html: str) -> dict:
     put("collateral_tags", ["auto-loan"], "family")
 
     with reading("name"):
-        m = find(r"Exeter Automobile Receivables Trust (\d{4})-(\d+)", T)
-        put("name", f"Exeter Automobile Receivables Trust {m.group(1)}-{m.group(2)}", "cover")
-        put("deal_id", f"EART-{m.group(1)}-{m.group(2)}", "cover")
-        put("shelf", "eart", "cover")
+        # The cover's first trust name: Exeter Automobile (EART) or Exeter Select Automobile (ESART).
+        # The static pool and risk sections name the other shelf's trusts, so the first match wins.
+        m = find(r"Exeter (Select )?Automobile Receivables Trust (\d{4})-(\d+)", T)
+        sel = bool(m.group(1))
+        put("name", f"Exeter {'Select ' if sel else ''}Automobile Receivables Trust {m.group(2)}-{m.group(3)}", "cover")
+        put("deal_id", f"{'ESART' if sel else 'EART'}-{m.group(2)}-{m.group(3)}", "cover")
+        put("shelf", "esart" if sel else "eart", "cover")
 
     # The section's heading is a line of its own; the table of contents and cross-references
     # ("... under " Yield and Prepayment Considerations "") name it inside other text.
