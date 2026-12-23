@@ -263,7 +263,7 @@ def parse(html: str) -> dict:
         put("replines", lines, "hypothetical pools (first due date: month of the assumed cutoff date)")
 
     with reading("ysoc"):
-        ys, cols = [], None
+        ys, ys2, cols = [], [], None
         for b in blocks[i0 + 1:i1]:
             if b[0] != "t" or not re.match(r"Yield Supplement Overcollateralization Amount", b[1][0][0]):
                 continue
@@ -275,19 +275,36 @@ def parse(html: str) -> dict:
                 if v is None:
                     continue
                 if re.match(r"Closing Date", r[0]):
-                    ys.append([f["closing"][:7], v])
+                    # The month before the first distribution date: 2025-4 closes November 5 and
+                    # pays November 17, so the closing month would state 2025-11 twice.
+                    y, mo = int(f["first_dist"][:4]), int(f["first_dist"][5:7])
+                    mon = f"{y - (mo == 1)}-{(mo - 2) % 12 + 1:02d}"
                 elif mdy_month(r[0]):
-                    ys.append([mdy_month(r[0]), v])
+                    mon = mdy_month(r[0])
+                else:
+                    continue
+                ys.append([mon, v])
+                if cols and cols > 1:
+                    v2 = cell_num(r[2]) if len(r) > 2 else None
+                    if v2 is None:
+                        raise ValueError(f"YSOC row without a second Required Rate column: {r}")
+                    ys2.append([mon, v2])
         if not ys and find(r"Yield Supplement Overcollateralization Amount schedule", T):
             refuse.append("a Yield Supplement Overcollateralization Amount schedule this parser could not read")
             raise ValueError("no YSOC schedule")
         if cols and cols > 1:
+            # "the Required Rate is assumed to be 7.40% with respect to the cutoff date and any
+            # distribution date on or prior to the date on which the Class A-2-B Notes are paid in
+            # full, and 6.40% with respect to any distribution date occurring after ..."
             m = find(r"Required Rate is assumed to be " + PCT + r" with respect to the cutoff date and any "
-                     r"distribution date on or prior to the date on which the (Class [A-Z0-9-]+ Notes) are paid in full, "
+                     r"distribution date on or prior to the date on which the Class " + CLS + r" Notes are paid in full, "
                      r"and " + PCT, T)
-            refuse.append("YSOC Required Rate steps down when a class is paid in full (two-column schedule"
-                          + (f": {m.group(1)}% until the {m.group(2)} are paid in full, then {m.group(3)}%" if m else "")
-                          + "): builder-queue/ysoc-rate-step-on-payoff.md")
+            if not m:
+                refuse.append("a two-column YSOC schedule without the Required Rate step-down sentence")
+            else:
+                put("ysoc_after_paid", {"classes": [cls_name(m.group(2))], "schedule": ys2},
+                    f"YSOC schedule second column ({m.group(3)}% after the Class {m.group(2)} Notes are paid in full; "
+                    f"{m.group(1)}% before)")
         if ys:  # AMCAR prints no YSOC
             put("ysoc", ys, "Yield Supplement Overcollateralization Amount schedule (first column; first row: Closing Date)")
 
