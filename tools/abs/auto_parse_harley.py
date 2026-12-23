@@ -38,7 +38,6 @@ from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, facts_reader, find, num, 
 
 CLS = r"([A-Z](?:[-‑]\d+[a-z]?)?)"
 MON = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
-ORD = {"1st": 1, "15th": 15}
 
 
 def cls_name(s: str) -> str:
@@ -98,7 +97,7 @@ def parse(html: str) -> dict:
                 "\n".join(b[1] for b in blocks[i0 + 1:i1] if b[0] == "p")).replace("blacklining:none; ", "")
 
     with reading("abs_from_origination"):
-        m = find(r"\(\s*\"?ABS\"?\s*\)\s*assumes a rate of prepayment each month relative to the original number of contracts", T)
+        m = find(r"\(\s*\"?\s*ABS\s*\"?\s*\)\s*assumes a rate of prepayment each month relative to the original number of contracts", T)
         if not m:
             raise ValueError("ABS definition (original number of contracts) not found")
         put("abs_from_origination", True, "ABS definition: relative to the original number of contracts")
@@ -183,8 +182,12 @@ def parse(html: str) -> dict:
                         if mm and len(r) > max(pi, ri):
                             bal[cls_name(mm.group(1))] = cell_num(r[pi])
                             rt = cell_num(r[ri])
-                            if rt is None:
-                                refuse.append(f"Class {mm.group(1)} cover rate '{r[3]}' not a fixed rate")
+                            if re.search(r"LIBOR|SOFR|Benchmark", " ".join(r)):
+                                # 2015-2: "LIBOR+0.25%" on the cover, no LIBOR level in the bullets.
+                                refuse.append(f"Class {mm.group(1)} floats ({' '.join(r[1:4])}) and the ABS Tables "
+                                              "assume no index level: builder-queue/floating-class-no-assumed-index.md")
+                            elif rt is None:
+                                refuse.append(f"Class {mm.group(1)} cover rate '{r[ri]}' not a fixed rate")
                             else:
                                 rates[cls_name(mm.group(1))] = rt
                     if bal:
@@ -298,6 +301,16 @@ def parse(html: str) -> dict:
     BASE = r"(initial adjusted pool balance|initial pool balance)"
 
     with reading("oc_target_pct"):
+        # 2013-1, 2014-1: "will be the greatest of: • the lesser of: (i) 8.00% of the pool balance as of
+        # the last day of the related due period; and (ii) 4.50% of the initial pool balance; • 2.00% of
+        # the initial pool balance; and • [trigger]"; 2015-1 the same per "If Class A-2b notes are
+        # outstanding". A share of the current pool capped then floored at shares of the initial pool.
+        st = find(r"overcollateralization target amount (?:for any payment date )?will (?:be the greatest of|vary depending)", T)
+        if st:
+            refuse.append("OC target = the greatest of (the lesser of x% of the current pool and y% of the initial pool) and "
+                          "z% of the initial pool" + (", by whether the Class A-2b notes are outstanding" if "vary" in st.group(0) else "")
+                          + ": builder-queue/oc-step-down.md")
+            raise ValueError("stepping OC target (refused)")
         m = find(r"overcollateralization target amount for any payment date will be " + PCT + r" of the " + BASE, T)
         put("oc_target_pct", float(m.group(1)), f"summary: overcollateralization target amount (x% of the {m.group(2)})")
         # With a YSOC the builder's initial base is already the adjusted pool (pool - closing YSOC).
@@ -312,6 +325,15 @@ def parse(html: str) -> dict:
         # aggregate outstanding principal amount of the notes" (2020-A on; the builder's reserve is
         # released as the notes pay off), "will equal 0.25% of the initial pool balance" (2019-A,
         # 2015-2), "will be $754,527.16" (2016-A).
+        st = find(r"amount required to be on deposit in the reserve fund on each payment date will equal the greater of:?\W*"
+                  + PCT + r" of the pool balance held by the issuing entity as of the last day of the immediately preceding "
+                  r"calendar month[^;]*;\W*(?:and\W*)?" + PCT + r" of the initial pool balance", T)
+        if st:
+            # 2013-1 .. 2015-1: the reserve follows the current pool down to a floor.
+            refuse.append(f"reserve required amount = the greater of {st.group(1)}% of the current pool and {st.group(2)}% "
+                          "of the initial pool (the builder's reserve is a share of the cut-off pool): "
+                          "builder-queue/reserve-share-of-current-pool.md")
+            raise ValueError("reserve on the current pool (refused)")
         m = find(r"amount required to be on deposit in the reserve fund on each payment date will (?:equal|be) "
                  r"(?:the lesser of \(x\) )?(?:" + PCT + r" of the " + BASE + r"|" + MONEY + r")[ .]", T)
         if m.group(3):
