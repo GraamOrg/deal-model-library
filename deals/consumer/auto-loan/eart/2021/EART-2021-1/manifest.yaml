@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: EART-2021-1
+name: Exeter Automobile Receivables Trust 2021-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: eart
+  vintage: 2021
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2021-02-03
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1837985/000092963821000115/a424b5.htm
+  sha256: bb0cdcd6cf3a58f450e9b7a151e2e65deffbf8fc1f4214f9ba36be6a8b1ff2e9
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse 1203b5dfcd37, auto.py b31caa3e9f31)
+  sha256: b626ca3f8b18927d5e4c6f9b5636f8c50d48efd4429f1f9a8e31c07e812366f3
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 72/72
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 72
+    tie: 72
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: SDART-2023-2
+name: Santander Drive Auto Receivables Trust 2023-2
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: sdart
+  vintage: 2023
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2023-05-17
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1964220/000119312523142040/d471547d424b5.htm
+  sha256: b81cd68c447c5a485a90ed8949aea58271c7c0774c18b63f68cdd0c4ab4972e3
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_sdart ddeee2db57cc, auto.py b31caa3e9f31)
+  sha256: 69acd347ffe49c6203ba2e2db565672b11a27d4297ebfe22b15cb542cb10544f
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

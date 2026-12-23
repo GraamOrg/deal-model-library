@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HART-2025-D
+name: Hyundai Auto Receivables Trust 2025-D
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: hyundai
+  vintage: 2025
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2025-11-12
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2091679/000110465925108335/tm2529217d11_424b5.htm
+  sha256: 76232e20bb799e64c872f655e6eb350e56bd0e979bfe14cbf9c1140cc650f7e7
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_hyundai 6d694e6cebed, auto.py b31caa3e9f31)
+  sha256: cde581bfa4acffc22b11124cd45555dc4953a2c4b07d4d427db4256c130e8faa
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-23
+  change: Initial model (auto loop).
+  tieout: 84/84
+tieout:
+  status: tied
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 84
+    tie: 84
+    break: 0
+    not_run: 0
+  breaks: []
