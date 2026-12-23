@@ -127,16 +127,15 @@ def parse(html: str) -> dict:
             f"assumption: first Payment Date Servicing Fee 1/{m.group(2)} (= {int(360 / int(m.group(2)))}/360)")
 
     with reading("other_fees"):
-        if not (find(r"and all other fees and expenses are equal to zero", ex)
-                # "to either Trustee or the Asset Representations Reviewer" / "to the Indenture Trustee,
-                # the Owner Trustee or the Asset Representations Reviewer" (2023-1)
-                and find(r"no expenses, fees or indemnified amounts are due or paid to (?:the )?(?:either Trustee|the "
-                         r"Indenture Trustee, the Owner Trustee)[^;]{0,60}? in any Collection Period", ex)):
+        # The Servicing Fee bullet ends "and all other fees and expenses are equal to zero"; 2018-1 on
+        # also add "no expenses, fees or indemnified amounts are due or paid to either Trustee or the
+        # Asset Representations Reviewer in any Collection Period".
+        if not find(r"and all other fees and expenses are equal to zero", ex):
             raise ValueError("assumptions do not set other fees to zero")
         put("other_fees", 0, "assumption: all other fees and expenses are equal to zero")
 
     with reading("abs_from_origination"):
-        if not find(r"\"ABS,\" represents an assumed rate of prepayment each month relative to the original number of "
+        if not find(r"\"ABS(?:,\"|\",) represents an assumed rate of prepayment each month relative to the original number of "
                     r"receivables", T):
             raise ValueError("ABS definition not found")
         put("abs_from_origination", True, "ABS definition: relative to the original number of receivables")
@@ -151,6 +150,11 @@ def parse(html: str) -> dict:
             rates[c] = float(mm.group(2))
             if mm.group(3):
                 days[c] = "Actual/360" if mm.group(3).lower().startswith("actual") else "30/360"
+        # 2016-1 and earlier: "the Class A-1 Notes accrue interest on an actual/360 basis and the Class
+        # A-2A Notes, Class A-3 Notes and the Class A-4 Notes accrue interest on a 30/360 basis".
+        for mm in re.finditer(r"((?:the )?Class [^;]*?) accrues? interest on an? (actual/360|30/360) basis", ex, re.I):
+            for c in re.findall(r"Class " + CLS + r" Notes", mm.group(1)):
+                days.setdefault(cls_name(c), "Actual/360" if mm.group(2).lower().startswith("actual") else "30/360")
         bal: dict[str, float] = {}
         for k, rows in blocks:
             if k != "t" or not rows or not (rows[0] and re.match(r"Note Class", rows[0][0])
@@ -170,6 +174,11 @@ def parse(html: str) -> dict:
         if mm:
             bal["A2A"], bal["A2B"] = num(mm.group(1)), num(mm.group(2))
             f["_found"]["classes_note"] = "ABS Tables assume an A-2A/A-2B split that differs from the cover"
+        # 2016-1 and earlier: "the initial principal amount of the Class A-1 Notes is $350,000,000 , the
+        # initial principal amount of the Class A-2A Notes is $500,000,000, ...".
+        for mm in re.finditer(r"the initial principal amount of the Class " + CLS + r" Notes is " + MONEY, ex):
+            bal[cls_name(mm.group(1))] = num(mm.group(2))
+            f["_found"]["classes_note"] = "class sizes from the ABS Tables' assumptions"
         order = lambda c: (c[0], int(re.sub(r"\D", "", c) or 0), c)
         classes = []
         for c in sorted(rates, key=order):
@@ -187,6 +196,11 @@ def parse(html: str) -> dict:
             if g:
                 e["principal_group"] = g.group(1)
             classes.append(e)
+        # A group of one (2016-1 issues a Class A-2A and no A-2B) is no split.
+        for e in classes:
+            g = e.get("principal_group")
+            if g and sum(1 for x in classes if x.get("principal_group") == g) < 2:
+                del e["principal_group"]
         if any("principal_group" in c for c in classes) and not find(
                 r"to the class A-2A notes and the class A-2B notes, pro rata", T):
             refuse.append("Class A-2 split without the pro rata principal sentence")
@@ -211,7 +225,7 @@ def parse(html: str) -> dict:
                     ys.append([month_key(mm.group(1), mm.group(2)), v])
         if not ys:
             raise ValueError("no Yield Supplement Overcollateralization Amount schedule")
-        if not find(r"\"Required Rate\" means " + PCT + r" per annum\.", T):
+        if not find(r"\"\s*Required Rate\s*\" means " + PCT + r" per annum\.", T):
             raise ValueError("Required Rate not a single rate")
         put("ysoc", ys, "glossary: Yield Supplement Overcollateralization Amount schedule (first row: Closing Date)")
 
@@ -249,8 +263,11 @@ def parse(html: str) -> dict:
 
     with reading("reserve_pct_cutoff"):
         pool = sum(x[0] for x in f["replines"])
-        m = find(r"\"Reserve Fund Required Amount\" means, for \(1\) any Payment Date on which the Note Balance is "
-                 r"greater than \$0, at least " + MONEY + r" \(\s*i\.e\.\s*,\s*at least " + PCT +
+        # "means, for (1) any Payment Date on which the Note Balance is greater than $0, at least
+        # $3,476,595.17 ( i.e. , at least 0.25% of the Cutoff Date Adjusted Pool Balance)"; "(i) for any
+        # ..., $4,057,697.40 ( i.e. , 0.25% ...)" (2021-1); no dollar amount in 2016-1 and earlier.
+        m = find(r"\"\s*Reserve Fund Required Amount\s*\" means, (?:for )?\((?:1|i)\) (?:for )?any Payment Date on which "
+                 r"the Note Balance is greater than \$0, (?:at least )?" + MONEY + r" \(\s*i\.e\.\s*,\s*(?:at least )?" + PCT +
                  r" of the Cutoff Date Adjusted Pool Balance\)", T)
         if m:
             put("reserve_pct_cutoff", num(m.group(1)) / pool * 100,
@@ -264,7 +281,7 @@ def parse(html: str) -> dict:
                 f"assumption: Reserve Fund {pct}% of the Cutoff Date Adjusted Pool Balance (re-based on the pool)")
 
     with reading("oc_target_pct"):
-        m = find(r"\"Target Overcollateralization Amount\" means, with respect to any Payment Date, " + PCT +
+        m = find(r"\"\s*Target Overcollateralization Amount\s*\" means, with respect to any Payment Date, " + PCT +
                  r" of the Cutoff Date Adjusted Pool Balance\.", T)
         put("oc_target_pct", float(m.group(1)), "glossary: Target Overcollateralization Amount")
         put("oc_base", "initial", "glossary: Target Overcollateralization Amount (Cutoff Date Adjusted Pool Balance)")
@@ -307,7 +324,7 @@ def parse(html: str) -> dict:
                 cur = None
         # One "Class A-2 Notes" table for the pro rata A-2A and A-2B: each gets its WALs.
         for c in f.get("classes", []):
-            g = c.get("principal_group")
+            g = c.get("principal_group") or (re.fullmatch(r"(A\d+)[A-Z]", c["name"]) or [None, None])[1]
             for w in (wal_call, wal_mat):
                 if g and c["name"] not in w and g in w:
                     w[c["name"]] = w[g]
