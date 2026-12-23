@@ -115,7 +115,10 @@ def parse(html: str) -> dict:
         for c in re.findall(r"Class " + CLS + r" Notes", seg):
             days.setdefault(cls_name(c), "30/360")
 
-    m = find(r"basic servicing fee is paid monthly and equals " + PCT + r" of the Pool Balance", ex)
+    # 2024 prints "of the Aggregate Receivables Face Amount as of the first day of that monthly
+    # period": the face amount is the pool balance when the Discount Rate is 0.00% (refused otherwise).
+    m = find(r"basic servicing fee is paid monthly and equals " + PCT +
+             r" of the (?:Pool Balance|Aggregate Receivables Face Amount)", ex)
     if m:
         put("servicing_pct", float(m.group(1)), "assumption: basic servicing fee")
     if find(r"all\s+other fees, expenses and indemnities are equal to zero", ex):
