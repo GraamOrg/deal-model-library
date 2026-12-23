@@ -332,17 +332,16 @@ def parse(html: str) -> dict:
                  r"balance of the receivables as of the end of the related collection period(?:; provided that, the target "
                  r"amount will|, but) not (?:be )?less than " + PCT + r" of the aggregate starting principal balance of the receivables", T)
         if m:
-            refuse.append("OC target steps down once the Class A-2 Notes are paid in full "
-                          "(builder-queue/oc-target-steps-at-class-payoff.md)")
-            # Carried for the builder once it can step the target.
+            # The builder steps the target (`oc_after_paid`, principal group A2 = A-2a and A-2b);
+            # builder-queue/oc-target-steps-at-class-payoff.md.
             put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization target until the Class A-2 Notes are paid in full")
-            put("oc_target_after_class", {"class": "A2", "pct": float(m.group(2))},
+            put("oc_after_paid", {"class": "A2", "pct": float(m.group(2))},
                 "summary: Overcollateralization target after the Class A-2 Notes are paid in full")
             put("oc_floor_pct_cutoff", float(m.group(3)), "summary: Overcollateralization floor")
         elif find(r"on or prior to the payment date on which the Class A-2 Notes are paid in full, to a target amount of", T):
             refuse.append("OC target steps down once the Class A-2 Notes are paid in full "
                           "(builder-queue/oc-target-steps-at-class-payoff.md)")
-        if "oc_target_after_class" in f:
+        if "oc_after_paid" in f:
             pass  # read above
         elif ysoc:
             # (2015-B: "... of the receivables held by the issuing entity as of the end of ... less the
