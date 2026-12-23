@@ -47,7 +47,7 @@ from ffelp_parse import DATE, MONEY, MONTHS, PCT, Doc, facts_reader, find, num, 
 
 MON = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
 # Class names as printed: A-1, A-2, A-2a, A-2b, A-3, A-4, B, C, D.
-CLS = r"([A-D](?:[-‑]\d(?:[ab])?)?)"
+CLS = r"([A-E](?:[-‑]\d(?:[ab])?)?)"
 
 
 def cls_name(s: str) -> str:
@@ -137,6 +137,11 @@ def parse(html: str) -> dict:
             c = cls_name(mm.group(2))
             rates[c] = float(mm.group(1))
             days[c] = "Actual/360" if mm.group(3).lower() == "actual/360" else "30/360"
+        # WOSAT's retained Class E: "interest does not accrue and is not paid with respect to the
+        # Class E Notes".
+        for mm in re.finditer(r"interest does not accrue and is not paid with respect to the Class " + CLS + r" Notes", ex, re.I):
+            c = cls_name(mm.group(1))
+            rates[c], days[c] = 0.0, "30/360"
         classes = []
         for c in bal:
             if c not in rates:
@@ -214,10 +219,17 @@ def parse(html: str) -> dict:
             put("oc_floor_amt", round(float(m.group(2)) / 100 * (pool - ysoc[0][1]), 2),
                 "summary: Overcollateralization floor x (starting pool - Closing Date YSOC)")
         else:
-            m = find(r"to a target amount of " + PCT + r",? of the aggregate outstanding principal balance of the receivables "
-                     r"as of the end of the related collection period;? (?:provided that,? )?(?:the target amount will )?"
-                     r"(?:but )?not (?:be )?less than " + PCT + r" of the aggregate starting principal balance of the receivables", T)
-            put("oc_target_pct", float(m.group(1)), "summary: Overcollateralization target")
+            # Summary: "... to a target amount of 12.50% of the aggregate principal balance of the
+            # receivables as of the end of the related collection period, but not less than 2.00% of
+            # the aggregate starting principal balance of the receivables"; or the glossary:
+            # "Overcollateralization Target Amount is, with respect to any payment date, an amount
+            # equal to 10.00% of ...".
+            tail = (PCT + r",? of the aggregate (?:outstanding )?principal balance of the receivables "
+                    r"as of the end of the related collection period[;,]? (?:provided that,? )?(?:the target amount will )?"
+                    r"(?:but )?not (?:be )?less than " + PCT + r" of the aggregate starting principal balance of the receivables")
+            m = (find(r"to a target amount of " + tail, T)
+                 or find(r"Overcollateralization Target Amount\"? (?:is|means), with respect to any payment date, an amount equal to " + tail, T))
+            put("oc_target_pct", float(m.group(1)), "summary / glossary: Overcollateralization target")
             put("oc_floor_pct_cutoff", float(m.group(2)), "summary: Overcollateralization floor")
 
     with reading("replines"):
