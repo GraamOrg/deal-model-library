@@ -328,8 +328,10 @@ def parse(html: str) -> dict:
             gap = r".{0,500}?"
             rx = (r"the greatest of\s*:?" + gap + r"the lesser of" + gap + PCT + r" of the pool balance as of the last "
                   r"day of the related due period" + gap + r"\(ii\)\W*" + PCT + r" of the initial pool balance" + gap + r"•\s*" + PCT +
-                  r" of the initial pool balance;?\s*(?:and)?" + gap + r"if a cumulative loss trigger is in effect for that "
-                  r"payment date, the overcollateralization target amount for the immediately preceding payment date")
+                  r" of the initial pool balance;?\s*(?:and)?" + gap + r"if a cumulative loss trigger (?:is in effect for that "
+                  r"payment date|for that payment date is in effect), the overcollateralization target amount for the "
+                  r"immediately preceding payment date")
+            # (2012-1 prints "if a cumulative loss trigger for that payment date is in effect".)
             regs = list(re.finditer(rx, T[st.start():st.start() + 6000], re.I | re.S))
             if not regs:
                 raise ValueError("stepping OC target: the greatest of / the lesser of not read")
