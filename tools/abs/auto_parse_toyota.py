@@ -17,6 +17,13 @@ Written to the Toyota Auto Receivables 2026-D Owner Trust template:
   Date), the hypothetical pools (balance, APR, original and remaining number of payments) and one
   "Percent of Initial Note Principal Amount at Various ABS Percentages" table a class.
 
+Older eras read by variants: a "Class A-2 Notes" or "Class A-2a Notes and Class A-2b Notes" WAL
+table (2022-C and earlier) gives both pro rata classes its WALs; the servicing fee without a
+first-period proviso (2020-B) or "for each month" (2013); 2016-A and earlier print the pools'
+Remaining before Original column (read by header); 2015 and earlier name no trustee fee in the
+assumptions (the Servicer pays the trustees: other_fees 0), state the OC target in the glossary,
+and label WAL rows "Weighted Average Life (Years) (1)" / "(1) (2)" where (2) is the no-call note.
+
     python auto_parse_toyota.py <424b.htm> > facts.json
 
 A fact the document does not state is left out, never guessed (`_unread` says why).
