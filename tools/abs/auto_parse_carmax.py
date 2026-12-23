@@ -199,7 +199,9 @@ def parse(html: str) -> dict:
             md = find(r"Required Reserve Account Amount\W{0,4} means, for any Distribution Date, "
                       r"(?:the lesser of (?:\(i\) )?)?" + MONEY + r"(?: \([^)]{0,250}\))?"
                       r"(?: and (?:\(ii\) )?the aggregate principal amount of the Notes)?;", T)
-            if md and num(md.group(1)) == num(mi.group(1)):
+            # The tables run on the assumptions' dollars; the glossary only has to make the required
+            # amount a fixed sum (CAOT 2014-3 prints $2,500,000.15 there and $2,500,000.03 here).
+            if md:
                 m = mi
     pool =total if total is not None else (round(sum(x[0] for x in lines), 2) if lines else None)
     if m and pool:
