@@ -25,6 +25,9 @@ RATE_SPREAD = 0.05
 #: DATE that also takes a space before the comma ("April 1 , 2018").
 DATE_SP = DATE.replace(r"(\d{1,2}),", r"(\d{1,2})\s?,")
 assert DATE_SP != DATE
+#: Month counts spelled out, one first.
+WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
 
 
 def cls_name(s: str) -> str:
@@ -252,6 +255,10 @@ def parse(html: str) -> dict:
         rows = [r for _, b in tabs for r in b]
         opening, year, cash, sv, first_month = None, None, [], [], None
         for r in rows:
+            # 2016-A: the year and month share the first cell, "2016 - March ; 1,113,917,876.25 ; ..."
+            ym = re.fullmatch(r"((?:19|20)\d{2}) - ([A-Za-z]+)", r[0]) if r else None
+            if ym and ym.group(2).lower() in MONTHS:
+                r = [ym.group(1), ym.group(2)] + r[1:]
             if re.fullmatch(r"Initial Balance", r[0]):
                 opening = amount(r[-1])
                 continue
@@ -286,9 +293,11 @@ def parse(html: str) -> dict:
         pv = present_value(cash, rate)
         if abs(pv - opening) / opening > PV_TOLERANCE:
             raise ValueError(f"the schedule at {rate:.4f}% is {pv:,.2f}, not the opening {opening:,.2f}")
-        m = find(r"as of the cutoff date, (\d+) months have passed since the origination of the leases", T)
+        # 2016-A spells it: "as of the cutoff date, eleven months have passed ..."
+        m = find(r"as of the cutoff date, (\d+|" + "|".join(WORDS) + r") months have passed since the origination of the leases", T)
+        seas = m.group(1).lower()
         put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
-                               "seasoning": int(m.group(1)), "cash": [round(c, 2) for c in cash]},
+                               "seasoning": int(seas) if seas.isdigit() else WORDS.index(seas) + 1, "cash": [round(c, 2) for c in cash]},
             "Annex A Payment Schedule of Leases")
     with reading("prepayment curve"):
         put("ppa_curve", read_curve(T), "ABS table assumptions")
