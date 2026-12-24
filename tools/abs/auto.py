@@ -33,6 +33,9 @@ OC_FORMS_TOO_OLD = {"2026.12.21-d81177a", "2026.12.23-3b777c1"}
 # Engine releases before the auto ABS batch: ocTarget.targetPctOfPool (a share of the pool, not the
 # Adjusted Pool Balance), reserveConfig.floorAmt and reserveConfig.stepDown.
 AUTO_BATCH_TOO_OLD = OC_FORMS_TOO_OLD | {"2026.12.23-6a44909"}
+# Engine releases before graam-flows#257 (reinvestment templates' ageMonths, ABS for bought collateral
+# by its own age): they run a revolving period's purchases new and at a CPR.
+REINVEST_AGE_TOO_OLD = AUTO_BATCH_TOO_OLD | {"2026.12.23-9e31582"}
 
 
 def _engine_pin() -> str:
@@ -570,6 +573,9 @@ def build_run(f: dict) -> dict:
     # pool starts at or above it (then principal alone keeps it there with no losses).
     rev = f.get("revolving")
     reinvestment = None
+    if rev and _engine_pin() in REINVEST_AGE_TOO_OLD:
+        raise ValueError(f"a revolving period needs an engine with graam-flows#257 (reinvestment ageMonths, ABS by "
+                         f"the bought pool's own age); gate.yaml pins {_engine_pin()}")
     if rev:
         if lease or prefunded or f.get("scheduled_lines") or f.get("ppa_curve") or not f.get("abs_from_origination", True):
             raise ValueError("a revolving period is built for rep-line loan pools at ABS from origination only")
