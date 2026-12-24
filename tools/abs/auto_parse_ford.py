@@ -286,9 +286,7 @@ def parse(html: str) -> dict:
             # (adjusted) pool: max(fixed x IAPB, 1.5% x pool + (fixed - r) x IAPB) on top of the YSOC.
             base = "initial_adjusted_pool" if excess[2].lower().startswith("adjusted") else "initial_pool"
             put("oc_excess_term", {"pct_of_current_pool": excess[0], f"less_pct_of_{base}": excess[1]},
-                "targeted overcollateralization amount: the excess term (not run by the builder)")
-            refuse.append(f"OC target = YSOC + {fixed or 0:.2f}% of the initial adjusted pool + the excess of {excess[0]:.2f}% of the current pool over {excess[1]:.2f}% of the "
-                          f"initial {excess[2]} (builder-queue/oc-greater-of-sum.md, Ford section)")
+                "targeted overcollateralization amount: the excess term")
         put("oc_target_pct", fixed or 0.0,
             "Credit Enhancement: targeted overcollateralization amount (YSOC plus a share of the initial adjusted pool)"
             + ("" if fixed else "; no fixed share printed"))
