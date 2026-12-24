@@ -177,10 +177,24 @@ def parse(html: str) -> dict:
             raise ValueError("no assumed-rate table")
         split = find(r"the principal amount of the Class A-2 notes is allocated to Class A-2a notes in the amount of \$([\d,]+) "
                      r"and to Class A-2b notes in the amount of \$([\d,]+)", T)
-        bal = dict(cover)
+        # 2020-A: one Class A-2 issued (1.80%), the tables assume a split: "the Class A-2 notes are
+        # deemed to consist of Class A-2a notes in the principal amount of $191,000,000 and Class A-2b
+        # notes in the principal amount of $191,000,000, with all amounts to be paid on the Class A-2
+        # notes being allocated pro rata", rates from the assumed-rate table.
+        if not split:
+            split = find(r"the Class A-2 notes are deemed to consist of Class A-2a notes in the principal amount of "
+                         r"\$([\d,]+) and Class A-2b notes in the principal amount of \$([\d,]+), with all amounts to "
+                         r"be paid on the Class A-2 notes being allocated pro rata", T)
+        bal = {}
+        for name, b in cover.items():
+            if split and name in ("A2", "A2A", "A2B"):
+                if "A2A" not in bal:
+                    bal["A2A"], bal["A2B"] = num(split.group(1)), num(split.group(2))
+                continue
+            bal[name] = b
         if split:
-            bal["A2A"], bal["A2B"] = num(split.group(1)), num(split.group(2))
-            if abs(bal["A2A"] + bal["A2B"] - cover["A2A"] - cover.get("A2B", 0)) > 1:
+            a2 = sum(b for n, b in cover.items() if n in ("A2", "A2A", "A2B"))
+            if abs(bal["A2A"] + bal["A2B"] - a2) > 1:
                 raise ValueError("A-2 split does not add up to the A-2 notes")
         day_a360 = {"A1"}
         floaters = {c for c in cover if find(r"Class " + c[0] + "-" + c[1:].lower() + r" notes \([\d)(]+\) ; (?:\$\s?)?[\d,]+ ; "
@@ -309,13 +323,19 @@ def parse(html: str) -> dict:
             if k != "t":
                 continue
             for r in v:
-                if all(re.fullmatch(r"Class [A-Z](?:-\d[a-z]?)?(?: and [A-Z]?-?\d[a-z])?", x) for x in r) and r:
+                # 2020-A "Class A-1 ; Class A-2 (2)": footnote (2) deems the A-2 notes split into
+                # A-2a and A-2b, pro rata: the one table is both.
+                cap = r"Class ([A-Z](?:-\d[a-z]?)?)(?: and ([A-Z]?-?\d[a-z]))?(?: \(\d\))?"
+                if all(re.fullmatch(cap, x) for x in r) and r:
                     cur = []
+                    names = {c["name"] for c in f.get("classes") or []}
                     for x in r:
-                        mm = re.fullmatch(r"Class ([A-Z](?:-\d[a-z]?)?)(?: and ([A-Z]?-?\d[a-z]))?", x)
+                        mm = re.fullmatch(cap, x)
                         g = [cls_name(mm.group(1))]
                         if mm.group(2):
                             g.append(cls_name(mm.group(1)[:-1] + mm.group(2)[-1]))
+                        if g == ["A2"] and "A2" not in names and {"A2A", "A2B"} <= names:
+                            g = ["A2A", "A2B"]
                         cur.append(g)
                     continue
                 if r[0] == "Payment Date" and len(r) > 2 and all(re.fullmatch(r"[\d.]+%", x) for x in r[1:]):
