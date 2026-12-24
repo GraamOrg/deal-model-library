@@ -210,8 +210,50 @@ def parse(html: str) -> dict:
     # by Month: Receivables Requiring Discounting" table. Only the non-discounted pools are replines.
     if find(r'hypothetical pool of discounted receivables\s*"?\s*is a pool of uniform receivables with aggregate '
             r"remaining payments in each month", T):
-        f["_refuse"] = ("discounted hypothetical pool given as a scheduled-payments-by-month table, not as pools: "
-                        "builder-queue/scheduled-payment-pool.md")
+        if True:  # scheduled_lines
+            # "The initial aggregate present value of these remaining payments, using a discount rate of
+            # 3.50% per annum to discount the receivables, is equal to $693,010,198.16." and assumption 4,
+            # "each discounted receivable has been outstanding for 10 months". The table: "Monthly Period ;
+            # Principal ; Interest ; Total Scheduled Payments", "May 2012 ; 15,352,171.05 ; 557,042.50 ;
+            # 15,909,213.55", ..., "April 2018 and thereafter ; - ; - ; -".
+            pvm = find(r"present value of these remaining payments, using a discount rate of " + PCT +
+                       r" per annum to discount the receivables, is equal to " + MONEY, T)
+            agem = find(r"each discounted receivable has been outstanding for (\d+) months", ex)
+            pays, first_month = [], None
+            for b in doc.blocks:
+                if b[0] != "t" or not b[1] or not re.match(r"Monthly Period ; Principal ; Interest ; Total Scheduled"
+                                                           r" Payments", " ; ".join(b[1][0])):
+                    continue
+                for r in b[1][1:]:
+                    mm = re.fullmatch(r"(January|February|March|April|May|June|July|August|September|October|"
+                                      r"November|December) (\d{4})", r[0].strip())
+                    if not mm or len(r) < 4:
+                        continue
+                    v = cell_num(r[3])
+                    if v is None:
+                        pays = []
+                        break
+                    if first_month is None:
+                        first_month = f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}"
+                    pays.append(v)
+                break
+            if pvm and agem and pays:
+                put("scheduled_lines", [{"payments": pays, "first_month": first_month,
+                                         "rate": float(pvm.group(1)), "age": int(agem.group(1)),
+                                         "pv": num(pvm.group(2))}],
+                    "Schedule of Scheduled Payments by Month: Receivables Requiring Discounting; PV and rate "
+                    "from its definition; age from the assumptions")
+            else:
+                f.setdefault("_unread", {})["scheduled_lines"] = ("schedule table, its present value sentence or the "
+                                                   "'outstanding for N months' assumption not found")
+        # These deals print no "all other fees ... are equal to zero" bullet: the numbered assumptions
+        # ("the following assumptions have been used ... no event of default occurs") name no fee but
+        # the basic servicing fee, so the tables assume no other.
+        if "other_fees" not in f and "servicing_pct" in f:
+            a = find(r"the following assumptions have been used in preparing the tables below:(.{0,4000}?)"
+                     r"no event of default occurs", ex)
+            if a and len(re.findall(r"\bfees?\b", a.group(1))) == len(re.findall(r"basic servicing fee", a.group(1))):
+                put("other_fees", 0, "assumptions: none but the basic servicing fee")
 
     # Class balances: cover / "The Notes" tables (a row of "Class X Notes" headers, then a row of
     # amounts), then the summary's sentences for the classes not offered.
