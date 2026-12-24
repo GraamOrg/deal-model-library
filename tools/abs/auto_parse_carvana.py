@@ -21,8 +21,10 @@ Written to the Carvana template (2020-P1 .. 2026-P3, and the 2021 N-series):
 Refused (named in `_refuse`), never approximated:
 
 * a Class N Notes with no initial principal amount printed (2021-P3, -P4); the class is otherwise
-  carried outside the overcollateralization (`oc_classes` leaves it out);
-* the N-series' class Target Balances (each class paid down only to its own Target Balance).
+  carried outside the overcollateralization (`oc_classes` leaves it out).
+
+The N-series' class Target Balances go to `class_target_sub_pcts` (N1's glossary table; N2..N4's
+summary "Target Subordination Percentage" row, Class A taken as one, Class E 0% per its footnote).
 
 Trust fees (ABS assumption 11) go to `other_fees` (monthly), `other_fees_first` (the first
 Distribution Date's Backup Servicing Fee) and `other_fees_annual` (each fee "for each annual
@@ -201,8 +203,56 @@ def parse(html: str) -> dict:
 
     # N-series: "sequentially ... to the extent necessary for the outstanding principal amount of
     # such class of Notes to reach or maintain its Target Balance".
+    # Each "Target Balance" = pool - (Target Subordination Percentage x pool) - OC target - the
+    # senior classes' targets. The percentages: 2021-N1's glossary table ("Class of Notes ; Target
+    # Subordination" then "A ; 69.50%" ... "F ; 0.00%"); N2..N4's summary row "Target Subordination
+    # Percentage (7) ; 69.50% (7) ; 69.50% (7) ; 60.25% ; ..." under "Class A-1 Notes ; Class A-2
+    # Notes ; ...", its footnote: "the Class A Notes will be considered a single Class with respect
+    # to which the Target Subordination Percentage will apply. The Target Subordination Percentage
+    # for the Class E Notes is 0%."
     if find(r"to reach or maintain its Target Balance for such Distribution Date", T):
-        refuse.append("class Target Balances (each class paid down only to its own Target Balance)")
+        with reading("class_target_sub_pcts"):
+            pcts, where = {}, None
+            for b in doc.blocks:
+                if b[0] != "t" or not b[1]:
+                    continue
+                head = " ; ".join(x for x in b[1][0] if x)
+                if re.fullmatch(r"Class of Notes ; Target Subordination(?: Percentage)?", head):
+                    for r in b[1][1:]:
+                        r = [x for x in r if x]
+                        if len(r) == 2 and re.fullmatch(r"[A-Z]", r[0]):
+                            pcts[r[0]] = float(r[1].rstrip("%"))
+                    where = "glossary: Target Subordination Amount table"
+                    break
+                rows = [" ; ".join(x for x in r if x) for r in b[1]]
+                row = next((r for r in rows if r.startswith("Target Subordination Percentage")), None)
+                if row is None:
+                    continue
+                hdr = next(r for r in rows if re.match(r"Class [A-Z]", r))
+                names = [cls_name(c) for c in re.findall(r"Class " + CLS + r" Notes", hdr)]
+                vals = [float(v) for v in re.findall(r"(\d+\.\d+)", row)]
+                if len(vals) != len(names):
+                    raise ValueError(f"Target Subordination Percentage row {vals} vs classes {names}")
+                pcts = dict(zip(names, vals))
+                where = "summary: Target Subordination Percentage row"
+                break
+            if not pcts:
+                raise ValueError("no Target Subordination Percentage table")
+            g = find(r"the Class ([A-Z]) Notes will be considered a single Class with respect to which the Target "
+                     r"Subordination Percentage will apply", T)
+            if g:
+                grp = [c for c in pcts if c[0] == g.group(1) and len(c) > 1]
+                if len({pcts[c] for c in grp}) != 1:
+                    raise ValueError(f"Class {g.group(1)} taken as one class at different percentages {grp}")
+                pct = pcts[grp[0]]
+                pcts = {(g.group(1) if c in grp else c): v for c, v in pcts.items()}
+                pcts[g.group(1)] = {"classes": grp, "pct": pct}
+            for c, v in re.findall(r"The Target Subordination Percentage for the Class ([A-Z]) Notes is (\d+(?:\.\d+)?)%", T):
+                pcts.setdefault(c, float(v))
+            # in order of seniority (the classes' order)
+            order = [c["name"] for c in f["classes"]]
+            key = lambda k: order.index(pcts[k]["classes"][0] if isinstance(pcts[k], dict) else k)
+            put("class_target_sub_pcts", {k: pcts[k] for k in sorted(pcts, key=key)}, where)
 
     with reading("oc_target"):
         m = find(r"Overcollateralization Target Amount \" will be an amount (?:\(expressed as a dollar value\) )?equal to "
