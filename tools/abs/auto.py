@@ -285,6 +285,24 @@ def build_run(f: dict) -> dict:
     serv = f"{base} * {serv_pct / 100:.6f} * " + (
         f"((curr_year == {fd.year} && curr_month == {fd.month}) ? {first_frac}.0 / 360 : 1.0 / 12)"
         if first_frac else "1.0 / 12")
+    # Other trust fees: `other_fees` a month; with `other_fees_first`, that amount on the first
+    # Distribution Date instead (Carvana: "the Backup Servicing Fee is $2,383.33 for the first
+    # Distribution Date and $2,750 for each Distribution Date thereafter"); with `other_fees_annual`,
+    # each [amount, "YYYY-MM"] also on the Distribution Date in that month of every year from then
+    # ("the Hired Rating Agencies fees equal $28,000 for each annual Distribution Date starting in
+    # September 2027").
+    trust_formula = f"{f['other_fees']}"
+    trust_desc = f"Other trust fees: ${f['other_fees']:,} a month"
+    if f.get("other_fees_first") is not None:
+        trust_formula = (f"((curr_year == {fd.year} && curr_month == {fd.month}) ? "
+                         f"{f['other_fees_first']} : {f['other_fees']})")
+        trust_desc += f" (${f['other_fees_first']:,} on the first Distribution Date)"
+    for amt, start in f.get("other_fees_annual") or []:
+        y, m = (int(x) for x in start.split("-"))
+        if not (1 <= m <= 12 and amt >= 0):
+            raise ValueError(f"other_fees_annual entry {[amt, start]!r}: [dollars, \"YYYY-MM\"]")
+        trust_formula += f" + ((curr_month == {m} && curr_year >= {y}) ? {amt} : 0)"
+        trust_desc += f"; ${amt:,} each year from {start}"
     floored = []
     if admin_floor is not None:
         floored = [{"expenseName": "FlooredFee", "groupNum": 1,
@@ -414,8 +432,8 @@ def build_run(f: dict) -> dict:
                             + (f", with the administration fee (1/12 of {f['admin_pct']}%)"
                                if f.get("admin_pct") and admin_floor is None else "")},
             *floored,
-            {"expenseName": "TrustFees", "groupNum": 1, "formula": f"{f['other_fees']}",
-             "description": f"Other trust fees: ${f['other_fees']:,} a month"},
+            {"expenseName": "TrustFees", "groupNum": 1, "formula": trust_formula,
+             "description": trust_desc},
         ],
         "unifiedWaterfall": {
             "steps": [
