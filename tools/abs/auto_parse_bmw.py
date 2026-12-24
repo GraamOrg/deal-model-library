@@ -23,7 +23,7 @@ Older eras: 2013-2014 print two classes side by side in one table ("Class A-1 No
 Notes", 2 x 5 speed columns), name no assumed rates (the cover's apply) and state the reserve in the
 glossary ("the lesser of $1,923,078.55, which is 0.25% of the initial Adjusted Pool Balance ...");
 2016-2020 also state it in the glossary; 2020-A steps the reserve down at 50% of the Adjusted Pool
-Balance (refused).
+Balance (`reserve_step_down`: 1.00% -> 0.50% of the closing Adjusted Pool Balance at <= 50% of it).
 
     python auto_parse_bmw.py <424b.htm> > facts.json
 """
@@ -327,15 +327,31 @@ def parse(html: str) -> dict:
                      r"equal to the lesser of:? (?:\(a\) )?" + MONEY + r", which is [\d.]+\s*% of the initial Adjusted Pool "
                      r"Balance[^,]*, and (?:\(b\) )?the aggregate outstanding principal (?:amount|balance) of the notes\.", T)
             how = "glossary: Specified Reserve Account Balance = lesser of $%s and the notes"
-        if not m and find(r"\"\s*S\s?pecified Reserve Account Balance\s*\"\s*means, with respect to any Payment Date, an amount "
-                          r"equal to the lesser of \(a\) the aggregate outstanding principal amount of the Notes[^.]*\(b\) if the "
-                          r"Adjusted Pool Balance", T):
-            # 2020-A: "(b) if the Adjusted Pool Balance ... is (i) greater than 50% of the Adjusted Pool
-            # Balance with respect to the Closing Date, 1.00% ..., or (ii) ... 0.50% ...".
-            refuse.append("Specified Reserve Account Balance steps down when the Adjusted Pool Balance falls to 50% "
-                          "(builder-queue/reserve-step-down.md)")
-            raise ValueError("reserve steps down")
-        put("reserve_pct_cutoff", num(m.group(1)) / pool * 100, (how % m.group(1)) + " over the cutoff pool")
+        step = None
+        if not m:
+            # 2020-A: "(b) if the Adjusted Pool Balance with respect to such Payment Date is (i) greater
+            # than 50% of the Adjusted Pool Balance with respect to the Closing Date, 1.00% of the Adjusted
+            # Pool Balance with respect to the Closing Date, or (ii) less than or equal to 50% of [it],
+            # 0.50% of the Adjusted Pool Balance with respect to the Closing Date."
+            APB0 = r"of the Adjusted Pool Balance with respect to the Closing Date"
+            step = find(r"\"\s*S\s?pecified Reserve Account Balance\s*\"\s*means, with respect to any Payment Date, an amount "
+                        r"equal to the lesser of \(a\) the aggregate outstanding principal amount of the Notes[^.]*\(b\) if the "
+                        r"Adjusted Pool Balance with respect to such Payment Date is \(i\) greater than " + PCT + r" " + APB0 +
+                        r", " + PCT + r" " + APB0 + r", or \(ii\) less than or equal to " + PCT + r" " + APB0 + r", " + PCT +
+                        r" " + APB0 + r"\.", T)
+            if step and step.group(1) != step.group(3):
+                refuse.append("Specified Reserve Account Balance step-down thresholds differ in (i) and (ii)")
+                raise ValueError("reserve step thresholds differ")
+        if step:
+            hi, k, lo = float(step.group(2)), float(step.group(1)), float(step.group(4))
+            put("reserve_pct_cutoff", hi * adj / pool,
+                f"glossary: Specified Reserve Account Balance = lesser of the notes and {hi}% of the Adjusted Pool "
+                f"Balance with respect to the Closing Date (pool less the closing-date YSOC), over the cutoff pool")
+            put("reserve_step_down", {"pct_cutoff": lo * adj / pool, "at_or_below_pct_initial": k},
+                f"glossary: (ii) Adjusted Pool Balance at or below {k}% of the closing amount -> {lo}% of the Adjusted "
+                f"Pool Balance with respect to the Closing Date, over the cutoff pool")
+        else:
+            put("reserve_pct_cutoff", num(m.group(1)) / pool * 100, (how % m.group(1)) + " over the cutoff pool")
 
     notes = sum(c["balance"] for c in f.get("classes", []))
     with reading("oc_target"):
