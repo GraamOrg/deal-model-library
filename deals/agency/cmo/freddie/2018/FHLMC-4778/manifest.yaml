@@ -21,16 +21,23 @@ model:
   sha256: 66aae49abf2b1520845d8a4e257d44c80ec694978e9a3ccc9cb6fa097d99d3e3
   builder_version: harmony-8d47388cd
   engine: graam-flows
-  engine_version: 2026.12.21-d81177a
+  engine_version: 2026.12.23-3b777c1
 history:
 - version: 1
   date: 2026-12-22
-  change: Initial model. Built by the agency pipeline and corrected by hand. The pipeline refused Group 3 (GA, BK, BP, BM, KV, KZ) because its Allocation of Principal opens with a slip ("To Group 3 Asset Principal Amount to GA, ..." where Groups 1 and 2 print "The ... Asset Principal Amount to", Terms Sheet, page S-4); the slip was corrected, the unchanged allocation reader read Group 3 as GA, BK, BP, BM, KV and KZ sequentially with the KZ Accrual Amount to KV then KZ, and the deal was re-assembled with the unchanged pipeline code. The printed Group 3 WAL rows (the six REMIC classes and their 55 MACR classes; Declining Balances tables pages S-15 to S-17, same values in the S-5 summary) that the decrement reader dropped were added from the document.
+  change: Initial model. Built by the agency pipeline and corrected by hand. The pipeline refused Group
+    3 (GA, BK, BP, BM, KV, KZ) because its Allocation of Principal opens with a slip ("To Group 3 Asset
+    Principal Amount to GA, ..." where Groups 1 and 2 print "The ... Asset Principal Amount to", Terms
+    Sheet, page S-4); the slip was corrected, the unchanged allocation reader read Group 3 as GA, BK,
+    BP, BM, KV and KZ sequentially with the KZ Accrual Amount to KV then KZ, and the deal was re-assembled
+    with the unchanged pipeline code. The printed Group 3 WAL rows (the six REMIC classes and their 55
+    MACR classes; Declining Balances tables pages S-15 to S-17, same values in the S-5 summary) that the
+    decrement reader dropped were added from the document.
   tieout: 685/685
 tieout:
   status: tied
-  as_of: 2026-12-22
-  engine: graam-flows 2026.12.21-d81177a
+  as_of: 2026-12-23
+  engine: graam-flows 2026.12.23-3b777c1
   files:
   - tieout/issuance.csv
   - tieout/issuance.xlsx
