@@ -145,7 +145,8 @@ def parse(html: str) -> dict:
         m = find(r"(?:as of|on or after) " + DATE_SP + r' ?,? (?:or )?the "cutoff date', T)
         put("cutoff", to_date(m), "summary")
     with reading("closing"):
-        m = find(r"on or about " + DATE_SP + r' ?,? or the "closing date', T)
+        # (2015 and earlier: 'on or about October 27, 2015 , the "closing date."')
+        m = find(r"on or about " + DATE_SP + r' ?,? (?:or )?the "closing date', T)
         put("closing", to_date(m), "summary")
     with reading("first payment date"):
         m = find(r"The first payment date will be " + DATE, T)
@@ -173,6 +174,14 @@ def parse(html: str) -> dict:
                 rates[cls_name(mm.group(1))] = float(r[1].rstrip("%"))
             elif rates:
                 break
+        if not rates:
+            # 2015 and earlier, one bullet: "interest accrues on the Class A-1 notes at 0.50%, the Class
+            # A-2a notes at 1.28%, ..., the Class C notes at 2.76% and none of the notes accrues
+            # interest at a floating rate"
+            s = find(r"interest accrues on (the Class A-1 notes at .*?)(?: and none of the notes accrues interest at a floating rate|,? and\s*$|\n)", T)
+            if s:
+                for mm in re.finditer(r"(?:the |and )?Class ([A-Z](?:-\d[a-z]?)?) notes at ([\d.]+) ?%", s.group(1)):
+                    rates[cls_name(mm.group(1))] = float(mm.group(2))
         if not rates:
             raise ValueError("no assumed-rate table")
         split = find(r"the principal amount of the Class A-2 notes is allocated to Class A-2a notes in the amount of \$([\d,]+) "
@@ -229,7 +238,10 @@ def parse(html: str) -> dict:
             put("_refuse", f"reserve builds from {m.group(1)}% at closing to a targeted {tr.group(1)}% of the "
                            "initial securitization value (builder-queue/reserve-builds-to-target.md)", "summary")
     with reading("targeted overcollateralization"):
-        m = find(r'The "targeted overcollateralization amount" is an amount equal to \$ ?[\d,.]+, or ([\d.]+)% of the initial total securitization value', T)
+        # (2015 and earlier: 'The "Targeted Overcollateralization Amount" is an amount equal to $ 154,280,808.93 ,
+        # which is 13.70% of the initial total securitization value')
+        m = find(r'The "[Tt]argeted [Oo]vercollateralization [Aa]mount" is an amount equal to \$ ?[\d,.]+ ?, (?:or|which is) '
+                 r'([\d.]+) ?% of the initial total securitization value', T)
         if m:
             put("oc_target_pct", float(m.group(1)), "credit enhancement")
             put("oc_base", "initial", "credit enhancement")
@@ -270,7 +282,8 @@ def parse(html: str) -> dict:
         opening, year, cash, sv, first_month = None, None, [], [], None
         for r in rows:
             # 2016-A: the year and month share the first cell, "2016 - March ; 1,113,917,876.25 ; ..."
-            ym = re.fullmatch(r"((?:19|20)\d{2}) - ([A-Za-z]+)", r[0]) if r else None
+            # (2015-B "2015- October")
+            ym = re.fullmatch(r"((?:19|20)\d{2}) ?- ?([A-Za-z]+)", r[0]) if r else None
             if ym and ym.group(2).lower() in MONTHS:
                 r = [ym.group(1), ym.group(2)] + r[1:]
             if re.fullmatch(r"Initial Balance", r[0]):
@@ -308,7 +321,8 @@ def parse(html: str) -> dict:
         if abs(pv - opening) / opening > PV_TOLERANCE:
             raise ValueError(f"the schedule at {rate:.4f}% is {pv:,.2f}, not the opening {opening:,.2f}")
         # 2016-A spells it: "as of the cutoff date, eleven months have passed ..."
-        m = find(r"as of the cutoff date, (\d+|" + "|".join(WORDS) + r") months have passed since the origination of the leases", T)
+        # (2015 and earlier "since the inception of the leases")
+        m = find(r"as of the cutoff date, (\d+|" + "|".join(WORDS) + r") months have passed since the (?:origination|inception) of the leases", T)
         seas = m.group(1).lower()
         put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
                                "seasoning": int(seas) if seas.isdigit() else WORDS.index(seas) + 1, "cash": [round(c, 2) for c in cash]},
@@ -326,6 +340,9 @@ def parse(html: str) -> dict:
                 # 2020-A "Class A-1 ; Class A-2 (2)": footnote (2) deems the A-2 notes split into
                 # A-2a and A-2b, pro rata: the one table is both.
                 cap = r"Class ([A-Z](?:-\d[a-z]?)?)(?: and ([A-Z]?-?\d[a-z]))?(?: \(\d\))?"
+                # 2015-B: "Payment ; Class B ; Class C" over "Date ; 0% ; 50% ; ..."
+                if len(r) > 1 and r[0] == "Payment" and all(re.fullmatch(cap, x) for x in r[1:]):
+                    r = r[1:]
                 if all(re.fullmatch(cap, x) for x in r) and r:
                     cur = []
                     names = {c["name"] for c in f.get("classes") or []}
@@ -338,7 +355,7 @@ def parse(html: str) -> dict:
                             g = ["A2A", "A2B"]
                         cur.append(g)
                     continue
-                if r[0] == "Payment Date" and len(r) > 2 and all(re.fullmatch(r"[\d.]+%", x) for x in r[1:]):
+                if r[0] in ("Payment Date", "Date") and len(r) > 2 and all(re.fullmatch(r"[\d.]+%", x) for x in r[1:]):
                     sp = [float(x.rstrip("%")) for x in r[1:]]
                     n = len(sp) // max(len(cur), 1)
                     if speeds is None:
@@ -354,6 +371,9 @@ def parse(html: str) -> dict:
                             raise ValueError(f"WAL row of {len(vals)} for {cur}")
                         for gi, g in enumerate(cur):
                             for c in g:
+                                # A caption not read leaves the previous one current: never overwrite.
+                                if c in out:
+                                    raise ValueError(f"a second WAL to {key} row for Class {c}: a table caption was not read")
                                 out[c] = vals[gi * n:(gi + 1) * n]
         put("abs", speeds, "ABS tables (percent of the prepayment assumption)")
         put("wal_call", wal_call, "ABS tables")
