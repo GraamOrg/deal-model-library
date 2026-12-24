@@ -244,9 +244,12 @@ def parse(html: str) -> dict:
             if re.fullmatch(r"Initial Balance", r[0]):
                 opening = amount(r[-1])
                 continue
-            if len(r) == 1 and re.fullmatch(r"(19|20)\d{2}", r[0]):
+            if re.fullmatch(r"(19|20)\d{2}", r[0]):
                 year = int(r[0])
-                continue
+                if len(r) == 1:
+                    continue
+                # 2020-B and earlier: the year opens the row, "2020 ; July ; 1,588,488,315.75 ; ..."
+                r = r[1:]
             mon = MONTHS.get(r[0].lower())
             if mon and year and len(r) >= 4:
                 vals = [x for x in r[1:]]
