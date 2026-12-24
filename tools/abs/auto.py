@@ -39,6 +39,9 @@ AUTO_BATCH_TOO_OLD = OC_FORMS_TOO_OLD | {"2026.12.23-6a44909"}
 # 30-day average is Sofr30Avg; "one-month LIBOR" is Libor1M.
 FLOATER_INDICES = {"Sofr30Avg", "Sofr90Avg", "Sofr180Avg", "SofrIndex", "TermSofr1M", "TermSofr3M", "Libor1M", "Libor3M"}
 REINVEST_AGE_TOO_OLD = AUTO_BATCH_TOO_OLD | {"2026.12.23-9e31582"}
+# Engine releases before ocTarget.afterDate (an OC target share for periods after a date: "during the
+# amortization period").
+OC_DATE_STEP_TOO_OLD = REINVEST_AGE_TOO_OLD | {"2026.12.24-dd4c576"}
 
 
 def _engine_pin() -> str:
@@ -664,9 +667,29 @@ def build_run(f: dict) -> dict:
             raise ValueError(f"the pool ({pool:,.2f}) starts below the notes plus the OC target ({target:,.2f}): "
                              "excess interest would buy receivables, which is not built")
         ey, em = map(int, rev["end"].split("-"))
+        if fold:
+            # "the monthly periods from December 2013 through December 2014 and the related
+            # distribution dates": one distribution date per monthly period. A first distribution
+            # that carries k collection months spends k periods on one date, so the period's last
+            # distribution date relates to the collection month k - 1 after the stated last one:
+            # purchases (and the amortization share's start) run through that month. Measured on the
+            # six folded CARAT deals: 13 periods counted as 13 distribution dates tie to 0.003y on
+            # average; the stated month leaves every class 0.07y short.
+            ey, em = add_months(dt.date(ey, em, 1), k - 1).year, add_months(dt.date(ey, em, 1), k - 1).month
         apr, term, age = float(rev["apr"]), int(rev["term"]), int(rev["age"])
         if not (0 < apr < 50) or term <= age or age < 0:
             raise ValueError(f"revolving pool apr {apr}, term {term}, age {age} out of range")
+        after = rev.get("oc_target_pct_after")
+        if after is not None and float(after) != float(f.get("oc_target_pct", 0.0)):
+            # "0.75% of the initial aggregate receivables principal balance during the revolving
+            # period ... 2.25% ... during the amortization period": the second share for every
+            # period after the revolving period's last (the purchases' target keeps the first).
+            if _engine_pin() in OC_DATE_STEP_TOO_OLD:
+                raise ValueError(f"an OC target that steps when the revolving period ends needs an engine with "
+                                 f"ocTarget.afterDate; gate.yaml pins {_engine_pin()}")
+            if not (0 <= float(after) < 100):
+                raise ValueError(f"revolving oc_target_pct_after {after} out of range")
+            oc_target["afterDate"] = {"date": month_end(ey, em).isoformat(), "targetPct": float(after) / 100}
         reinvestment = {
             "reinvestEndDate": month_end(ey, em).isoformat(), "target": target,
             "reinvestScheduledPrincipal": True, "reinvestPrepayments": True, "reinvestRecoveries": False,

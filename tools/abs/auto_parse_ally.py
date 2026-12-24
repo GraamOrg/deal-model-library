@@ -213,7 +213,7 @@ def parse(html: str) -> dict:
             # balance during the revolving period. The Overcollateralization Target Amount will be 2.25% of the
             # initial aggregate receivables principal balance during the amortization period." The
             # "Principal Distributable Amount" pays the notes down to the pool less that target, so excess
-            # interest turbos up to the second share. The builder runs one share in both periods.
+            # interest turbos up to the second share (the builder's ocTarget.afterDate, engine pin after 2026.12.24-dd4c576).
             two = find(r"overcollateralization target amount will be " + PCT + r" of the initial aggregate receivables "
                        r"principal balance during the revolving period\. The overcollateralization target amount will "
                        r"be " + PCT + r" of the initial aggregate receivables principal balance during the amortization "
@@ -221,9 +221,6 @@ def parse(html: str) -> dict:
             if two:
                 put("oc_target_pct", float(two.group(1)), "overcollateralization target amount (revolving period)")
                 f["revolving"]["oc_target_pct_after"] = float(two.group(2))
-                if float(two.group(2)) != float(two.group(1)):
-                    f["_refuse"] = ("OC target steps from " + two.group(1) + "% to " + two.group(2) + "% of the initial "
-                                    "pool when the revolving period ends: builder-queue/revolving-period.md")
         else:
             f["_refuse"] = (f"revolving period {m.group(1)} through {m.group(2)} {m.group(3)}: the subsequent "
                             "pools' assumption not read")
