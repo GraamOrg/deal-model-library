@@ -113,6 +113,9 @@ def check(facts: dict, kind: str) -> list[str]:
         # the contracts"; Harley 2012-1 .. 2015-2, every Nissan lease, early Ford leases): the gate
         # ties the maturity cells; no to-call cell is invented from them.
         missing.remove("wal_call")
+    if kind == "auto" and "replines" in missing and facts.get("pool_cashflows"):
+        # A pool given only as its scheduled cash flows (auto.py pool_cashflows) has no rep lines.
+        missing.remove("replines")
     if kind == "ffelp" and any(c.get("wal_rate") is None for c in facts.get("classes") or []):
         missing.append("classes[].wal_rate")
     if kind == "ffelp" and facts.get("speed_basis") != "CPR":
