@@ -156,7 +156,7 @@ def parse(html: str) -> dict:
 
     # Classes: the cover's principal amounts, the rates and the A-2 split the ABS tables assume.
     with reading("classes"):
-        cover = {}
+        cover, cover_rates = {}, {}
         for k, v in doc.blocks:
             if k != "t":
                 continue
@@ -165,6 +165,9 @@ def parse(html: str) -> dict:
                 # 2018-B: the first row carries the "$": "Class A-1 notes ; $ 177,000,000 ; ..."
                 if mm and len(r) >= 3 and re.fullmatch(r"(?:\$\s?)?[\d,]+", r[1]):
                     cover.setdefault(cls_name(mm.group(1)), num(r[1]))
+                    # "Class A-1 notes (1) ; $ 181,530,000 ; 0.35765% ; March 15, 2013"
+                    if re.fullmatch(r"[\d.]+ ?%", r[2]):
+                        cover_rates.setdefault(cls_name(mm.group(1)), float(r[2].rstrip("% ")))
             if cover:
                 break
         rates = {}
@@ -183,6 +186,14 @@ def parse(html: str) -> dict:
                 # (2013-B misprints one: "the Class A-4 notes as 1.35%")
                 for mm in re.finditer(r"(?:the |and )?Class ([A-Z](?:-\d[a-z]?)?) notes a[ts] ([\d.]+) ?%", s.group(1)):
                     rates[cls_name(mm.group(1))] = float(mm.group(2))
+        rate_src = "cover + ABS table assumptions"
+        if not rates and find(r"Interest will accrue on the notes at the per annum interest rate for each class specified "
+                              r"on the cover of this prospectus supplement", T) \
+                and not find(r"interest accrues on the (?:notes|Class A-1 notes) at", T):
+            # 2012-A, 2012-B, 2013-A: the ABS table assumptions state no note rates; the notes accrue
+            # "at the per annum interest rate for each class specified on the cover", so the cover's.
+            rates = dict(cover_rates)
+            rate_src = "cover (principal amounts and interest rates; the ABS assumptions state no note rates)"
         if not rates:
             raise ValueError("no assumed-rate table")
         split = find(r"the principal amount of the Class A-2 notes is allocated to Class A-2a notes in the amount of \$([\d,]+) "
@@ -218,7 +229,7 @@ def parse(html: str) -> dict:
             if name.startswith("A2") and len(name) == 3:
                 c["principal_group"] = "A2"
             classes.append(c)
-        put("classes", classes, "cover + ABS table assumptions")
+        put("classes", classes, rate_src)
 
     with reading("servicing fee"):
         # 2022-A and earlier: "a servicing fee for each month equal to 1/12 of 1.00% ..."
@@ -236,8 +247,7 @@ def parse(html: str) -> dict:
         # securitization value": a reserve that builds from the deposit to a higher target.
         tr = find(r"until the reserve account balance reaches the targeted reserve amount of \$ ?[\d,.]+,? which is ([\d.]+) ?%", T)
         if tr and float(tr.group(1)) != float(m.group(1)):
-            put("_refuse", f"reserve builds from {m.group(1)}% at closing to a targeted {tr.group(1)}% of the "
-                           "initial securitization value (builder-queue/reserve-builds-to-target.md)", "summary")
+            put("reserve_target_pct_cutoff", float(tr.group(1)), "summary: targeted reserve amount, built from excess")
     with reading("targeted overcollateralization"):
         # (2015 and earlier: 'The "Targeted Overcollateralization Amount" is an amount equal to $ 154,280,808.93 ,
         # which is 13.70% of the initial total securitization value')
