@@ -33,8 +33,9 @@ of the Discount Rate and the APR; no YSOC schedule is printed. At 0.00% (2017-1 
 hypothetical pools (discounted and non-discounted, each numbered from 1) at face.
 
 Also reads Ally's Capital Auto Receivables Asset Trust (CARAT, EDGAR FCRT) 2016 template: A-2a / A-2b
-paid pro rata under one "Class A-2 Notes" table and rate. Refused: CARAT 2013-1 .. 2015-4 (revolving
-period) and an OC target that steps down once a class is paid (FCRT 2016-1). AART 2012-1 .. 2012-3 print
+paid pro rata under one "Class A-2 Notes" table and rate; FCRT 2016-1's OC target that steps down once
+Class A-2 is paid (`oc_after_paid`). CARAT 2013-1 .. 2015-4 (revolving period) read `revolving` but stay
+refused: their OC target steps UP when the revolving period ends (builder-queue/revolving-period.md). AART 2012-1 .. 2012-3 print
 the discounted receivables as a "Schedule of Scheduled Payments by Month" table: `scheduled_lines`.
 """
 from __future__ import annotations
