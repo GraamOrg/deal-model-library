@@ -35,6 +35,9 @@ OC_FORMS_TOO_OLD = {"2026.12.21-d81177a", "2026.12.23-3b777c1"}
 AUTO_BATCH_TOO_OLD = OC_FORMS_TOO_OLD | {"2026.12.23-6a44909"}
 # Engine releases before graam-flows#257 (reinvestment templates' ageMonths, ABS for bought collateral
 # by its own age): they run a revolving period's purchases new and at a CPR.
+# Indices a floating class may name (graam-flows MarketDataInstEnum): "SOFR Rate" defined as the
+# 30-day average is Sofr30Avg; "one-month LIBOR" is Libor1M.
+FLOATER_INDICES = {"Sofr30Avg", "Sofr90Avg", "Sofr180Avg", "SofrIndex", "TermSofr1M", "TermSofr3M", "Libor1M", "Libor3M"}
 REINVEST_AGE_TOO_OLD = AUTO_BATCH_TOO_OLD | {"2026.12.23-9e31582"}
 
 
@@ -224,7 +227,24 @@ def build_run(f: dict) -> dict:
     tranches = []
     fd_ = d(f["first_dist"])
     for order, c in enumerate(f["classes"]):
-        coupon = {"couponType": "Fixed", "fixedCoupon": c["rate"]}
+        if c.get("rate_index") is not None:
+            # A floating class whose tables assume no index level (Honda: "SOFR Rate + 0.32%" and
+            # "Prospective investors must make an independent decision as to the appropriate SOFR Rate
+            # assumptions"): the model states the printed index and spread, and nothing else. The gate
+            # runs it on the engine's assumed index (the response says so); pricing supplies the
+            # curve. Built only where the tables do not depend on the coupon: no turbo of excess
+            # interest (the OC target, if any, is met from principal) is the parser's to check.
+            if c["rate_index"] not in FLOATER_INDICES:
+                raise ValueError(f"class {c['name']}: rate_index {c['rate_index']!r} is not one of {sorted(FLOATER_INDICES)}")
+            if c.get("rate") is not None or c.get("rate_step"):
+                raise ValueError(f"class {c['name']}: a floating class states rate_index and spread, not rate")
+            coupon = {"couponType": "Floating", "fixedCoupon": None, "floaterIndex": c["rate_index"],
+                      "floaterSpread": float(c["spread"]), "floaterSpreadUnit": "percent",
+                      **({"floor": float(c["floor"])} if c.get("floor") is not None else {}),
+                      **({"cap": float(c["cap"])} if c.get("cap") is not None else {}),
+                      "_indexLevel": "not stated: the document's tables assume no index level"}
+        else:
+            coupon = {"couponType": "Fixed", "fixedCoupon": c["rate"]}
         if c.get("rate_step"):
             # A coupon the tables assume steps on a payment date ("0.00% through and including the
             # interest accrual period for the twentieth payment date following the closing date and
