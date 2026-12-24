@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: NAROT-2015-C
+name: Nissan Auto Receivables 2015-C Owner Trust
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: narot
+  vintage: 2015
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2015-10-14
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1653959/000119312515341322/d96976d424b5.htm
+  sha256: 6abaec61e4e1e111620a18596e3b1b12964d0fcd24463ea1cebed7a9081290e9
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_nissan c400312b62ac, auto.py ce6b35ecb9a4)
+  sha256: fa943c6126358d28c5e2bf8b7bb6d6b64ee07cfb87dc354d5e9ccb013e201d00
+  engine: graam-flows
+  engine_version: 2026.12.23-3b777c1
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.23-3b777c1
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

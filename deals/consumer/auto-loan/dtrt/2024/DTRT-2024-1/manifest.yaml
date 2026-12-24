@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: DTRT-2024-1
+name: Daimler Trucks Retail Trust 2024-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: dtrt
+  vintage: 2024
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2024-04-24
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/2015976/000114036124020374/ef20027066_424b2.htm
+  sha256: 2b7ee6f79615ee2c743075a1311e03b569246bcb0cac9517665e776b8e71d41d
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_mercedes 43ee6cf88630, auto.py ce6b35ecb9a4)
+  sha256: 0a19abd4016338fd3f9f4de035fae91e3145eab0261cc545bd45f3c1a44c4e78
+  engine: graam-flows
+  engine_version: 2026.12.23-3b777c1
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.23-3b777c1
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FORDL-2012-B
+name: Ford Credit Auto Lease Trust 2012-B
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: fordl
+  vintage: 2012
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2012-10-03
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1558844/000110465912065797/a12-21799_8424b2.htm
+  sha256: ddb43d3af69ae106bc4538d1a268e9f50014d06136ddb3b7b03a71f5b2f1a3af
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_fordl 3f2272cf666b, auto.py ce6b35ecb9a4)
+  sha256: 9be2f3ead57868dd0e3400efb0480199e043b2e1960a2f7be5e0dc03ec6370e0
+  engine: graam-flows
+  engine_version: 2026.12.23-3b777c1
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 24/24
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.23-3b777c1
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 24
+    tie: 24
+    break: 0
+    not_run: 0
+  breaks: []
