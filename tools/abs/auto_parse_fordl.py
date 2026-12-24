@@ -195,9 +195,31 @@ def parse(html: str) -> dict:
         m = find(r"reserve account will be funded on the closing date in an amount equal to at least ([\d.]+)% of the initial total securitization value", T)
         put("reserve_pct_cutoff", float(m.group(1)), "summary")
     with reading("targeted overcollateralization"):
-        m = find(r'The "targeted overcollateralization amount" is an amount equal to \$[\d,.]+, or ([\d.]+)% of the initial total securitization value', T)
-        put("oc_target_pct", float(m.group(1)), "credit enhancement")
-        put("oc_base", "initial", "credit enhancement")
+        m = find(r'The "targeted overcollateralization amount" is an amount equal to \$ ?[\d,.]+, or ([\d.]+)% of the initial total securitization value', T)
+        if m:
+            put("oc_target_pct", float(m.group(1)), "credit enhancement")
+            put("oc_base", "initial", "credit enhancement")
+        else:
+            # 2025-A on: "(a) $140,449,485.65, or 9.00% of the initial total securitization value, for
+            # the cutoff date and any payment date on or before the date the Class A-2 notes are paid
+            # in full or (b) $117,041,238.04, or 7.50% of the initial total securitization value, for
+            # any payment date after the Class A-2 notes are paid in full" (2025-A: "the floating rate
+            # notes"). A step-down on the initial value at a class payoff: `oc_after_paid`.
+            m = find(r'The "targeted overcollateralization amount" for the notes,? will be an amount equal to '
+                     r'\(a\) \$ ?[\d,.]+, or ([\d.]+)% of the initial total securitization value, for the cutoff date '
+                     r'and any payment date on or before the date the (Class A-2|floating rate) notes are paid in full '
+                     r'or \(b\) \$ ?[\d,.]+, or ([\d.]+)% of the initial total securitization value, for any payment '
+                     r'date after the \2 notes are paid in full', T)
+            put("oc_target_pct", float(m.group(1)), "credit enhancement")
+            put("oc_base", "initial", "credit enhancement")
+            if m.group(2) == "Class A-2":
+                after = {"class": "A2", "pct": float(m.group(3))}
+            else:
+                fl = [c["name"] for c in f["classes"] if c["name"] in floaters]
+                if not fl:
+                    raise ValueError("target steps at the floating rate notes' payoff, no floating class read")
+                after = {"classes": fl, "pct": float(m.group(3))}
+            put("oc_after_paid", after, "credit enhancement")
     with reading("clean up call"):
         m = find(r"if the principal amount of the notes on that payment date will be (\d+)% or less of the initial principal amount of the notes", T)
         put("cleanup_pct", float(m.group(1)), "summary")
