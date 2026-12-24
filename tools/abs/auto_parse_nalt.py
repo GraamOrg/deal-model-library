@@ -194,20 +194,33 @@ def parse(html: str) -> dict:
         if not act:
             raise ValueError("no day count assumption")
         actual = {cls_name(c) for c in re.findall(r"Class " + CLS, act.group(1))}
+        # 2012-2015: the ABS tables state no rates; the A-2b floats ("Class A-2b Notes ; 196,000,000 ; LIBOR + 0.10",
+        # "LIBOR +0.35% (1)") on "the London Interbank Offer Rate for one-month U.S. dollar deposits". The notes take
+        # the securitization value decline and the certificates are the fixed cover (no turbo of excess interest), so
+        # the tables do not depend on the coupon: index + spread, no invented level (FACTS.md classes[].rate_index).
+        one_month = find(r"London Interbank Offer(?:ed)? Rate for one-month U\.S\. dollar deposits", T)
         classes = []
         for name, b in bal.items():
+            fl = None
             if name in rates:
                 rate, how = rates[name], "assumed"
             elif re.fullmatch(r"[\d.]+\s*%?", cover_rate[name]):
                 if rates:
                     raise ValueError(f"no assumed rate for Class {name}")
                 rate, how = float(cover_rate[name].rstrip("% ")), "cover"
+            elif (fl := re.fullmatch(r"LIBOR\s*\+\s*([\d.]+)\s*%?(?:\s*\(\d\))?", cover_rate[name].strip())) and not rates:
+                if not one_month:
+                    raise ValueError(f"Class {name} floats on LIBOR whose tenor was not read")
+                rate = None
             else:
                 raise ValueError(f"Class {name} floats ({cover_rate[name]}) and the ABS tables state no assumed rate: "
                                  "builder-queue/floating-class-no-assumed-index.md")
             if b <= 0:
                 continue
             c = {"name": name, "balance": b, "rate": rate, "dayCount": "Actual/360" if name in actual else "30/360"}
+            if fl:
+                del c["rate"]
+                c["rate_index"], c["spread"] = "Libor1M", float(fl.group(1))
             if name in ("A2A", "A2B"):
                 c["principal_group"] = "A2"
             classes.append(c)
