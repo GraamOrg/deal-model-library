@@ -387,24 +387,23 @@ def parse(html: str) -> dict:
         spread = implied[int(len(implied) * 0.9)] - implied[int(len(implied) * 0.1)]
         pv = present_value(cash, rate)
         m = find(r"as of the cutoff date, " + NUMWORD + r" months have elapsed since the inception of (?:the leases|each lease)", C)
-        # `sv`: the printed Securitization Value after each month (proposed in the queue entry below;
-        # the builder reads balance / rate / first_month / seasoning / cash).
+        # "Discount Rate means, with respect to each Lease Asset, the greater of (1) 8.75%, and (2) the
+        # implicit lease rate for that Lease Asset": each lease at its own rate, so the printed values
+        # follow no one rate (2026-1: 8.25-9.50% month by month; mid-month cutoffs print a partial first
+        # row). `sv` is the printed Securitization Value after each month: the builder runs that path
+        # (step rates, balance = printed SV; builder-queue/lease-per-lease-discount-rate.md, BUILT), so
+        # `rate` (the median implied rate) is informational; the spread / PV check is kept in the source.
+        disc = find(r"Discount Rate means, with respect to each Lease Asset, the greater of \(1\) ([\d.]+)%,? and \(2\) the "
+                    r"implicit lease rate for that Lease Asset", C)
+        if spread > RATE_SPREAD or abs(pv - opening) / opening > PV_TOLERANCE:
+            schedule_src += (f"; per-lease discount rates"
+                             + (f" (the greater of {disc.group(1)}% and each lease's implicit rate)" if disc else "")
+                             + f": the printed values imply {implied[0]:.3f}-{implied[-1]:.3f}% (10-90% spread "
+                             f"{spread:.3f}), one rate {rate:.4f}% gives PV {pv:,.2f} vs {opening:,.2f}: run the printed sv path")
         put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
                                "seasoning": wnum(m.group(1)), "cash": [round(c, 2) for c in cash],
                                "sv": [round(v, 2) for v in sv]},
             schedule_src)
-        # "Discount Rate means, with respect to each Lease Asset, the greater of (1) 8.75%, and (2) the
-        # implicit lease rate for that Lease Asset": each lease at its own rate, so the printed values
-        # follow no one rate (2026-1: 8.25-9.50% month by month). One asset at one rate does not follow
-        # the printed Securitization Value: refused until the builder runs the printed path.
-        disc = find(r"Discount Rate means, with respect to each Lease Asset, the greater of \(1\) ([\d.]+)%,? and \(2\) the "
-                    r"implicit lease rate for that Lease Asset", C)
-        if spread > RATE_SPREAD or abs(pv - opening) / opening > PV_TOLERANCE:
-            refusals.append(f"lease schedule at per-lease discount rates"
-                            + (f" (the greater of {disc.group(1)}% and each lease's implicit rate)" if disc else "")
-                            + f": the printed values imply {implied[0]:.3f}-{implied[-1]:.3f}% (10-90% spread "
-                            f"{spread:.3f}), one rate {rate:.4f}% gives PV {pv:,.2f} vs {opening:,.2f}; "
-                            + PER_LEASE_RATE_QUEUE)
     with reading("prepayment curve"):
         put("ppa_curve", read_curve(C), "Prepayment Assumptions")
 
