@@ -116,15 +116,23 @@ def parse(html: str) -> dict:
 
     # Classes: the front cover's amounts; the rates, day counts and A-2 split the WAL tables assume.
     with reading("classes"):
+        # The first table whose every class row carries its amount (2014-A's front cover merges two rows:
+        # "Class A-2-A Notes ; $ $ ; 325,000,000 381,000,000"; the summary table repeats them one a row).
         cover = {}
         for k, v in doc.blocks:
             if k != "t":
                 continue
+            got, bad = {}, False
             for r in v:
                 mm = re.fullmatch(r"Class " + CLS + r"(?: Notes)?", r[0]) if r else None
-                if mm and len(r) >= 3 and re.fullmatch(r"\$?\s*[\d,]{7,}", r[1]):
-                    cover.setdefault(cls_name(mm.group(1)), amount(r[1]))
-            if cover:
+                if not mm:
+                    continue
+                if len(r) >= 3 and re.fullmatch(r"\$?\s*[\d,]{7,}", r[1]):
+                    got.setdefault(cls_name(mm.group(1)), amount(r[1]))
+                else:
+                    bad = True
+            if got and not bad:
+                cover = got
                 break
         if not cover:
             raise ValueError("no cover table")
@@ -144,6 +152,15 @@ def parse(html: str) -> dict:
             for x in re.findall(r"Class " + CLS + r"\b", grp):
                 dcs[cls_name(x)] = dc
         bal = dict(cover)
+        # 2013-A: Class A-2-A (fixed) and A-2-B (LIBOR) issued, the tables assume one "Class A-2 notes, 0.64%" on a
+        # 30/360 day count and print one A-2-A and A-2-B table: run them as the one class they assume.
+        if "A2" in rates and "A2" not in cover and {"A2A", "A2B"} <= set(cover) and not {"A2A", "A2B"} & set(rates):
+            bal = {}
+            for n, b in cover.items():
+                if n in ("A2A", "A2B"):
+                    bal["A2"] = bal.get("A2", 0) + b
+                else:
+                    bal[n] = b
         sz = (find(r"the initial principal amount of the Class A-2 notes is allocated to the Class A-2-A notes in the amount of "
                    r"\$([\d,]+) and to the Class A-2-B notes in the amount of \$([\d,]+)", T)
               # 2015-A: "the Class A-2 note balance is allocated between the Class A-2-A and the Class A-2-B notes in the
@@ -223,7 +240,7 @@ def parse(html: str) -> dict:
         put("oc_base", "initial", "of the cutoff securitization value")
 
     with reading("clean up call"):
-        m = find(r'exercise an "optional purchase" and to purchase the Transaction SUBI Certificate .{0,250}?the aggregate outstanding '
+        m = find(r'exercise an "\s*optional purchase\s*" and to purchase the Transaction SUBI Certificate .{0,250}?the aggregate outstanding '
                  r"principal amount of the notes is less than or equal to (\d+)% of the aggregate initial principal amount of the notes", T)
         put("cleanup_pct", float(m.group(1)), "summary: Optional Redemption")
         put("cleanup_basis", "notes", "summary: Optional Redemption")
@@ -328,6 +345,9 @@ def parse(html: str) -> dict:
                 if mm:
                     g = mm.group(1)
                     cur = [cls_name(x) for x in re.findall(r"(?:Class |and )" + CLS + r"\b", g)]
+                    # 2013-A: the "A-2-A and A-2-B" table is the one Class A-2 the tables assume.
+                    have = [c["name"] for c in f.get("classes", [])]
+                    cur = list(dict.fromkeys(c[:-1] if c not in have and c[:-1] in have else c for c in cur))
                 continue
             for r in v:
                 hdr = r[1:] if r[0] == "Payment Date" else r
