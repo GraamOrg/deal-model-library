@@ -168,6 +168,37 @@ def build_run(f: dict) -> dict:
                          originalInterestRate=dr, currentInterestRate=dr,
                          scheduledPayments=[round(p, 6) for p in pays])
         assets.append(asset)
+    # A hypothetical pool printed as scheduled payments by month, not as rep lines (Ally 2012-1 ..
+    # 2012-3: "a pool of uniform receivables with aggregate remaining payments in each month ...
+    # equal to those of the receivables ... with annual percentage rates ... less than or equal to
+    # 3.50%", the "Schedule of Scheduled Payments by Month: Receivables Requiring Discounting", whose
+    # "initial aggregate present value ... using a discount rate of 3.50% ... is equal to
+    # $693,010,198.16"; "each discounted receivable has been outstanding for 10 months"): one asset
+    # whose balance is the payments' present value at `rate`, whose coupon is `rate` and whose
+    # stated payments are the printed totals, so it pays the printed cash and its balance stays the
+    # PV of what remains; it prepays at ABS as a receivable `age` months old at the cut-off. With
+    # `pv`, the printed present value, a PV that misses it by more than $1 is refused.
+    sched = f.get("scheduled_lines") or []
+    if sched and (lease or prefunded or not f.get("abs_from_origination", True)):
+        raise ValueError("scheduled_lines with a lease pool, a folded first distribution or pre-funding is not built")
+    for k, sl in enumerate(sched, len(f.get("replines") or []) + 1):
+        if sl["first_month"] != first_month:
+            raise ValueError(f"scheduled_lines[{k}] starts {sl['first_month']}, the pool {first_month}")
+        pays, rate, age = [float(x) for x in sl["payments"]], float(sl["rate"]), int(sl["age"])
+        j = rate / 1200.0
+        pv = round(sum(p / (1 + j) ** (t + 1) for t, p in enumerate(pays)), 2)
+        if sl.get("pv") is not None and abs(pv - float(sl["pv"])) > 1.0:
+            raise ValueError(f"scheduled_lines[{k}]: the payments' PV at {rate}% is {pv:,.2f}, "
+                             f"the document prints {float(sl['pv']):,.2f}")
+        assets.append({
+            "assetName": f"Pool {k} (scheduled payments)", "assetId": str(k), "groupNum": "1",
+            "interestRateType": "FRM",
+            "originalDate": add_months(month_end(fy, fm), -(age + 1)).isoformat(),
+            "originalBalance": pv, "currentBalance": pv,
+            "originalInterestRate": rate, "currentInterestRate": rate,
+            "originalAmortizationTerm": len(pays) + age, "serviceFee": 0.0, "dayCount": "30/360",
+            "scheduledPayments": [round(p, 2) for p in pays],
+        })
     if prefunded - set(open_bal):
         raise ValueError(f"prefunded_lines names lines {sorted(prefunded - set(open_bal))}, which are not rep lines")
     # The pool the document states its percentages on: the stated balances, the subsequent
@@ -525,6 +556,14 @@ def build_run(f: dict) -> dict:
                         den = 1 - a * (orig - rem + t - 1)
                         v.append(100.0 if den <= a else 100.0 * a / den)
                     vec[str(i)] = {"cprVector": v}
+                for k, sl in enumerate(f.get("scheduled_lines") or [], len(f["replines"]) + 1):
+                    # In month t a scheduled-payment line `age` months old at the cut-off is a
+                    # receivable in month age + t of its life.
+                    v = []
+                    for t in range(1, len(sl["payments"]) + 1):
+                        den = 1 - a * (int(sl["age"]) + t - 1)
+                        v.append(100.0 if den <= a else 100.0 * a / den)
+                    vec[str(k)] = {"cprVector": v}
                 sc["calcCollateral"]["assumptions"].update(prepaymentType="SMM", cpr=0.0)
                 sc["calcCollateral"]["assetAssumptions"] = vec
             if basis == "walToCall":
