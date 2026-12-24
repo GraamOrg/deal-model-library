@@ -288,6 +288,40 @@ def build_run(f: dict) -> dict:
         "payDay": f["pay_day"], "payDelay": 0, "dayCount": "30/360", "subordinationOrder": len(names),
     })
     seq = lambda xs: {"type": "SEQ", "children": [{"type": "SINGLE", "tranche": x} for x in xs]}
+    # Class Target Balances (Carvana N-series: "to the extent necessary for the outstanding principal
+    # amount of such class of Notes to reach or maintain its Target Balance"; "Target Balance" =
+    # "(i) the Pool Balance at the end of the related Collection Period minus (ii) the sum of (x) the
+    # Target Subordination Amount for such Class of Notes, (y) the Overcollateralization Target
+    # Amount, and (z) the Senior Target Balance Amount", the Target Subordination Amount a share of
+    # that Pool Balance by class): `class_target_sub_pcts` {class: %} in order of seniority. Each
+    # target is a computed variable (never below zero), read by a TARGET structure in every
+    # principal step and the turbo.
+    # A key may stand for several classes taken as one for its target ("the Class A Notes will be
+    # considered a single Class with respect to which the Target Subordination Percentage will
+    # apply"): {"A": {"classes": ["A1", "A2"], "pct": 69.5}}, paid sequentially among themselves.
+    class_targets = {k: (v if isinstance(v, dict) else {"classes": [k], "pct": v})
+                     for k, v in (f.get("class_target_sub_pcts") or {}).items()}
+    computed = []
+    if class_targets:
+        named = [n for v in class_targets.values() for n in v["classes"]]
+        if named != inside or any(c.get("principal_group") for c in f["classes"]):
+            raise ValueError(f"class_target_sub_pcts covers {named}; the classes inside the OC "
+                             f"are {inside} (no principal groups)")
+        if f.get("ysoc") or f.get("oc_formula", "max") != "max" or f.get("oc_base") == "initial" or any(
+                f.get(k) for k in ("oc_after_paid", "oc_minus_reserve", "oc_cap_pct_cutoff", "oc_minimum_pct_cutoff",
+                                   "oc_excess_term")):
+            raise ValueError("class_target_sub_pcts is built with an OC target the greater of a share of the "
+                             "current pool and a floor only")
+        P = "VAR('collat_balance')"
+        oct_ = (f"MAX({f['oc_target_pct'] / 100!r} * {P}, "
+                f"{float(f['oc_floor_amt']) if f.get('oc_floor_amt') is not None else round(pool * f.get('oc_floor_pct_cutoff', 0.0) / 100, 2)!r})")
+        seniors = []
+        for n, v in class_targets.items():
+            pct = v["pct"]
+            senior = " + ".join(f"VAR('target_{x}')" for x in seniors) or "0"
+            computed.append({"name": f"target_{n}", "rules": [
+                {"formula": f"MAX(0, {P} * {1 - pct / 100!r} - {oct_} - ({senior}))"}]})
+            seniors.append(n)
 
     def grouped(key: str, extra: list[str] = ()) -> dict:
         """Classes in priority, those sharing a `key` value (e.g. A-2a and A-2b) pro rata."""
@@ -304,6 +338,16 @@ def build_run(f: dict) -> dict:
                 seen[g] = {"type": "PRORATA", "tranches": [c["name"]]}
                 kids.append(seen[g])
         kids += [{"type": "SINGLE", "tranche": x} for x in extra]
+        if key == "principal_group" and class_targets:
+            # Each class paid only down to its own Target Balance, in order; past the last class's
+            # target the rest goes to `extra` (the certificate), or, in the turbo, sequentially.
+            node = {"type": "SEQ", "children": [{"type": "SINGLE", "tranche": x} for x in extra]
+                    or [{"type": "SINGLE", "tranche": n} for n in inside]}
+            for n, v in reversed(list(class_targets.items())):
+                prim = ({"type": "SINGLE", "tranche": v["classes"][0]} if len(v["classes"]) == 1
+                        else {"type": "SEQ", "children": [{"type": "SINGLE", "tranche": x} for x in v["classes"]]})
+                node = {"type": "TARGET", "targetVariable": f"target_{n}", "primary": prim, "cap": node}
+            return node
         return {"type": "SEQ", "children": kids}
     fd = d(f["first_dist"])
     first_frac = f.get("first_period_servicing_days")
@@ -487,6 +531,7 @@ def build_run(f: dict) -> dict:
              "description": trust_desc},
         ],
         "unifiedWaterfall": {
+            **({"computedVariables": computed} if computed else {}),
             "steps": [
                 {"type": "EXPENSE", "expenses": ["ServicingFee", *[e["expenseName"] for e in floored], "TrustFees"]},
                 {"type": "INTEREST", "structure": grouped("interest_group")},
