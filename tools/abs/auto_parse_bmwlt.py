@@ -118,7 +118,7 @@ def parse(html: str) -> dict:
     with reading("first payment date"):
         m = find(r"The first payment date (?:is expected to|will) be " + DATE, T)
         put("first_dist", to_date(m), "summary: Payment Dates")
-        m = find(r"distributions of principal of and interest on the Notes are made on the (\d+)\s*(?:st|nd|rd|th) day of each month", T)
+        m = find(r"distributions of principal of and interest on the Notes are made on the (\d+)\s*(?:st|nd|rd|th) (?:day )?of each month", T)
         put("pay_day", int(m.group(1)), "WAL assumptions")
 
     # Classes: the cover's amounts; the rates, day counts and A-2 split the WAL tables assume.
@@ -294,7 +294,7 @@ def parse(html: str) -> dict:
                  r"\$([\d,.]+)", T)
         if m and abs(num(m.group(1)) - opening) > 1:
             raise ValueError(f"Appendix B opens at {opening:,.2f}, the summary states {m.group(1)}")
-        s = find(r"Seasoning \(months\) ; (\d+)", T)
+        s = find(r"Seasoning(?: \(months\))? ; (\d+) ", T)
         put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
                                "seasoning": int(s.group(1)), "cash": [round(c, 2) for c in cash]},
             "Appendix B Assumed Cashflows; seasoning from the composition table (weighted average)")
@@ -317,10 +317,14 @@ def parse(html: str) -> dict:
                 if mm:
                     cur = [cls_name(x) for x in re.findall(r"Class (A-\d[a-z]?|[B-Z])\b", mm.group(1))]
                 continue
+            prev = None
             for r in v:
                 # "Payment Date ; 0% ; 50% ; ..." or, under "Payment Date ; Prepayment Assumption", "0% ; 50% ; ..."
+                # (2013: "0 ; 50 ; 75 ; ...", the "%" cells dropped)
                 hdr = r[1:] if r[0] == "Payment Date" else r
-                if len(hdr) > 2 and all(re.fullmatch(r"[\d.]+%", x) for x in hdr):
+                pct = r"[\d.]+%" if prev != ["Payment Date", "Prepayment Assumption"] else r"[\d.]+%?"
+                prev = r
+                if len(hdr) > 2 and all(re.fullmatch(pct, x) for x in hdr):
                     sp = [float(x.rstrip("%")) for x in hdr]
                     if speeds is None:
                         speeds = sp
