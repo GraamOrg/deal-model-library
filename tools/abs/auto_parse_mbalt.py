@@ -24,6 +24,9 @@ PV_TOLERANCE = 0.001
 #: The widest spread (annual percent) between the rates the printed values imply month by month
 #: (10th to 90th percentile).
 RATE_SPREAD = 0.05
+#: When the implied rates spread wider: the most the balance one rate gives may stray from the printed
+#: securitization value, as a share of the opening value.
+PATH_TOLERANCE = 0.002
 
 CLS = r"A-\d(?:-?[AB])?"
 
@@ -88,7 +91,7 @@ def read_curve(text: str) -> list[float]:
 
 def amount(cell: str) -> float:
     c = cell.replace("$", "").replace(" ", "").strip()
-    return 0.0 if c in ("-", "") else num(c)
+    return 0.0 if re.fullmatch(r"-*", c) else num(c)
 
 
 def parse(html: str) -> dict:
@@ -208,7 +211,7 @@ def parse(html: str) -> dict:
                 rows += v[1:]
             elif on and k == "t" and v and MONTHS.get(v[0][0].split(" ")[0].lower()):
                 rows += v
-            elif on and k == "p" and not re.fullmatch(r"(?:[A-Z]{1,2}-\d+|\d{1,3}|Table of Contents)", v):
+            elif on and k == "p" and not re.fullmatch(r"(?:[A-Z]{1,2}-\d+|\d{1,3}|Table of Contents|PROfilePageNumberReset\S*)", v):
                 break
         opening, cash, sv, first_month, opening_month = None, [], [], None, None
         for r in rows:
@@ -228,6 +231,8 @@ def parse(html: str) -> dict:
             cash.append(pay + res)
         if not opening or len(cash) < 12:
             raise ValueError("no schedule")
+        if sv[-1] > 1:
+            raise ValueError(f"schedule read to {len(cash)} months ends at {sv[-1]:,.2f}, not 0 (a continuation unread)")
         # The opening row is the cutoff month's ending value (cutoff August 31: "August 2026 ;
         # 1,520,009,984.18 ; 0.00 ; 0.00"), the payments start the month after. The sentence above
         # the table ("the lessees make their remaining lease payments starting in September 2026")
@@ -236,19 +241,30 @@ def parse(html: str) -> dict:
         cut = f.get("cutoff", "")
         if opening_month != cut[:7]:
             raise ValueError(f"schedule opens {opening_month}, the cutoff is {cut}")
-        prev, implied = opening, []
-        for c, v in zip(cash, sv):
+        prev, implied, by_month = opening, [], []
+        for t, (c, v) in enumerate(zip(cash, sv), 1):
             if prev > 1e6 and v > 0:
                 implied.append(((v + c) / prev - 1) * 1200)
+                by_month.append((t, round(implied[-1], 3)))
             prev = v
         implied.sort()
         rate = implied[len(implied) // 2]
         spread = implied[int(len(implied) * 0.9)] - implied[int(len(implied) * 0.1)]
-        if spread > RATE_SPREAD:
-            raise ValueError(f"the printed values follow no one rate ({implied[0]:.3f}-{implied[-1]:.3f}%)")
         pv = present_value(cash, rate)
         if abs(pv - opening) / opening > PV_TOLERANCE:
             raise ValueError(f"the schedule at {rate:.4f}% is {pv:,.2f}, not the opening {opening:,.2f}")
+        # Each lease is discounted at "the greater of (i) the Contract Rate ... and (ii) 7.65%": when
+        # some contract rates are above the floor the pool's implied rate drifts (2019-B: 7.713% in
+        # month 2 to 7.858% in month 42). The builder's one asset follows B(t) = B(t-1)(1 + r/12) -
+        # cash(t); what matters is how far that balance strays from the printed securitization value.
+        bal, path_dev = opening, 0.0
+        for c, v in zip(cash, sv):
+            bal = bal * (1 + rate / 1200) - c
+            path_dev = max(path_dev, abs(bal - v) / opening)
+        if spread > RATE_SPREAD and path_dev > PATH_TOLERANCE:
+            raise ValueError(f"the printed values follow no one rate ({implied[0]:.3f}-{implied[-1]:.3f}%, "
+                             f"median {rate:.3f}; the balance at it strays {path_dev:.4%} of the opening value; "
+                             f"by month {by_month})")
         # Months since origination: the pool's weighted average original term less its weighted
         # average remaining term (both "Weighted by Cutoff Date Aggregate Securitization Value"), from
         # the deal's own composition table (the first; the static pool annex prints prior trusts').
@@ -269,7 +285,8 @@ def parse(html: str) -> dict:
             raise ValueError(f"composition table value {asv:,.2f} is not the schedule's {opening:,.2f}")
         put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
                                "seasoning": int(round(orig - rem)), "cash": [round(c, 2) for c in cash]},
-            f"Assumed Cashflows; seasoning = WA original {orig} - WA remaining {rem} months")
+            f"Assumed Cashflows (implied rates {implied[0]:.3f}-{implied[-1]:.3f}%, balance at {rate:.3f}% within "
+            f"{path_dev:.4%} of the printed values); seasoning = WA original {orig} - WA remaining {rem} months")
         if f.get("_reserve_dollars"):
             put("reserve_pct_cutoff", f["_reserve_dollars"] / opening * 100, "glossary (dollars / cutoff value)")
     f.pop("_reserve_dollars", None)
