@@ -135,7 +135,10 @@ def parse(html: str) -> dict:
         for mm in re.finditer(r"(?:for )?the Class " + CLS + r" Notes of (\d+(?:\.\d+)?)%", m.group(1)):
             rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
     # (2016-1: "fixed rate for Class A-1 Notes of 0.65000%", no "the".)
-    for mm in re.finditer(r"(?:for (?:the )?|the )Class " + CLS + r" Notes of (\d+(?:\.\d+)?)%", ex):
+    # (CARAT 2013-2 breaks it over a page: "for the Class A-4 Notes of 1.52%, for the / S-34 / Table of
+    # Contents / Class B Notes of 1.91%".)
+    for mm in re.finditer(r"(?:for (?:the\s+)?|the\s+)(?:S-\d+\s+Table of Contents\s+)?Class " + CLS +
+                          r" Notes of (\d+(?:\.\d+)?)%", ex):
         rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
     days: dict[str, str] = {}
     m = find(r"interest accrues on (the Class[^.]{0,400}?) on each distribution date based on the actual number of days", ex)
@@ -162,7 +165,11 @@ def parse(html: str) -> dict:
     if m:
         put("cleanup_pct", float(m.group(1)), "assumption: clean-up call")
 
-    m = find(r'Specified Reserve Account Balance\s*"?\s*will be the lesser of (?:at least )?' + PCT +
+    # (CARAT 2013-1 .. 2015-4: 'The " Specified Reserve Account Balance " will generally be the lesser of 0.50%
+    # of the initial aggregate receivables principal balance and the aggregate principal balance of the notes,
+    # although during the revolving period ... will increase by ... the approximate negative carry': zero
+    # while purchases keep the pool at the notes plus the OC target, which the builder requires.)
+    m = find(r'Specified Reserve Account Balance\s*"?\s*will (?:generally )?be the lesser of (?:at least )?' + PCT +
              r" of the initial aggregate\s+(?:\d+\s+Table of Contents\s+)?receivables principal balance", T)
     # (FCRT 2016-1 breaks the sentence over a page: "... the lesser of 0.50% of the initial aggregate
     # / 81 / Table of Contents / receivables principal balance and the aggregate principal balance of the notes".)
@@ -189,8 +196,36 @@ def parse(html: str) -> dict:
     m = find(r'The\s*"\s*revolving period\s*"\s*consists of the monthly periods from (\w+ \d{4}) through (\w+)'
              r'\s+(?:S?-?\d+\s+Table of Contents\s+)?(\d{4})', T)  # 2013-1: a page break before the year
     if m and find(r"During the revolving period, the issuing entity will distribute available funds", T):
-        f["_refuse"] = (f"revolving period {m.group(1)} through {m.group(2)} {m.group(3)}: "
-                        "builder-queue/revolving-period.md")
+        # The purchases: 'Each "subsequent hypothetical pool of receivables" ... Accordingly, each subsequent
+        # pool is assumed to have an annual percentage rate of 8.60%, original term to maturity of 69 months
+        # and an age of one month.'
+        sub = find(r"each subsequent pool is assumed to have an annual percentage rate of " + PCT +
+                   r", original term to maturity of (\d+) months and an age of (\w+) months?", ex)
+        words = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+        age = sub and (int(sub.group(3)) if sub.group(3).isdigit() else words.get(sub.group(3).lower()))
+        if sub and age is not None and m.group(2).lower() in MONTHS:
+            put("revolving", {"end": f"{int(m.group(3)):04d}-{MONTHS[m.group(2).lower()]:02d}",
+                              "apr": float(sub.group(1)), "term": int(sub.group(2)), "age": age},
+                'summary: "revolving period" monthly periods; assumptions: each subsequent pool')
+            # Every CARAT revolving deal steps the OC target up when the revolving period ends: "The
+            # Overcollateralization Target Amount will be 0.75% of the initial aggregate receivables principal
+            # balance during the revolving period. The Overcollateralization Target Amount will be 2.25% of the
+            # initial aggregate receivables principal balance during the amortization period." The
+            # "Principal Distributable Amount" pays the notes down to the pool less that target, so excess
+            # interest turbos up to the second share. The builder runs one share in both periods.
+            two = find(r"overcollateralization target amount will be " + PCT + r" of the initial aggregate receivables "
+                       r"principal balance during the revolving period\. The overcollateralization target amount will "
+                       r"be " + PCT + r" of the initial aggregate receivables principal balance during the amortization "
+                       r"period", T)
+            if two:
+                put("oc_target_pct", float(two.group(1)), "overcollateralization target amount (revolving period)")
+                f["revolving"]["oc_target_pct_after"] = float(two.group(2))
+                if float(two.group(2)) != float(two.group(1)):
+                    f["_refuse"] = ("OC target steps from " + two.group(1) + "% to " + two.group(2) + "% of the initial "
+                                    "pool when the revolving period ends: builder-queue/revolving-period.md")
+        else:
+            f["_refuse"] = (f"revolving period {m.group(1)} through {m.group(2)} {m.group(3)}: the subsequent "
+                            "pools' assumption not read")
     # The pool is the "Receivables Principal Balance": the PV of the payments "at the greater of the
     # Discount Rate or the APR". 2022-3, 2023-1 print the ABS assumption's precise rate ("each remaining
     # payment on the receivables in the hypothetical pool of discounted receivables is discounted at a
@@ -263,6 +298,17 @@ def parse(html: str) -> dict:
             # 2013-2's cover drops "Class" under a spanning "Class A-2 Notes": "A-2a Notes ; A-2b Notes ;
             # Class A-3 Notes ; Class A-4 Notes".
             hs = [re.search(r"Class " + CLS + r" Notes", c) or re.match(r"([A-Z]-\d+[a-z]) Notes", c) for c in r]
+            # CARAT 2013-3, 2014-1, 2015-1 print the split under its parent on a row of its own: "Class A-1
+            # Notes ; Class A-2 Notes ; ... ; Class D Notes" then "A-1a Notes ; A-1b Notes" (2014-1: "Class
+            # A-1 ; Class A-2 Notes ; ..."), then the eight amounts: the split replaces its parent.
+            if len(r) >= 3 and hs[0] is None and all(hs[1:]) and re.fullmatch(r"Class [A-Z]-\d+", r[0].strip()):
+                hs[0] = re.match(r"Class ([A-Z]-\d+)", r[0].strip())
+            sub = [cls_name(h.group(1)) for h in hs if h]
+            if (hdr and len(sub) >= 2 and len(sub) == len(r) and len({cls_parent(c) for c in sub}) == 1
+                    and all(cls_parent(c) != c for c in sub) and cls_parent(sub[0]) in hdr):
+                k = hdr.index(cls_parent(sub[0]))
+                hdr = hdr[:k] + sub + hdr[k + 1:]
+                continue
             if sum(1 for h in hs if h) >= 2:
                 hdr = [cls_name(h.group(1)) if h else None for h in hs]
                 continue
