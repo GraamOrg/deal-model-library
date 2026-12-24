@@ -122,7 +122,7 @@ def parse(html: str) -> dict:
         put("pay_day", day, "ABS table assumptions")
         mm = find(r"whether or not the day is a Business Day, commencing on " + DATE, T)
         if not mm:
-            mm = find(r'"Payment Date" means the \d+(?:st|nd|rd|th) day of each month[^.]*?beginning ' + DATE, T)
+            mm = find(r'"\s*Payment Date\s*" means the \d+(?:st|nd|rd|th) day of each month[^.]*?beginning ' + DATE, T)
         if not mm:
             raise ValueError("no first payment date")
         put("first_dist", f"{int(mm.group(3)):04d}-{MONTHS[mm.group(1).lower()]:02d}-{day:02d}", "ABS table assumptions")
@@ -133,10 +133,10 @@ def parse(html: str) -> dict:
         for k, v in blocks:
             if k == "p" and re.search(r"underwriters are offering|Price to Public", v):
                 break
-            if k != "t":
-                continue
             stop = False
-            for r in v:
+            # The cover as a table (2017-A on) or as lines ("$478,850,000 0.27000% Class A-1 Asset
+            # Backed Notes", 2016-B and earlier).
+            for r in (v if k == "t" else [[v]]):
                 row = " ; ".join(r)
                 if "Price to Public" in row:
                     stop = True
@@ -206,7 +206,7 @@ def parse(html: str) -> dict:
             # neither clause; the builder keeps the first share through it (`oc_after_paid`).
             m = find(r'"\s*Target Overcollateralization Amount\s*" means, with respect to any Payment Date,? \(i\) prior to '
                      r"the Payment Date on which the Class (" + CLS + r") Notes are paid in full, ([\d.]+)% of the Cutoff "
-                     r"Date Aggregate Securitization Value,? and \(ii\) (on and )?after the Payment Date on which the Class \1 Notes "
+                     r"Date Aggregate Securitization Value,?\s+and\s+\(ii\) (on and )?after the Payment Date on which the Class \1 Notes "
                      r"are paid in full, ([\d.]+)% of the Cutoff Date Aggregate Securitization Value\.", T)
             c = cls_name(m.group(1))
             names = [x["name"] for x in f.get("classes", [])]
@@ -239,7 +239,7 @@ def parse(html: str) -> dict:
                 rows += v[1:]
             elif on and k == "t" and v and MONTHS.get(v[0][0].split(" ")[0].lower()):
                 rows += v
-            elif on and k == "p" and not re.fullmatch(r"(?:[A-Z]{1,2}-\d+|\d{1,3}|Table of Contents|PROfilePageNumberReset\S*)", v):
+            elif on and k == "p" and not re.fullmatch(r"(?:[A-Z]{1,2}(?:-[A-Z]{1,2})?-\d+|\d{1,3}|Table of Contents|PROfilePageNumberReset\S*)", v):
                 break
         parsed = []
         for r in rows:
@@ -320,7 +320,8 @@ def parse(html: str) -> dict:
                         orig = float(re.search(r"[\d.]+", r[-1]).group())
                     elif r[0].startswith("Weighted Average Remaining Term"):
                         rem = float(re.search(r"[\d.]+", r[-1]).group())
-                    elif re.match(r"(?:Cutoff Date )?Aggregate Securitization Value", r[0]) and len(r) >= 2:
+                    elif (re.match(r"(?:Cutoff Date )?Aggregate Securitization Value", r[0]) and len(r) >= 2
+                          and re.fullmatch(r"\$?\s*\d{1,3}(?:,\d{3})+\.\d{2}", r[-1])):
                         asv = amount(r[-1])
                 break
         if orig is None or rem is None:
