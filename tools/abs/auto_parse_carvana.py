@@ -20,14 +20,13 @@ Written to the Carvana template (2020-P1 .. 2026-P3, and the 2021 N-series):
 
 Refused (named in `_refuse`), never approximated:
 
-* the Class N Notes (P-series): paid after the Noteholders' Regular Principal Distributable Amount
-  (the OC turbo on the Offered Notes), up to the Subordinate Distributable Amount: a class paid
-  outside the overcollateralization;
-* trust fees the ABS assumptions charge once a year or differently on the first Distribution Date
-  ("the Hired Rating Agencies fees equal $28,000 for each annual Distribution Date starting in
-  September 2027"; "the Backup Servicing Fee is $2,383.33 for the first Distribution Date and
-  $2,750 for each Distribution Date thereafter"): the builder's other_fees is one amount a month;
+* a Class N Notes with no initial principal amount printed (2021-P3, -P4); the class is otherwise
+  carried outside the overcollateralization (`oc_classes` leaves it out);
 * the N-series' class Target Balances (each class paid down only to its own Target Balance).
+
+Trust fees (ABS assumption 11) go to `other_fees` (monthly), `other_fees_first` (the first
+Distribution Date's Backup Servicing Fee) and `other_fees_annual` (each fee "for each annual
+Distribution Date starting in September 2027").
 
     python auto_parse_carvana.py <424b.htm> > facts.json
 """
@@ -92,20 +91,32 @@ def parse(html: str) -> dict:
     # Distribution Date in the aggregate; the Backup Servicing Fee is $2,383.33 for the first
     # Distribution Date and $2,750 for each Distribution Date thereafter; the Hired Rating Agencies
     # fees equal $28,000 for each annual Distribution Date starting in September 2027; ...".
+    # 2020-2022 name the first date ("the Backup Servicing Fee is $3,850 for the January 2021
+    # Distribution Date") and print one fee singular ("the Owner Trustee Certificate Administration
+    # (Tax) Fee equal $7,500 for each annual Distribution Date starting in December 2021").
     with reading("other_fees"):
-        m = find(r"fees, expenses and indemnities equal " + MONEY + r" per Distribution Date in the aggregate", asm)
-        monthly = num(m.group(1))
-        b = find(r"Backup Servicing Fee is " + MONEY + r" for the (?:first|\w+ \d{4}) Distribution Date and " + MONEY +
-                 r" for each Distribution Date thereafter", asm)
+        m = find(r"fees, expenses and indemnities equal " + MONEY + r" per Distribution Date in the aggregate"
+                 r"(.{0,2000}?)all other fees and expenses equal zero", asm)
+        monthly, first, clause = num(m.group(1)), num(m.group(1)), m.group(2)
+        b = find(r"Backup Servicing Fee is " + MONEY + r" for the (first|" + MON + r" (\d{4})) Distribution Date and "
+                 + MONEY + r" for each Distribution Date thereafter", clause)
         if b:
-            monthly += num(b.group(2))
-            if num(b.group(1)) != num(b.group(2)):
-                refuse.append(f"a first-Distribution-Date Backup Servicing Fee (${b.group(1)}, then ${b.group(2)} a month)")
-        annual = re.findall(r"(\w[\w ]*?) fees equal " + MONEY + r" for each annual Distribution Date", asm)
+            if b.group(3):
+                fd = dt.date.fromisoformat(f["first_dist"])
+                if (int(b.group(4)), MONTHS[b.group(3).lower()]) != (fd.year, fd.month):
+                    raise ValueError(f"Backup Servicing Fee first date {b.group(2)} is not the first Distribution Date {fd}")
+            monthly += num(b.group(5))
+            first += num(b.group(1))
+        annual = [[num(a), f"{int(yr):04d}-{MONTHS[mo.lower()]:02d}"] for a, mo, yr in
+                  re.findall(r"(?:fees|Fee) equal " + MONEY + r" for each annual Distribution Date starting in " + MON
+                             + r" (\d{4})", clause)]
+        if len(annual) != clause.count("for each annual Distribution Date"):
+            raise ValueError("an annual trust fee in the ABS assumptions is not read")
+        put("other_fees", round(monthly, 2), "ABS assumptions 11: fees per Distribution Date (with the Backup Servicing Fee)")
+        if round(first, 2) != round(monthly, 2):
+            put("other_fees_first", round(first, 2), "ABS assumptions 11: the Backup Servicing Fee for the first Distribution Date")
         if annual:
-            refuse.append("trust fees charged once a year in the ABS assumptions ("
-                          + "; ".join(f"{w.strip()} ${a}" for w, a in annual) + ")")
-        put("other_fees", round(monthly, 2), "ABS assumptions: fees per Distribution Date (with the Backup Servicing Fee)")
+            put("other_fees_annual", annual, "ABS assumptions 11: fees for each annual Distribution Date")
 
     # Assumed note rates (they differ from the cover's).
     rates = {cls_name(c): float(r) for c, r in
@@ -165,9 +176,12 @@ def parse(html: str) -> dict:
             outside = [c for c in rates if (c == m.group(1) if m.group(1) else c not in offered)]
             put("oc_classes", [c for c in rates if c not in outside],
                 "overcollateralization: on the " + ("Notes other than Class N" if m.group(1) else "Offered Notes"))
-            if outside:
-                refuse.append(f"Class {', '.join(outside)} paid outside the overcollateralization (after the regular "
-                              "principal distributable amount that builds the target on the Offered Notes)")
+            # The builder carries a class outside the OC (paid after the regular principal
+            # distributable amount); a model without it is not the deal.
+            unsized = [c for c in outside if c not in {x["name"] for x in f.get("classes", [])}]
+            if unsized:
+                refuse.append(f"Class {', '.join(unsized)} (paid outside the overcollateralization): no initial "
+                              "principal amount printed")
         else:
             put("oc_classes", "all", "overcollateralization: on the Notes")
 
