@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: FNMA-2012-121
+name: FNMA 2012-121
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2012
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2012-10-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/1115189/FNM_2012-121.pdf
+  sha256: 58896ec577212e158cd96fdd4dc76f052382b5ade65e65d16959681b9ac7f5ac
+  pages: 36
+model:
+  file: run.json
+  sha256: 8de8d3c8ca8ecc327c419040a57d7122f8a0b9548790b98b36a232778cd2ab7d
+  builder_version: harmony-af8ca647f
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model.
+  tieout: 377/377
+notes:
+- class: KF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 377
+    tie: 377
+    break: 0
+    not_run: 0
+  breaks: []
