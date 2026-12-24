@@ -359,8 +359,24 @@ def parse(html: str) -> dict:
             raise ValueError(f"schedule opens at {opening:,.2f}, the assumptions' ASV is {asv:,.2f}")
         m = find(r"each Monthly Payment is made on the last day of each calendar month, whether or not that day is a business "
                  r"day, beginning in (January|February|March|April|May|June|July|August|September|October|November|December),? (\d{4})", C)
-        if not m or f"{int(m.group(2)):04d}-{MONTHS[m.group(1).lower()]:02d}" != first_month:
-            raise ValueError(f"schedule starts {first_month}, the assumptions' first Monthly Payment does not")
+        if not m:
+            raise ValueError("no first Monthly Payment month in the assumptions")
+        stated = f"{int(m.group(2)):04d}-{MONTHS[m.group(1).lower()]:02d}"
+        schedule_src = "Payment Schedule of Leases"
+        if stated != first_month:
+            # 2018-2, 2020-1/2/3, 2021-1, 2022-1 (cutoffs early in a month): the chart labels its first
+            # row one or two months after the assumptions' "(ii) each Monthly Payment is made on the last
+            # day of each calendar month ... beginning in January 2020". The tables follow (ii): with the
+            # first row as January, every payment date of GMALT-2020-1 pays the Securitization Value
+            # decline plus a steady 4.05-4.19M of excess spread, and GMALT-2021-1's excess builds exactly
+            # the 24.6M to its 10.00% target, then stops; read by the labels, both go negative or
+            # overshoot the target. The rows are consecutive months, so the schedule starts at (ii).
+            sy, sm = map(int, stated.split("-"))
+            fy, fm = map(int, first_month.split("-"))
+            if not 0 < (fy - sy) * 12 + fm - sm <= 2:
+                raise ValueError(f"schedule labelled from {first_month}, the assumptions' first Monthly Payment is {stated}")
+            schedule_src += f" (rows from the assumptions' first Monthly Payment {stated}; the chart labels its first row {first_month})"
+            first_month = stated
         prev, implied = opening, []
         for c, v in zip(cash, sv):
             if prev > 1e6 and v > 0:
@@ -376,7 +392,7 @@ def parse(html: str) -> dict:
         put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
                                "seasoning": wnum(m.group(1)), "cash": [round(c, 2) for c in cash],
                                "sv": [round(v, 2) for v in sv]},
-            "Payment Schedule of Leases")
+            schedule_src)
         # "Discount Rate means, with respect to each Lease Asset, the greater of (1) 8.75%, and (2) the
         # implicit lease rate for that Lease Asset": each lease at its own rate, so the printed values
         # follow no one rate (2026-1: 8.25-9.50% month by month). One asset at one rate does not follow
