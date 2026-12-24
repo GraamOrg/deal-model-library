@@ -398,6 +398,49 @@ def build_run(f: dict) -> dict:
             raise ValueError(f"other_fees_annual entry {[amt, start]!r}: [dollars, \"YYYY-MM\"]")
         trust_formula += f" + ((curr_month == {m} && curr_year >= {y}) ? {amt} : 0)"
         trust_desc += f"; ${amt:,} each year from {start}"
+    # Notes paid from an intermediate trust's secured notes (Ally AART SN: the leases sit in ACOLT,
+    # which pays "(1) basic servicing fee, (2) secured note interest, (3) secured note principal, ...
+    # (7) the remainder to the holder of the ACOLT certificates"; "The secured notes will bear interest
+    # at a rate of 2.16%"; secured note principal = the secured notes over "the Aggregate ABS Value ...
+    # minus the ACOLT Overcollateralization Amount", fixed dollars): the issuing entity gets all of
+    # the pool's principal but, of its interest, only the secured note interest on (pool - ACOLT OC).
+    # The rest of the pool's interest after the servicing fee is released to ACOLT's certificates
+    # ahead of the notes: an expense line of exactly that amount (the engine's `wac` is the period's
+    # interest x 1200 / its opening balance).
+    acolt = []
+    if f.get("secured_note_rate") is not None:
+        if f.get("secured_note_oc_amt") is None:
+            raise ValueError("secured_note_rate needs secured_note_oc_amt (the ACOLT overcollateralization, dollars)")
+        # "Secured Note Monthly Accrued Interest" = the secured note balance after the previous
+        # distribution ("with respect to the first distribution date, the initial Secured Note
+        # Principal Balance") x 1/12 ("or, with respect to the first distribution date, 45 divided by
+        # 360") x the Secured Note Rate. Secured note principal is paid only on distribution dates, so
+        # at the first one the balance is still the initial one (the pool at the cut-off less the
+        # ACOLT OC), also when that distribution carries two collection months; later, the pool at
+        # the period's opening less the ACOLT OC. A first distribution of two collection months
+        # (Fold) carries the first month's interest too, which the engine's `begin_balance * wac`
+        # (the last month's: measured) does not: added from the printed value path. It accrues on the
+        # cut-off pool, so it is the same on every prepayment path.
+        oc_a = float(f["secured_note_oc_amt"])
+        first_test = f"(curr_year == {fd.year} && curr_month == {fd.month})"
+        extra = 0.0
+        if fold:
+            if k > 2 or not lease or not lease.get("sv"):
+                raise ValueError("secured notes with a first distribution of more than two collection months, or "
+                                 "without lease_schedule.sv, are not built")
+            extra = round(lease["sv"][0] + lease["cash"][0] - lease["balance"], 2)
+        sn_bal = f"({first_test} ? {round(pool - oc_a, 2)!r} : MAX(0, begin_balance - {oc_a!r}))"
+        # The first interval is the closing to the first distribution on 30/360 ("45 divided by 360"
+        # for a 5 March closing and a 20 April first distribution), stated, not the engine's own stub.
+        cl = d(f["closing"])
+        first_days = (fd.year - cl.year) * 360 + (fd.month - cl.month) * 30 + min(fd.day, 30) - min(cl.day, 30)
+        years = f"({first_test} ? {first_days / 360!r} : 1.0 / 12)"
+        acolt = [{"expenseName": "AcoltRelease", "groupNum": 1,
+                  "formula": f"MAX(0, begin_balance * wac / 1200 + ({first_test} ? {extra!r} : 0) - ({serv}) - "
+                             f"{f['secured_note_rate'] / 100!r} * {sn_bal} * {years})",
+                  "description": f"Released to the intermediate trust's certificates: the pool's interest less the "
+                                 f"servicing fee and the secured note interest ({f['secured_note_rate']}% on the pool "
+                                 f"less ${f['secured_note_oc_amt']:,})"}]
     floored = []
     if admin_floor is not None:
         floored = [{"expenseName": "FlooredFee", "groupNum": 1,
@@ -526,6 +569,7 @@ def build_run(f: dict) -> dict:
              "description": f"Servicing fee: 1/12 of {f['servicing_pct']}% of the Pool Balance"
                             + (f", with the administration fee (1/12 of {f['admin_pct']}%)"
                                if f.get("admin_pct") and admin_floor is None else "")},
+            *acolt,
             *floored,
             {"expenseName": "TrustFees", "groupNum": 1, "formula": trust_formula,
              "description": trust_desc},
@@ -533,7 +577,7 @@ def build_run(f: dict) -> dict:
         "unifiedWaterfall": {
             **({"computedVariables": computed} if computed else {}),
             "steps": [
-                {"type": "EXPENSE", "expenses": ["ServicingFee", *[e["expenseName"] for e in floored], "TrustFees"]},
+                {"type": "EXPENSE", "expenses": ["ServicingFee", *[e["expenseName"] for e in acolt + floored], "TrustFees"]},
                 {"type": "INTEREST", "structure": grouped("interest_group")},
                 {"type": "PRINCIPAL", "source": "scheduled", "default": grouped("principal_group", ["CERTIFICATE"])},
                 {"type": "PRINCIPAL", "source": "unscheduled", "default": grouped("principal_group", ["CERTIFICATE"])},
