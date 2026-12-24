@@ -58,7 +58,15 @@ def build_run(f: dict) -> dict:
     # date, so the projection date moves to the end of the month before the first distribution.
     fd0 = d(f["first_dist"])
     lease = f.get("lease_schedule")
-    first_month = lease["first_month"] if lease else min(r[2] for r in f["replines"])
+    pc = f.get("pool_cashflows")
+    if pc and (lease or f.get("replines") or f.get("scheduled_lines") or f.get("prefunded_lines")
+               or f.get("revolving") or f.get("ppa_curve")):
+        raise ValueError("pool_cashflows is the whole pool: not built with rep lines, scheduled_lines, a lease "
+                         "schedule, pre-funding, a revolving period or ppa_curve")
+    if (f.get("prepay_model") == "CPR" or f.get("cpr_curve")) and not pc:
+        raise ValueError("CPR prepayment (prepay_model / cpr_curve) is built for a pool_cashflows pool only")
+    first_month = (lease["first_month"] if lease else pc["first_month"] if pc
+                   else min(r[2] for r in f["replines"]))
     fy, fm = map(int, first_month.split("-"))
     if lease:
         # A lease pool's schedule starts with the collection period the cutoff opens (cutoff January
@@ -105,6 +113,41 @@ def build_run(f: dict) -> dict:
             assets[-1].update(originalInterestRate=rates[0], currentInterestRate=rates[0],
                               stepDatesList=",".join(str(start + i - 1) for i in range(1, len(rates))),
                               stepRatesList=",".join(repr(r) for r in rates[1:]))
+    if pc:
+        # A pool the document gives only as its scheduled cash flows by month (Daimler Trucks:
+        # "Receivables Pool - Scheduled Payments ... Principal ($) ; Interest ($)", "Assumes CPR of
+        # 0%"; SMART: "Scheduled Cash Flows of the SMART Receivables Pool"): one asset whose balance
+        # is the cut-off pool, whose stated payments are each month's principal plus interest and
+        # whose rate in month t is the one that month's printed interest implies on the printed
+        # balance, r_t = interest_t / B_t-1 x 12. It pays the printed cash, its balance follows the
+        # printed principal (balloons included), and the printed interest (actual/365, actual payment
+        # dates) is kept as printed, never recomputed. A receivable prepaid in full returns its
+        # balance; the remaining payments scale by the pool that survives. Month 1's rate is the
+        # coupon; month t's (t >= 2) a step dated the month before its row, as lease_schedule.sv.
+        prin, intr = [float(x) for x in pc["principal"]], [float(x) for x in pc["interest"]]
+        if len(prin) != len(intr):
+            raise ValueError(f"pool_cashflows: {len(prin)} principal months, {len(intr)} interest months")
+        bal = round(sum(prin), 2)
+        if pc.get("balance") is not None and abs(bal - float(pc["balance"])) > 1.0:
+            raise ValueError(f"pool_cashflows: the principal column sums to {bal:,.2f}, the cut-off pool is "
+                             f"{float(pc['balance']):,.2f}")
+        prev, rates = bal, []
+        for p_, i_ in zip(prin, intr):
+            rates.append(round(i_ / prev * 1200, 8) if prev > 0.005 else 0.0)
+            prev -= p_
+        age = int(pc.get("age", 0))
+        start = (proj.year - 1990) * 12 + proj.month - 1
+        assets.append({
+            "assetName": "Receivables pool (scheduled cash flows)", "assetId": "1", "groupNum": "1",
+            "interestRateType": "FRM",
+            "originalDate": add_months(month_end(fy, fm), -(age + 1)).isoformat(),
+            "originalBalance": bal, "currentBalance": bal,
+            "originalInterestRate": rates[0], "currentInterestRate": rates[0],
+            "originalAmortizationTerm": len(prin) + age, "serviceFee": 0.0, "dayCount": "30/360",
+            "scheduledPayments": [round(p_ + i_, 2) for p_, i_ in zip(prin, intr)],
+            "stepDatesList": ",".join(str(start + i - 1) for i in range(1, len(rates))),
+            "stepRatesList": ",".join(repr(r) for r in rates[1:]),
+        })
     # Subsequent receivables bought with the pre-funding account (`prefunded_lines`, 1-based rep line
     # numbers): the ABS Tables assume all of the account buys them, each line on its own subsequent
     # cut-off date (the month-end before its first scheduled payment). Until then the line earns
@@ -117,7 +160,7 @@ def build_run(f: dict) -> dict:
         raise ValueError("prefunded_lines on a lease pool, a folded first distribution or ABS counted from the "
                          "cut-off is not built")
     open_bal = {}
-    for i, (bal, apr, first_pay, orig, rem) in enumerate([] if lease else f["replines"], 1):
+    for i, (bal, apr, first_pay, orig, rem) in enumerate([] if lease or pc else f["replines"], 1):
         y, m = map(int, first_pay.split("-"))
         nxt = month_end(y, m)
         age = orig - rem
@@ -210,7 +253,7 @@ def build_run(f: dict) -> dict:
     # The pool the document states its percentages on: the stated balances, the subsequent
     # receivables' included ("the sum of (i) the Pool Balance as of the initial cut-off date and
     # (ii) each Subsequent Pool Balance").
-    pool = round(sum(a["currentBalance"] for a in assets) if lease or not prefunded
+    pool = round(sum(a["currentBalance"] for a in assets) if lease or pc or not prefunded
                  else sum(r_[0] for r_ in f["replines"]), 2)
     initial_pool = round(pool - sum(f["replines"][i - 1][0] for i in prefunded), 2)
     names = [c["name"] for c in f["classes"]]
@@ -664,7 +707,8 @@ def build_run(f: dict) -> dict:
     }
     scenarios = []
     for basis, key in (("walToCall", "wal_call"), ("walToMaturity", "wal_maturity")):
-        unit = "PPA" if f.get("ppa_curve") else "ABS"
+        unit = ("PPA" if f.get("ppa_curve") or f.get("cpr_curve") else
+                "CPR" if f.get("prepay_model") == "CPR" else "ABS")
         for j, s in enumerate(f["abs"]):
             sc = {
                 "name": f"{basis} {s:g} {unit}", "basis": basis, "speed": s, "prepaymentType": unit,
@@ -687,6 +731,21 @@ def build_run(f: dict) -> dict:
                     a = s / 100.0 * curve[min(n, len(curve)) - 1] / 100.0
                     den = 1 - a * (n - 1)
                     v.append(100.0 if den <= a else 100.0 * a / den)
+                sc["calcCollateral"]["assumptions"].update(prepaymentType="SMM", cpr=0.0)
+                sc["calcCollateral"]["assetAssumptions"] = {"1": {"cprVector": v}}
+            elif pc:
+                # CPR on the pool's current balance: a flat CPR (prepay_model "CPR": "the
+                # Receivables prepay in full at the specified CPR during each Collection Period"), or
+                # s% of a CPR curve by month of a receivable's life (cpr_curve, CPR % at 100%: SMART
+                # "a CPR of 0.00% per annum [in month one] ... increase by one-third of 1.00% per annum
+                # in each subsequent month until reaching 20.00% per annum in month 61"), month n of
+                # life = age + t. Monthly: SMM = 1 - (1 - CPR)^(1/12).
+                curve = f.get("cpr_curve")
+                v = []
+                for t in range(1, len(pc["principal"]) + 1):
+                    n = int(pc.get("age", 0)) + t
+                    c = s / 100.0 * curve[min(n, len(curve)) - 1] if curve else s
+                    v.append(100.0 * (1 - (1 - min(c, 100.0) / 100.0) ** (1 / 12)))
                 sc["calcCollateral"]["assumptions"].update(prepaymentType="SMM", cpr=0.0)
                 sc["calcCollateral"]["assetAssumptions"] = {"1": {"cprVector": v}}
             elif f.get("abs_from_origination", True):
@@ -731,6 +790,7 @@ def build_run(f: dict) -> dict:
     return {
         "graamflowsRun": 1, "dealName": f["name"], "collateralDate": proj.isoformat(),
         "description": ("Auto lease trust; the pool's securitization value schedule as one asset" if lease
+                        else "Receivables trust; the pool's printed scheduled cash flows as one asset" if pc
                         else "Auto loan trust; the prospectus's hypothetical pools as rep lines"),
         "calcCollateral": {"assets": assets, "projectionDate": proj.isoformat(), "settleDate": f["closing"]},
         "waterfall": {"deal": deal, "projectionDate": proj.isoformat(), "settleDate": f["closing"]},
