@@ -322,7 +322,7 @@ def parse(html: str) -> dict:
             raise ValueError(f"the schedule at {rate:.4f}% is {pv:,.2f}, not the opening {opening:,.2f}")
         # 2016-A spells it: "as of the cutoff date, eleven months have passed ..."
         # (2015 and earlier "since the inception of the leases")
-        m = find(r"as of the cutoff date, (\d+|" + "|".join(WORDS) + r") months have passed since the (?:origination|inception) of the leases", T)
+        m = find(r"as of the cutoff date, (\d+|" + "|".join(WORDS) + r") months have (?:passed|occurred) since the (?:origination|inception) of the leases", T)
         seas = m.group(1).lower()
         put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
                                "seasoning": int(seas) if seas.isdigit() else WORDS.index(seas) + 1, "cash": [round(c, 2) for c in cash]},
