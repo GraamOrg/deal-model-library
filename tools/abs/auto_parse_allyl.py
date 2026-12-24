@@ -284,8 +284,8 @@ def parse(html: str) -> dict:
             # "The table below ... sets forth the remaining Monthly Lease Payments and projected Lease Residual
             # values and outstanding aggregate ABS Values in each month": in heavy lease-end months the rate the
             # printed values imply falls far under the 6.50% floor (2015-SN1 October 2017: 1.08%), the WOLS
-            # pattern of a residual that does not accrete for its month; lease rates above the floor also drift. Use the schedule's own yield (the rate at which
-            # the printed cash is the opening value) and refuse (builder-queue/lease-schedule-own-yield.md).
+            # pattern of a residual that does not accrete for its month; lease rates above the floor also drift. The rate is the schedule's own yield (the rate at
+            # which the printed cash is the opening value), descriptive: the printed values go in `sv`.
             lo, hi = 0.0, 30.0
             for _ in range(100):
                 mid = (lo + hi) / 2
@@ -294,20 +294,20 @@ def parse(html: str) -> dict:
         pv = present_value(cash, rate)
         if abs(pv - opening) / opening > PV_TOLERANCE:
             raise ValueError(f"the schedule at {rate:.4f}% is {pv:,.2f}, not the opening {opening:,.2f}")
-        if not one_rate:
-            refusals.append(f"the printed ABS Values follow no one rate (implied {implied[0]:.2f}-{implied[-1]:.2f}%, "
-                            f"10-90% spread {spread:.2f}%, low in heavy lease-end months); schedule "
-                            f"at its own yield {rate:.4f}% (builder-queue/lease-schedule-own-yield.md)")
         iv = find(r"the Initial ABS Value as of the cutoff date is \$([\d,]+\.\d{2}), based on the Discount Rate", T1)
         if abs(num(iv.group(1)) - opening) > 0.01:
             raise ValueError("schedule opening is not the assumed Initial ABS Value")
         # "(1) as of the cutoff date, 16 months have elapsed since the inception of each lease;" (2012 "nine")
         m = find(r"as of the cutoff date, (\d+|" + "|".join(WORDS) + r") months have elapsed since the inception of each lease", T1)
         seas = m.group(1).lower()
-        put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
-                               "seasoning": int(seas) if seas.isdigit() else WORDS.index(seas) + 1,
-                               "cash": [round(c, 2) for c in cash]},
-            "Schedule of Remaining Monthly Lease Payments and Lease Residuals")
+        ls = {"balance": opening, "rate": round(rate, 6), "first_month": first_month,
+              "seasoning": int(seas) if seas.isdigit() else WORDS.index(seas) + 1,
+              "cash": [round(c, 2) for c in cash]}
+        if not one_rate:
+            # The printed values follow no one rate: emit them, the builder runs the printed value path
+            # (lease-per-lease-discount-rate.md); `rate` (the schedule's own yield) is then descriptive.
+            ls["sv"] = [round(v, 2) for v in sv]
+        put("lease_schedule", ls, "Schedule of Remaining Monthly Lease Payments and Lease Residuals")
     with reading("prepayment curve"):
         put("ppa_curve", read_curve(T1), "ABS table assumptions")
 
@@ -359,17 +359,23 @@ def parse(html: str) -> dict:
         # Distributable Amount" = the excess of the secured notes "over (ii) the result of the Aggregate ABS
         # Value ... minus the ACOLT Overcollateralization Amount", interest at the Secured Note Rate, and
         # ACOLT's excess goes "the remainder to the holder of the ACOLT certificates". Only the issuing
-        # entity's excess (secured note interest less note interest) turbos the notes to the aggregate target;
-        # the builder turbos all of the pool's excess. Bounds tie (no turbo, full turbo) on every deal, but the
-        # waterfall is not the builder's (builder-queue/lease-secured-note-tier.md).
+        # entity's excess (secured note interest less note interest) turbos the notes to the aggregate target.
+        # The builder releases ACOLT's share from `secured_note_rate` / `secured_note_oc_amt`
+        # (builder-queue/lease-secured-note-tier.md).
         sn = find(r"over \(ii\) the result of the Aggregate ABS Value as of the close of business on the last day of the "
                   r"related monthly period minus the ACOLT Overcollateralization Amount", T1)
         rem = find(r"the remainder to the holder of the ACOLT certificates", T1)
-        rate = find(r'(?:secured notes will bear interest at a rate of|" ?Secured Note Rate ?," of) ([\d.]+)%', T1)
         if sn and rem:
-            refusals.append(f"notes paid from ACOLT secured notes at {rate.group(1) if rate else '?'}%: ACOLT's excess "
-                            "spread is released to the ACOLT certificates, only the issuing entity's turbos "
-                            "(builder-queue/lease-secured-note-tier.md)")
+            # "The secured notes will bear interest at a rate of 2.16%."
+            rate = find(r"The secured notes will bear interest at a rate of ([\d.]+)%", T1)
+            # 'The " ACOLT Overcollateralization Amount " is $89,672,592.35, which equals the excess of the
+            # Aggregate Initial ABS Value ... over the initial aggregate principal amount of the secured notes.'
+            oc = find(r'" ?ACOLT Overcollateralization Amount ?" is \$([\d,]+\.\d{2}), which equals the excess of the '
+                      r"Aggregate Initial ABS Value", T1)
+            if not (rate and oc):
+                raise ValueError("secured notes: no Secured Note Rate or ACOLT Overcollateralization Amount")
+            put("secured_note_rate", float(rate.group(1)), "summary: secured notes")
+            put("secured_note_oc_amt", num(oc.group(1)), "credit enhancement: overcollateralization")
         elif sn or rem:
             raise ValueError("secured note wording read only in part")
     if refusals:
