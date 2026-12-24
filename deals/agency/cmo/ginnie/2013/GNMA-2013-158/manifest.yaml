@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: GNMA-2013-158
+name: GNMA 2013-158
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2013
+  collateral:
+  - multifamily
+offering:
+  type: agency
+  closing_date: 2013-10-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2013Oct23-158.pdf
+  sha256: e9f80af02ceef8276cdc3ce049a506cb2da844eba574399ee72d9d40516868bc
+  pages: 34
+model:
+  file: run.json
+  sha256: 3ac7fa5bd42e4a525b8e04ee459c2ed1b763377d14a65ad3187a50dbef73ac6b
+  builder_version: harmony-af8ca647f
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model.
+  tieout: 24/24
+notes:
+- class: AB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: Z
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 24
+    tie: 24
+    break: 0
+    not_run: 0
+  breaks: []
