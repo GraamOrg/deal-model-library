@@ -331,14 +331,20 @@ def parse(html: str) -> dict:
                 b = b * (1 + i) - c
                 if t in svs:
                     dev = max(dev, abs(b - svs[t]))
+            # `sv` = the printed Securitization Value after each month (FACTS.md): the builder runs that path
+            # (builder-queue/lease-schedule-own-yield.md, BUILT), so `rate` (the own yield) is descriptive.
+            # The first printed period spans `gap` months with no payment before its end ("starting February
+            # 2026", first row "March 2026"): the months before it accrete the opening value at the period's
+            # own monthly rate, so the period's value and cash are the printed ones.
+            v1, c1 = sched[0][1], sched[0][2]
+            g = ((v1 + c1) / opening) ** (1.0 / gap)
+            sv = [opening * g ** (k + 1) for k in range(gap - 1)] + [v for _, v, _ in sched]
             put("lease_schedule", {"balance": opening, "rate": round(lo, 6), "first_month": f"{y:04d}-{mo + 1:02d}",
-                                   "seasoning": int(m.group(1)), "cash": [round(c, 2) for c in cash]},
-                "Appendix B Assumed Cash Flows, at the schedule's own yield")
-            put("_refuse", f"the Securitization Values follow no one rate (implied {implied[0]:.2f}-{implied[-1]:.2f}%, p10-p90 "
-                           f"spread {spread:.2f}%): vehicles held a month to sale at an unaccreted base residual; at the schedule's "
-                           f"own yield {lo:.4f}% the balance path is off the printed values by up to {dev:,.0f} "
-                           f"({dev / opening * 100:.3f}% of the opening value) (builder-queue/lease-schedule-own-yield.md)",
-                "Appendix B Assumed Cash Flows")
+                                   "seasoning": int(m.group(1)), "cash": [round(c, 2) for c in cash],
+                                   "sv": [round(v, 2) for v in sv]},
+                f"Appendix B Assumed Cash Flows (printed Securitization Value path; implied {implied[0]:.2f}-"
+                f"{implied[-1]:.2f}%, p10-p90 spread {spread:.2f}%: vehicles held a month to sale at an unaccreted base "
+                f"residual; own yield {lo:.4f}%, its balance path off the printed values by up to {dev:,.0f})")
     with reading("prepayment curve"):
         put("ppa_curve", read_curve(T), "Prepayment and Yield Considerations")
 
