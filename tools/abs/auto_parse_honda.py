@@ -196,12 +196,33 @@ def parse(html: str) -> dict:
             rate = cell_num(rate_cell)
             if bal is None:
                 raise ValueError(f"class {name} balance unread")
-            if rate is None:
-                refuse.append(f"class {name} pays a floating rate ({rate_cell}) and the ABS Tables state no assumed index level")
-                continue
             if name not in days:
                 raise ValueError(f"class {name} day count unread")
-            e = {"name": name, "balance": bal, "rate": rate, "dayCount": days[name], "interest_group": "A"}
+            if rate is None:
+                # A floater: "SOFR Rate + 0.32%" on the cover. The ABS Tables assume no SOFR level
+                # ("Prospective investors must make an independent decision as to the appropriate SOFR
+                # Rate assumptions"), so the class states index + spread and no rate (FACTS.md
+                # classes[].rate_index). The tables are coupon-independent here: the notes take 100% of
+                # the pool decline, excess interest goes to the depositor (no turbo).
+                fm = re.fullmatch(r"SOFR Rate\s*\+\s*(\d+(?:\.\d+)?)\s*%", rate_cell.strip())
+                if not fm:
+                    refuse.append(f"class {name} pays a rate the parser does not read ({rate_cell})")
+                    continue
+                # "SOFR Rate" = Compounded SOFR = "the applicable compounded average of SOFR for a
+                # tenor of 30 days" (The Notes-Calculation of Floating Rate Interest) -> Sofr30Avg.
+                if not find(r"Compounded SOFR\W+with respect to any U\.S\. Government Securities Business Day,\s+"
+                            r"shall mean:\s+\(1\)\s+the applicable compounded average of SOFR for a tenor of 30 days", T):
+                    refuse.append(f"class {name}: the SOFR Rate's tenor (30-day Average SOFR) is unread")
+                    continue
+                e = {"name": name, "balance": bal, "rate_index": "Sofr30Avg", "spread": float(fm.group(1)),
+                     "dayCount": days[name], "interest_group": "A"}
+                # "If the sum of the SOFR Rate + 0.32% for any interest period is less than 0.00%, then
+                # the interest rate ... will be deemed to be 0.00%."
+                if find(r"is less than 0\.00% for any interest period, then the interest rate for the "
+                        r"(?:class A-2b|floating rate) notes for such interest period will be (?:deemed to be )?0\.00%", T):
+                    e["floor"] = 0.0
+            else:
+                e = {"name": name, "balance": bal, "rate": rate, "dayCount": days[name], "interest_group": "A"}
             g = re.fullmatch(r"(A\d)[A-Z]", name)
             if g:
                 e["principal_group"] = g.group(1)
