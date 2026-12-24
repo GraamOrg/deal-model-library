@@ -107,6 +107,12 @@ def resolve_url(row: dict, ua: str) -> str:
 
 def check(facts: dict, kind: str) -> list[str]:
     missing = [k for k in NEEDS[kind] if facts.get(k) in (None, [], {}, "")]
+    if kind in ("auto", "auto-lease") and "wal_call" in missing and any(
+            v is not None for vs in (facts.get("wal_maturity") or {}).values() for v in vs):
+        # Tables printed to maturity only ("the servicer does not exercise its option to purchase
+        # the contracts"; Harley 2012-1 .. 2015-2, every Nissan lease, early Ford leases): the gate
+        # ties the maturity cells; no to-call cell is invented from them.
+        missing.remove("wal_call")
     if kind == "ffelp" and any(c.get("wal_rate") is None for c in facts.get("classes") or []):
         missing.append("classes[].wal_rate")
     if kind == "ffelp" and facts.get("speed_basis") != "CPR":
