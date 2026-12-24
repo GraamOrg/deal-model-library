@@ -244,12 +244,49 @@ def parse(html: str) -> dict:
         put("oc_floor_pct_cutoff", float(m.group(3)), "glossary")
         put("oc_formula", "sum_of" if m.group(1).lower() == "the sum" else "max", "glossary")
     elif re.search(r"payment date (?:on or prior to|after) the payment date on which the Class \S+ notes are paid in full", defn, re.I):
-        # "(a)(i) for each payment date on or prior to the payment date on which the Class A-2-B notes
-        # are paid in full, 14.00% ... and (ii) for each payment date after ..., 13.00% ..."
+        # The facts are written now (FACTS.md `oc_after_paid`); the deal stays refused until gate.yaml
+        # pins the engine with the OC target forms (builder-queue/oc-step-down.md).
+        PAID = r"the payment date on which the Class " + CLS + r" notes are paid in full"
+        LAST = r" of the Pool Balance as of the last day of the related Collection Period"
+        # max form (SDART 2015-2..2016-3, 2018-1..3, 2019-1): "the greater of (a)(i) for each payment
+        # date on or prior to the payment date on which the Class A-2-B notes are paid in full, 14.00% of
+        # the Pool Balance as of the last day of the related Collection Period and (ii) for each payment
+        # date after the payment date on which the Class A-2-B notes are paid in full, 13.00% of the Pool
+        # Balance as of the last day of the related Collection Period and (b) 1.50% of the Pool Balance
+        # as of the cut-off date".
+        mx = re.match(r"\s*for any payment date, the greater of \(a\) ?\(i\) for each payment date on or prior to " + PAID
+                      + r",? " + PCT + LAST + r" and \(ii\) for each payment date after " + PAID + r",? " + PCT + LAST
+                      + r" and \(b\) " + PCT + r" of " + CUTPOOL, defn, re.I)
+        # sum form (SDART 2019-3..2021-1): "(a) for each payment date on or prior to the payment date on
+        # which the Class A-2 notes are paid in full, the sum of (i) 12.25% ... and (ii) 2.00% of the Pool
+        # Balance as of the cut-off date, and (b) for each payment date after ..., the sum of (i) 11.25%
+        # ... and (ii) 2.00% of the Pool Balance as of the cut-off date".
+        sm = re.match(r"\s*\(a\) for each payment date on or prior to " + PAID + r",? the sum of \(i\) " + PCT + LAST
+                      + r" and \(ii\) " + PCT + r" of " + CUTPOOL + r",? and \(b\) for each payment date after " + PAID
+                      + r",? the sum of \(i\) " + PCT + LAST + r" and \(ii\) " + PCT + r" of " + CUTPOOL, defn, re.I)
+        if mx and cls_name(mx.group(1)) == cls_name(mx.group(3)):
+            put("oc_target_pct", float(mx.group(2)), "glossary (on or before the payoff date)")
+            put("oc_floor_pct_cutoff", float(mx.group(5)), "glossary")
+            put("oc_formula", "max", "glossary")
+            put("oc_after_paid", {"class": cls_name(mx.group(1)), "pct": float(mx.group(4))}, "glossary (after the payoff date)")
+        elif sm and cls_name(sm.group(1)) == cls_name(sm.group(4)) and sm.group(3) == sm.group(6):
+            put("oc_target_pct", float(sm.group(2)), "glossary (on or before the payoff date)")
+            put("oc_floor_pct_cutoff", float(sm.group(3)), "glossary")
+            put("oc_formula", "sum_of", "glossary")
+            put("oc_after_paid", {"class": cls_name(sm.group(1)), "pct": float(sm.group(5))}, "glossary (after the payoff date)")
         refuse.append("an OC target that steps down when a class is paid in full (builder-queue/oc-step-down.md)")
     elif re.match(r"\s*(?:for any payment date, )?the greater of \(a\) the sum of", defn):
         # "the greater of (a) the sum of 16.00% of the Pool Balance ... and 1.00% of the Pool Balance
-        # as of the cut-off date and (b) 1.50% of the Pool Balance as of the cut-off date"
+        # as of the cut-off date and (b) 1.50% of the Pool Balance as of the cut-off date". Facts written
+        # (FACTS.md `max_of_sum`); refused until the engine pin moves (builder-queue/oc-greater-of-sum.md).
+        gm = re.match(r"\s*(?:for any payment date, )?the greater of \(a\) the sum of " + PCT
+                      + r" of the Pool Balance as of the last day of the related Collection Period and " + PCT + r" of "
+                      + CUTPOOL + r" and \(b\) " + PCT + r" of " + CUTPOOL, defn)
+        if gm:
+            put("oc_target_pct", float(gm.group(1)), "glossary")
+            put("oc_add_pct_cutoff", float(gm.group(2)), "glossary")
+            put("oc_floor_pct_cutoff", float(gm.group(3)), "glossary")
+            put("oc_formula", "max_of_sum", "glossary")
         refuse.append("an OC target the greater of (a) a sum of shares and (b) a floor (builder-queue/oc-greater-of-sum.md)")
     else:
         need(None, "Targeted Overcollateralization Amount")
