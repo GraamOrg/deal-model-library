@@ -558,12 +558,49 @@ def build_run(f: dict) -> dict:
     # notes' credit support.
     tranches = [t for t in tranches if not t.get("outsideOvercollateralization")] + \
                [t for t in tranches if t.get("outsideOvercollateralization")]
+    # A revolving period (Ally CARAT: "the monthly periods from September 2015 through September
+    # 2016"; "amounts otherwise available to make principal payments on the notes will be applied to
+    # purchase additional receivables"): through `revolving.end` the pool's principal buys new
+    # receivables up to the notes plus the OC target ("in the amount by which the aggregate principal
+    # balance of the notes plus the overcollateralization target amount exceeds the aggregate
+    # receivables principal balance"), each a level-pay pool as the tables assume ("an annual
+    # percentage rate of 8.60%, original term to maturity of 69 months and an age of one month"),
+    # prepaying at the scenario's ABS from its own age. The notes take no principal until then.
+    # Excess interest also buys receivables when the pool is below that target; built only when the
+    # pool starts at or above it (then principal alone keeps it there with no losses).
+    rev = f.get("revolving")
+    reinvestment = None
+    if rev:
+        if lease or prefunded or f.get("scheduled_lines") or f.get("ppa_curve") or not f.get("abs_from_origination", True):
+            raise ValueError("a revolving period is built for rep-line loan pools at ABS from origination only")
+        if f.get("oc_base") != "initial" or f.get("ysoc") or any(f.get(k) for k in (
+                "oc_after_paid", "oc_minus_reserve", "oc_cap_pct_cutoff", "oc_minimum_pct_cutoff", "oc_formula")):
+            raise ValueError("a revolving period is built with an OC target of a share of the initial pool only")
+        notes_in = sum(c["balance"] for c in f["classes"] if c["name"] in inside)
+        target = round(notes_in + pool * f.get("oc_target_pct", 0.0) / 100, 2)
+        # A shortfall of a few thousand dollars (the OC target rounded off a billion-dollar pool) is
+        # bought from the first month's excess interest: left out, it moves no table.
+        if pool < target - max(0.01, pool * 1e-5):
+            raise ValueError(f"the pool ({pool:,.2f}) starts below the notes plus the OC target ({target:,.2f}): "
+                             "excess interest would buy receivables, which is not built")
+        ey, em = map(int, rev["end"].split("-"))
+        apr, term, age = float(rev["apr"]), int(rev["term"]), int(rev["age"])
+        if not (0 < apr < 50) or term <= age or age < 0:
+            raise ValueError(f"revolving pool apr {apr}, term {term}, age {age} out of range")
+        reinvestment = {
+            "reinvestEndDate": month_end(ey, em).isoformat(), "target": target,
+            "reinvestScheduledPrincipal": True, "reinvestPrepayments": True, "reinvestRecoveries": False,
+            "templates": [{"allocationPct": 100.0, "price": 100.0, "amortizationType": "Amortizing",
+                           "couponRate": apr, "termMonths": term, "ageMonths": age, "dayCount": "30/360",
+                           "serviceFee": 0.0}],
+        }
     deal = {
         "dealName": f["name"], "dealType": "auto_abs", "cutoffDate": f["cutoff"],
         "closingDate": f["closing"], "firstPaymentDate": f["first_dist"],
         "balanceAtIssuance": pool, "collateralBalance": pool,
         "tranches": tranches,
         **({"firstPeriodCollateralPolicy": "Fold"} if fold else {}),
+        **({"reinvestment": reinvestment} if reinvestment else {}),
         "expenses": [
             {"expenseName": "ServicingFee", "groupNum": 1, "formula": serv,
              "description": f"Servicing fee: 1/12 of {f['servicing_pct']}% of the Pool Balance"
@@ -655,8 +692,13 @@ def build_run(f: dict) -> dict:
                     vec[str(k)] = {"cprVector": v}
                 sc["calcCollateral"]["assumptions"].update(prepaymentType="SMM", cpr=0.0)
                 sc["calcCollateral"]["assetAssumptions"] = vec
+            if reinvestment:
+                # The bought pools prepay at the scenario's ABS, each from its own age (the engine's
+                # reinvestment assumptions; the rep lines keep their own vectors).
+                sc["waterfall"]["assumptions"] = {"cpr": s, "cdr": 0.0, "severity": 0.0, "delinquency": 0.0,
+                                                  "advancing": 0.0, "prepaymentType": "ABS"}
             if basis == "walToCall":
-                sc["waterfall"] = {"triggerForecasts": [{"alwaysTrigger": True, "groupNum": 1,
+                sc["waterfall"] = {**sc["waterfall"], "triggerForecasts": [{"alwaysTrigger": True, "groupNum": 1,
                                                          "triggerName": "CleanUp"}]}
             if sc["expectedWal"]:
                 scenarios.append(sc)
