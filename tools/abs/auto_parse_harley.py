@@ -168,6 +168,19 @@ def parse(html: str) -> dict:
                         continue
                     r = round(float(idx.group(1)) + r, 6)
                 rates[cls_name(mm.group(1))] = r
+        floats: dict[str, dict] = {}
+        # A cover floater whose ABS Tables assume no index level (2014-1, 2015-1, 2015-2): index +
+        # spread, no rate (FACTS.md classes[].rate_index). The index: "The interest rate on the
+        # floating rate notes will be based on one-month LIBOR."
+        one_m = find(r"interest rate on the floating rate notes will be based on one-month LIBOR", T)
+
+        def floater(c: str, cell: str, row: list) -> None:
+            fm = re.fullmatch(r"LIBOR\s*\+\s*" + PCT, cell.strip())
+            if fm and one_m:
+                floats[cls_name(c)] = {"rate_index": "Libor1M", "spread": float(fm.group(1))}
+            else:
+                refuse.append(f"Class {c} floats ({' '.join(row[1:4])}): index/spread not read")
+
         if not bal and not rates:
             # 2019-A: the assumptions name neither; the cover's sizes and (fixed) rates.
             how = "cover: class sizes and interest rates (the ABS Tables' assumptions state none)"
@@ -185,9 +198,15 @@ def parse(html: str) -> dict:
                         # 0.80% LIBOR + 0.30% ; ..." - two classes merged in one row: never dropped.
                         mg = re.fullmatch(r"Class " + CLS + r" Notes\s+Class " + CLS + r" Notes", r[0])
                         if mg:
-                            if re.search(r"LIBOR|SOFR|Benchmark", " ".join(r)):
-                                refuse.append(f"Class {mg.group(2)} floats ({' '.join(r[1:4])}) and the ABS Tables "
-                                              "assume no index level: builder-queue/floating-class-no-assumed-index.md")
+                            # Split the merged cells: "164,000,000 164,000,000", "0.80% LIBOR + 0.30%".
+                            cells = [x for x in r[1:] if not re.fullmatch(r"[$%\s]*", x)]
+                            bm = re.fullmatch(r"([\d,.]+)\s+([\d,.]+)", cells[0]) if cells else None
+                            rm = re.fullmatch(r"(\d+\.\d+%)\s+(LIBOR\s*\+\s*\d+\.\d+%)", cells[1]) if len(cells) > 1 else None
+                            if bm and rm:
+                                a, bb = cls_name(mg.group(1)), cls_name(mg.group(2))
+                                bal[a], bal[bb] = num(bm.group(1)), num(bm.group(2))
+                                rates[a] = cell_num(rm.group(1))
+                                floater(mg.group(2), rm.group(2), r)
                             else:
                                 refuse.append(f"cover row merges Class {mg.group(1)} and Class {mg.group(2)}: not read")
                             continue
@@ -197,8 +216,7 @@ def parse(html: str) -> dict:
                             rt = cell_num(r[ri])
                             if re.search(r"LIBOR|SOFR|Benchmark", " ".join(r)):
                                 # 2015-2: "LIBOR+0.25%" on the cover, no LIBOR level in the bullets.
-                                refuse.append(f"Class {mm.group(1)} floats ({' '.join(r[1:4])}) and the ABS Tables "
-                                              "assume no index level: builder-queue/floating-class-no-assumed-index.md")
+                                floater(mm.group(1), r[ri], r)
                             elif rt is None:
                                 refuse.append(f"Class {mm.group(1)} cover rate '{r[ri]}' not a fixed rate")
                             else:
@@ -216,7 +234,13 @@ def parse(html: str) -> dict:
             refuse.append("interest not stated pro rata across the classes")
         classes = []
         for c, b in bal.items():
-            e = {"name": c, "balance": b, "rate": rates[c], "dayCount": days.get(c, "30/360")}
+            if c in floats:
+                e = {"name": c, "balance": b, **floats[c], "dayCount": days.get(c, "30/360")}
+            elif c in rates:
+                e = {"name": c, "balance": b, "rate": rates[c], "dayCount": days.get(c, "30/360")}
+            else:
+                refuse.append(f"Class {c}: no rate read")
+                continue
             if ip and (not ip.group(1) or c.startswith("A")):
                 e["interest_group"] = "A"  # interest concurrently and pro rata
             g = re.fullmatch(r"(A\d+)[A-Z]", c)
@@ -225,7 +249,8 @@ def parse(html: str) -> dict:
                     refuse.append(f"Class {c} split without the pro rata principal sentence")
                 e["principal_group"] = g.group(1)
             classes.append(e)
-        put("classes", classes, how + " (index level as assumed); summary: day counts")
+        put("classes", classes, how + (" (floaters: cover index + spread, no assumed level)" if floats else
+                                       " (index level as assumed)") + "; summary: day counts")
 
     with reading("replines"):
         m = find(r"each scheduled monthly payment on each contract is scheduled to be made and is made on the last day "
