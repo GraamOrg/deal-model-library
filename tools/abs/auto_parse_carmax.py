@@ -181,6 +181,21 @@ def parse(html: str) -> dict:
         if m:
             put("oc_target_pct", float(m.group(1)), "overcollateralization target: fixed share of the cutoff pool")
             put("oc_base", "initial", "overcollateralization target: Pool Balance as of the Cutoff Date")
+        # CAOT-2017-3: "will be an amount equal to (i) with respect to any Distribution Date on or
+        # prior to the date on which the aggregate principal amount of the Class A-2 Notes is paid in
+        # full, 0.60% of the Pool Balance as of the Cutoff Date, and (ii) with respect to any
+        # Distribution Date after the date on which the aggregate principal amount of the Class A-2
+        # Notes is paid in full, 0.50% of the Pool Balance as of the Cutoff Date."
+        s = None if m else find(r"Overcollateralization Target Amount will be (?:an amount )?(?:equal to )?\(i\) with respect to any "
+                      r"Distribution Date on or prior to the date on which the aggregate principal amount of the Class " + CLS +
+                      r" Notes is paid in full, " + PCT + r" of the Pool Balance as of the Cutoff Date,? and \(ii\) with respect "
+                      r"to any Distribution Date after the date on which the aggregate principal amount of the Class " + CLS +
+                      r" Notes is paid in full, " + PCT + r" of the Pool Balance as of the Cutoff Date\.", T)
+        if s and cls_name(s.group(1)) == cls_name(s.group(3)):
+            put("oc_target_pct", float(s.group(2)), "overcollateralization target: cutoff-pool share until the named class is paid")
+            put("oc_base", "initial", "overcollateralization target: Pool Balance as of the Cutoff Date")
+            put("oc_after_paid", {"class": cls_name(s.group(1)), "pct": float(s.group(4))},
+                "overcollateralization target: cutoff-pool share after the named class is paid in full")
     # "pool balance is 10% or less of ..."; CAOT 2012-2014: "if the Pool Balance as of the close of
     # business on the last day of the related Collection Period was 10% or less of ...".
     m = find(r"pool balance (?:as of the close of business on the last day of the related Collection Period )?"
