@@ -109,7 +109,7 @@ def parse(html: str) -> dict:
         put("deal_id", f"MBALT-{m.group(1)}-{m.group(2)}", "cover")
 
     with reading("cutoff"):
-        m = find(r'"Cutoff Date" means the close of business on ' + DATE, T)
+        m = find(r'"\s*Cutoff Date\s*" means the close of business on ' + DATE, T)
         put("cutoff", to_date(m), "glossary")
     with reading("closing"):
         m = find(r"the Closing Date is " + DATE, T)
@@ -190,16 +190,40 @@ def parse(html: str) -> dict:
     put("other_fees", 0, "ABS table assumptions")
 
     with reading("reserve"):
-        m = find(r'"Reserve Fund Deposit\s*" means an amount equal (?:to )?(?:at least )?(?:\$([\d,.]+)\s*,?\s*(?:or,?|representing)\s*)?([\d.]+)% of the Cutoff Date Aggregate Securitization Value', T)
+        m = find(r'"\s*Reserve Fund Deposit\s*" means an amount equal (?:to )?(?:at least )?(?:\$([\d,.]+)\s*,?\s*(?:or,?|representing)\s*)?([\d.]+)% of the Cutoff Date Aggregate Securitization Value', T)
         pct = float(m.group(2))
         put("_reserve_dollars", num(m.group(1).rstrip(".,")) if m.group(1) else None, "glossary")
         put("reserve_pct_cutoff", pct, "glossary")
     with reading("target overcollateralization"):
-        m = find(r'"Target Overcollateralization Amount" means, with respect to any Payment Date, ([\d.]+)% of the Cutoff Date Aggregate Securitization Value\.', T)
-        put("oc_target_pct", float(m.group(1)), "glossary")
-        put("oc_base", "initial", "glossary")
+        m = find(r'"\s*Target Overcollateralization Amount\s*" means, with respect to any Payment Date, ([\d.]+)% of the Cutoff Date Aggregate Securitization Value\.', T)
+        if m:
+            put("oc_target_pct", float(m.group(1)), "glossary")
+            put("oc_base", "initial", "glossary")
+        else:
+            # 2017-A: "(i) prior to the Payment Date on which the Class A-2B Notes are paid in full,
+            # 17.50% of the Cutoff Date Aggregate Securitization Value and (ii) after the Payment Date
+            # on which the Class A-2B Notes are paid in full, 16.50% ...". The payoff date itself is in
+            # neither clause; the builder keeps the first share through it (`oc_after_paid`).
+            m = find(r'"\s*Target Overcollateralization Amount\s*" means, with respect to any Payment Date,? \(i\) prior to '
+                     r"the Payment Date on which the Class (" + CLS + r") Notes are paid in full, ([\d.]+)% of the Cutoff "
+                     r"Date Aggregate Securitization Value,? and \(ii\) (on and )?after the Payment Date on which the Class \1 Notes "
+                     r"are paid in full, ([\d.]+)% of the Cutoff Date Aggregate Securitization Value\.", T)
+            c = cls_name(m.group(1))
+            names = [x["name"] for x in f.get("classes", [])]
+            put("oc_target_pct", float(m.group(2)), "glossary")
+            put("oc_base", "initial", "glossary")
+            put("oc_after_paid", {"classes": [c] if c in names else [x for x in names if x.startswith(c)],
+                                  "pct": float(m.group(4))}, "glossary")
+            if m.group(3):
+                # 2015-A, 2015-B, 2016-A: "(ii) on and after the Payment Date on which the Class A-2 Notes
+                # are paid in full, 16.50%": the payoff date itself takes the lower share, so the
+                # principal that pays the class off is figured on it. The builder's `oc_after_paid`
+                # steps on the date after.
+                put("_refuse", "OC target steps down ON the Payment Date the Class A-2 Notes are paid in full "
+                    "(\"on and after\"); oc_after_paid steps the date after (builder-queue/oc-target-steps-at-class-payoff.md)",
+                    "glossary")
     with reading("clean up call"):
-        m = find(r'"Optional Purchase" means[^.]*?Note Balance of the Notes is (\d+)% or less of the Initial Note Balance', T)
+        m = find(r'"\s*Optional Purchase\s*" means[^.]*?Note Balance of the Notes is (\d+)% or less of the Initial Note Balance', T)
         put("cleanup_pct", float(m.group(1)), "glossary")
         put("cleanup_basis", "notes", "glossary")
 
@@ -217,32 +241,38 @@ def parse(html: str) -> dict:
                 rows += v
             elif on and k == "p" and not re.fullmatch(r"(?:[A-Z]{1,2}-\d+|\d{1,3}|Table of Contents|PROfilePageNumberReset\S*)", v):
                 break
-        opening, cash, sv, first_month, opening_month = None, [], [], None, None
+        parsed = []
         for r in rows:
             mm = re.fullmatch(r"(\w+) (\d{4})", r[0])
-            if not mm or not MONTHS.get(mm.group(1).lower()) or len(r) != 4:
+            if not mm or not MONTHS.get(mm.group(1).lower()) or len(r) not in (2, 4):
                 raise ValueError(f"unread schedule row {r}")
-            v, pay, res = amount(r[1]), amount(r[2]), amount(r[3])
-            if opening is None:
-                if pay or res:
-                    raise ValueError("schedule opens with a payment")
-                opening = v
-                opening_month = f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}"
-                continue
-            if first_month is None:
-                # "Ending" tables (2018-B on): the opening row is the cutoff month, the first payments
-                # are on the next row. "Beginning" tables (2018-A and earlier): each row's value is
-                # the value at the start of its month, so the opening row is the month after the
-                # cutoff and the cash beside a value is the previous month's ("December 2017 ;
-                # 1,500,004,414.83 ; - ; -", cutoff November 30, 2017, "the lessees make their
-                # remaining lease payments starting in December 2017"): the first payments are the
-                # opening row's month.
-                first_month = (opening_month if basis == "Beginning"
-                               else f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}")
-            sv.append(v)
-            cash.append(pay + res)
-        if not opening or len(cash) < 12:
+            ym = f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}"
+            parsed.append((ym, amount(r[1]), *((amount(r[2]), amount(r[3])) if len(r) == 4 else (0.0, 0.0))))
+        if len(parsed) < 13 or any(len(p) == 2 for p in parsed[1:]):
             raise ValueError("no schedule")
+        opening, opening_month = parsed[0][1], parsed[0][0]
+        if parsed[0][2] or parsed[0][3]:
+            # "Beginning" values with the month's own cash beside them (2016-A: "February 2016 ;
+            # 1,560,009,098.90 ; 27,706,326.85 ; 0.00", cutoff January 31, 2016): the value after a
+            # month's cash is the next row's; after the last row's, nothing.
+            if basis != "Beginning":
+                raise ValueError("an Ending schedule opens with a payment")
+            first_month = opening_month
+            if parsed[-1][1] > 0.005 * opening:
+                raise ValueError(f"schedule read to {parsed[-1][0]} still at {parsed[-1][1]:,.2f} (a continuation unread)")
+            cash = [p + q for _, _, p, q in parsed]
+            sv = [v for _, v, _, _ in parsed[1:]] + [0.0]
+        else:
+            # An opening row with no cash, then each month's cash and the value after it. "Ending"
+            # tables (2018-B on): the opening row is the cutoff month. 2017-A and 2018-A head the same
+            # layout "Beginning" and label the opening row the month after the cutoff ("December
+            # 2017 ; 1,500,004,414.83 ; - ; -", cutoff November 30, 2017, "the lessees make their
+            # remaining lease payments starting in December 2017"; each later value is the one after
+            # the cash beside it): the first payments are in the opening row's month.
+            first_month = opening_month if basis == "Beginning" else parsed[1][0]
+            cash = [p + q for _, _, p, q in parsed[1:]]
+            sv = [v for _, v, _, _ in parsed[1:]]
+        opening_month_expected = "after" if basis == "Beginning" else "cutoff"
         if sv[-1] > 1:
             raise ValueError(f"schedule read to {len(cash)} months ends at {sv[-1]:,.2f}, not 0 (a continuation unread)")
         # The opening row is the cutoff month's ending value (cutoff August 31: "August 2026 ;
@@ -253,7 +283,7 @@ def parse(html: str) -> dict:
         cut = f.get("cutoff", "")
         cy, cm = int(cut[:4]), int(cut[5:7])
         after_cut = f"{cy + cm // 12:04d}-{cm % 12 + 1:02d}"
-        if opening_month != (after_cut if basis == "Beginning" else cut[:7]) or first_month != after_cut:
+        if opening_month != (after_cut if opening_month_expected == "after" else cut[:7]) or first_month != after_cut:
             raise ValueError(f"{basis} schedule opens {opening_month}, the cutoff is {cut}")
         prev, implied, by_month = opening, [], []
         for t, (c, v) in enumerate(zip(cash, sv), 1):
