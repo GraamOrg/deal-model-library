@@ -238,7 +238,12 @@ def parse(html: str) -> dict:
                 after = {"classes": fl, "pct": float(m.group(3))}
             put("oc_after_paid", after, "credit enhancement")
     with reading("clean up call"):
-        m = find(r"if the principal amount of the notes on that payment date will be (\d+)% or less of the initial principal amount of the notes", T)
+        # 2018-A on "if the principal amount of the notes on that payment date will be 5% or less of ...";
+        # 2016-A..2017-B "if the principal amount of the notes at the end of the prior month is 5% or
+        # less ..."; 2012-2015 "on any payment date that the principal amount of the notes is 5% or less ..."
+        m = find(r'"clean up call" option to purchase the exchange note on any payment date (?:if|that) the principal '
+                 r"amount of the notes (?:on that payment date will be|at the end of the prior month is|is) (\d+)% or "
+                 r"less of the initial principal amount of the notes", T)
         put("cleanup_pct", float(m.group(1)), "summary")
         put("cleanup_basis", "notes", "summary")
 
