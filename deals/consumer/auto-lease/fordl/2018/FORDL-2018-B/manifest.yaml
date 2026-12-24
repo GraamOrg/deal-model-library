@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FORDL-2018-B
+name: Ford Credit Auto Lease Trust 2018-B
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: fordl
+  vintage: 2018
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2018-09-21
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1751960/000110465918057821/a18-28056_8424b2.htm
+  sha256: 1581e81b459f86040c09e8806b5e137cba8a1b6368d6d462cd85a1e3ca629209
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_fordl ea9546fa4bdd, auto.py 70d4ce34d674)
+  sha256: 74913eafdd3c83d94c9143eb1d438d962b4bdd0192d93c7ab72a4e106ae7948c
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 84/84
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 84
+    tie: 84
+    break: 0
+    not_run: 0
+  breaks: []

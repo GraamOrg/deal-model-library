@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMWLT-2023-2
+name: BMW Vehicle Lease Trust 2023-2
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: bmwlt
+  vintage: 2023
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2023-10-11
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1991884/000092963823002717/bmw2023-2_424b5.htm
+  sha256: b9578ba9233ad57ac132748637b41448a2bfc6f7a1939f13b9afd4c4db56dde4
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_bmwlt 9c91c4602146, auto.py 70d4ce34d674)
+  sha256: 1b209ed9a5e82ec0ba0c363d762544327d8793ec758b7962b1d5907190e10ee3
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

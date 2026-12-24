@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FORDL-2015-B
+name: Ford Credit Auto Lease Trust 2015-B
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: fordl
+  vintage: 2015
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2015-10-27
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1655152/000110465915072179/a15-21166_1424b2.htm
+  sha256: 95071a86d1f723af052d24f1eff922b893c40a46f5d263bce4a461c0df4fbd8e
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_fordl ea9546fa4bdd, auto.py 70d4ce34d674)
+  sha256: 84de5e8c04121e153c6247c446c99401ea96c0f77545e21642c3bf699d49c7ac
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 54/54
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 54
+    tie: 54
+    break: 0
+    not_run: 0
+  breaks: []

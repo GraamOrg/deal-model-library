@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CRVNA-2024-P3
+name: Carvana Auto Receivables Trust 2024-P3
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: crvna
+  vintage: 2024
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2024-09-17
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1999856/000119312524217800/d887428d424b5.htm
+  sha256: 5b1ed22af419704cadceae2679d04b6c142a679adbe77e6f86475b6e713653d2
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_carvana 6580a1082535, auto.py 70d4ce34d674)
+  sha256: 423addc8d47ba375f0a664c89b5ffbda6863f25c8d16735168b07ae6b29fcfec
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 70/70
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 70
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MBALT-2013-A
+name: Mercedes-Benz Auto Lease Trust 2013-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: mbalt
+  vintage: 2013
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2013-04-24
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1574448/000090514813000496/efc13-308_424b2.htm
+  sha256: a57184b6186cd42e9cc719c26134536c8af78269b419622fbe5919095f438043
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_mbalt b238b5264f7e, auto.py 70d4ce34d674)
+  sha256: f9afab5d7401c7d77ea4a12d140847a918189ea828635e7a86b4ea2efd2d04d3
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

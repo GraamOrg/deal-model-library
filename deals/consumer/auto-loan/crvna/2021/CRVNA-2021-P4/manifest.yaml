@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CRVNA-2021-P4
+name: Carvana Auto Receivables Trust 2021-P4
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: crvna
+  vintage: 2021
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2021-12-29
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1845213/000119312521366267/d243685d424b5.htm
+  sha256: f8cef604563e2ef7ec13c4f6574359e264aba7ea639b2aaad990f0cf1d2f843f
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_carvana 6580a1082535, auto.py 70d4ce34d674)
+  sha256: 6bffe4c7fa79988764d3397a2c9e09211f23c5eefea2d5dc37e8067122edf632
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 70/70
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 70
+    break: 0
+    not_run: 0
+  breaks: []

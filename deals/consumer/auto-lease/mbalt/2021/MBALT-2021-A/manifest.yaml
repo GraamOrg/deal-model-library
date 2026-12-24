@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MBALT-2021-A
+name: Mercedes-Benz Auto Lease Trust 2021-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: mbalt
+  vintage: 2021
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2021-01-27
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1835747/000114036121001930/brhc10019161_424b2.htm
+  sha256: 0d6d3fb01adcd840196826200218a74bdac00832ce8bfe796634673ef3c470e7
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_mbalt b238b5264f7e, auto.py 70d4ce34d674)
+  sha256: 434f051bfdb9088020d5230861fd85e3c7883265d2b2e2025a5a8b304dac5cef
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

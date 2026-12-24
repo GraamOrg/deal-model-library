@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: VWALT-2022-A
+name: Volkswagen Auto Lease Trust 2022-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: vwalt
+  vintage: 2022
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2022-06-14
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1916379/000119312522170888/d258772d424b5.htm
+  sha256: ffb0309a4a8cf2005564784344ff8a3b9466e7ac0b040a83ba00a09e35b004fd
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_vwalt e906132730c4, auto.py 70d4ce34d674)
+  sha256: 473fe7aa310adc6168ade7a9d81fcff92efe5d7e23b3e324595c2ac5c7de23d1
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

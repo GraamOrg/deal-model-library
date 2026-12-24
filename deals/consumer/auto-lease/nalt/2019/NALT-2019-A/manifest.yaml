@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: NALT-2019-A
+name: Nissan Auto Lease Trust 2019-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: nalt
+  vintage: 2019
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2019-04-15
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1771458/000119312519103957/d696867d424b5.htm
+  sha256: dde67e855cbbc0c1cd086912d743053c2b31da2cb473d82a63ec26741d01f8c0
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_nalt cf1ec9e0b606, auto.py 70d4ce34d674)
+  sha256: 50779eafd887eb93d53b88ec107b770ee2553af157553b14ee51cc3f1b87cea5
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 25/25
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 25
+    tie: 25
+    break: 0
+    not_run: 0
+  breaks: []

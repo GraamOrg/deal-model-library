@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: VWALT-2012-A
+name: Volkswagen Auto Lease Trust 2012-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: vwalt
+  vintage: 2012
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2012-06-21
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1551623/000119312512272449/d366737d424b5.htm
+  sha256: 13ed855690906499b42782baf08de437ce02e6bc4c001ac0cd4f8688a3fb1465
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_vwalt e906132730c4, auto.py 70d4ce34d674)
+  sha256: cdc2d1b2937b75eec3a36b9732752127911070f894939422e6573a431a930301
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

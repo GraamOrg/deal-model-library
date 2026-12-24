@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: VWALT-2020-A
+name: Volkswagen Auto Lease Trust 2020-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: vwalt
+  vintage: 2020
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2020-12-03
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1830486/000119312520304490/d63319d424b5.htm
+  sha256: d96daf5c0b8dd099d54f05f7f4cbbb5de87edea7959a420fd65ed5b08a71882b
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_vwalt e906132730c4, auto.py 70d4ce34d674)
+  sha256: 3431883f98456461ee7c77681fea1b9c1e20111d6661f50d1e7b3fda3ad44d80
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FORDL-2014-B
+name: Ford Credit Auto Lease Trust 2014-B
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: fordl
+  vintage: 2014
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2014-07-29
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1614404/000110465914053266/a14-17324_6424b2.htm
+  sha256: 02990f81e72510fa1cb193f9a39790883c84f3b8fd91dff1953697fbc30f7e37
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_fordl ea9546fa4bdd, auto.py 70d4ce34d674)
+  sha256: 5d04b9603be923d9bcd84da9c5e09aade060caa9444629cdfd490e32124a34f8
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 54/54
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 54
+    tie: 54
+    break: 0
+    not_run: 0
+  breaks: []

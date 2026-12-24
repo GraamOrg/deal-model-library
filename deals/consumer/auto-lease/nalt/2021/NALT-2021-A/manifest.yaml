@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: NALT-2021-A
+name: Nissan Auto Lease Trust 2021-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: nalt
+  vintage: 2021
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2021-10-26
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1886591/000119312521305537/d208718d424b5.htm
+  sha256: 9a9764da7388872634f9a963c19c6f198f929cd9d392d832623c115a07606523
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_nalt cf1ec9e0b606, auto.py 70d4ce34d674)
+  sha256: 091e451a22810e9b69178f545fc12647f66c7d6d4690e83e572714edb2e2f21b
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 20/20
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 20
+    tie: 20
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: VWALT-2014-A
+name: Volkswagen Auto Lease Trust 2014-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: vwalt
+  vintage: 2014
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2014-02-12
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1598397/000119312514038900/d668606d424b5.htm
+  sha256: 8057ccb1488bb66bcafba8463de0daeed31f7f5f7869c5b809ce58e862178bae
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_vwalt e906132730c4, auto.py 70d4ce34d674)
+  sha256: c151b662b32b0ffa2f07381151d538bf46b2cb4f260b7681ee823132f50fc27d
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

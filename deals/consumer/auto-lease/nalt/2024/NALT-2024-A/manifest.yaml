@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: NALT-2024-A
+name: Nissan Auto Lease Trust 2024-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: nalt
+  vintage: 2024
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2024-01-24
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1999583/000119312524011334/d328309d424b5.htm
+  sha256: d4da5ca49ab6954214df2cff6fdf9d923c723cb100881a234c9c1979fe5472e4
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_nalt cf1ec9e0b606, auto.py 70d4ce34d674)
+  sha256: cb90d8b48bbf90f5dce774ade3fc9fcd1f974f79ac9056a3cb6af7bc27e189ea
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 25/25
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 25
+    tie: 25
+    break: 0
+    not_run: 0
+  breaks: []
