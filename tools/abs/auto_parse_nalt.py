@@ -326,6 +326,9 @@ def parse(html: str) -> dict:
             raise ValueError("no decrement tables")
         if names and set(wal_mat) != names:
             raise ValueError(f"WAL tables for {sorted(wal_mat)}, classes {sorted(names)}")
+        if "ppa_curve" not in f:
+            # Without the curve the builder would run "50%" as 50% ABS flat (BMWLT, MBALT): never emit it.
+            raise ValueError("speeds are percentages of a Prepayment Assumption that was not read")
         put("abs", speeds, "decrement tables (percent of the Prepayment Assumption)")
         put("wal_maturity", wal_mat, "decrement tables to maturity")
     with reading("wal_call"):
