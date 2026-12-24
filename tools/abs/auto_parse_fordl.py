@@ -22,6 +22,9 @@ from ffelp_parse import DATE, MONTHS, Doc, facts_reader, find, num, to_date
 PV_TOLERANCE = 0.001
 #: The widest spread (annual percent) between the rates the printed values imply month by month.
 RATE_SPREAD = 0.05
+#: DATE that also takes a space before the comma ("April 1 , 2018").
+DATE_SP = DATE.replace(r"(\d{1,2}),", r"(\d{1,2})\s?,")
+assert DATE_SP != DATE
 
 
 def cls_name(s: str) -> str:
@@ -134,11 +137,12 @@ def parse(html: str) -> dict:
         put("deal_id", f"FORDL-{m.group(1)}-{m.group(2)}", "cover")
 
     with reading("cutoff"):
-        # 2021-B and earlier: "as of September 1, 2021 , or the "cutoff date.""
-        m = find(r"as of " + DATE + r' ?,? or the "cutoff date', T)
+        # 2021-B and earlier: "as of September 1, 2021 , or the "cutoff date.""; 2016-A..2018-B "as of
+        # April 1 , 2018, or the "cutoff date.""; 2012-2015 "on or after February 1, 2012, the "cutoff date,""
+        m = find(r"(?:as of|on or after) " + DATE_SP + r' ?,? (?:or )?the "cutoff date', T)
         put("cutoff", to_date(m), "summary")
     with reading("closing"):
-        m = find(r"on or about " + DATE + r' ?,? or the "closing date', T)
+        m = find(r"on or about " + DATE_SP + r' ?,? or the "closing date', T)
         put("closing", to_date(m), "summary")
     with reading("first payment date"):
         m = find(r"The first payment date will be " + DATE, T)
@@ -154,7 +158,8 @@ def parse(html: str) -> dict:
                 continue
             for r in v:
                 mm = re.fullmatch(r"Class ([A-Z](?:-\d[a-z]?)?) notes(?: \([\d)(]+\))?", r[0]) if r else None
-                if mm and len(r) >= 3 and re.fullmatch(r"[\d,]+", r[1]):
+                # 2018-B: the first row carries the "$": "Class A-1 notes ; $ 177,000,000 ; ..."
+                if mm and len(r) >= 3 and re.fullmatch(r"(?:\$\s?)?[\d,]+", r[1]):
                     cover.setdefault(cls_name(mm.group(1)), num(r[1]))
             if cover:
                 break
@@ -175,7 +180,8 @@ def parse(html: str) -> dict:
             if abs(bal["A2A"] + bal["A2B"] - cover["A2A"] - cover.get("A2B", 0)) > 1:
                 raise ValueError("A-2 split does not add up to the A-2 notes")
         day_a360 = {"A1"}
-        floaters = {c for c in cover if find(r"Class " + c[0] + "-" + c[1:].lower() + r" notes \([\d)(]+\) ; [\d,]+ ; 30-day average SOFR", T)}
+        floaters = {c for c in cover if find(r"Class " + c[0] + "-" + c[1:].lower() + r" notes \([\d)(]+\) ; (?:\$\s?)?[\d,]+ ; "
+                                               r"(?:30-day average SOFR|one-month LIBOR)", T)}
         classes = []
         for name in bal:
             if name not in rates:
