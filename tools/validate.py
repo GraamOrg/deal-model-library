@@ -319,6 +319,16 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
         want = f"{totals['tie']}/{totals['cells']}" if totals["cells"] else "none"
         if last != want:
             err(f"history's last tieout {last!r} does not match the current tie-out {want!r}")
+
+    # Notes (optional): one per class, about something in the model no printed number tests.
+    notes = m.get("notes")
+    if notes is not None:
+        if not isinstance(notes, list):
+            err("notes must be a list")
+        else:
+            for i, n in enumerate(notes):
+                if not (isinstance(n, dict) and n.get("class") and n.get("note")):
+                    err(f"notes[{i}] needs a class and a note")
     return errors
 
 

@@ -70,6 +70,11 @@ history:                               # newest last; one entry per published mo
     date: 2026-12-18
     change: IO strike floor read from the paired fixed class.
     tieout: 79/81
+
+notes:                                 # optional; one per class, written by the exporter
+  - class: FA
+    note: Coupon formula read from the offering document; the document prints no yield for this
+      class, so no published number tests the coupon.
 ```
 
 ## Status
@@ -89,3 +94,12 @@ to a break; the gate keeps it as long as that class and metric still break.
 `history` is the change log a reader sees. Each entry is one published version of the model:
 what changed (written by the author) and what the tie-out was afterwards, as `tie/cells` (written
 by the gate). Git history keeps the exact diffs.
+
+
+## Notes
+
+`notes` lists, per class, what in the model no printed number tests. Today that is a coupon
+formula (floating, inverse floating, WAC or toggle) read from the offering document for a class the
+document prints no yield for: its WALs and every printed yield tie, but nothing published checks
+the coupon itself. A coupon set by hand, not read from the document, is not published on a note:
+it needs a printed yield that ties.
