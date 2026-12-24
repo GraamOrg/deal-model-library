@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: ALLYA-2014-SN1
+name: Ally Auto Receivables Trust 2014-SN1
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: ally
+  vintage: 2014
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2014-03-05
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1600571/000119312514073430/d682796d424b5.htm
+  sha256: 2c1ab9278070bd794735a1520022bf76a6d7128dcefe3a4f7fa5134af63babc3
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_allyl eee4d250ea7a, auto.py f787470bb6ce)
+  sha256: 32417b5095808b1f181a4bdf3bc4df6b3b197d250086ec8a1234d0f28aa43235
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 80/80
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 80
+    tie: 80
+    break: 0
+    not_run: 0
+  breaks: []

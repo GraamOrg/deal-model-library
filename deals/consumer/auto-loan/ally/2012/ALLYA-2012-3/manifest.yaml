@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: ALLYA-2012-3
+name: Ally Auto Receivables Trust 2012-3
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: ally
+  vintage: 2012
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2012-05-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1550460/000119312512247080/d357186d424b5.htm
+  sha256: b415f1bb3fbee0eab2e133eda1a9e22cee2529952a08ea10d68e1f1313891c59
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ally 085643032fa8, auto.py f787470bb6ce)
+  sha256: b12ca6737cd51f79a7ffe039eeb399ac3ecfa88e4ad6a69eb662ff342951def6
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []

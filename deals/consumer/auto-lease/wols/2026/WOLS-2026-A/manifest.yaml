@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WOLS-2026-A
+name: World Omni Automobile Lease Securitization Trust 2026-A
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: wols
+  vintage: 2026
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2026-03-25
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2111093/000110465926032059/tm268083d10_424b5.htm
+  sha256: 7aaaee3a39af36fbf81fa377f70df905d86e073c041d197e55d865a992995f6b
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_wols b05c73351632, auto.py f787470bb6ce)
+  sha256: 7c9836c506f50aef3271d3afa0acb07e26b21b17d8f86c1cf2a1bc881ee934c2
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 70/70
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 70
+    tie: 70
+    break: 0
+    not_run: 0
+  breaks: []

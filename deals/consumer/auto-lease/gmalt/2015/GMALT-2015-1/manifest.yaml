@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: GMALT-2015-1
+name: GM Financial Automobile Leasing Trust 2015-1
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: gmalt
+  vintage: 2015
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2015-03-25
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1636736/000119312515100223/d890716d424b5.htm
+  sha256: 4db8efee82ee81e444af828ed888fac3aa8aa4070c134fe99700d40563860ab1
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gmalt 62e3fdd2ee25, auto.py f787470bb6ce)
+  sha256: 0288d3b5386b2ea5d88bade89baf5438452d1b44d80f7d1cfba79062b33785bb
+  engine: graam-flows
+  engine_version: 2026.12.21-d81177a
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 112/112
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.21-d81177a
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 112
+    tie: 112
+    break: 0
+    not_run: 0
+  breaks: []
