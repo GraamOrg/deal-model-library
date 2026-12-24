@@ -37,3 +37,8 @@ trustee:
 # at_or_below_pct. Every other yield is point-compared.
 io_tail_bracket:
   at_or_below_pct: -30.0
+  # Owner 2026-12-23, cent rounding: the supplement's payments are rounded to the cent, so each
+  # can be up to half a cent off the engine's. A yield at or below at_or_below_pct that the two
+  # tails do not bracket also ties when the printed yield lies between the yields with every
+  # interest payment this much down and up.
+  cent_rounding: 0.005

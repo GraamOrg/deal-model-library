@@ -134,14 +134,30 @@ def cents_owed(cfs: list[dict]) -> list[dict]:
     return out
 
 
-def in_tail_bracket(printed: float, modeled: float, other: float | None) -> bool:
+def cent_rounded(cfs: list[dict], step: float) -> list[dict]:
+    """``cfs`` with every period's interest moved by ``step`` (half a cent up or down, gate.yaml
+    io_tail_bracket.cent_rounding), never below zero: the most the supplement's payments, rounded
+    to the cent, can differ from the engine's."""
+    out = []
+    for cf in cfs:
+        row = dict(cf)
+        interest = float(cf.get("interest") or 0.0)
+        if interest > 0:
+            row["interest"] = max(0.0, interest + step)
+        out.append(row)
+    return out
+
+
+def in_tail_bracket(printed: float, modeled: float, other: float | None,
+                    rounded: tuple = ()) -> bool:
     """gate.yaml io_tail_bracket: a deep-negative interest-only yield ties when the printed yield
-    lies between the engine's yield and its yield with the sub-cent tail paid as owed, within the
-    yield tolerance."""
+    lies between the engine's yield and its yield with the sub-cent tail paid as owed, or the
+    yields with every interest payment half a cent either way (``rounded``), within the yield
+    tolerance."""
     if other is None or not BRACKET or printed > float(BRACKET["at_or_below_pct"]):
         return False
-    lo, hi = sorted((modeled, other))
-    return lo - TOL["yield_pct"] <= printed <= hi + TOL["yield_pct"]
+    ys = [modeled, other, *(y for y in rounded if y is not None)]
+    return min(ys) - TOL["yield_pct"] <= printed <= max(ys) + TOL["yield_pct"]
 
 
 def price_class(engine: Engine, cfs: list[dict], terms: dict, settle: str, price: float,
@@ -378,11 +394,32 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
                         except EngineError:
                             o = None
                         other = round(float(o), 3) if o is not None else None
+                        rounded: tuple = ()
+                        half = float(BRACKET.get("cent_rounding") or 0.0)
+                        if other is not None and half and not in_tail_bracket(float(e["yield"]), modeled, other):
+                            # The lower of the two ways of paying the tail with every payment half
+                            # a cent down, the higher with every payment half a cent up.
+                            owed = cents_owed(cfs)
+                            low, high = (cfs, owed) if modeled <= other else (owed, cfs)
+                            ys = []
+                            for flows, step in ((low, -half), (high, half)):
+                                try:
+                                    y = price_class(engine, cent_rounded(flows, step), terms, settle, price).get("yield")
+                                except EngineError:
+                                    y = None
+                                ys.append(round(float(y), 3) if y is not None else None)
+                            rounded = tuple(ys)
                         if in_tail_bracket(float(e["yield"]), modeled, other):
                             r["status"] = "tie"
                             r["note"] = "; ".join(x for x in (r["note"], (
                                 f"ties between the engine's two ways of paying the sub-cent tail "
                                 f"interest ({fmt(modeled, 3)} carried, {fmt(other, 3)} as owed)")) if x)
+                        elif in_tail_bracket(float(e["yield"]), modeled, other, rounded):
+                            r["status"] = "tie"
+                            r["note"] = "; ".join(x for x in (r["note"], (
+                                f"ties with its payments rounded to the cent ({fmt(rounded[0], 3)} to "
+                                f"{fmt(rounded[1], 3)} with every interest payment half a cent down "
+                                f"or up)")) if x)
                 else:
                     r["status"] = "tie" if modeled < float(e["yieldMax"]) else "break"
 
