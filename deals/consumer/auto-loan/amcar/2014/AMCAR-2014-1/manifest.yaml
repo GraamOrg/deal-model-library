@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: AMCAR-2014-1
+name: AmeriCredit Automobile Receivables Trust 2014-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: amcar
+  vintage: 2014
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2014-03-20
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1602190/000119312514097279/d692838d424b5.htm
+  sha256: 3845b109e48b6777e94aa50875c12f7c20693a1a98687df0aeb7d9d60cbabf8f
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gm 70b9a734dee6, auto.py ce6b35ecb9a4)
+  sha256: bcd1de051ba73ced784732dfd0c3bc7147adebbec9e2a16858f0d5d30e3960fc
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

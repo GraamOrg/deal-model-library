@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMWLT-2016-1
+name: BMW Vehicle Lease Trust 2016-1
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: bmwlt
+  vintage: 2016
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2016-02-17
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1663274/000092963816001172/a69976_424b5.htm
+  sha256: 4334a6f420f2c36c0061a45308d8ff557e12fc61ebf740a01fff4b2575d75b1e
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_bmwlt 3d3f532e9103, auto.py ce6b35ecb9a4)
+  sha256: eb6fe8fa68f03cfa615f1fd35c031b67a52f2bcbae079536c63b326f45f0e291
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

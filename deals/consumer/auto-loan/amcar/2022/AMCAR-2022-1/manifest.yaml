@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: AMCAR-2022-1
+name: AmeriCredit Automobile Receivables Trust 2022-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: amcar
+  vintage: 2022
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2022-03-16
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1910595/000119312522074554/d309198d424b5.htm
+  sha256: 83261ee74b01020959cfab8bf43837532d29fe5299fe51bc38a8c73425e397fc
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gm 70b9a734dee6, auto.py ce6b35ecb9a4)
+  sha256: 8996c9352bf79df3c80707404264fbe12e9f9539463397e48453c0cd672509ec
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 48/48
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 48
+    tie: 48
+    break: 0
+    not_run: 0
+  breaks: []

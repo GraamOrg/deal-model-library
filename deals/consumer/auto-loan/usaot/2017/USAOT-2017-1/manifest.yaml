@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: USAOT-2017-1
+name: USAA Auto Owner Trust 2017-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: usaot
+  vintage: 2017
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2017-09-20
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1713660/000119312517285194/d360583d424b5.htm
+  sha256: 1afe778b7237614dd4b3d8a56f00618f566d7ebc9d52bed43dcd829ac4b109ab
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_usaa f5f79bbb4499, auto.py ce6b35ecb9a4)
+  sha256: 2940773051d32c6556b48b0f3046db086d821c0f4c30fbd4ab0a9471b44f134d
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

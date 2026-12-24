@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: AMCAR-2017-4
+name: AmeriCredit Automobile Receivables Trust 2017-4
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: amcar
+  vintage: 2017
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2017-11-15
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1718362/000119312517338927/d489824d424b5.htm
+  sha256: d89c022f7e33555a44b8e5a573fe021dcc9cfdf5110cf56ac02c7ffe97b02e30
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gm 70b9a734dee6, auto.py ce6b35ecb9a4)
+  sha256: 1d245d25ab7616e3cb64dac5cb853fd8e38f9dd9ea58dc5d57c8ec5e8ec49a60
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []

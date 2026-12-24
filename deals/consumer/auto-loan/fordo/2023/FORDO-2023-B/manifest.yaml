@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FORDO-2023-B
+name: Ford Credit Auto Owner Trust 2023-B
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: fordo
+  vintage: 2023
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2023-06-26
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1977224/000110465923074221/tm2318535d6_424b2.htm
+  sha256: 22e33c7ea2f9081ef517bc8b48c2e6c31b565136cacd4bc61848f065a43f1da9
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ford c1d59fe755dc, auto.py ce6b35ecb9a4)
+  sha256: 77f95e41ee5be71fcf103afe391defd1434b29810e7ef9df12cce3afba014878
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 84/84
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 84
+    tie: 84
+    break: 0
+    not_run: 0
+  breaks: []

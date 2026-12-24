@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: AMCAR-2020-2
+name: AmeriCredit Automobile Receivables Trust 2020-2
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: amcar
+  vintage: 2020
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2020-07-22
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1814917/000119312520194065/d74883d424b5.htm
+  sha256: c9fc1cbd9dfa9fa2e07647c7b3a71aa00151df9b3cdd2eeddcce0e85ee9d37dc
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gm 70b9a734dee6, auto.py ce6b35ecb9a4)
+  sha256: dc2dc3ada18af4e730a817c542473db772cec70c1cfa05e6a7185bc29912407c
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 56/56
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 56
+    tie: 56
+    break: 0
+    not_run: 0
+  breaks: []

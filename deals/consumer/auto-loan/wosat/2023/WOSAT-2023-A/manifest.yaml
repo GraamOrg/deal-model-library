@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WOSAT-2023-A
+name: World Omni Select Auto Trust 2023-A
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: wosat
+  vintage: 2023
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2023-03-15
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1966071/000110465923031801/tm237753d9_424b5.htm
+  sha256: 196f1307d5130f7eaada250ed71baa9361a5f720f3d347e291d38d7138e151dc
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_worldomni b61e224d7f24, auto.py ce6b35ecb9a4)
+  sha256: 735c8c450a71b5b23818d4427e029274eaa19377a129b9cd508c06749678ec31
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 80/80
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 80
+    tie: 80
+    break: 0
+    not_run: 0
+  breaks: []

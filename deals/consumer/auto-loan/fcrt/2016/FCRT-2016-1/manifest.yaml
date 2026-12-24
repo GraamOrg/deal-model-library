@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FCRT-2016-1
+name: Capital Auto Receivables Asset Trust 2016-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: fcrt
+  vintage: 2016
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2016-03-16
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1668186/000119312516501693/d246503d424b5.htm
+  sha256: cc19b7a88a5183cb77d01e94542c4c3d9f7d52794e8decffca91a05aba359fe9
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ally fec993f8628d, auto.py ce6b35ecb9a4)
+  sha256: 94e486fff288ca44250fae0f7e5a3cc8029ec6641b9711306825fe4079ebd8d9
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 112/112
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 112
+    tie: 112
+    break: 0
+    not_run: 0
+  breaks: []

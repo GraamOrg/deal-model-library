@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FORDO-2012-C
+name: Ford Credit Auto Owner Trust 2012-C
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: fordo
+  vintage: 2012
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2012-07-25
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1554326/000110465912049763/a12-16360_6424b2.htm
+  sha256: cdc3c3fff8282b546624225b81b8d44eac143d98322979ac3ee43f63946e81a1
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ford c1d59fe755dc, auto.py ce6b35ecb9a4)
+  sha256: f89abb1a3fb91cc3a4443d23165c1492830c29943ff3c0475729a48fdf7a239f
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 84/84
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 84
+    tie: 84
+    break: 0
+    not_run: 0
+  breaks: []

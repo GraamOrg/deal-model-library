@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FORDO-2015-A
+name: Ford Credit Auto Owner Trust 2015-A
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: fordo
+  vintage: 2015
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2015-03-24
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1636498/000110465915020982/a15-6652_4424b2.htm
+  sha256: 60c81ffd04a9ba9320b5290ebba4723b697740740819c37a1a77cf5b9d7e63ad
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ford c1d59fe755dc, auto.py ce6b35ecb9a4)
+  sha256: b0143aeecce8d91e50dfe53ad5d60661e88a09bc348d582bb2e195edc97ba724
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 96/96
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 96
+    tie: 96
+    break: 0
+    not_run: 0
+  breaks: []

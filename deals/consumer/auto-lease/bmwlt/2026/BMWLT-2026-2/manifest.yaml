@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMWLT-2026-2
+name: BMW Vehicle Lease Trust 2026-2
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: bmwlt
+  vintage: 2026
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2026-10-14
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/2153325/000092963826003875/bmw2026-2_424b5.htm
+  sha256: 5334e7b3f22db4d99217612d65c1b6592ad57747d85986d4031dfba04c2a4b8b
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_bmwlt 3d3f532e9103, auto.py ce6b35ecb9a4)
+  sha256: c4e9121e7e04df40edcc7b9202aee8b9387132ee138eca1f89d7d333516d09cb
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

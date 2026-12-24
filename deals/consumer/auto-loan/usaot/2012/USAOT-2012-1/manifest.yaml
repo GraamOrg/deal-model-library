@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: USAOT-2012-1
+name: USAA Auto Owner Trust 2012-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: usaot
+  vintage: 2012
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2012-09-19
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1557913/000093041312005230/c70944_424b5.htm
+  sha256: 5300286346e05a3a75358e17db09f6f5a4bd111a633d9f922e7b884cd5113a40
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_usaa f5f79bbb4499, auto.py ce6b35ecb9a4)
+  sha256: 2fa32dffaec43d4b01c201792a09bbeedc06804efc45ea96675b722df021c20a
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 42/42
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 42
+    tie: 42
+    break: 0
+    not_run: 0
+  breaks: []

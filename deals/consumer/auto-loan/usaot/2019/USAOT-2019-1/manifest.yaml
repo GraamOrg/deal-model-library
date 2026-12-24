@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: USAOT-2019-1
+name: USAA Auto Owner Trust 2019-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: usaot
+  vintage: 2019
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2019-07-31
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1780984/000119312519202465/d11557d424b5.htm
+  sha256: 2732f65eddf821f9c4ea0ae68a0fa3bf1b917d101fe5839c34b09aaf9eee7b45
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_usaa f5f79bbb4499, auto.py ce6b35ecb9a4)
+  sha256: 5ec576a424822004fc3ea332558737edc5b55642d91a06ae027be4825303df10
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []

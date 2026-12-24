@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: GMALT-2018-2
+name: GM Financial Automobile Leasing Trust 2018-2
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: gmalt
+  vintage: 2018
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2018-06-27
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1738178/000119312518199682/d603919d424b5.htm
+  sha256: 2d857bdfb5173701f6c6048cf79b9cbe527f719e978d827c5ad4426760e55bb2
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gmalt 62e3fdd2ee25, auto.py ce6b35ecb9a4)
+  sha256: 7994ccc4cc7551a87d88c94b8bb32127a1b374907ab878e6c1965d1a1637ea9b
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 128/128
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 128
+    tie: 128
+    break: 0
+    not_run: 0
+  breaks: []

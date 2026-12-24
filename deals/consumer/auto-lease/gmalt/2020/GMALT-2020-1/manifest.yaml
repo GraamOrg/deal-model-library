@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: GMALT-2020-1
+name: GM Financial Automobile Leasing Trust 2020-1
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: gmalt
+  vintage: 2020
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2020-02-19
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1798682/000119312520033424/d871128d424b5.htm
+  sha256: 5219a89ca0060d924a0cd3c234a6609251d68f1a999bd80f31a2a3440c05642e
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gmalt 62e3fdd2ee25, auto.py ce6b35ecb9a4)
+  sha256: 80bc40ca3dc415859aa738c6ee540c1381b8d56cbfd3d4ffd31232e7dfb97414
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 128/128
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 128
+    tie: 128
+    break: 0
+    not_run: 0
+  breaks: []

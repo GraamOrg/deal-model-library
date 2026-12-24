@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: HDMOT-2013-1
+name: Harley-Davidson Motorcycle Trust 2013-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: hdmot
+  vintage: 2013
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2013-04-24
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1574129/000104746913004520/a2214521z424b5.htm
+  sha256: 9cba5db5b52cce31539c5cccfbbd99ad7adbef77ddbb4b722a9aaccdec83d345
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_harley 2345611d48ff, auto.py ce6b35ecb9a4)
+  sha256: b01be0fbe5a1c16eec0ee714ba6db2aff825a2d662bcc1a0dd2e8fc86a5c9c6d
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 30/30
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 30
+    tie: 30
+    break: 0
+    not_run: 0
+  breaks: []

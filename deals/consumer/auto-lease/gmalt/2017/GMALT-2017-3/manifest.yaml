@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: GMALT-2017-3
+name: GM Financial Automobile Leasing Trust 2017-3
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: gmalt
+  vintage: 2017
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2017-09-20
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1712799/000119312517286513/d451697d424b5.htm
+  sha256: cc99c928127bb465bbb85132d41611a3ac55914df2bd1f8aca4cc295bcccb082
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_gmalt 62e3fdd2ee25, auto.py ce6b35ecb9a4)
+  sha256: e04895115988091c589c0aa83cbe1290b459281242c1927c2118c8aa5a876456
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-24
+  change: Initial model (auto loop).
+  tieout: 112/112
+tieout:
+  status: tied
+  as_of: 2026-12-24
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 112
+    tie: 112
+    break: 0
+    not_run: 0
+  breaks: []
