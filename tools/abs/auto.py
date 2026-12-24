@@ -79,6 +79,26 @@ def build_run(f: dict) -> dict:
             "originalAmortizationTerm": len(cash) + seas, "serviceFee": 0.0, "dayCount": "30/360",
             "scheduledPayments": [round(c, 2) for c in cash],
         })
+        if lease.get("sv"):
+            # Leases each discounted at their own rate (GM Financial: "the greater of (1) 8.75%, and
+            # (2) the implicit lease rate for that Lease Asset"): the printed Securitization Value
+            # follows no one rate. The asset runs the printed path: in month t its rate is the one
+            # that month's printed value and cash imply, r_t = ((SV_t + cash_t) / SV_t-1 - 1) x 12,
+            # so it pays the printed cash and its balance is the printed value each month (principal
+            # = SV_t-1 - SV_t); a prepaid share returns its share of that value. Month 1's rate is the
+            # coupon; month t's (t >= 2) a step dated the month before its row (the engine pays a
+            # step dated d from the row after d; the projection's first row is the projection month).
+            sv = [float(x) for x in lease["sv"]]
+            if len(sv) != len(cash):
+                raise ValueError(f"lease_schedule.sv has {len(sv)} months, cash {len(cash)}")
+            prev, rates = float(lease["balance"]), []
+            for v, c in zip(sv, cash):
+                rates.append(round(((v + c) / prev - 1) * 1200, 8))
+                prev = v
+            start = (proj.year - 1990) * 12 + proj.month - 1
+            assets[-1].update(originalInterestRate=rates[0], currentInterestRate=rates[0],
+                              stepDatesList=",".join(str(start + i - 1) for i in range(1, len(rates))),
+                              stepRatesList=",".join(repr(r) for r in rates[1:]))
     # Subsequent receivables bought with the pre-funding account (`prefunded_lines`, 1-based rep line
     # numbers): the ABS Tables assume all of the account buys them, each line on its own subsequent
     # cut-off date (the month-end before its first scheduled payment). Until then the line earns
