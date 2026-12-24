@@ -195,10 +195,11 @@ def parse(html: str) -> dict:
         if c in steps:
             classes[-1]["rate_step"] = steps[c][1]
     # A split class (A-2-A / A-2-B) is paid principal ratably ("to the Class A-2-A noteholders and the
-    # Class A-2-B noteholders, ratably based on their respective Note Balances").
+    # Class A-2-B noteholders, ratably based on their respective Note Balances"). SDART 2020-2: a page
+    # number splits it ("... respective Note\n98\nBalances, until").
     seq = find(r"principal payments sequentially to the Class A-1 noteholders[^.]*", T)
     for r in re.finditer(r"to the Class " + CLS + r" noteholders and the Class " + CLS
-                         + r" noteholders, ratably(?: based on their respective Note Balances)?,? until", seq.group(0) if seq else ""):
+                         + r" noteholders, ratably(?: based on their respective Note\s+(?:\d+\s+)?Balances)?,? until", seq.group(0) if seq else ""):
         grp = {cls_name(r.group(1)), cls_name(r.group(2))}
         for c in classes:
             if c["name"] in grp:
@@ -263,7 +264,27 @@ def parse(html: str) -> dict:
         sm = re.match(r"\s*\(a\) for each payment date on or prior to " + PAID + r",? the sum of \(i\) " + PCT + LAST
                       + r" and \(ii\) " + PCT + r" of " + CUTPOOL + r",? and \(b\) for each payment date after " + PAID
                       + r",? the sum of \(i\) " + PCT + LAST + r" and \(ii\) " + PCT + r" of " + CUTPOOL, defn, re.I)
-        if mx and cls_name(mx.group(1)) == cls_name(mx.group(3)):
+        # conditional max form (SDART 2018-5): "the greater of (a)(i) if a portion of the principal
+        # balance of the Class A-2 notes is allocated to the Class A-2-B notes, (x) for each payment date
+        # on or prior to the payment date on which the Class A-2-B notes are paid in full, 12.25% ... and
+        # (y) for each payment date after ..., 11.25% ... or (ii) if no portion of the principal balance
+        # of the Class A-2 notes is allocated to the Class A-2-B notes, 11.25% ... and (b) 1.50% of the
+        # Pool Balance as of the cut-off date". The branch is the one the ABS Tables assume: (i) when
+        # the assumed classes give the sub-class a balance, (ii) when they do not.
+        ALLOC = r"portion of the principal balance of the Class " + CLS + r" notes is allocated to the Class " + CLS + r" notes"
+        cm = re.match(r"\s*for any payment date, the greater of \(a\) ?\(i\) if a " + ALLOC + r",? \(x\) for each payment date on or prior to "
+                      + PAID + r",? " + PCT + LAST + r" and \(y\) for each payment date after " + PAID + r",? " + PCT + LAST
+                      + r",? or \(ii\) if no " + ALLOC + r",? " + PCT + LAST + r" and \(b\) " + PCT + r" of " + CUTPOOL, defn, re.I)
+        if cm and len({cls_name(cm.group(i)) for i in (2, 3, 5, 8)}) == 1 and cls_name(cm.group(1)) == cls_name(cm.group(7)):
+            sub = cls_name(cm.group(2))
+            put("oc_floor_pct_cutoff", float(cm.group(10)), "glossary")
+            put("oc_formula", "max", "glossary")
+            if any(c["name"] == sub and c["balance"] > 0 for c in classes):
+                put("oc_target_pct", float(cm.group(4)), f"glossary (i): Class {cm.group(2)} assumed; on or before its payoff date")
+                put("oc_after_paid", {"class": sub, "pct": float(cm.group(6))}, "glossary (i) (after the payoff date)")
+            else:
+                put("oc_target_pct", float(cm.group(9)), f"glossary (ii): no Class {cm.group(2)} assumed")
+        elif mx and cls_name(mx.group(1)) == cls_name(mx.group(3)):
             put("oc_target_pct", float(mx.group(2)), "glossary (on or before the payoff date)")
             put("oc_floor_pct_cutoff", float(mx.group(5)), "glossary")
             put("oc_formula", "max", "glossary")
