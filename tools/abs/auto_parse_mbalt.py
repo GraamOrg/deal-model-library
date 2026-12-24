@@ -63,7 +63,7 @@ def read_curve(text: str) -> list[float]:
     s = m.group(1)
     curve: dict[int, float] = {}
     ramp = re.compile(r"([\d.]+)% ABS in month (one|\d+), increasing by [\d.]+% \(precisely ([\d.]+)%/(\d+)\) ABS in each "
-                      r"subsequent month until reaching ([\d.]+)% ABS in the (\d+)(?:st|nd|rd|th) month")
+                      r"subsequent month until reaching ([\d.]+)% ABS in the (\d+) ?(?:st|nd|rd|th) month")
     for mm in ramp.finditer(s):
         a = 1 if mm.group(2) == "one" else int(mm.group(2))
         v0, tot, n, y, b = float(mm.group(1)), float(mm.group(3)), int(mm.group(4)), float(mm.group(5)), int(mm.group(6))
@@ -204,9 +204,13 @@ def parse(html: str) -> dict:
         put("cleanup_basis", "notes", "glossary")
 
     with reading("assumed cashflows"):
-        rows, on = [], False
+        rows, on, basis = [], False, None
         for k, v in blocks:
-            if k == "t" and v and re.match(r"Period ; Ending Aggregate Securitization Value", " ; ".join(v[0])):
+            hm = re.match(r"Period ; (Ending|Beginning) Aggregate Securitization Value", " ; ".join(v[0])) if k == "t" and v else None
+            if hm:
+                if basis and hm.group(1) != basis:
+                    raise ValueError("schedule tables headed both Ending and Beginning")
+                basis = hm.group(1)
                 on = True
                 rows += v[1:]
             elif on and k == "t" and v and MONTHS.get(v[0][0].split(" ")[0].lower()):
@@ -226,7 +230,15 @@ def parse(html: str) -> dict:
                 opening_month = f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}"
                 continue
             if first_month is None:
-                first_month = f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}"
+                # "Ending" tables (2018-B on): the opening row is the cutoff month, the first payments
+                # are on the next row. "Beginning" tables (2018-A and earlier): each row's value is
+                # the value at the start of its month, so the opening row is the month after the
+                # cutoff and the cash beside a value is the previous month's ("December 2017 ;
+                # 1,500,004,414.83 ; - ; -", cutoff November 30, 2017, "the lessees make their
+                # remaining lease payments starting in December 2017"): the first payments are the
+                # opening row's month.
+                first_month = (opening_month if basis == "Beginning"
+                               else f"{int(mm.group(2)):04d}-{MONTHS[mm.group(1).lower()]:02d}")
             sv.append(v)
             cash.append(pay + res)
         if not opening or len(cash) < 12:
@@ -239,8 +251,10 @@ def parse(html: str) -> dict:
         # names the cutoff month itself in 2023-A ("starting in March 2023", cutoff March 31, first
         # payment row April): the table and the cutoff rule.
         cut = f.get("cutoff", "")
-        if opening_month != cut[:7]:
-            raise ValueError(f"schedule opens {opening_month}, the cutoff is {cut}")
+        cy, cm = int(cut[:4]), int(cut[5:7])
+        after_cut = f"{cy + cm // 12:04d}-{cm % 12 + 1:02d}"
+        if opening_month != (after_cut if basis == "Beginning" else cut[:7]) or first_month != after_cut:
+            raise ValueError(f"{basis} schedule opens {opening_month}, the cutoff is {cut}")
         prev, implied, by_month = opening, [], []
         for t, (c, v) in enumerate(zip(cash, sv), 1):
             if prev > 1e6 and v > 0:
@@ -306,6 +320,10 @@ def parse(html: str) -> dict:
 
     # ABS tables: "Class A-1 Notes ; Class A-2 Notes" captions, a speed header, WAL rows.
     with reading("ABS tables"):
+        # The tables' speeds are percentages of the curve; without it the builder would read them
+        # as flat ABS (50% ABS a month).
+        if "ppa_curve" not in f:
+            raise ValueError("the tables' speeds are percentages of the base prepayment assumption, which is unread")
         names = [c["name"] for c in f.get("classes", [])]
         wal_call, wal_mat, speeds, cur = {}, {}, None, []
         for k, v in blocks:
