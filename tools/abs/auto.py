@@ -325,6 +325,17 @@ def build_run(f: dict) -> dict:
         # calendar month and 0.50% of the initial pool balance": the share of the current pool, with
         # `reserve_floor_pct_cutoff` as its least; the initial deposit stays reserve_pct_cutoff.
         reserve_cfg.update(targetPct=f["reserve_pct_current"] / 100, targetBase="CurrentPoolBalance")
+    if f.get("reserve_target_pct_cutoff") is not None:
+        # A reserve funded below its target and built up from what is left after principal (Ford
+        # lease: "funded on the closing date at 1.00% of the initial total securitization value. On
+        # each payment date, any amounts remaining after all higher priority payments have been made
+        # will be deposited in the reserve account until the reserve account balance reaches the
+        # targeted reserve amount of $34,124,443.61 which is 2.50%"): the opening deposit stays
+        # reserve_pct_cutoff, the required amount is this share of the cut-off pool.
+        if f.get("reserve_pct_current") is not None or f["reserve_target_pct_cutoff"] < f["reserve_pct_cutoff"]:
+            raise ValueError("reserve_target_pct_cutoff is a cut-off share at or above the opening deposit, "
+                             "without reserve_pct_current")
+        reserve_cfg["targetPct"] = f["reserve_target_pct_cutoff"] / 100
     if f.get("reserve_floor_pct_cutoff") is not None:
         reserve_cfg["floorAmt"] = round(pool * f["reserve_floor_pct_cutoff"] / 100, 2)
     if f.get("reserve_step_down"):
