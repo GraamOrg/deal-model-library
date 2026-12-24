@@ -123,9 +123,6 @@ def parse(html: str) -> dict:
                       r"amount of overcollateralization would be less than " + PCT + r" of the initial Pool Balance", T)
             if mm:
                 put("oc_floor_pct_cutoff", float(mm.group(1)), "Overcollateralization: no step down below x% of the initial Pool Balance")
-            refuse.append(f"OC target = {m.group(1)}% of the current pool MINUS the reserve account requirement"
-                          + (f", not stepping down below {mm.group(1)}% of the initial pool" if mm else "")
-                          + ": builder-queue/oc-target-minus-reserve.md")
 
     with reading("first_period_servicing_days"):
         m = find(r"a fraction equal to the number of days from and including " + DATE +
