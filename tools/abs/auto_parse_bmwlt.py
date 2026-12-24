@@ -97,7 +97,9 @@ def read_curve(text: str) -> list[float]:
 
 def parse(html: str) -> dict:
     doc = Doc(html)
-    T = doc.text
+    # A page number on its own line breaks sentences ("as of the first / 92 / day of the related"): drop it.
+    T = re.sub(r"\n(?:S-|Ap-B-)?\d{1,3}\n", " ", doc.text)
+    T = re.sub(r" +", " ", T)
     f, put, reading = facts_reader()
     put("collateral_tags", ["auto-lease"], "family")
 
@@ -132,7 +134,7 @@ def parse(html: str) -> dict:
                 break
         if not cover:
             raise ValueError("no cover table")
-        m = find(r"the interest rate on (the Class A-1 Notes is .*?);", T)
+        m = find(r"the interest (?:rate )?on (the Class A-1 Notes is .*?);", T)
         if not m:
             raise ValueError("no assumed-rate sentence")
         rates, dcs = {}, {}
@@ -175,7 +177,7 @@ def parse(html: str) -> dict:
             put("first_period_servicing_days", 60, "WAL assumptions: first Payment Date's fee is two months' (a) + (b)")
 
     with reading("other fees"):
-        m = find(r"the aggregate amount of fees, costs, expenses and indemnification amounts payable to the Indenture Trustee, "
+        m = find(r"the aggregate amount of fees, (?:costs, )?expenses and indemnification amounts payable to the Indenture Trustee, "
                  r"Owner Trustee and the Asset Representations Reviewer on each Payment Date is equal to \$([\d,.]+), "
                  r"commencing in " + MONTH_RX + r" (\d{4})", T)
         fee = num(m.group(1))
@@ -192,9 +194,9 @@ def parse(html: str) -> dict:
             raise ValueError(f"trust fees commence {lag} months after the first payment date")
 
     with reading("reserve"):
-        m = find(r"initial deposit to the reserve fund of an amount equal to at least ([\d.]+)% of the aggregate securitization "
-                 r"value of the specified leases as of the cutoff date", T)
-        put("reserve_pct_cutoff", float(m.group(1)), "summary: Reserve Fund")
+        m = find(r"The Reserve Fund initially will be funded by the Depositor with a deposit of an amount equal to (?:at least )?"
+                 r"([\d.]+)% of the Aggregate Securitization Value of the Specified Leases as of the Cutoff Date", T)
+        put("reserve_pct_cutoff", float(m.group(1)), "Credit Enhancement: Reserve Fund (Initial Deposit)")
         if not find(r"the Reserve Fund is funded with an amount equal to the Initial Deposit", T):
             raise ValueError("reserve fund requirement other than the Initial Deposit")
 
@@ -229,25 +231,36 @@ def parse(html: str) -> dict:
             put("cleanup_pct", float(m.group(1)), "summary: Optional Purchase")
 
     with reading("assumed cashflows"):
-        rows = []
-        started = False
+        # "Period ; Beginning Aggregate Securitization Value ($) ; [Beginning Discounted ... ; ...] Monthly Payment ($) ;
+        # [ALG] Residual Value ($)": columns by header; the table may continue over pages.
+        rows, cols = [], None
         for k, v in doc.blocks:
-            if k == "p" and re.match(r"Modeling Assumption: The cashflow schedules", v):
-                started = True
-                continue
-            if not started or k != "t":
-                if started and k == "p" and re.match(r"Annex A|Global Clearance", v):
-                    break
+            if k != "t":
                 continue
             for r in v:
-                if re.fullmatch(MONTH_RX + r" \d{4}", r[0]) and len(r) == 4:
+                if r[0] == "Period" and len(r) >= 4 and r[1].startswith("Beginning Aggregate Securitization Value"):
+                    pay = [i for i, x in enumerate(r) if re.fullmatch(r"Monthly Payments? \(\$\)", x)]
+                    res = [i for i, x in enumerate(r) if re.fullmatch(r"(?:ALG )?Residual Values? \(\$\)", x)]
+                    if len(pay) != 1 or len(res) != 1:
+                        raise ValueError(f"schedule header {r!r}")
+                    new = (1, pay[0], res[0], len(r))
+                    if cols and cols != new:
+                        raise ValueError("schedule header changes between pages")
+                    cols = new
+                    continue
+                if cols and re.fullmatch(MONTH_RX + r" \d{4}", r[0]):
+                    if len(r) != cols[3]:
+                        raise ValueError(f"schedule row {r!r}")
                     rows.append(r)
         if len(rows) < 12:
             raise ValueError("no Appendix B schedule")
+        idx = [int(r[0].split()[1]) * 12 + MONTHS[r[0].split()[0].lower()] for r in rows]
+        if idx != list(range(idx[0], idx[0] + len(idx))):
+            raise ValueError("schedule months are not consecutive")
         mon, yr = rows[0][0].split()
         first_month = f"{int(yr):04d}-{MONTHS[mon.lower()]:02d}"
-        begin = [amount(r[1]) for r in rows]
-        cash = [amount(r[2]) + amount(r[3]) for r in rows]
+        begin = [amount(r[cols[0]]) for r in rows]
+        cash = [amount(r[cols[1]]) + amount(r[cols[2]]) for r in rows]
         while cash and cash[-1] == 0 and begin[-1] == 0:
             cash.pop(), begin.pop()
         opening = begin[0]
@@ -286,8 +299,10 @@ def parse(html: str) -> dict:
                     cur = [cls_name(x) for x in re.findall(r"Class (A-\d[a-z]?|[B-Z])\b", mm.group(1))]
                 continue
             for r in v:
-                if r[0] == "Payment Date" and len(r) > 2 and all(re.fullmatch(r"[\d.]+%", x) for x in r[1:]):
-                    sp = [float(x.rstrip("%")) for x in r[1:]]
+                # "Payment Date ; 0% ; 50% ; ..." or, under "Payment Date ; Prepayment Assumption", "0% ; 50% ; ..."
+                hdr = r[1:] if r[0] == "Payment Date" else r
+                if len(hdr) > 2 and all(re.fullmatch(r"[\d.]+%", x) for x in hdr):
+                    sp = [float(x.rstrip("%")) for x in hdr]
                     if speeds is None:
                         speeds = sp
                     elif sp != speeds:
