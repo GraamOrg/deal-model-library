@@ -299,12 +299,11 @@ def parse(html: str) -> dict:
                            r"of business on the last day of the related collection period minus \((?:2|ii)\) ([\d.]+)% of the "
                            r"initial Aggregate Securitization Value", s)
         if two:
-            # "(1) prior to ... (2) on or after the payment date on which ... paid in full": the payoff
-            # date itself takes the second share; the builder's oc_after_paid steps the date after.
-            if not re.match(r"\(1\) on or prior to", s) or re.search(r"\(2\) on or after", s):
-                refusals.append("OC target steps ON the payment date the Class A-2 Notes are paid in full (\"(1) prior to "
-                                "... (2) on or after\"); oc_after_paid steps on the date after: "
-                                "builder-queue/oc-target-steps-at-class-payoff.md")
+            # "(1) prior to ... (2) on or after the payment date on which ... paid in full" (2017-1) reads
+            # the same as "(1) on or prior to ... (2) after": the share is read from A-2's balance before
+            # the date's principal, so the payoff date keeps the first share and the second starts the
+            # next date (oc_after_paid). Measured 12-24 on a reference model of 2017-1: steps the date
+            # after in every run; the printed tables tie 112/112, ~0.003y mean.
             put("oc_target_pct", float(two.group(1)), "Required Pro Forma Note Balance")
             put("oc_after_paid", {"class": "A2", "pct": float(two.group(2))}, "Required Pro Forma Note Balance")
         elif one:

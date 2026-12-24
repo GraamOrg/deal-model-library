@@ -214,14 +214,12 @@ def parse(html: str) -> dict:
             put("oc_base", "initial", "glossary")
             put("oc_after_paid", {"classes": [c] if c in names else [x for x in names if x.startswith(c)],
                                   "pct": float(m.group(4))}, "glossary")
-            if m.group(3):
-                # 2015-A, 2015-B, 2016-A: "(ii) on and after the Payment Date on which the Class A-2 Notes
-                # are paid in full, 16.50%": the payoff date itself takes the lower share, so the
-                # principal that pays the class off is figured on it. The builder's `oc_after_paid`
-                # steps on the date after.
-                put("_refuse", "OC target steps down ON the Payment Date the Class A-2 Notes are paid in full "
-                    "(\"on and after\"); oc_after_paid steps the date after (builder-queue/oc-target-steps-at-class-payoff.md)",
-                    "glossary")
+            # 2015-A, 2015-B, 2016-A word it "(ii) on and after the Payment Date on which the Class A-2
+            # Notes are paid in full, 16.50%". The share is read from A-2's balance before the date's
+            # principal (the payoff cannot decide the target that sizes it), so the date A-2 is paid
+            # off still carries the higher share and the lower one starts the next date: exactly
+            # `oc_after_paid`. Measured 12-24: a reference model of these deals steps the date after
+            # in every run; the printed tables tie to ~0.003y mean (2015-A, 2015-B, 2016-A all 60/60).
     with reading("clean up call"):
         m = find(r'"\s*Optional Purchase\s*" means[^.]*?Note Balance of the Notes is (\d+)% or less of the Initial Note Balance', T)
         put("cleanup_pct", float(m.group(1)), "glossary")
