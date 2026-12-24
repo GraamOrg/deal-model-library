@@ -82,9 +82,15 @@ def parse(html: str) -> dict:
 
     # SDART 2013-1/-2: "On the closing date, $209,913,902.49 of the proceeds from the sale of the notes
     # will be deposited in an account, which we refer to as the "pre-funding account"" (subsequent
-    # receivables bought in a funding period): not modelled.
-    if find(r"will be deposited in an account, which we refer to as the\W+pre-funding account", T):
-        refuse.append("a pre-funding account (subsequent receivables in a funding period; builder-queue/pre-funding.md)")
+    # receivables bought in a funding period). The builder runs it (`prefunded_lines`) when the ABS
+    # Tables assume "all of the funds in the pre-funding account are used to purchase subsequent
+    # receivables"; the pool lines with a later "Cut-off Date" than the initial one are those.
+    prefunding = bool(find(r"will be deposited in an account, which we refer to as the\W+pre-funding account", T))
+    # Cut-off shares on a pre-funded deal: "of the sum of (i) the Pool Balance as of the initial
+    # cut-off date and (ii) each Subsequent Pool Balance[ of all subsequent receivables ...]" = the
+    # whole pool (initial + subsequent lines), as the builder takes `*_pct_cutoff` with prefunded_lines.
+    CUTPOOL = (r"(?:the Pool Balance as of the cut-off date|the sum of \(i\) the Pool Balance as of the initial cut-off date"
+               r" and \(ii\) each Subsequent Pool Balance)" if prefunding else r"the Pool Balance as of the cut-off date")
 
     # The ABS Tables assumptions: from the sentence that introduces them to the first class table.
     i = T.find("were prepared using the following assumptions")
@@ -103,14 +109,21 @@ def parse(html: str) -> dict:
     if m:
         put("first_dist", to_date(m), "ABS assumptions")
         put("pay_day", int(m.group(4)), "ABS assumptions")
-    m = find(DATE + r",? which we refer to as the\W+cut-off date", T)
+    # Pre-funded (SDART 2013-1/-2): "for the receivables sold to the issuing entity on the closing date
+    # is February 28, 2013, which we refer to as the " initial cut-off date "".
+    m = find(DATE + r",? which we refer to as the\W+" + (r"(?:initial )?" if prefunding else "") + r"cut-off date", T)
     if m:
         put("cutoff", to_date(m), "issuing entity property")
     m = need(find(r"each scheduled payment on the receivables is made on the last day of each month commencing in (\w+) (\d{4})", ex),
              "first scheduled payment month (assumptions)")
     first_pay = f"{int(m.group(2)):04d}-{MONTHS[m.group(1).lower()]:02d}" if m else None
 
-    m = need(find(r"the servicing fee will be " + PCT + r" per annum,(?: the administration fee will be " + PCT
+    # SDART 2013-1/-2: "3.00% per annum (except that the servicing fee for March 2013 for the assumed
+    # pool described in line 7 ... will be zero)," - the pre-funded line bears no fee before it joins,
+    # which the builder does with `prefunded_lines`.
+    m = need(find(r"the servicing fee will be " + PCT + r" per annum"
+                  + (r"(?: \(except that the servicing fee for \w+ \d{4} for the assumed pool described in line \d+ [^)]*will be zero\))?"
+                     if prefunding else "") + r",(?: the administration fee will be " + PCT
                   + r" per annum,)?[^$]{0,200}?equal " + MONEY + r" monthly", ex), "fees (assumptions)")
     if m:
         put("servicing_pct", float(m.group(1)), "ABS assumptions")
@@ -225,7 +238,7 @@ def parse(html: str) -> dict:
     defn = dm.group(1) if dm else ""
     m = re.match(r"\s*(?:for any payment date, )?(?:an amount equal to )?(the sum|the greater) of (?:\([ia]\) )?" + PCT
                  + r" of the Pool Balance as of the last day of the related Collection Period,? (?:and|plus) (?:\((?:ii|b)\) )?"
-                 + PCT + r" of the Pool Balance as of the cut-off date", defn, re.I)
+                 + PCT + r" of " + CUTPOOL, defn, re.I)
     if m:
         put("oc_target_pct", float(m.group(2)), "glossary")
         put("oc_floor_pct_cutoff", float(m.group(3)), "glossary")
@@ -241,12 +254,12 @@ def parse(html: str) -> dict:
     else:
         need(None, "Targeted Overcollateralization Amount")
     m = need(find(r"Specified Reserve Account Balance\W*(?:will be|means)[^.]{0,80}?" + PCT
-                  + r" of the Pool Balance as of the cut-off date", T), "Specified Reserve Account Balance")
+                  + r" of " + CUTPOOL, T), "Specified Reserve Account Balance")
     if m:
         put("reserve_pct_cutoff", float(m.group(1)), "reserve account")
     # SDART 2013: "the then-outstanding Pool Balance on the last day of any Collection Period has
     # declined to 10% or less of the Pool Balance as of the cut-off date".
-    m = need(find(r"Pool Balance(?: on the last day of any Collection Period)? has declined to " + PCT + r" or less of the Pool Balance as of the cut-off date", T),
+    m = need(find(r"Pool Balance(?: on the last day of any Collection Period)? has declined to " + PCT + r" or less of " + CUTPOOL, T),
              "clean-up call")
     if m:
         put("cleanup_pct", float(m.group(1)), "optional redemption")
@@ -256,7 +269,7 @@ def parse(html: str) -> dict:
     # Hypothetical pools: the table under the assumptions with an "Assumed Cut-off Date" column.
     # SDART 2026-1 prints three decimals ("26,217,813.540").
     row_rx = re.compile(r"^(\d+) ; \$?\s*([\d,]+\.\d{2,3}) ; ([\d.]+)%? ; " + DATE + r" ; (\d+) ; (\d+)$")
-    lines, assumed = [], set()
+    lines, assumed, pool_rows = [], set(), []
     k0 = next((k for k, b in enumerate(doc.blocks) if b[0] == "p" and "were prepared using the following assumptions" in b[1]), None)
     for b in doc.blocks[k0 or 0:]:
         # Cells may carry en spaces ("Assumed&#8194;Cut-off", "71&#8194;", SDART 2026-1): collapse
@@ -268,10 +281,33 @@ def parse(html: str) -> dict:
         for r in b[1]:
             rm = row_rx.match(" ; ".join(re.sub(r"\s+", " ", x).strip() for x in r))
             if rm:
+                pool_rows.append(r)
                 assumed.add(dt.date(int(rm.group(6)), MONTHS[rm.group(4).lower()], int(rm.group(5))).isoformat())
                 lines.append([num(rm.group(2)), float(rm.group(3)), first_pay, int(rm.group(7)), int(rm.group(8))])
         if lines:
             break
+    # Pre-funded deals: the subsequent receivables are their own line(s), "7 ; 230,042,632.87 ; 16.106 ;
+    # March 31, 2013 ; 71 ; 71" against "February 28, 2013" for lines 1-6. Each such line's first
+    # scheduled payment is the month after its own cut-off date.
+    if prefunding and lines:
+        cuts = [dt.date(int(rm.group(6)), MONTHS[rm.group(4).lower()], int(rm.group(5)))
+                for rm in (row_rx.match(" ; ".join(re.sub(r"\s+", " ", x).strip() for x in r)) for r in pool_rows) if rm]
+        first_cut = min(cuts)
+        late = [n for n, c in enumerate(cuts, 1) if c > first_cut]
+        if not find(r"all of the funds in the pre-funding account are used to purchase subsequent receivables", ex):
+            refuse.append("a pre-funding account the ABS Tables do not assume is all used (builder-queue/pre-funding.md)")
+        elif not late or len(cuts) != len(lines):
+            refuse.append("a pre-funding account with no subsequent pool line in the ABS Tables")
+        else:
+            for n in late:
+                c = cuts[n - 1]
+                nxt = dt.date(c.year + (c.month == 12), c.month % 12 + 1, 1)
+                if lines[n - 1][3] != lines[n - 1][4]:
+                    refuse.append(f"pre-funded pool line {n} is seasoned (original term != remaining)")
+                lines[n - 1][2] = f"{nxt.year:04d}-{nxt.month:02d}"
+            put("prefunded_lines", late, "ABS assumptions pool table (later Cut-off Date) + 'all of the funds in the pre-funding account are used'")
+            if f.get("cutoff") and f["cutoff"] != first_cut.isoformat():
+                refuse.append("initial cut-off date differs from the pool table's first Cut-off Date")
     if need(lines and first_pay, "hypothetical pool table"):
         put("replines", lines, "ABS assumptions pool table")
     if "cutoff" not in f and len(assumed) == 1:
