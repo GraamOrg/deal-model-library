@@ -138,30 +138,44 @@ def parse(html: str) -> dict:
         offered = list(bal)
         if not offered:
             raise ValueError("no offered class on the cover")
+        # "The following table illustrates the expected capitalization of the Issuing Entity as of the
+        # Closing Date: Class A-1 Asset Backed Notes ; 146,200,000.00 | ... | Class N Asset Backed
+        # Notes ; 39,330,000.00 | Overcollateralization ; ..." (2021-P3/-P4 print the Class N amount
+        # only here). Its offered classes must be the cover's.
+        cap = {}
+        cm = re.search(r"expected capitalization of the Issuing Entity as of the Closing Date:?\n([^\n]+)", T)
+        if cm:
+            cap = {cls_name(c): num(a) for c, a in
+                   re.findall(r"(?:^| \| )Class " + CLS + r" Asset Backed Notes ; \$?\s*([\d,]+(?:\.\d{2})?)(?= \||$)", cm.group(1))}
+            if any(cap.get(c, bal[c]) != bal[c] for c in offered):
+                raise ValueError(f"capitalization table {cap} differs from the cover {bal}")
         for c in rates:
             if c in bal:
                 continue
             # Classes not offered: the glossary, "Class N Notes" means the Class N Notes ... with an
             # initial principal amount of $20,930,000" (2021-2022: "means the 2.16% Asset Backed
-            # Notes, Class N in the initial aggregate principal balance of $17,000,000").
+            # Notes, Class N in the initial aggregate principal balance of $17,000,000"); else the
+            # capitalization table.
             letter = c[0] + ("-" + c[1:] if len(c) > 1 else "")
             g = find(r"\W Class " + re.escape(letter) + r" Notes \" means[^\n]{0,200}?initial (?:aggregate )?principal "
                      r"(?:amount|balance) of " + MONEY, T)
             if g:
                 bal[c] = num(g.group(1))
+                if c in cap and cap[c] != bal[c]:
+                    raise ValueError(f"Class {c}: glossary ${bal[c]:,} vs capitalization table ${cap[c]:,}")
+            elif c in cap:
+                bal[c] = cap[c]
         missing = [c for c in rates if c not in bal or c not in days]
         if [c for c in missing if c in offered]:
             raise ValueError(f"no balance or day count for {missing}")
         if missing:
-            # 2021-P3, -P4 print no Class N amount anywhere (the class is refused below as paid
-            # outside the overcollateralization either way).
             f["_unread"]["classes"] = f"Class {', '.join(missing)}: no initial principal amount printed"
         classes = [{"name": c, "balance": bal[c], "rate": rates[c], "dayCount": days[c]} for c in rates if c not in missing]
         if find(r"to the Class A Notes, pro rata among the Class A Notes, accrued and unpaid interest", T):
             for c in classes:
                 if c["name"].startswith("A") and len(c["name"]) > 1:
                     c["interest_group"] = "A"
-        put("classes", classes, "cover (offered), glossary (not offered); rates and day counts from the ABS assumptions")
+        put("classes", classes, "cover (offered), glossary or capitalization table (not offered); rates and day counts from the ABS assumptions")
 
     # "Overcollateralization represents the amount by which the Pool Balance exceeds the aggregate
     # outstanding principal amount of the Offered Notes"; the Class N Notes are paid after the
