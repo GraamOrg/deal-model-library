@@ -48,12 +48,13 @@ def read_curve(text: str) -> list[float]:
     months 36 and 37, decreasing to 0.75% in months 38 and 39; and (5) 0.50% ABS in month 40 and
     remain at that level until the Initial Lease Balance of the lease has been paid in full."
     Each ramp is linear at its precise step (a/n). Raises ValueError on wording it does not read."""
-    m = find(r"the Initial Lease Balance of a lease will prepay as follows:(.*?remain at that level until the Initial Lease "
-             r"Balance of the lease has been paid in full)", text)
+    m = find(r"the Initial Lease Balance of a (?:lease|contract) will prepay as follows:(.*?remain at that level until the "
+             r"Initial Lease Balance of the lease(?: contract)? has been paid in full)", text)
     if not m:
         raise ValueError("no prepayment assumption")
     s = re.sub(r"(\d+)\s+(st|nd|rd|th)\b", r"\1\2", m.group(1))
-    items = re.split(r"\(\d\)\s*;", s)[1:]
+    # items as table rows "(1) ; 0.04% ..." (2016 on) or paragraphs "(1) 0.04% ..." (2012-2015)
+    items = re.split(r"(?:^|\s|\|)\(\d\)\s*;?\s*", s)[1:]
     if not items:
         raise ValueError("prepayment assumption items not found")
     curve: dict[int, float] = {}
@@ -109,7 +110,7 @@ def parse(html: str) -> dict:
         put("deal_id", f"BMWLT-{m.group(1)}-{m.group(2)}", "cover")
 
     with reading("cutoff"):
-        m = find(r"Cutoff Date ; The cutoff date for the pool .{0,400}? is the close of business on " + DATE, T)
+        m = find(r"Cutoff Date ; The cutoff date for .{0,400}? is the close of business on " + DATE, T)
         put("cutoff", to_date(m), "summary: Cutoff Date")
     with reading("closing"):
         m = find(r"the Closing Date is " + DATE, T)
@@ -165,14 +166,16 @@ def parse(html: str) -> dict:
 
     with reading("servicing fee"):
         m = find(r"the Servicing Fee is ([\d.]+)% per annum of the outstanding Aggregate Securitization Value as of the first day "
-                 r"of the related Collection Period", T)
+                 r"of the (?:related )?Collection Period", T)
         put("servicing_pct", float(m.group(1)), "WAL assumptions")
         # "in the case of the first Payment Date, the Servicing Fee will be an amount equal to the sum of (a) the product
         # of 1/12 and 1.00% of the Aggregate Securitization Value as of the Cutoff Date and (b) the product of 1/12 and
         # 1.00% of the Aggregate Securitization Value as of the close of business on <month end>": two months' fees.
-        m2 = find(r"in the case of the first Payment Date, the Servicing Fee will be an amount equal to the sum of \(a\) the "
-                  r"product of 1/12 and [\d.]+% of the Aggregate Securitization Value as of the Cutoff Date and \(b\) the product "
-                  r"of 1/12 and [\d.]+% of the Aggregate Securitization Value as of the close of business on " + DATE + r"\s*;", T)
+        # 2012-2015: "(a) 1.00% per annum of the Aggregate Securitization Value as of the Cutoff Date and (b) 1.00% per
+        # annum of the outstanding Aggregate Securitization Value as of April 1, 2014".
+        part = r"(?:the product of 1/12 and [\d.]+%|[\d.]+% per annum) of the (?:outstanding )?Aggregate Securitization Value"
+        m2 = find(r"in the case of the first Payment Date, the Servicing Fee will be an amount equal to the sum of \(a\) " + part
+                  + r" as of the Cutoff Date and \(b\) " + part + r" as of (?:the close of business on )?" + DATE + r"\s*;", T)
         if m2:
             put("first_period_servicing_days", 60, "WAL assumptions: first Payment Date's fee is two months' (a) + (b)")
 
@@ -180,18 +183,29 @@ def parse(html: str) -> dict:
         m = find(r"the aggregate amount of fees, (?:costs, )?expenses and indemnification amounts payable to the Indenture Trustee, "
                  r"Owner Trustee and the Asset Representations Reviewer on each Payment Date is equal to \$([\d,.]+), "
                  r"commencing in " + MONTH_RX + r" (\d{4})", T)
-        fee = num(m.group(1))
-        start = (int(m.group(3)), MONTHS[m.group(2).lower()])
-        fd = f.get("first_dist")
-        if not fd:
-            raise ValueError("first payment date unread")
-        fy, fm = int(fd[:4]), int(fd[5:7])
-        lag = (start[0] - fy) * 12 + start[1] - fm
-        put("other_fees", fee, "WAL assumptions")
-        if lag == 1:
-            put("other_fees_first", 0, "WAL assumptions: fees commence on the second Payment Date")
-        elif lag != 0:
-            raise ValueError(f"trust fees commence {lag} months after the first payment date")
+        if not m:
+            # 2012-2015: no fee bullet; the waterfall pays "to the Indenture Trustee and the Owner Trustee, any accrued and
+            # unpaid fees, expenses and indemnities, in each case to the extent the fees, expenses and indemnities have not
+            # been previously paid by the Servicer, in its capacity as Administrator".
+            ok = find(r"to the Indenture Trustee and the Owner Trustee, any accrued and unpaid fees, expenses and indemnities, in "
+                      r"each case to the extent (?:such |the )?fees, expenses and indemnities have not been previously paid by the "
+                      r"Servicer, in its capacity as Administrator", T)
+            if not ok or find(r"Asset Representations Reviewer", T):
+                raise ValueError("no trust fee assumption and trustees not paid by the administrator")
+            put("other_fees", 0, "trustee fees paid by the Servicer as Administrator")
+        else:
+            fee = num(m.group(1))
+            start = (int(m.group(3)), MONTHS[m.group(2).lower()])
+            fd = f.get("first_dist")
+            if not fd:
+                raise ValueError("first payment date unread")
+            fy, fm = int(fd[:4]), int(fd[5:7])
+            lag = (start[0] - fy) * 12 + start[1] - fm
+            put("other_fees", fee, "WAL assumptions")
+            if lag == 1:
+                put("other_fees_first", 0, "WAL assumptions: fees commence on the second Payment Date")
+            elif lag != 0:
+                raise ValueError(f"trust fees commence {lag} months after the first payment date")
 
     with reading("reserve"):
         m = find(r"The Reserve Fund initially will be funded by the Depositor with a deposit of an amount equal to (?:at least )?"
@@ -220,8 +234,8 @@ def parse(html: str) -> dict:
         put("oc_base", "initial", "of the cutoff securitization value")
 
     with reading("clean up call"):
-        m = find(r"the aggregate outstanding note balance is less than or equal to (\d+)% of the initial aggregate principal "
-                 r"amount of the notes", T)
+        m = find(r"the (?:aggregate outstanding )?note balance is less than or equal to (\d+)% of the initial aggregate principal "
+                 r"(?:amount|balance) of the notes", T)
         if m:
             put("cleanup_pct", float(m.group(1)), "summary: Optional Purchase")
             put("cleanup_basis", "notes", "summary: Optional Purchase")
@@ -286,7 +300,12 @@ def parse(html: str) -> dict:
             "Appendix B Assumed Cashflows; seasoning from the composition table (weighted average)")
 
     with reading("prepayment curve"):
-        put("ppa_curve", read_curve(T), "WAL assumptions: Prepayment Assumption")
+        try:
+            put("ppa_curve", read_curve(T), "WAL assumptions: Prepayment Assumption")
+        except ValueError as e:
+            # Without the curve the builder would run flat ABS: never build on that.
+            put("_refuse", f"prepayment assumption unread ({e})", "WAL assumptions")
+            raise
 
     # WAL tables: caption paragraph "Percentage of Class A-2a and Class A-2b Note Balances Outstanding (1)",
     # a "Payment Date ; 0% ; 50% ; ..." header, WAL rows to maturity and to call.
