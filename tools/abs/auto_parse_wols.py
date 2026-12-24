@@ -6,7 +6,10 @@ A lease pool is its securitization value. 2022-A on print, in "Appendix B: Assum
 the base monthly payments and base residual payments the reference pool pays each collection period
 and the securitization value they leave; the WAL tables run that schedule at percentages of a
 prepayment curve of ABS rates by month of lease life. 2021-A and earlier print no schedule (the
-tables run the actual lease tape): nothing to rebuild the pool from, the parser refuses.
+tables run the actual leases): the parser emits `lease_tape` (the Securitization Rate, the printed
+aggregate Securitization Value and lease count, the first lease payment month, the seasoning) and the
+loop builds `lease_schedule` from the deal's issuance asset-level tape (lease_tape.py). Their class
+sizes, where the assumptions state none (2017-A .. 2019-A), are the cover's.
 
 Each lease's securitization value is discounted at "the greater of the Securitization Rate and the
 Lease Rate", so the pool follows one rate only as nearly as few leases carry a rate above the
@@ -175,10 +178,10 @@ def parse(html: str) -> dict:
     A = "\n".join(assume)
 
     with reading("cutoff"):
-        m = find(r"Actual Cutoff Date\s*\n\s*The close of business on " + DATE, T)
+        m = find(r"Actual Cutoff Date\s+The close of business on " + DATE, T)
         put("cutoff", to_date(m), "summary")
     with reading("closing"):
-        m = find(r'the Closing Date \(the "Closing Date ?"\) is assumed to be ' + DATE, A)
+        m = find(r'the Closing Date \(the " ?Closing Date ?" ?\) is assumed to be ' + DATE, A)
         put("closing", to_date(m), "ABS table assumptions")
     with reading("first payment date"):
         m = find(r"The initial Payment Date will be " + DATE, T)
@@ -200,6 +203,23 @@ def parse(html: str) -> dict:
         if m:
             for mm in re.finditer(r"Class (" + CLS + r") Notes with an initial principal amount of \$([\d,]+)", m.group(1)):
                 bal[cls_name(mm.group(1))] = num(mm.group(2))
+        src = "ABS table assumptions"
+        if not bal:
+            # 2017-A .. 2019-A state no class sizes among the assumptions: the cover's ("Class A-1 0.87000%
+            # Asset-Backed Notes in the aggregate original principal amount of $83,000,000; ..."), the A-2
+            # split from the assumptions ("the principal amount of the Class A-2 Notes is allocated to fixed
+            # rate Class A-2a Notes in the amount of $187,460,000 and to floating rate Class A-2b Notes in
+            # the amount of $100,940,000").
+            for mm in re.finditer(r"Class (" + CLS + r") (?:[\d.]+% )?Asset-Backed Notes in the aggregate original principal "
+                                  r"amount of \$([\d,]+)", T):
+                bal.setdefault(cls_name(mm.group(1)), num(mm.group(2)))
+            m = find(r"the principal amount of the Class A-2 Notes is allocated to (?:fixed rate )?Class A-2a Notes in the amount of "
+                     r"\$([\d,]+) and to (?:floating rate )?Class A-2b Notes in the amount of \$([\d,]+)", A)
+            if m:
+                bal["A2A"], bal["A2B"] = num(m.group(1)), num(m.group(2))
+            # Sequential order: A-1, A-2 (A-2a, A-2b), A-3, A-4, B.
+            bal = dict(sorted(bal.items(), key=lambda kv: (kv[0][0], kv[0][1:2], kv[0][2:])))
+            src = "cover (class sizes), ABS table assumptions"
         if not bal:
             raise ValueError("no assumed class sizes")
         # "Class A-2 Notes ... $413,970,000 (consisting of Class A-2a Notes ... and Class A-2b Notes ...)"
@@ -218,10 +238,13 @@ def parse(html: str) -> dict:
             if name.startswith("A2") and len(name) == 3:
                 c["principal_group"] = "A2"
             classes.append(c)
-        if find(r"pay principal to the Class A-2 Notes, pro rata between the Class A-2a Notes and the Class A-2b Notes", A) is None \
-                and any("principal_group" in c for c in classes):
+        # "pay principal to the Class A-2 Notes, pro rata between (among) [any] the Class A-2a Notes and ..." in
+        # the assumptions; 2018-B states it only in the priority of principal ("to the Class A-2 Notes, pro
+        # rata among the Class A-2a Notes and the Class A-2b Notes").
+        if find(r"to the Class A-2 Notes, pro rata (?:between|among) (?:the |any )?Class A-2a Notes and (?:the |any )?Class A-2b "
+                r"Notes", T) is None and any("principal_group" in c for c in classes):
             raise ValueError("A-2a/A-2b with no pro rata assumption")
-        put("classes", classes, "ABS table assumptions")
+        put("classes", classes, src)
 
     with reading("servicing fee"):
         m = find(r"the servicing fee is ([\d.]+)% per annum(?:, provided that, for the first Payment Date, the servicing fee will be based on (\d+) days)?", A)
@@ -231,7 +254,7 @@ def parse(html: str) -> dict:
         if not find(r"there is no administration fee", A):
             raise ValueError("the assumptions do not say there is no administration fee")
     with reading("other fees"):
-        if not find(r"no amounts will be owed by the Issuing Entity to the Asset Representations Reviewer", A):
+        if not find(r"no amounts will be owed by the (?:Issuing Entity|trust) to the Asset Representations Reviewer", A):
             raise ValueError("the assumptions do not rule out Asset Representations Reviewer amounts")
         put("other_fees", 0, "ABS table assumptions: no administration fee, nothing owed to the ARR")
 
@@ -245,8 +268,9 @@ def parse(html: str) -> dict:
             raise ValueError("the Required Reserve Account Balance is not the fixed closing deposit")
 
     with reading("targeted overcollateralization"):
-        ms = set(re.findall(r"the aggregate Securitization Value as of the last day of the related Collection Period less ([\d.]+)% of "
-                            r"the aggregate initial Securitization Value as of the Actual Cutoff Date", T, re.I))
+        ms = set(re.findall(r"the aggregate Securitization Value as of the last day of the (?:related Collection Period|prior calendar "
+                            r"month) less ([\d.]+)% of\s+the\s+aggregate\s+initial\s+Securitization\s+Value\s+as\s+of\s+the\s+"
+                            r"Actual\s+Cutoff\s+Date", T, re.I))
         if len(ms) != 1:
             raise ValueError(f"regular principal target shares: {sorted(ms)}")
         put("oc_target_pct", float(ms.pop()), "Noteholders' Regular Principal Distributable Amount")
@@ -262,89 +286,103 @@ def parse(html: str) -> dict:
         tabs = doc.tables_after(r"^ASSUMED CASH FLOWS$", within=6)
         rows = [r for _, b in tabs for r in b]
         if not rows:
-            if find(r"all monthly payments are made according to the schedule", A) is None:
-                put("_refuse", "the ABS tables run the actual leases; the prospectus prints no lease cash flow schedule to rebuild "
-                               "the pool from (gave-up: document)", "ABS table assumptions")
-            raise ValueError("no Assumed Cash Flows table")
-        opening, sched = None, []
-        for r in rows:
-            if r[0] == "Cutoff Date":
-                opening = amount(r[1])
-                continue
-            mm = re.fullmatch(r"([A-Za-z]+) (\d{4})", r[0])
-            if mm and mm.group(1).lower() in MONTHS and len(r) == 4:
-                sched.append((month_index(int(mm.group(2)), MONTHS[mm.group(1).lower()]),
-                              amount(r[1]), amount(r[2]) + amount(r[3])))
-        if not opening or len(sched) < 12:
-            raise ValueError("no schedule")
-        if any(b[0] != a[0] + 1 for a, b in zip(sched, sched[1:])):
-            raise ValueError("schedule months are not consecutive")
-        while sched and sched[-1][2] == 0 and sched[-1][1] == 0:
-            sched.pop()
-        sv0 = find(r"the aggregate Securitization Value as of the Actual Cutoff Date is \$([\d,.]+\d)", A)
-        if abs(num(sv0.group(1)) - opening) > 0.01:
-            raise ValueError("schedule opening value is not the assumed Securitization Value")
-        # The first lease payment month ("each lease payment is made on the twentieth day of each calendar
-        # month starting February 2026") opens the schedule; the first printed period carries the payments
-        # due from it through the period's end.
-        st = find(r"each lease payment is made on the \w+ day of each calendar month starting ([A-Z][a-z]+) (\d{4})", A)
-        first = month_index(int(st.group(2)), MONTHS[st.group(1).lower()])
-        gap = sched[0][0] - first + 1
-        if gap < 1:
-            raise ValueError("schedule starts before the first lease payment month")
-        spd = f.get("first_period_servicing_days")
-        if gap > 1 and spd != gap * 30:
-            raise ValueError(f"first printed period spans {gap} months but the first servicing fee is on {spd} days")
-        cash = [0.0] * (gap - 1) + [c for _, _, c in sched]
-        implied, prev = [], opening
-        for k, (_, v, c) in enumerate(sched):
-            n = gap if k == 0 else 1
-            if prev > 1e6 and v > 0:
-                implied.append((((v + c) / prev) ** (1.0 / n) - 1) * 1200)
-            prev = v
-        implied.sort()
-        rate = implied[len(implied) // 2]
-        spread = implied[int(len(implied) * 0.9)] - implied[int(len(implied) * 0.1)]
-        m = find(r"as of the Actual Cutoff Date, (\d+) months have elapsed since the inception of each lease", A)
-        y, mo = divmod(first, 12)
-        if spread <= RATE_SPREAD:
-            pv = present_value(cash, rate)
-            if abs(pv - opening) / opening > PV_TOLERANCE:
-                raise ValueError(f"the schedule at {rate:.4f}% is {pv:,.2f}, not the opening {opening:,.2f}")
-            put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": f"{y:04d}-{mo + 1:02d}",
-                                   "seasoning": int(m.group(1)), "cash": [round(c, 2) for c in cash]},
-                "Appendix B Assumed Cash Flows")
-        else:
-            # A leased vehicle is "returned and sold for an amount equal to the base residual value in the
-            # month after the month in which the final base monthly payment is due", and its value does not
-            # accrete in between, so in months of heavy maturities the printed values imply far less than the
-            # Securitization Rate (2026-A: 1.08% .. 10.02%). The schedule's own yield (the rate at which the
-            # printed cash is the opening value) is emitted with the refusal; its balance path is compared with
-            # the printed values.
-            lo, hi = 0.0, 30.0
-            for _ in range(100):
-                mid = (lo + hi) / 2
-                lo, hi = (mid, hi) if present_value(cash, mid) > opening else (lo, mid)
-            i, b, dev = lo / 1200.0, opening, 0.0
-            svs = {gap - 1 + k: v for k, (_, v, _) in enumerate(sched)}
-            for t, c in enumerate(cash):
-                b = b * (1 + i) - c
-                if t in svs:
-                    dev = max(dev, abs(b - svs[t]))
-            # `sv` = the printed Securitization Value after each month (FACTS.md): the builder runs that path
-            # (builder-queue/lease-schedule-own-yield.md, BUILT), so `rate` (the own yield) is descriptive.
-            # The first printed period spans `gap` months with no payment before its end ("starting February
-            # 2026", first row "March 2026"): the months before it accrete the opening value at the period's
-            # own monthly rate, so the period's value and cash are the printed ones.
-            v1, c1 = sched[0][1], sched[0][2]
-            g = ((v1 + c1) / opening) ** (1.0 / gap)
-            sv = [opening * g ** (k + 1) for k in range(gap - 1)] + [v for _, v, _ in sched]
-            put("lease_schedule", {"balance": opening, "rate": round(lo, 6), "first_month": f"{y:04d}-{mo + 1:02d}",
-                                   "seasoning": int(m.group(1)), "cash": [round(c, 2) for c in cash],
-                                   "sv": [round(v, 2) for v in sv]},
-                f"Appendix B Assumed Cash Flows (printed Securitization Value path; implied {implied[0]:.2f}-"
-                f"{implied[-1]:.2f}%, p10-p90 spread {spread:.2f}%: vehicles held a month to sale at an unaccreted base "
-                f"residual; own yield {lo:.4f}%, its balance path off the printed values by up to {dev:,.0f})")
+            if find(r"all monthly payments are made according to the schedule", A) is not None:
+                raise ValueError("no Assumed Cash Flows table")
+            # 2021-A and earlier: the tables run the actual leases, whose cut-off data is the deal's first
+            # asset-level filing (ABS-EE). `lease_tape` asks the loop to build `lease_schedule` from it
+            # (lease_tape.py): each lease valued at "the greater of the Securitization Rate and the Lease
+            # Rate", scaled to the printed aggregate Securitization Value.
+            rates = {float(x) for x in re.findall(r'Securitization Rate\W{0,4}\s*(?:will equal|will be|is|equals|means)\s*([\d.]+)%', T)}
+            if len(rates) != 1:
+                raise ValueError(f"Securitization Rate: {sorted(rates)}")
+            sv0 = find(r"the aggregate Securitization Value as of the Actual Cutoff Date is \$([\d,.]+\d)", A)
+            st = find(r"each lease payment is made on the \w+ day of each calendar month starting ([A-Z][a-z]+) (\d{4})", A)
+            m = find(r"as of the Actual Cutoff Date, (\d+) months have elapsed since the inception of each lease", A)
+            counts = {num(c) for c, v in re.findall(r"\bTotal ; ([\d,]+) ; 100\.00%? ; \$?([\d,.]+)", T) if abs(num(v) - num(sv0.group(1))) < 0.01}
+            put("lease_tape", {"securitization_rate": rates.pop(), "balance": num(sv0.group(1)),
+                               "first_month": f"{int(st.group(2)):04d}-{MONTHS[st.group(1).lower()]:02d}",
+                               "seasoning": int(m.group(1)), "count": int(counts.pop()) if len(counts) == 1 else None},
+                "ABS table assumptions; Securitization Rate; the lease tables' totals")
+        if rows:
+            opening, sched = None, []
+            for r in rows:
+                if r[0] == "Cutoff Date":
+                    opening = amount(r[1])
+                    continue
+                mm = re.fullmatch(r"([A-Za-z]+) (\d{4})", r[0])
+                if mm and mm.group(1).lower() in MONTHS and len(r) == 4:
+                    sched.append((month_index(int(mm.group(2)), MONTHS[mm.group(1).lower()]),
+                                  amount(r[1]), amount(r[2]) + amount(r[3])))
+            if not opening or len(sched) < 12:
+                raise ValueError("no schedule")
+            if any(b[0] != a[0] + 1 for a, b in zip(sched, sched[1:])):
+                raise ValueError("schedule months are not consecutive")
+            while sched and sched[-1][2] == 0 and sched[-1][1] == 0:
+                sched.pop()
+            sv0 = find(r"the aggregate Securitization Value as of the Actual Cutoff Date is \$([\d,.]+\d)", A)
+            if abs(num(sv0.group(1)) - opening) > 0.01:
+                raise ValueError("schedule opening value is not the assumed Securitization Value")
+            # The first lease payment month ("each lease payment is made on the twentieth day of each calendar
+            # month starting February 2026") opens the schedule; the first printed period carries the payments
+            # due from it through the period's end.
+            st = find(r"each lease payment is made on the \w+ day of each calendar month starting ([A-Z][a-z]+) (\d{4})", A)
+            first = month_index(int(st.group(2)), MONTHS[st.group(1).lower()])
+            gap = sched[0][0] - first + 1
+            if gap < 1:
+                raise ValueError("schedule starts before the first lease payment month")
+            spd = f.get("first_period_servicing_days")
+            if gap > 1 and spd != gap * 30:
+                raise ValueError(f"first printed period spans {gap} months but the first servicing fee is on {spd} days")
+            cash = [0.0] * (gap - 1) + [c for _, _, c in sched]
+            implied, prev = [], opening
+            for k, (_, v, c) in enumerate(sched):
+                n = gap if k == 0 else 1
+                if prev > 1e6 and v > 0:
+                    implied.append((((v + c) / prev) ** (1.0 / n) - 1) * 1200)
+                prev = v
+            implied.sort()
+            rate = implied[len(implied) // 2]
+            spread = implied[int(len(implied) * 0.9)] - implied[int(len(implied) * 0.1)]
+            m = find(r"as of the Actual Cutoff Date, (\d+) months have elapsed since the inception of each lease", A)
+            y, mo = divmod(first, 12)
+            if spread <= RATE_SPREAD:
+                pv = present_value(cash, rate)
+                if abs(pv - opening) / opening > PV_TOLERANCE:
+                    raise ValueError(f"the schedule at {rate:.4f}% is {pv:,.2f}, not the opening {opening:,.2f}")
+                put("lease_schedule", {"balance": opening, "rate": round(rate, 6), "first_month": f"{y:04d}-{mo + 1:02d}",
+                                       "seasoning": int(m.group(1)), "cash": [round(c, 2) for c in cash]},
+                    "Appendix B Assumed Cash Flows")
+            else:
+                # A leased vehicle is "returned and sold for an amount equal to the base residual value in the
+                # month after the month in which the final base monthly payment is due", and its value does not
+                # accrete in between, so in months of heavy maturities the printed values imply far less than the
+                # Securitization Rate (2026-A: 1.08% .. 10.02%). The schedule's own yield (the rate at which the
+                # printed cash is the opening value) is emitted with the refusal; its balance path is compared with
+                # the printed values.
+                lo, hi = 0.0, 30.0
+                for _ in range(100):
+                    mid = (lo + hi) / 2
+                    lo, hi = (mid, hi) if present_value(cash, mid) > opening else (lo, mid)
+                i, b, dev = lo / 1200.0, opening, 0.0
+                svs = {gap - 1 + k: v for k, (_, v, _) in enumerate(sched)}
+                for t, c in enumerate(cash):
+                    b = b * (1 + i) - c
+                    if t in svs:
+                        dev = max(dev, abs(b - svs[t]))
+                # `sv` = the printed Securitization Value after each month (FACTS.md): the builder runs that path
+                # (builder-queue/lease-schedule-own-yield.md, BUILT), so `rate` (the own yield) is descriptive.
+                # The first printed period spans `gap` months with no payment before its end ("starting February
+                # 2026", first row "March 2026"): the months before it accrete the opening value at the period's
+                # own monthly rate, so the period's value and cash are the printed ones.
+                v1, c1 = sched[0][1], sched[0][2]
+                g = ((v1 + c1) / opening) ** (1.0 / gap)
+                sv = [opening * g ** (k + 1) for k in range(gap - 1)] + [v for _, v, _ in sched]
+                put("lease_schedule", {"balance": opening, "rate": round(lo, 6), "first_month": f"{y:04d}-{mo + 1:02d}",
+                                       "seasoning": int(m.group(1)), "cash": [round(c, 2) for c in cash],
+                                       "sv": [round(v, 2) for v in sv]},
+                    f"Appendix B Assumed Cash Flows (printed Securitization Value path; implied {implied[0]:.2f}-"
+                    f"{implied[-1]:.2f}%, p10-p90 spread {spread:.2f}%: vehicles held a month to sale at an unaccreted base "
+                    f"residual; own yield {lo:.4f}%, its balance path off the printed values by up to {dev:,.0f})")
     with reading("prepayment curve"):
         put("ppa_curve", read_curve(T), "Prepayment and Yield Considerations")
 
