@@ -134,10 +134,11 @@ def parse(html: str) -> dict:
         put("deal_id", f"FORDL-{m.group(1)}-{m.group(2)}", "cover")
 
     with reading("cutoff"):
-        m = find(r"as of " + DATE + r',? or the "cutoff date', T)
+        # 2021-B and earlier: "as of September 1, 2021 , or the "cutoff date.""
+        m = find(r"as of " + DATE + r' ?,? or the "cutoff date', T)
         put("cutoff", to_date(m), "summary")
     with reading("closing"):
-        m = find(r"on or about " + DATE + r',? or the "closing date', T)
+        m = find(r"on or about " + DATE + r' ?,? or the "closing date', T)
         put("closing", to_date(m), "summary")
     with reading("first payment date"):
         m = find(r"The first payment date will be " + DATE, T)
@@ -187,13 +188,23 @@ def parse(html: str) -> dict:
         put("classes", classes, "cover + ABS table assumptions")
 
     with reading("servicing fee"):
-        m = find(r"a servicing fee equal to 1/12 of ([\d.]+)% of the total securitization value at the beginning", T)
+        # 2022-A and earlier: "a servicing fee for each month equal to 1/12 of 1.00% ..."
+        m = find(r"a servicing fee (?:for each month )?equal to 1/12 of ([\d.]+)% of the total securitization value at the beginning", T)
         put("servicing_pct", float(m.group(1)), "summary")
     # The ABS tables' assumptions state no trust fees; an unstated fee is 0.
     put("other_fees", 0, "not stated in the ABS table assumptions")
     with reading("reserve"):
-        m = find(r"reserve account will be funded on the closing date in an amount equal to at least ([\d.]+)% of the initial total securitization value", T)
+        # 2022-A on "in an amount equal to at least 0.25% of ..."; 2021-B and earlier "at 0.25 % of ...".
+        m = find(r"reserve account will be funded on the closing date (?:in an amount equal to at least|at) ([\d.]+) ?% "
+                 r"of the initial total securitization value", T)
         put("reserve_pct_cutoff", float(m.group(1)), "summary")
+        # 2012: "... will be deposited in the reserve account until the reserve account balance reaches
+        # the targeted reserve amount of $34,124,443.61 which is 2.50% of the initial total
+        # securitization value": a reserve that builds from the deposit to a higher target.
+        tr = find(r"until the reserve account balance reaches the targeted reserve amount of \$ ?[\d,.]+,? which is ([\d.]+) ?%", T)
+        if tr and float(tr.group(1)) != float(m.group(1)):
+            put("_refuse", f"reserve builds from {m.group(1)}% at closing to a targeted {tr.group(1)}% of the "
+                           "initial securitization value (builder-queue/reserve-builds-to-target.md)", "summary")
     with reading("targeted overcollateralization"):
         m = find(r'The "targeted overcollateralization amount" is an amount equal to \$ ?[\d,.]+, or ([\d.]+)% of the initial total securitization value', T)
         if m:
