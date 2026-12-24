@@ -99,7 +99,7 @@ def parse(html: str) -> dict:
     doc = Doc(html)
     # A page number on its own line breaks sentences ("as of the first / 92 / day of the related"): drop it.
     T = re.sub(r"\n(?:S-|Ap-B-)?\d{1,3}\n", " ", doc.text)
-    T = re.sub(r" +", " ", T)
+    T = re.sub(r" +", " ", T).replace("‑", "-")  # non-breaking hyphen: "Class A‑2 Notes"
     f, put, reading = facts_reader()
     put("collateral_tags", ["auto-lease"], "family")
 
@@ -294,7 +294,7 @@ def parse(html: str) -> dict:
         wal_call, wal_mat, speeds, cur = {}, {}, None, []
         for k, v in doc.blocks:
             if k == "p":
-                mm = re.match(r"Percentage of (Class .*?) Note Balances? Outstanding", v)
+                mm = re.match(r"Percentage of (?:Aggregate )?(Class .*?) Note Balances? Outstanding", v)
                 if mm:
                     cur = [cls_name(x) for x in re.findall(r"Class (A-\d[a-z]?|[B-Z])\b", mm.group(1))]
                 continue
@@ -317,6 +317,16 @@ def parse(html: str) -> dict:
                             out[c] = vals
         if not wal_call:
             raise ValueError("no WAL tables")
+        # "Percentage of Aggregate Class A-2 Note Balance Outstanding" covers the pro rata A-2a and A-2b.
+        names = [c["name"] for c in f.get("classes", [])]
+        for out in (wal_call, wal_mat):
+            for c in list(out):
+                if c not in names:
+                    subs = [n for n in names if re.fullmatch(c + r"[A-Z]", n)]
+                    if subs:
+                        for n in subs:
+                            out[n] = out[c]
+                        del out[c]
         put("abs", speeds, "WAL tables (percent of the Prepayment Assumption)")
         put("wal_call", wal_call, "WAL tables")
         put("wal_maturity", wal_mat, "WAL tables")
