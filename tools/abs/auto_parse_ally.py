@@ -179,10 +179,6 @@ def parse(html: str) -> dict:
         put("oc_base", "initial", "overcollateralization target amount")
         put("oc_after_paid", {"class": cls_name(step.group(1)), "pct": float(step.group(3))},
             "overcollateralization target amount (after the class is paid)")
-        # Built (FACTS.md oc_after_paid) but needs the engine pin after 2026.12.21-d81177a: drop this
-        # refusal once code/gate.yaml moves.
-        f["_refuse"] = ("OC target steps down when Class " + step.group(1) + " is paid in full: "
-                        "builder-queue/oc-target-steps-at-class-payoff.md (waiting on the engine pin)")
     elif m:
         put("oc_target_pct", float(m.group(1)), "overcollateralization target amount")
         put("oc_base", "initial", "overcollateralization target amount")
