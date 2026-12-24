@@ -180,7 +180,8 @@ def parse(html: str) -> dict:
             # interest at a floating rate"
             s = find(r"interest accrues on (the Class A-1 notes at .*?)(?: and none of the notes accrues interest at a floating rate|,? and\s*$|\n)", T)
             if s:
-                for mm in re.finditer(r"(?:the |and )?Class ([A-Z](?:-\d[a-z]?)?) notes at ([\d.]+) ?%", s.group(1)):
+                # (2013-B misprints one: "the Class A-4 notes as 1.35%")
+                for mm in re.finditer(r"(?:the |and )?Class ([A-Z](?:-\d[a-z]?)?) notes a[ts] ([\d.]+) ?%", s.group(1)):
                     rates[cls_name(mm.group(1))] = float(mm.group(2))
         if not rates:
             raise ValueError("no assumed-rate table")
@@ -242,9 +243,18 @@ def parse(html: str) -> dict:
         # which is 13.70% of the initial total securitization value')
         m = find(r'The "[Tt]argeted [Oo]vercollateralization [Aa]mount" is an amount equal to \$ ?[\d,.]+ ?, (?:or|which is) '
                  r'([\d.]+) ?% of the initial total securitization value', T)
+        decline = find(r"Regular Principal Payment - to the noteholders, sequentially by class, the amount equal to the excess "
+                       r"of \(a\) the total securitization value at the beginning of the preceding month, over \(b\) the total "
+                       r"securitization value at the beginning of the month that includes the payment date", T)
         if m:
             put("oc_target_pct", float(m.group(1)), "credit enhancement")
             put("oc_base", "initial", "credit enhancement")
+        elif decline:
+            # 2012: no target; principal is the decline in securitization value, so the OC stays at its
+            # closing dollars: "On the closing date, overcollateralization will be $189,727,744.42".
+            oc0 = find(r"On the closing date, overcollateralization will be \$ ?([\d,]+\.\d{2})", T)
+            put("oc_target_pct", 0.0, "summary: principal = the securitization value decline")
+            put("oc_floor_amt", num(oc0.group(1)), "summary: overcollateralization on the closing date")
         else:
             # 2025-A on: "(a) $140,449,485.65, or 9.00% of the initial total securitization value, for
             # the cutoff date and any payment date on or before the date the Class A-2 notes are paid
@@ -289,8 +299,9 @@ def parse(html: str) -> dict:
             if re.fullmatch(r"Initial Balance", r[0]):
                 opening = amount(r[-1])
                 continue
-            if re.fullmatch(r"(19|20)\d{2}", r[0]):
-                year = int(r[0])
+            # (2012: "2012- ; February ; ...")
+            if re.fullmatch(r"(19|20)\d{2} ?-?", r[0]):
+                year = int(r[0][:4])
                 if len(r) == 1:
                     continue
                 # 2020-B and earlier: the year opens the row, "2020 ; July ; 1,588,488,315.75 ; ..."
