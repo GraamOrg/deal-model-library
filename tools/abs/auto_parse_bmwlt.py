@@ -124,7 +124,7 @@ def parse(html: str) -> dict:
 
     # Classes: the cover's amounts; the rates, day counts and A-2 split the WAL tables assume.
     with reading("classes"):
-        cover = {}
+        cover, floats = {}, {}
         for k, v in doc.blocks:
             if k != "t":
                 continue
@@ -132,8 +132,15 @@ def parse(html: str) -> dict:
                 mm = re.fullmatch(r"Class (A-\d[a-z]?|[B-Z])(?: Notes)?", r[0]) if r else None
                 if mm and len(r) >= 3 and re.fullmatch(r"\$?\s*[\d,]{7,}", r[1]):
                     cover.setdefault(cls_name(mm.group(1)), amount(r[1]))
+                    # 2015-1 cover: "Class A-2b Notes ; $200,000,000 ; LIBOR plus 0.32% ; Actual/360"; the WAL
+                    # assumptions state no LIBOR level. Emit index + spread, no rate (FACTS.md classes[].rate_index).
+                    fm = re.fullmatch(r"LIBOR plus ([\d.]+)\s*%", r[2])
+                    if fm and len(r) >= 4 and r[3] in ("Actual/360", "30/360"):
+                        floats[cls_name(mm.group(1))] = (float(fm.group(1)), r[3])
             if cover:
                 break
+        if floats and not find(r"floating rate equal to one-month LIBOR plus the applicable spread", T):
+            raise ValueError("floating class on the cover but the index is not stated as one-month LIBOR")
         if not cover:
             raise ValueError("no cover table")
         m = find(r"the interest (?:rate )?on (the Class A-1 Notes is .*?);", T)
@@ -157,9 +164,13 @@ def parse(html: str) -> dict:
         for name, b in bal.items():
             if b == 0:
                 continue
-            if name not in rates:
+            if name in rates:
+                c = {"name": name, "balance": b, "rate": rates[name], "dayCount": dcs[name]}
+            elif name in floats:
+                c = {"name": name, "balance": b, "rate_index": "Libor1M", "spread": floats[name][0],
+                     "dayCount": floats[name][1]}
+            else:
                 raise ValueError(f"no assumed rate for Class {name}")
-            c = {"name": name, "balance": b, "rate": rates[name], "dayCount": dcs[name]}
             if re.fullmatch(r"A2[AB]", name):
                 c["principal_group"] = "A2"
             classes.append(c)
