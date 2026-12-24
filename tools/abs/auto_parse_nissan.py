@@ -169,23 +169,37 @@ def parse(html: str) -> dict:
 
     with reading("classes"):
         rates: dict[str, float] = {}
+        spreads: dict[str, float] = {}
         m = find(r"interest accrues on (the Class .*?);", ex)
         if m:
             for mm in re.finditer(r"Class " + CLS + r" notes at " + PCT, m.group(1), re.I):
                 rates.setdefault(cls_name(mm.group(1)), float(mm.group(2)))
         else:
             # 2016-A and earlier: the assumptions state no rates; the notes bear the cover's. A
-            # floating class there has no assumed index level: refused (builder-queue/
-            # floating-class-no-assumed-index.md).
+            # floating class there has no assumed index level: emitted as index + spread, no rate
+            # (builder-queue/floating-class-no-assumed-index.md, BUILT 12-24). The index must be
+            # stated as one-month LIBOR ("will be based on one-month LIBOR", 2016-A; "the London
+            # Interbank Offer Rate for one-month U.S. dollar deposits (" LIBOR ")", 2015-B/C).
+            def floater(c: str, cell: str) -> bool:
+                if not re.search(r"LIBOR|SOFR|Benchmark", cell, re.I):
+                    return False
+                fm = re.fullmatch(r"LIBOR\s*(?:\(\d\))?\s*\+\s*([\d.]+)\s*%", cell.strip())
+                if not fm:
+                    raise ValueError(f"Class {c} floating rate unread: {cell}")
+                if not (find(r"will be based on one-month LIBOR", T)
+                        or find(r"London Interbank Offer(?:ed)? Rate for one-month U\.S\. dollar deposits", T)):
+                    raise ValueError("LIBOR tenor not stated as one-month")
+                spreads[cls_name(c)] = float(fm.group(1))
+                rates[cls_name(c)] = None
+                return True
             summ = next((rows for k, rows in blocks if k == "t" and rows and rows[0] == ["Class", "Interest Rates"]), None)
             for r in (summ or [])[1:]:
                 # The summary's "Class ; Interest Rates" table (2015 and earlier): "A-1 ; 0.35000%".
                 mm = re.fullmatch(r"([A-Z](?:-\d+[a-z]?)?)", r[0])
                 if not mm or len(r) < 2:
                     continue
-                if re.search(r"LIBOR|SOFR|Benchmark", r[1], re.I):
-                    refuse.append(f"floating Class {mm.group(1)} ({r[1]}) with no assumed index level")
-                    rates[cls_name(mm.group(1))] = None
+                if floater(mm.group(1), r[1]):
+                    pass
                 elif re.fullmatch(r"([\d.]+)\s*%?", r[1].strip()):  # 2013: the "%" in a cell of its own, dropped
                     rates[cls_name(mm.group(1))] = float(re.fullmatch(r"([\d.]+)\s*%?", r[1].strip()).group(1))
                 else:
@@ -201,9 +215,8 @@ def parse(html: str) -> dict:
                     if not mm or ci >= len(r):
                         continue
                     rate = r[ci]
-                    if re.search(r"LIBOR|SOFR|Benchmark", rate, re.I):
-                        refuse.append(f"floating Class {mm.group(1)} ({rate}) with no assumed index level")
-                        rates[cls_name(mm.group(1))] = None
+                    if floater(mm.group(1), rate):
+                        pass
                     elif re.fullmatch(r"([\d.]+)\s*%?", rate.strip()):
                         rates[cls_name(mm.group(1))] = float(re.fullmatch(r"([\d.]+)\s*%?", rate.strip()).group(1))
                     else:
@@ -231,16 +244,51 @@ def parse(html: str) -> dict:
         # assumed to be $Y": the ABS Tables' sizes.
         # 2019-B: "... except that the Class A-2 notes consist of Class A-2a notes with an original
         # principal balance of $X and Class A-2b notes with an original principal balance of $Y".
+        asm_bal: dict[str, float] = {}
         for mm in re.finditer(r"(?:for the Class " + CLS + r" notes is assumed to be|Class " + CLS +
                               r" notes with an original principal balance of) " + MONEY, ex, re.I):
-            bal[cls_name(mm.group(1) or mm.group(2))] = num(mm.group(3))
+            asm_bal[cls_name(mm.group(1) or mm.group(2))] = num(mm.group(3))
             f["_found"]["classes_note"] = "ABS Assumptions assume class sizes (the A-2 split) other than the cover"
+        if any(c not in bal and c not in asm_bal for c in rates):
+            # 2015-B: the cover merges two rows ("Class A-2a Notes ; $ $ ; 200,000,000 290,000,000 ; ..."
+            # then "Class A-2b Notes ; LIBOR + 0.28% ; (1)"). The capitalization table prints one row a
+            # class: "The following table illustrates the expected liabilities of the issuing entity as of
+            # the Closing Date:" / "Class A-2a Notes ; 200,000,000" ... "Total ; 1,302,710,000".
+            liab = None
+            for n, (k, v) in enumerate(blocks):
+                if k == "p" and re.search(r"expected liabilities of the issu(?:ing entity|er) as of the closing date",
+                                          v, re.I):
+                    liab = next((rows for kk, rows in blocks[n + 1:n + 3] if kk == "t"), None)
+                    break
+            if not liab:
+                raise ValueError("class balances unread on the cover and no liabilities table")
+            lb, total = {}, None
+            for r in liab:
+                mm = re.fullmatch(r"Class " + CLS + r" notes", r[0], re.I)
+                v = cell_num(r[-1]) if len(r) > 1 else None
+                if mm and v is not None:
+                    lb[cls_name(mm.group(1))] = v
+                elif re.fullmatch(r"Total", r[0]) and v is not None:
+                    total = v
+            if total is None or abs(sum(lb.values()) - total) > 0.5:
+                raise ValueError("liabilities table classes do not add to its total")
+            for c, v in bal.items():
+                if c in lb and lb[c] != v:
+                    raise ValueError(f"Class {c}: cover {v} vs liabilities table {lb[c]}")
+            for c, v in lb.items():
+                bal.setdefault(c, v)
+            f["_found"]["classes_balances"] = "cover row merged: balances from the expected liabilities table"
+        bal.update(asm_bal)
         order = lambda c: (c[0], int(re.sub(r"\D", "", c) or 0), c)
         classes = []
         for c in sorted(rates, key=order):
             if c not in days and c not in thirty:
                 raise ValueError(f"no day count for Class {c}")
-            e = {"name": c, "balance": bal[c], "rate": rates[c], "dayCount": days.get(c, "30/360")}
+            e = {"name": c, "balance": bal[c], "dayCount": days.get(c, "30/360")}
+            if c in spreads:
+                e.update(rate_index="Libor1M", spread=spreads[c])
+            else:
+                e["rate"] = rates[c]
             if c.startswith("A"):
                 e["interest_group"] = "A"  # Class A interest pro rata
             g = re.fullmatch(r"(A\d+)[A-Z]", c)
