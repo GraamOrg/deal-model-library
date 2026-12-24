@@ -148,21 +148,43 @@ def parse(html: str) -> dict:
     # Hypothetical pools.
     with reading("replines"):
         lines = []
+
+        def pool_rows(rows):
+            out = []
+            for r in rows:
+                if len(r) < 6 or not re.fullmatch(r"\d+", r[0]):
+                    continue
+                mon = re.match(r"(\w+) (\d{4})", r[3])
+                out.append((int(r[0]), [num(r[1]), float(r[2].rstrip("%")),
+                                        f"{int(mon.group(2)):04d}-{MONTHS[mon.group(1).lower()]:02d}",
+                                        int(r[4]), int(r[5])]))
+            return out
+
         for k, b in enumerate(doc.blocks):
             if b[0] != "t":
                 continue
             rows = b[1]
             if not rows or not any("Remaining Term" in c for c in rows[0]):
                 continue
-            for r in rows[1:]:
-                if len(r) < 6 or not re.fullmatch(r"\d+", r[0]):
+            got = pool_rows(rows[1:])
+            if not got:
+                continue
+            lines = [x for _, x in got]
+            last = got[-1][0]
+            # The table can run across a page break: "8 ; $760,822.81 ; ... ; 69 ; 10", the page
+            # number "75", then a new table "9 ; $5,808,110.75 ; ..." (EART 2026-4, fourteen pools).
+            # Carry on while the next table's pools continue the numbering; skip page numbers.
+            for b2 in doc.blocks[k + 1:]:
+                if b2[0] == "p" and re.fullmatch(r"\s*\d{1,3}\s*", b2[1]):
                     continue
-                mon = re.match(r"(\w+) (\d{4})", r[3])
-                lines.append([num(r[1]), float(r[2].rstrip("%")),
-                              f"{int(mon.group(2)):04d}-{MONTHS[mon.group(1).lower()]:02d}",
-                              int(r[4]), int(r[5])])
-            if lines:
-                break
+                if b2[0] != "t":
+                    break
+                more = pool_rows(b2[1])
+                if not more or more[0][0] != last + 1:
+                    break
+                lines += [x for _, x in more]
+                last = more[-1][0]
+            break
         put("replines", lines, "assumption (l)")
 
     # Decrement tables: the class caption, then its table(s) up to the WAL rows.
