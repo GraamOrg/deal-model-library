@@ -101,6 +101,7 @@ def parse(html: str) -> dict:
     # A page number on its own line breaks sentences ("as of the first / 92 / day of the related"): drop it.
     T = re.sub(r"\n(?:S-|Ap-B-)?\d{1,3}\n", " ", doc.text)
     T = re.sub(r" +", " ", T).replace("‑", "-")  # non-breaking hyphen: "Class A‑2 Notes"
+    T = re.sub(r"(\d) %", r"\1%", T)  # "18.95 % of the aggregate securitization value" (2015-2)
     f, put, reading = facts_reader()
     put("collateral_tags", ["auto-lease"], "family")
 
@@ -187,7 +188,7 @@ def parse(html: str) -> dict:
             # 2012-2015: no fee bullet; the waterfall pays "to the Indenture Trustee and the Owner Trustee, any accrued and
             # unpaid fees, expenses and indemnities, in each case to the extent the fees, expenses and indemnities have not
             # been previously paid by the Servicer, in its capacity as Administrator".
-            ok = find(r"to the Indenture Trustee and the Owner Trustee, any accrued and unpaid fees, expenses and indemnities, in "
+            ok = find(r"to the Indenture Trustee and the Owner Trustee, any accrued and unpaid (?:trustee )?fees, expenses and indemnities, in "
                       r"each case to the extent (?:such |the )?fees, expenses and indemnities have not been previously paid by the "
                       r"Servicer, in its capacity as Administrator", T)
             if not ok or find(r"Asset Representations Reviewer", T):
