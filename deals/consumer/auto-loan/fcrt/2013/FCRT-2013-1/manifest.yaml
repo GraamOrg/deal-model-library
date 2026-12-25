@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: FCRT-2013-1
+name: Capital Auto Receivables Asset Trust 2013-1
+classification:
+  sector: consumer
+  subsector: auto-loan
+  shelf: fcrt
+  vintage: 2013
+  collateral:
+  - auto-loan
+offering:
+  type: registered
+  closing_date: 2013-01-24
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1566328/000119312513016032/d464836d424b5.htm
+  sha256: 5178d0e9ab3a5b7ca660d92e31f6bd99e44507c9cdd03c24e99962c632dc0a1b
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_ally ac16efce67d6, auto.py 7b2c24f7f29d)
+  sha256: d54b63daf9fc5bef893c2b83dffc79f81430bf7b1ef9edd6f77a8496bac8bf2d
+  engine: graam-flows
+  engine_version: 2026.12.25-9c3a1f2
+history:
+- version: 1
+  date: 2026-12-25
+  change: Initial model (auto loop).
+  tieout: 98/98
+tieout:
+  status: tied
+  as_of: 2026-12-25
+  engine: graam-flows 2026.12.25-9c3a1f2
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 98
+    tie: 98
+    break: 0
+    not_run: 0
+  breaks: []
