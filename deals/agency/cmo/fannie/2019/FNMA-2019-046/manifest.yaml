@@ -1,0 +1,64 @@
+schema_version: 1
+deal_id: FNMA-2019-046
+name: FNMA 2019-046
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2019
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2019-07-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/1841121/FNM_2019-046_SUPPLEMENT
+  sha256: b398e394af5f8d96de49c7346354354556f8bed7d2d98ebc0a314c8e82a8bb49
+  pages: 19
+model:
+  file: run.json
+  sha256: 5accbfa1c24c807f9b0f2b135e017317f046c4ddbfdbd206dc1a6296dd7aab20
+  builder_version: harmony-af8ca647f
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-25
+  change: Initial model.
+  tieout: 159/159
+notes:
+- class: FG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FK
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: KC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: KD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: KE
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: KA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-25
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 159
+    tie: 159
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,58 @@
+schema_version: 1
+deal_id: FNMA-2025-053
+name: FNMA 2025-053
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2025
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2025-06-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2960876/FNM_2025-053_SUPPLEMENT
+  sha256: c54f70653cc1c22393e6fa9e5eedfb1ff94bbeeecf903948545fe516f8fa20f0
+  pages: 20
+model:
+  file: run.json
+  sha256: 25acf927d4c9a11ad3a5184731d4fb38d9a0c080eba2640d29bab860141f83e7
+  builder_version: harmony-af8ca647f
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-25
+  change: Initial model.
+  tieout: 186/186
+notes:
+- class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-25
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 186
+    tie: 186
+    break: 0
+    not_run: 0
+  breaks: []
