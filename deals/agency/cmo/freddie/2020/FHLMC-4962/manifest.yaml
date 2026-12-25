@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-4962
+name: FHLMC 4962
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2020
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2020-02-28
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/1927177/4962oc
+  sha256: faef9e2c652a83cdece141286597451e68911bbdf6b6e75211ceabbfec3a7a41
+  pages: 29
+model:
+  file: run.json
+  sha256: 489a0ba37e11fd97dd89b79b2243ac3d65a41ca7652653feb0001fe789681a57
+  builder_version: harmony-af8ca647f
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-25
+  change: Initial model.
+  tieout: 42/42
+notes:
+- class: FP
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-25
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 42
+    tie: 42
+    break: 0
+    not_run: 0
+  breaks: []

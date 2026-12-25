@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-5273
+name: FHLMC 5273
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2022
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2022-10-31
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2406539/5273oc
+  sha256: 4e003ff1009b48c8c2e2010d4b4816442f293ecbdd11441c468d244bcf17511a
+  pages: 26
+model:
+  file: run.json
+  sha256: 3ee7dc483d8d92ebdf3216518846e9015cf67273b5172e5a6142a7e927c59020
+  builder_version: harmony-af8ca647f
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-25
+  change: Initial model.
+  tieout: 22/32
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-25
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 32
+    tie: 22
+    break: 0
+    not_run: 10
+  breaks: []

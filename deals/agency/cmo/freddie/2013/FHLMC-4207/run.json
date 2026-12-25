@@ -1,0 +1,761 @@
+{
+ "calcCollateral": {
+  "projectionDate": "2013-05-30",
+  "settleDate": "2013-05-30"
+ },
+ "collateralDate": "2013-05-01",
+ "dealName": "FHLMC 4207",
+ "description": "FHLMC 4207: every column of the published tables, posted exactly as Graam's tie-out posted it. expectedWal / expectedYield are the printed tables; referenceWal is what Graam's run of the same request gave.",
+ "graamflowsRun": 1,
+ "pricing": {
+  "JD": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2013-05-15"
+  },
+  "JG": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2013-05-15"
+  },
+  "JI": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 14,
+   "startAccrualPeriod": "2013-05-15"
+  }
+ },
+ "scenarios": [
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 76000000.0,
+      "currentInterestRate": 5.5,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 181,
+      "originalBalance": 76271406.14733677,
+      "originalDate": "2013-04-01",
+      "originalInterestRate": 5.5,
+      "remainingTerm": 180,
+      "serviceFee": 2.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 0.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "JD": 8.5,
+    "JG": 8.5,
+    "JI": 8.5
+   },
+   "name": "walToMaturity 0 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "JD": 8.517428105823372,
+    "JG": 8.517428105823367,
+    "JI": 8.517428105823369
+   },
+   "speed": 0.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 76000000.0,
+      "currentInterestRate": 3.522,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 180,
+      "originalBalance": 78337117.45186938,
+      "originalDate": "2012-10-01",
+      "originalInterestRate": 3.522,
+      "remainingTerm": 173,
+      "serviceFee": 0.522
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "JD": 6.1,
+    "JG": 6.1,
+    "JI": 6.1
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 14.0,
+     "yield": 6.6
+    }
+   },
+   "name": "walToMaturity 100 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "JD": 6.120320551715755,
+    "JG": 6.120320551715754,
+    "JI": 6.120320551715749
+   },
+   "speed": 100.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 76000000.0,
+      "currentInterestRate": 3.522,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 180,
+      "originalBalance": 78337117.45186938,
+      "originalDate": "2012-10-01",
+      "originalInterestRate": 3.522,
+      "remainingTerm": 173,
+      "serviceFee": 0.522
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 222.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 14.0,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 222 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "JD": 4.708678789892729,
+    "JG": 4.70867878989273,
+    "JI": 4.708678789892731
+   },
+   "speed": 222.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 76000000.0,
+      "currentInterestRate": 3.522,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 180,
+      "originalBalance": 78337117.45186938,
+      "originalDate": "2012-10-01",
+      "originalInterestRate": 3.522,
+      "remainingTerm": 173,
+      "serviceFee": 0.522
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 250.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "JD": 4.5,
+    "JG": 4.5,
+    "JI": 4.5
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 14.0,
+     "yield": -1.5
+    }
+   },
+   "name": "walToMaturity 250 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "JD": 4.4575404616615835,
+    "JG": 4.457540461661595,
+    "JI": 4.4575404616615915
+   },
+   "speed": 250.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 76000000.0,
+      "currentInterestRate": 3.522,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 180,
+      "originalBalance": 78337117.45186938,
+      "originalDate": "2012-10-01",
+      "originalInterestRate": 3.522,
+      "remainingTerm": 173,
+      "serviceFee": 0.522
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "JD": 3.4,
+    "JG": 3.4,
+    "JI": 3.4
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 14.0,
+     "yield": -10.0
+    }
+   },
+   "name": "walToMaturity 400 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "JD": 3.4284379948723367,
+    "JG": 3.4284379948723385,
+    "JI": 3.4284379948723394
+   },
+   "speed": 400.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 76000000.0,
+      "currentInterestRate": 3.522,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 180,
+      "originalBalance": 78337117.45186938,
+      "originalDate": "2012-10-01",
+      "originalInterestRate": 3.522,
+      "remainingTerm": 173,
+      "serviceFee": 0.522
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 500.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "JD": 3.0,
+    "JG": 3.0,
+    "JI": 3.0
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 14.0,
+     "yield": -15.9
+    }
+   },
+   "name": "walToMaturity 500 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "JD": 2.953520707731071,
+    "JG": 2.9535207077310766,
+    "JI": 2.9535207077310703
+   },
+   "speed": 500.0,
+   "waterfall": {}
+  }
+ ],
+ "walDiffDecimals": 3,
+ "walField": "balanceWal",
+ "walTolerance": 0.15,
+ "waterfall": {
+  "deal": {
+   "assemblyDisclosures": [
+    "Agency CMO: classes are paid on day 15 of each month from 2013-06-15; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2013-05-15, paid 14 days after the period ends)",
+    "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
+    "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
+    "Agency CMO: Group 1's principal follows its Allocation of Principal (page 3)",
+    "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 1: 3 classes, $76,000,000.00)",
+    "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
+    "Agency CMO: Groups 1 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
+    "Agency CMO: the notionals of classes JI follow the classes the Notional Classes table names (page 1)"
+   ],
+   "balanceAtIssuance": 76000000.0,
+   "closingDate": "2013-05-30",
+   "collateralBalance": 76000000.0,
+   "cutoffDate": "2013-05-01",
+   "dealName": "FHLMC 4207",
+   "dealType": "agency_cmo",
+   "fieldProvenance": {
+    "coupon.JD": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.JG": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.JI": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.R": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "waterfall.excess": {
+     "assumed": "the excess cash flow order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.interest": {
+     "assumed": "the interest order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.loss_allocation": {
+     "assumed": "losses written down in the reverse of the principal order",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.principal": {
+     "assumed": "the principal order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    }
+   },
+   "firstPaymentDate": "2013-06-15",
+   "interestTreatment": "Guaranteed",
+   "modelGaps": [
+    {
+     "affects": [
+      "interest",
+      "yield"
+     ],
+     "classes": [
+      "JI",
+      "R"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "what the class accrues interest on (the read did not run or did not finish)",
+     "kind": "not_located",
+     "model_has": "the build its name and class type give (the read did not run or did not finish)"
+    }
+   ],
+   "poolInformation": {
+    "loanCount": null,
+    "weightedAverageLTV": null,
+    "weightedAverageOriginalTerm": null,
+    "weightedAverageRemainingTerm": null
+   },
+   "poolStratification": {
+    "pools": [
+     {
+      "aggregateBalance": 76000000.0,
+      "grossApr": 3.522,
+      "group": "1",
+      "originalTermMonths": 180,
+      "poolNum": 1,
+      "remainingTermMonths": 173
+     }
+    ]
+   },
+   "scheduledVariables": [],
+   "tranches": [
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX"
+      ],
+      "page": 1,
+      "principal": [
+       "PT"
+      ],
+      "printed": "PT/FIX"
+     },
+     "_initialCoupon": 1.5,
+     "cashflowType": "PI",
+     "classReference": "JD",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2013-06-15",
+     "firstSettleDate": "2013-05-15",
+     "fixedCoupon": 1.5,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 42000000.0,
+     "payDay": 15,
+     "payDelay": 14,
+     "subordinationOrder": 0,
+     "trancheName": "JD",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX"
+      ],
+      "page": 1,
+      "principal": [
+       "PT"
+      ],
+      "printed": "PT/FIX"
+     },
+     "_initialCoupon": 2.0,
+     "cashflowType": "PI",
+     "classReference": "JG",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2013-06-15",
+     "firstSettleDate": "2013-05-15",
+     "fixedCoupon": 2.0,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 34000000.0,
+     "payDay": 15,
+     "payDelay": 14,
+     "subordinationOrder": 1,
+     "trancheName": "JG",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX",
+       "IO"
+      ],
+      "page": 1,
+      "principal": [
+       "NTL(PT)"
+      ],
+      "printed": "NTL(PT)/FIX/IO"
+     },
+     "_initialCoupon": 3.0,
+     "cashflowType": "IO",
+     "classReference": "JI",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2013-06-15",
+     "firstSettleDate": "2013-05-15",
+     "fixedCoupon": 3.0,
+     "groupNum": "1",
+     "kind": "io_strip",
+     "notionalReference": "JD,JG",
+     "originalBalance": 32333333.0,
+     "payDay": 15,
+     "payDelay": 14,
+     "subordinationOrder": 2,
+     "trancheName": "JI",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "NPR"
+      ],
+      "page": 1,
+      "principal": [
+       "NPR"
+      ],
+      "printed": "NPR/NPR"
+     },
+     "_kindFromName": {
+      "kind": "residual",
+      "reads": [
+       "capital_structure class_type: 'NPR/NPR'"
+      ]
+     },
+     "cashflowType": "PI",
+     "classReference": "R",
+     "couponType": "None",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2013-06-15",
+     "firstSettleDate": "2013-05-15",
+     "fixedCoupon": 0.0,
+     "groupNum": "1",
+     "kind": "residual",
+     "originalBalance": 0.0,
+     "payDay": 15,
+     "payDelay": 14,
+     "subordinationOrder": 3,
+     "trancheName": "R",
+     "trancheType": "Offered"
+    }
+   ],
+   "triggers": [],
+   "unifiedWaterfall": {
+    "executionOrder": [
+     "INTEREST",
+     "PRINCIPAL_SCHEDULED",
+     "PRINCIPAL_UNSCHEDULED",
+     "PRINCIPAL_RECOVERY",
+     "WRITEDOWN"
+    ],
+    "groups": [],
+    "steps": [
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "JD",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "JG",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "JI",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "INTEREST"
+     },
+     {
+      "default": {
+       "children": [
+        {
+         "tranche": "JD",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "JG",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "PRORATA"
+      },
+      "groupNum": 1,
+      "source": "scheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "children": [
+        {
+         "tranche": "JD",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "JG",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "PRORATA"
+      },
+      "groupNum": 1,
+      "source": "unscheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "children": [
+        {
+         "tranche": "JD",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "JG",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "PRORATA"
+      },
+      "groupNum": 1,
+      "source": "recovery",
+      "type": "PRINCIPAL"
+     },
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "JG",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "JD",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "WRITEDOWN"
+     }
+    ]
+   },
+   "walScenarios": {
+    "absPercentages": [
+     0.0,
+     100.0,
+     222.0,
+     250.0,
+     400.0,
+     500.0
+    ],
+    "assumptions": {
+     "prepayConvention": "PSA",
+     "zeroPsaLoans": {
+      "statements": [
+       {
+        "groups": [
+         "1"
+        ],
+        "rate_over_certificate_pct": 2.5,
+        "term_months": 180
+       }
+      ],
+      "status": "read"
+     }
+    },
+    "description": "Annex A yield/WAL sensitivity \u2014 walToMaturity from the to-maturity table, walToCall from the to-redemption-date table",
+    "tranches": [
+     {
+      "trancheName": "JD",
+      "walToCall": [],
+      "walToMaturity": [
+       8.5,
+       6.1,
+       null,
+       4.5,
+       3.4,
+       3.0
+      ]
+     },
+     {
+      "trancheName": "JG",
+      "walToCall": [],
+      "walToMaturity": [
+       8.5,
+       6.1,
+       null,
+       4.5,
+       3.4,
+       3.0
+      ]
+     },
+     {
+      "priceToMaturity": [
+       null,
+       14.0,
+       14.0,
+       14.0,
+       14.0,
+       14.0
+      ],
+      "trancheName": "JI",
+      "walToCall": [],
+      "walToMaturity": [
+       8.5,
+       6.1,
+       null,
+       4.5,
+       3.4,
+       3.0
+      ],
+      "yieldToMaturity": [
+       null,
+       6.6,
+       0.0,
+       -1.5,
+       -10.0,
+       -15.9
+      ]
+     }
+    ]
+   }
+  },
+  "projectionDate": "2013-05-30",
+  "settleDate": "2013-05-30"
+ }
+}
