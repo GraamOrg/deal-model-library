@@ -18,8 +18,8 @@ sources:
   pages: 90
 model:
   file: run.json
-  sha256: 59544f02df800adc5c9414de49e19141eb8690cb3dd288b248a11124a4b28e2a
-  builder_version: harmony-b68507cd4
+  sha256: 18b8a9fcc524ba9f8d6725981672970d0e4599a0aaa6df81ed4e033634a0e9ca
+  builder_version: harmony-094c773d1
   engine: graam-flows
   engine_version: 2026.12.25-9c3a1f2
 history:
@@ -27,6 +27,14 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 310/316
+- version: 2
+  date: 2026-12-25
+  change: Interest rates read for Classes FA, SA, which version 1 paid no interest.
+  tieout: 347/353
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-25
@@ -38,8 +46,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 316
-    tie: 310
+    cells: 353
+    tie: 347
     break: 0
     not_run: 6
   breaks: []

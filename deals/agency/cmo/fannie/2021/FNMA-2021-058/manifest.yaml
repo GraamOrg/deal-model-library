@@ -18,8 +18,8 @@ sources:
   pages: 44
 model:
   file: run.json
-  sha256: e84a95662818edf80dfb5f424aaf336a4ea52359bb721dd3f44d050d551ac036
-  builder_version: harmony-8d47388cd
+  sha256: 28d2b88645e08533b0639cc1a51e5c1561312e98b285e751b438a009653963f2
+  builder_version: harmony-094c773d1
   engine: graam-flows
   engine_version: 2026.12.25-9c3a1f2
 history:
@@ -30,6 +30,20 @@ history:
     its notional to the sum of the MI and KI notionals (40% of MC and 40% of KC), so UI now references
     MC and KC at 40% each. This is a document read, not a calibration; no other class changed.'
   tieout: 186/186
+- version: 2
+  date: 2026-12-25
+  change: Interest rates read for Classes F, FA, IO, SA, which version 1 paid no interest.
+  tieout: 248/248
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: IO
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-25
@@ -41,8 +55,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 186
-    tie: 186
+    cells: 248
+    tie: 248
     break: 0
     not_run: 0
   breaks: []
