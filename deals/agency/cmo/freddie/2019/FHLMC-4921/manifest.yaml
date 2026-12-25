@@ -1,0 +1,70 @@
+schema_version: 1
+deal_id: FHLMC-4921
+name: FHLMC 4921
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2019
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2019-09-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/1868882/4921oc
+  sha256: 433cf1ba108a9f261322eb39401c2195f6d1d727e6d3fb32a5d9622dde607877
+  pages: 35
+model:
+  file: run.json
+  sha256: da75a943358c5cdc55c8d94e830ed219d7294747cb122dd984eafe1990b597c9
+  builder_version: harmony-af8ca647f
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-25
+  change: Initial model.
+  tieout: 111/162
+notes:
+- class: CF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FN
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: NF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: CM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: NB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: NC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: ND
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: NE
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-25
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 162
+    tie: 111
+    break: 0
+    not_run: 51
+  breaks: []
