@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WOLS-2019-B
+name: World Omni Automobile Lease Securitization Trust 2019-B
+classification:
+  sector: consumer
+  subsector: auto-lease
+  shelf: wols
+  vintage: 2019
+  collateral:
+  - auto-lease
+offering:
+  type: registered
+  closing_date: 2019-08-21
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1781624/000114420419040274/tv527618_424b5.htm
+  sha256: 614f3d6c2dc25584d9bc0386ae7f6d6ab7abbe4620b253e0b964b36f09d35642
+model:
+  file: run.json
+  builder_version: abs-auto-1 (auto_parse_wols 77e40f1a881d, auto.py 7b2c24f7f29d)
+  sha256: 1b7ae9108d35aa819392659aa734ddd36a98cf1d4ad421d11ad4f9094d9ed78f
+  engine: graam-flows
+  engine_version: 2026.12.24-dd4c576
+history:
+- version: 1
+  date: 2026-12-25
+  change: Initial model (auto loop).
+  tieout: 60/60
+tieout:
+  status: tied
+  as_of: 2026-12-25
+  engine: graam-flows 2026.12.24-dd4c576
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 60
+    tie: 60
+    break: 0
+    not_run: 0
+  breaks: []
