@@ -1,0 +1,61 @@
+schema_version: 1
+deal_id: FHLMC-4305
+name: FHLMC 4305
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2014
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2014-02-28
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/154977/4305oc
+  sha256: f4b3b055c5b5ee76dc6e32be278a9a914c9957729cc63e351a6de4870e5a83ff
+  pages: 50
+model:
+  file: run.json
+  sha256: 4dd734526f96d08bc020539ee8f071c7149063ab2619714fb90556e3402e7348
+  builder_version: harmony-fc24b411b
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-26
+  change: Initial model.
+  tieout: 486/576
+notes:
+- class: FK
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: KL
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: KF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-26
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 576
+    tie: 486
+    break: 0
+    not_run: 90
+  breaks: []
