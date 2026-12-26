@@ -9,7 +9,7 @@
  "graamflowsRun": 1,
  "pricing": {
   "BM": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
@@ -17,7 +17,7 @@
    "startAccrualPeriod": "2026-08-25"
   },
   "FA": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
@@ -25,7 +25,7 @@
    "startAccrualPeriod": "2026-08-25"
   },
   "FB": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
@@ -33,7 +33,7 @@
    "startAccrualPeriod": "2026-08-25"
   },
   "FM": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
@@ -41,7 +41,7 @@
    "startAccrualPeriod": "2026-08-25"
   },
   "SA": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
@@ -49,7 +49,7 @@
    "startAccrualPeriod": "2026-08-25"
   },
   "SB": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
@@ -998,12 +998,12 @@
    "name": "walToMaturity 850 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "BM": 2.3479662503219303,
-    "FA": 2.49669951812716,
-    "FB": 2.3479662503219356,
-    "FM": 2.49669951812716,
-    "SA": 2.496699518127158,
-    "SB": 2.347966250321937
+    "BM": 2.3479663989766286,
+    "FA": 2.49669960898001,
+    "FB": 2.3479663989766344,
+    "FM": 2.49669960898001,
+    "SA": 2.496699608980015,
+    "SB": 2.347966398976635
    },
    "speed": 850.0,
    "waterfall": {}
@@ -1066,12 +1066,12 @@
    "name": "walToMaturity 900 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "BM": 2.2405605313965866,
-    "FA": 2.3888959724504986,
-    "FB": 2.240560531396586,
-    "FM": 2.388895972450502,
-    "SA": 2.3888959724504977,
-    "SB": 2.2405605313965893
+    "BM": 2.2405606686384423,
+    "FA": 2.388896056694735,
+    "FB": 2.240560668638442,
+    "FM": 2.3888960566947386,
+    "SA": 2.3888960566947293,
+    "SB": 2.2405606686384427
    },
    "speed": 900.0,
    "waterfall": {}
@@ -1137,12 +1137,12 @@
    "name": "walToMaturity 1000 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "BM": 2.0558132637397897,
-    "FA": 2.2034762342582375,
-    "FB": 2.0558132637397906,
-    "FM": 2.2034762342582352,
-    "SA": 2.2034762370433856,
-    "SB": 2.055813269160562
+    "BM": 2.0558133838369788,
+    "FA": 2.2034763104293593,
+    "FB": 2.05581338383698,
+    "FM": 2.2034763126050128,
+    "SA": 2.2034763125859382,
+    "SB": 2.055813388312926
    },
    "speed": 1000.0,
    "waterfall": {}
@@ -1419,6 +1419,7 @@
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2026-09-25",
+     "firstSettleDate": "2026-08-25",
      "fixedCoupon": null,
      "floaterIndex": "Sofr30Avg",
      "floaterSpread": 114.99999999999999,
@@ -1428,6 +1429,7 @@
      "kind": "funded_note",
      "originalBalance": 230769230.0,
      "payDay": 25,
+     "payDelay": 0,
      "subordinationOrder": 0,
      "trancheName": "FA",
      "trancheType": "Offered"
@@ -1450,12 +1452,14 @@
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2026-09-25",
+     "firstSettleDate": "2026-08-25",
      "fixedCoupon": null,
      "floaterIndex": "Sofr30Avg",
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 19230770.0,
      "payDay": 25,
+     "payDelay": 0,
      "subordinationOrder": 1,
      "trancheName": "FM",
      "trancheType": "Offered"
@@ -1480,6 +1484,7 @@
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2026-09-25",
+     "firstSettleDate": "2026-08-25",
      "fixedCoupon": null,
      "floaterIndex": "Sofr30Avg",
      "floaterSpread": 455.0,
@@ -1489,6 +1494,7 @@
      "kind": "io_strip",
      "originalBalance": 250000000.0,
      "payDay": 25,
+     "payDelay": 0,
      "resetSlope": -1.0,
      "subordinationOrder": 2,
      "trancheName": "SA",
@@ -1513,6 +1519,7 @@
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2026-09-25",
+     "firstSettleDate": "2026-08-25",
      "fixedCoupon": null,
      "floaterIndex": "Sofr30Avg",
      "floaterSpread": 75.0,
@@ -1522,6 +1529,7 @@
      "kind": "funded_note",
      "originalBalance": 103400000.0,
      "payDay": 25,
+     "payDelay": 0,
      "subordinationOrder": 3,
      "trancheName": "FB",
      "trancheType": "Offered"
@@ -1544,12 +1552,14 @@
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2026-09-25",
+     "firstSettleDate": "2026-08-25",
      "fixedCoupon": null,
      "floaterIndex": "Sofr30Avg",
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 47000000.0,
      "payDay": 25,
+     "payDelay": 0,
      "subordinationOrder": 4,
      "trancheName": "BM",
      "trancheType": "Offered"
@@ -1574,6 +1584,7 @@
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2026-09-25",
+     "firstSettleDate": "2026-08-25",
      "fixedCoupon": null,
      "floaterIndex": "Sofr30Avg",
      "floaterSpread": 365.0,
@@ -1583,6 +1594,7 @@
      "kind": "io_strip",
      "originalBalance": 150400000.0,
      "payDay": 25,
+     "payDelay": 0,
      "resetSlope": -1.0,
      "subordinationOrder": 5,
      "trancheName": "SB",
@@ -1611,11 +1623,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2026-09-25",
+     "firstSettleDate": "2026-08-25",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
      "originalBalance": 0.0,
      "payDay": 25,
+     "payDelay": 0,
      "subordinationOrder": 6,
      "trancheName": "R",
      "trancheType": "Offered"

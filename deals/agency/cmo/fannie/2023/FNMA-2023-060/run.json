@@ -9,7 +9,7 @@
  "graamflowsRun": 1,
  "pricing": {
   "F": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
@@ -17,15 +17,15 @@
    "startAccrualPeriod": "2023-11-25"
   },
   "O": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2023-11-25"
   },
   "S": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
@@ -315,9 +315,9 @@
    "name": "walToMaturity 750 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "F": 2.761446236926594,
-    "O": 2.761446236926597,
-    "S": 2.7614462369265946
+    "F": 2.7614464520849973,
+    "O": 2.7614464519425024,
+    "S": 2.7614464520849933
    },
    "speed": 750.0,
    "waterfall": {}
@@ -506,11 +506,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2023-12-25",
+     "firstSettleDate": "2023-11-25",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 7692308.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 0,
      "trancheName": "O",
      "trancheType": "Offered"
@@ -534,6 +536,7 @@
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2023-12-25",
+     "firstSettleDate": "2023-11-25",
      "fixedCoupon": null,
      "floaterIndex": "Sofr30Avg",
      "floaterSpread": 155.0,
@@ -543,6 +546,7 @@
      "kind": "funded_note",
      "originalBalance": 100000000.0,
      "payDay": 25,
+     "payDelay": 0,
      "subordinationOrder": 1,
      "trancheName": "F",
      "trancheType": "Offered"
@@ -567,6 +571,7 @@
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2023-12-25",
+     "firstSettleDate": "2023-11-25",
      "fixedCoupon": null,
      "floaterIndex": "Sofr30Avg",
      "floaterSpread": 545.0,
@@ -577,6 +582,7 @@
      "notionalReference": "F",
      "originalBalance": 100000000.0,
      "payDay": 25,
+     "payDelay": 0,
      "resetSlope": -1.0,
      "subordinationOrder": 2,
      "trancheName": "S",
@@ -605,11 +611,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2023-12-25",
+     "firstSettleDate": "2023-11-25",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
      "originalBalance": 0.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 3,
      "trancheName": "R",
      "trancheType": "Offered"
