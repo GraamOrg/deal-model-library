@@ -65,6 +65,10 @@ description of the deal that a reader would have to rebuild:
 - `expectedWal` / `expectedYield` are the printed numbers. A censored yield (printed as "less
   than" a bound) carries `yieldMax` instead of `yield`. `price` is the printed price, when the
   document states one.
+- `redemptionDate` (library extension, on a scenario; ignored by the CLI): the printed yields are to
+  that date, as a Callable Class's table prints them. Each class is priced on its cashflows up to
+  the payment date in that month, when it is paid its remaining balance and the month's interest.
+  Such a scenario states yields only, no WALs.
 - `referenceWal` is what Graam's own run gave; the gate does not score against it.
 - `pricing` (library extension, ignored by the CLI) holds each class's pricing terms: the
   engine's Pricing params, plus

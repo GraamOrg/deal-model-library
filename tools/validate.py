@@ -239,6 +239,11 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
             if len(names) != len(set(names)):
                 err("run.json scenario names must be unique")
             for i, s_ in enumerate(scs):
+                if s_.get("redemptionDate") is not None and (
+                    not re.fullmatch(r"\d{4}-\d\d-\d\d", str(s_["redemptionDate"])) or s_.get("expectedWal")
+                ):
+                    err(f"run.json scenarios[{i}].redemptionDate must be a date (YYYY-MM-DD), on a "
+                        "scenario that states yields only")
                 if "collateralCashflows" in s_:
                     err(f"run.json scenarios[{i}] carries projected collateral cashflows; "
                         "a model is inputs only")

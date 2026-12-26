@@ -180,6 +180,28 @@ def price_class(engine: Engine, cfs: list[dict], terms: dict, settle: str, price
 BASIS_TABLE = {"walToMaturity": "wal-to-maturity", "walToCall": "wal-to-call"}
 
 
+def redeemed(cfs: list[dict], date: str) -> list[dict]:
+    """``cfs`` of a class redeemed on the payment date in ``date``'s month: as they are before it,
+    on it the balance at its start with that month's interest (an accrual class's in cash too), and
+    nothing after. "The Holders of the Callable Class will receive, on the Redemption Date, the
+    remaining principal balance of their CPCs and 30 days' interest accrued during the preceding
+    calendar month" (Freddie Mac 4212, p. S-3)."""
+    out = []
+    for cf in cfs:
+        month = str(cf.get("cashflowDate") or "")[:7]
+        if month > date[:7]:
+            break
+        row = dict(cf)
+        if month == date[:7]:
+            begin = float(cf.get("beginBalance") or 0.0)
+            paid = sum(float(cf.get(k) or 0.0) for k in ("scheduledPrincipal", "unscheduledPrincipal"))
+            accreted = float(cf.get("balance") or 0.0) - begin + paid
+            row["interest"] = float(cf.get("interest") or 0.0) + accreted
+            row.update(scheduledPrincipal=begin, unscheduledPrincipal=0.0, balance=0.0)
+        out.append(row)
+    return out
+
+
 def years_30_360(a: str, b: str) -> float:
     y1, m1, d1 = (int(x) for x in a[:10].split("-"))
     y2, m2, d2 = (int(x) for x in b[:10].split("-"))
@@ -320,6 +342,11 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
         except EngineError as e:
             res, error = {}, str(e)
         cfs_by = res.get("trancheCashflows") or {}
+        if sc.get("redemptionDate"):
+            if ewal:
+                raise ValueError(f"run.json scenario {sc.get('name')!r}: a redemptionDate scenario "
+                                 "states yields only")
+            cfs_by = {k: redeemed(v or [], sc["redemptionDate"]) for k, v in cfs_by.items()}
         summary = (res.get("summary") or {}).get("tranchesSummary") or {}
         settle = merge(run.get("waterfall"), sc.get("waterfall")).get("settleDate") or \
             merge(run.get("calcCollateral"), sc.get("calcCollateral")).get("settleDate")
