@@ -693,7 +693,7 @@
     "subsequentAdjustmentFloor": 2.0
    },
    {
-    "adjustmentCap": 2.0,
+    "adjustmentCap": 5.0,
     "adjustmentPeriod": 12,
     "assetId": "GROUP-2-L25",
     "assetName": "GROUP-2-L25",
@@ -704,8 +704,8 @@
     "groupNum": "1",
     "indexMargin": 2.25,
     "indexName": "Libor12M",
-    "initialAdjustmentCap": 2.0,
-    "initialAdjustmentFloor": 2.0,
+    "initialAdjustmentCap": 5.0,
+    "initialAdjustmentFloor": 5.0,
     "initialAdjustmentPeriod": 121,
     "interestRateType": "ARM",
     "ioTerm": 0,
@@ -954,7 +954,7 @@
     "subsequentAdjustmentFloor": 2.0
    },
    {
-    "adjustmentCap": 2.0,
+    "adjustmentCap": 5.0,
     "adjustmentPeriod": 12,
     "assetId": "GROUP-2-L34",
     "assetName": "GROUP-2-L34",
@@ -965,8 +965,8 @@
     "groupNum": "1",
     "indexMargin": 2.265,
     "indexName": "Libor12M",
-    "initialAdjustmentCap": 2.0,
-    "initialAdjustmentFloor": 2.0,
+    "initialAdjustmentCap": 5.0,
+    "initialAdjustmentFloor": 5.0,
     "initialAdjustmentPeriod": 85,
     "interestRateType": "ARM",
     "ioTerm": 0,
@@ -1068,6 +1068,24 @@
  "dealName": "FNMA 2014-069",
  "description": "FNMA 2014-069: every column of the published tables, posted exactly as Graam's tie-out posted it. expectedWal / expectedYield are the printed tables; referenceWal is what Graam's run of the same request gave.",
  "graamflowsRun": 1,
+ "pricing": {
+  "AF": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 24,
+   "startAccrualPeriod": "2014-10-25"
+  },
+  "AI": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 24,
+   "startAccrualPeriod": "2014-10-25"
+  }
+ },
  "scenarios": [
   {
    "basis": "walToMaturity",
@@ -1088,8 +1106,8 @@
    "name": "walToMaturity 0 CPR @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "CPR",
    "referenceWal": {
-    "AF": 11.31635184493323,
-    "AI": 11.31635184493323
+    "AF": 11.316259676158017,
+    "AI": 11.316259676158017
    },
    "speed": 0.0,
    "waterfall": {
@@ -1116,15 +1134,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -1174,8 +1196,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -1492,7 +1528,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -1506,18 +1557,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -1534,19 +1589,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -1573,11 +1629,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -1832,8 +1890,8 @@
    "name": "walToMaturity 5 CPR @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "CPR",
    "referenceWal": {
-    "AF": 8.097189683919154,
-    "AI": 8.097189683919154
+    "AF": 8.097128269659741,
+    "AI": 8.097128269659759
    },
    "speed": 5.0,
    "waterfall": {
@@ -1860,15 +1918,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -1918,8 +1980,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -2236,7 +2312,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -2250,18 +2341,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -2278,19 +2373,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -2317,11 +2413,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -2576,8 +2674,8 @@
    "name": "walToMaturity 10 CPR @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "CPR",
    "referenceWal": {
-    "AF": 6.0355795028680665,
-    "AI": 6.035579502868082
+    "AF": 6.035537255317398,
+    "AI": 6.035537255317425
    },
    "speed": 10.0,
    "waterfall": {
@@ -2604,15 +2702,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -2662,8 +2764,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -2980,7 +3096,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -2994,18 +3125,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -3022,19 +3157,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -3061,11 +3197,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -3320,8 +3458,8 @@
    "name": "walToMaturity 18 CPR @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "CPR",
    "referenceWal": {
-    "AF": 4.060255226579642,
-    "AI": 4.060255226579653
+    "AF": 4.06023065759558,
+    "AI": 4.060230657595593
    },
    "speed": 18.0,
    "waterfall": {
@@ -3348,15 +3486,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -3406,8 +3548,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -3724,7 +3880,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -3738,18 +3909,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -3766,19 +3941,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -3805,11 +3981,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -4064,8 +4242,8 @@
    "name": "walToMaturity 25 CPR @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "CPR",
    "referenceWal": {
-    "AF": 3.044041907028855,
-    "AI": 3.0440419070288565
+    "AF": 3.0440270518089076,
+    "AI": 3.044027051808911
    },
    "speed": 25.0,
    "waterfall": {
@@ -4092,15 +4270,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -4150,8 +4332,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -4468,7 +4664,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -4482,18 +4693,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -4510,19 +4725,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -4549,11 +4765,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -4808,8 +5026,8 @@
    "name": "walToMaturity 50 CPR @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "CPR",
    "referenceWal": {
-    "AF": 1.39968565863843,
-    "AI": 1.3996856586384308
+    "AF": 1.399690406372911,
+    "AI": 1.3996904063729176
    },
    "speed": 50.0,
    "waterfall": {
@@ -4836,15 +5054,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -4894,8 +5116,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -5212,7 +5448,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -5226,18 +5477,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -5254,19 +5509,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -5293,11 +5549,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -5552,8 +5810,8 @@
    "name": "walToMaturity 75 CPR @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "CPR",
    "referenceWal": {
-    "AF": 0.7330330764246124,
-    "AI": 0.7330330764246127
+    "AF": 0.7330372270557113,
+    "AI": 0.7330372270557123
    },
    "speed": 75.0,
    "waterfall": {
@@ -5580,15 +5838,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -5638,8 +5900,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -5956,7 +6232,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -5970,18 +6261,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -5998,19 +6293,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -6037,11 +6333,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -6297,8 +6595,8 @@
    "name": "walToMaturity 0 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 11.31635184493323,
-    "AI": 11.31635184493323
+    "AF": 11.316259676158017,
+    "AI": 11.316259676158017
    },
    "speed": 0.0,
    "waterfall": {
@@ -6325,15 +6623,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -6383,8 +6685,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -6701,7 +7017,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -6715,18 +7046,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -6743,19 +7078,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -6782,11 +7118,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -7042,8 +7380,8 @@
    "name": "walToMaturity 100 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 7.610961577651292,
-    "AI": 7.610961577651298
+    "AF": 7.6109047305776345,
+    "AI": 7.6109047305776105
    },
    "speed": 100.0,
    "waterfall": {
@@ -7070,15 +7408,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -7128,8 +7470,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -7446,7 +7802,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -7460,18 +7831,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -7488,19 +7863,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -7527,11 +7903,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -7787,8 +8165,8 @@
    "name": "walToMaturity 200 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 5.423062918336767,
-    "AI": 5.423062918336767
+    "AF": 5.423026244799141,
+    "AI": 5.423026244799146
    },
    "speed": 200.0,
    "waterfall": {
@@ -7815,15 +8193,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -7873,8 +8255,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -8191,7 +8587,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -8205,18 +8616,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -8233,19 +8648,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -8272,11 +8688,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -8530,8 +8948,8 @@
    "name": "walToMaturity 400 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 3.163229082809756,
-    "AI": 3.1632290828097562
+    "AF": 3.1632132368563215,
+    "AI": 3.163213236856338
    },
    "speed": 400.0,
    "waterfall": {
@@ -8558,15 +8976,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -8616,8 +9038,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -8934,7 +9370,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -8948,18 +9399,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -8976,19 +9431,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -9015,11 +9471,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -9273,8 +9731,8 @@
    "name": "walToMaturity 500 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 2.540928455744766,
-    "AI": 2.5409284557447656
+    "AF": 2.540919147393253,
+    "AI": 2.5409191473932524
    },
    "speed": 500.0,
    "waterfall": {
@@ -9301,15 +9759,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -9359,8 +9821,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -9677,7 +10153,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -9691,18 +10182,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -9719,19 +10214,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -9758,11 +10254,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -10017,8 +10515,8 @@
    "name": "walToMaturity 700 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 1.7456577088341543,
-    "AI": 1.745657708834154
+    "AF": 1.745658957161575,
+    "AI": 1.745658957161574
    },
    "speed": 700.0,
    "waterfall": {
@@ -10045,15 +10543,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -10103,8 +10605,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -10421,7 +10937,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -10435,18 +10966,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -10463,19 +10998,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -10502,11 +11038,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -10760,8 +11298,8 @@
    "name": "walToMaturity 800 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 1.4769343313912209,
-    "AI": 1.4769343313912202
+    "AF": 1.4769388337426848,
+    "AI": 1.4769388337426874
    },
    "speed": 800.0,
    "waterfall": {
@@ -10788,15 +11326,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -10846,8 +11388,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -11164,7 +11720,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -11178,18 +11749,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -11206,19 +11781,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -11245,11 +11821,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -11503,8 +12081,8 @@
    "name": "walToMaturity 1000 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 1.079913168825275,
-    "AI": 1.079913168825275
+    "AF": 1.0799181679100207,
+    "AI": 1.0799181679100243
    },
    "speed": 1000.0,
    "waterfall": {
@@ -11531,15 +12109,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -11589,8 +12171,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -11907,7 +12503,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -11921,18 +12532,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -11949,19 +12564,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -11988,11 +12604,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -12246,8 +12864,8 @@
    "name": "walToMaturity 1100 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 0.9270158741418926,
-    "AI": 0.9270158741418926
+    "AF": 0.9270206378126625,
+    "AI": 0.9270206378126634
    },
    "speed": 1100.0,
    "waterfall": {
@@ -12274,15 +12892,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -12332,8 +12954,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -12650,7 +13286,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -12664,18 +13315,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -12692,19 +13347,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -12731,11 +13387,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -12989,8 +13647,8 @@
    "name": "walToMaturity 1400 PSA @ Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AF": 0.5649809540827682,
-    "AI": 0.5649809540827684
+    "AF": 0.5649843589823761,
+    "AI": 0.5649843589823772
    },
    "speed": 1400.0,
    "waterfall": {
@@ -13017,15 +13675,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -13075,8 +13737,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -13393,7 +14069,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -13407,18 +14098,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -13435,19 +14130,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -13474,11 +14170,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -13760,15 +14458,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -13818,8 +14520,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -14136,7 +14852,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -14150,18 +14881,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -14178,19 +14913,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -14217,11 +14953,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -14503,15 +15241,19 @@
       }
      },
      "assemblyDisclosures": [
-      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-      "Agency CMO: Group 2: its classes accrue from closing (2014-10-31), 25 of the first Accrual Period's 30 days to 2014-11-25; the Trust Assets pay a full month, so 17,723.27 of their first-month interest (51,734,301 at their certificate rates for 5 days) is paid to no class",
+      "Agency CMO: classes AF bear the floating rates the Terms Sheet's table states, within their minimum rates and capped at their group's WACR (its net WAC), as the table's footnote states their maximum rate",
+      "Agency CMO: class AF: the supplement states no minimum rate, so none is set",
+      "Agency CMO: classes AI bear the rates the Terms Sheet states on their Security Group's WACR (its net WAC)",
+      "Agency CMO: classes are paid on day 25 of each month from 2014-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2014-10-25, paid 24 days after the period ends)",
+      "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated June 1, 2014, which it incorporates (PDF p. 28, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/SF_FM_June_1_2014.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+      "Agency CMO: classes AF pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
       "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
       "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
       "Agency CMO: Group 2's principal follows its Allocation of Principal (page 11)",
       "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 2: 2 classes, $51,734,300.62)",
       "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-      "Agency CMO: classes AF, AI: no coupon was read (their rate formulas are not read yet), so they are paid no interest, and an accrual class among them accretes nothing",
       "Agency CMO: ARM PCs reset on their indexes held at the supplement's stated levels (Cmt1Y 0.13%, Libor12M 0.621%, Libor6M 0.325%)",
+      "Agency CMO: Group 2: ARM PCs L25, L34 are taken to be at the first reset, which has the initial cap: the table prints no initial fixed period, and that reset is further off than one is from the next, or the rate is above index plus margin by more than the periodic cap with the reset at 3, 5, 7 or 10 years old",
       "Agency CMO: Groups 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
       "Agency CMO: classes A, B, C print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
       "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 1)",
@@ -14561,8 +15303,22 @@
       }
      },
      "firstPaymentDate": "2014-11-25",
+     "groupFirstPayDates": null,
      "interestTreatment": "Guaranteed",
      "modelGaps": [
+      {
+       "affects": [
+        "principal",
+        "credit_enhancement"
+       ],
+       "document_says": {
+        "page": null,
+        "quote": null
+       },
+       "field": "triggers",
+       "kind": "not_located",
+       "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AF \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+      },
       {
        "affects": [
         "interest",
@@ -14879,7 +15635,22 @@
        }
       ]
      },
-     "scheduledVariables": [],
+     "scheduledVariables": [
+      {
+       "beginDate": "1900-01-01",
+       "endDate": "2014-12-09",
+       "groupNum": 2,
+       "value": 1.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      },
+      {
+       "beginDate": "2014-12-10",
+       "endDate": "2100-12-31",
+       "groupNum": 2,
+       "value": 0.0,
+       "variableName": "AGENCY_FIRST_ACCRUAL_AF"
+      }
+     ],
      "tranches": [
       {
        "_coverTypes": {
@@ -14893,18 +15664,22 @@
         ],
         "printed": "PT/FLT/AFC"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a floating rate formula (FLT) that is not read, so it is paid no interest",
        "cashflowType": "PI",
        "classReference": "AF",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_AF') > 0, 0.508, MIN(0.35 + 1 * libor_1m, collat_net_wac))",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
+       "floaterIndex": "Libor1M",
+       "floaterSpread": 35.0,
+       "floaterSpreadUnit": "percent",
        "groupNum": "1",
        "kind": "funded_note",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 0,
        "trancheName": "AF",
        "trancheType": "Offered"
@@ -14921,19 +15696,20 @@
         ],
         "printed": "NTL/WAC/IO"
        },
-       "_interestNotModelled": "interest not modelled: its Terms Sheet states a weighted average coupon rate formula (WAC) that is not read, so it is paid no interest",
        "cashflowType": "IO",
        "classReference": "AI",
-       "couponFormula": null,
-       "couponType": "Fixed",
+       "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - WAC('AF')), 0)",
+       "couponType": "Formula",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": null,
        "groupNum": "1",
        "kind": "io_strip",
        "notionalReference": "AF",
        "originalBalance": 51734300.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 1,
        "trancheName": "AI",
        "trancheType": "Offered"
@@ -14960,11 +15736,13 @@
        "couponType": "None",
        "dayCount": "30/360 SIA",
        "firstPayDate": "2014-11-25",
+       "firstSettleDate": "2014-10-25",
        "fixedCoupon": 0.0,
        "groupNum": "1",
        "kind": "residual",
        "originalBalance": 0.0,
        "payDay": 25,
+       "payDelay": 24,
        "subordinationOrder": 2,
        "trancheName": "R",
        "trancheType": "Offered"
@@ -15216,6 +15994,12 @@
     [
      0.0,
      0.621
+    ]
+   ],
+   "Libor1M": [
+    [
+     0.0,
+     5.0
     ]
    ],
    "Libor6M": [
