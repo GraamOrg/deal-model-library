@@ -55632,15 +55632,15 @@
    "prepaymentType": "CPY",
    "referenceWal": {
     "A": 2.4946182866817215,
-    "AB": 2.8122989219889796,
+    "AB": 2.812308004794142,
     "AC": 2.8340864618265385,
-    "AD": 3.13310243651576,
-    "AE": 3.1980957882281706,
+    "AD": 3.13312050741541,
+    "AE": 3.19811565755108,
     "AG": 2.4946182866817206,
-    "AH": 2.8122989219889796,
+    "AH": 2.812308004794142,
     "AI": 2.6145537986775094,
-    "AJ": 3.13310243651576,
-    "B": 10.883307427098691,
+    "AJ": 3.13312050741541,
+    "B": 10.883486449032269,
     "BA": 2.4946182866817206,
     "BI": 2.6145537986775094,
     "DI": 2.6145537986775094,
@@ -55649,12 +55649,12 @@
     "IB": 2.6145537986775094,
     "ID": 2.6145537986775094,
     "IO": 2.6145537986775094,
-    "MA": 4.056804117738722,
-    "MB": 4.678947212746831,
+    "MA": 4.0568470357597075,
+    "MB": 4.67900600218783,
     "V": 5.4297945764167235,
-    "VZ": 11.230657550356577,
-    "Z": 11.390059028701808,
-    "ZA": 13.382156859111094
+    "VZ": 11.230854815605554,
+    "Z": 11.390269615993638,
+    "ZA": 13.382516407788664
    },
    "speed": 25.0,
    "waterfall": {}
@@ -55731,15 +55731,15 @@
    "prepaymentType": "CPY",
    "referenceWal": {
     "A": 1.5322123994126446,
-    "AB": 1.7200520343648098,
+    "AB": 1.7200606919009402,
     "AC": 1.7476925287188274,
-    "AD": 1.9097382169547956,
-    "AE": 1.9481677918706597,
+    "AD": 1.9097554735752755,
+    "AE": 1.948186773053125,
     "AG": 1.532212399412646,
-    "AH": 1.7200520343648098,
+    "AH": 1.7200606919009402,
     "AI": 1.6225174296234242,
-    "AJ": 1.9097382169547956,
-    "B": 6.4923258273296724,
+    "AJ": 1.9097554735752755,
+    "B": 6.492506986499496,
     "BA": 1.532212399412646,
     "BI": 1.6225174296234242,
     "DI": 1.6225174296234242,
@@ -55748,12 +55748,12 @@
     "IB": 1.6225174296234242,
     "ID": 1.6225174296234242,
     "IO": 1.6225174296234242,
-    "MA": 2.455909006080706,
-    "MB": 2.8237729410744254,
+    "MA": 2.4559502166875125,
+    "MB": 2.8238296114212775,
     "V": 3.9511092808485264,
-    "VZ": 6.900606636065321,
-    "Z": 6.994228566495313,
-    "ZA": 8.237863719514644
+    "VZ": 6.900827825124694,
+    "Z": 6.994465165103983,
+    "ZA": 8.238286893456827
    },
    "speed": 40.0,
    "waterfall": {}
@@ -55765,7 +55765,7 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
-    "Agency CMO: classes VZ, ZA bear the rates the Terms Sheet states on the pool's WACR (its net WAC)",
+    "Agency CMO: classes VZ, ZA, AI bear the rates the Terms Sheet states on the pool's WACR (its net WAC)",
     "Agency CMO: classes are paid on day 16 of each month from 2015-03-16; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2015-02-16, paid 15 days after the period ends)",
     "Agency CMO: Class RR is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: principal follows the supplement's Allocation of Principal (page 6); classes VZ, ZA accrue and their Accrual Amounts pay the classes it directs them to",
@@ -56187,6 +56187,7 @@
     }
    },
    "firstPaymentDate": "2015-03-16",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -56403,7 +56404,7 @@
      "cashflowType": "IO",
      "classReference": "AI",
      "compounding": "SemiAnnual",
-     "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - 0.01 - WAC('A,AC,V') - IF(BEGIN_BALANCE('A') + BEGIN_BALANCE('AC') + BEGIN_BALANCE('V') > 0, IF(BEGIN_BALANCE('A') > 0, (3 - WAC('A')) * BEGIN_BALANCE('A'), 0) / (BEGIN_BALANCE('A') + BEGIN_BALANCE('AC') + BEGIN_BALANCE('V')), 0)), 0)",
+     "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - 0.01 - WAC('A,AC,V') - IF(BEGIN_BALANCE('A') + BEGIN_BALANCE('AC') + BEGIN_BALANCE('V') > 0, (IF(BEGIN_BALANCE('A') > 0, (3 - WAC('A')) * BEGIN_BALANCE('A'), 0)) / (BEGIN_BALANCE('A') + BEGIN_BALANCE('AC') + BEGIN_BALANCE('V')), 0)), 0)",
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2015-03-16",

@@ -80,11 +80,27 @@
    "payDelay": 0,
    "startAccrualPeriod": "2019-08-25"
   },
+  "FD": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 0,
+   "startAccrualPeriod": "2019-08-25"
+  },
   "IO": {
    "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
+   "payDelay": 24,
+   "startAccrualPeriod": "2019-08-25"
+  },
+  "P": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
    "payDelay": 24,
    "startAccrualPeriod": "2019-08-25"
   },
@@ -236,9 +252,12 @@
     "CB": 20.8,
     "FA": 20.5,
     "FC": 20.8,
+    "FD": 20.2,
     "IO": 12.0,
+    "P": 15.0,
     "SA": 20.5,
     "SC": 20.8,
+    "SD": 20.2,
     "UZ": 27.3
    },
    "name": "walToMaturity 0 PSA",
@@ -516,6 +535,9 @@
     }
    },
    "expectedWal": {
+    "FD": 8.5,
+    "P": 5.9,
+    "SD": 8.5,
     "UZ": 16.9
    },
    "name": "walToMaturity 150 PSA",
@@ -647,7 +669,10 @@
    },
    "expectedWal": {
     "AD": 5.3,
+    "FD": 7.1,
     "IO": 5.3,
+    "P": 5.9,
+    "SD": 7.1,
     "UZ": 12.0
    },
    "expectedYield": {
@@ -924,7 +949,10 @@
    },
    "expectedWal": {
     "AD": 4.1,
+    "FD": 5.2,
     "IO": 4.1,
+    "P": 5.9,
+    "SD": 5.2,
     "UZ": 2.2
    },
    "expectedYield": {
@@ -1203,9 +1231,12 @@
     "CB": 3.0,
     "FA": 3.0,
     "FC": 3.0,
+    "FD": 4.0,
     "IO": 3.3,
+    "P": 4.7,
     "SA": 3.0,
     "SC": 3.0,
+    "SD": 4.0,
     "UZ": 1.3
    },
    "expectedYield": {
@@ -4764,6 +4795,7 @@
     }
    },
    "firstPaymentDate": "2019-09-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -8799,6 +8831,51 @@
        null,
        3.0,
        2.5
+      ]
+     },
+     {
+      "trancheName": "FD",
+      "walToCall": [],
+      "walToMaturity": [
+       20.2,
+       null,
+       8.5,
+       7.1,
+       null,
+       5.2,
+       null,
+       4.0,
+       null
+      ]
+     },
+     {
+      "trancheName": "SD",
+      "walToCall": [],
+      "walToMaturity": [
+       20.2,
+       null,
+       8.5,
+       7.1,
+       null,
+       5.2,
+       null,
+       4.0,
+       null
+      ]
+     },
+     {
+      "trancheName": "P",
+      "walToCall": [],
+      "walToMaturity": [
+       15.0,
+       null,
+       5.9,
+       5.9,
+       null,
+       5.9,
+       null,
+       4.7,
+       null
       ]
      },
      {

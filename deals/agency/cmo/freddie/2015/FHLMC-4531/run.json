@@ -151,6 +151,14 @@
    "isIo": false,
    "payDelay": 14,
    "startAccrualPeriod": "2015-11-15"
+  },
+  "Z": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2015-11-15"
   }
  },
  "scenarios": [
@@ -204,7 +212,8 @@
     "PO": 11.9,
     "PQ": 11.9,
     "PW": 11.9,
-    "PZ": 21.7
+    "PZ": 21.7,
+    "Z": 26.4
    },
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
@@ -258,6 +267,74 @@
     "assumptions": {
      "advancing": 0.0,
      "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "PI": {
+     "price": 15.0,
+     "yield": 13.1
+    },
+    "PO": {
+     "price": 89.375,
+     "yield": 1.6
+    }
+   },
+   "name": "walToMaturity 50 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "P": 8.531039377038542,
+    "PA": 7.387772664806577,
+    "PB": 7.387772664806559,
+    "PC": 7.387772664806559,
+    "PD": 7.387772664806559,
+    "PE": 7.387772664806559,
+    "PG": 7.387772664806559,
+    "PH": 7.387772664806559,
+    "PI": 7.387772664806559,
+    "PJ": 7.387772664806556,
+    "PK": 7.387772664806567,
+    "PL": 7.3877726648065645,
+    "PM": 7.387772664806569,
+    "PN": 7.38777266480656,
+    "PO": 7.387772664806559,
+    "PQ": 7.387772664806566,
+    "PW": 7.387772664806559,
+    "PZ": 18.298842009051505,
+    "Z": 22.50666771724464
+   },
+   "speed": 50.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 100000000.0,
+      "currentInterestRate": 4.21,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 100703640.42460902,
+      "originalDate": "2015-06-01",
+      "originalInterestRate": 4.21,
+      "remainingTerm": 355,
+      "serviceFee": 0.71
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
      "cpr": 100.0,
      "delinquency": 0.0,
      "prepaymentType": "PSA",
@@ -282,7 +359,18 @@
     "PO": 5.8,
     "PQ": 5.8,
     "PW": 5.8,
-    "PZ": 18.3
+    "PZ": 18.3,
+    "Z": 19.3
+   },
+   "expectedYield": {
+    "PI": {
+     "price": 15.0,
+     "yield": 8.2
+    },
+    "PO": {
+     "price": 89.375,
+     "yield": 2.0
+    }
    },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
@@ -360,7 +448,8 @@
     "PO": 5.8,
     "PQ": 5.8,
     "PW": 5.8,
-    "PZ": 18.3
+    "PZ": 18.3,
+    "Z": 7.3
    },
    "name": "walToMaturity 200 PSA",
    "prepaymentType": "PSA",
@@ -438,7 +527,18 @@
     "PO": 5.8,
     "PQ": 5.8,
     "PW": 5.8,
-    "PZ": 18.3
+    "PZ": 18.3,
+    "Z": 2.7
+   },
+   "expectedYield": {
+    "PI": {
+     "price": 15.0,
+     "yield": 8.2
+    },
+    "PO": {
+     "price": 89.375,
+     "yield": 2.0
+    }
    },
    "name": "walToMaturity 245 PSA",
    "prepaymentType": "PSA",
@@ -492,6 +592,70 @@
     "assumptions": {
      "advancing": 0.0,
      "cdr": 0.0,
+     "cpr": 379.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "PI": {
+     "price": 15.0,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 379 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "P": 5.133960893763918,
+    "PA": 4.327695923224112,
+    "PB": 4.3276959232241135,
+    "PC": 4.3276959232241135,
+    "PD": 4.3276959232241135,
+    "PE": 4.3276959232241135,
+    "PG": 4.3276959232241135,
+    "PH": 4.3276959232241135,
+    "PI": 4.3276959232241135,
+    "PJ": 4.32769592322412,
+    "PK": 4.327695923224113,
+    "PL": 4.3276959232241135,
+    "PM": 4.327695923224119,
+    "PN": 4.327695923224121,
+    "PO": 4.3276959232241135,
+    "PQ": 4.327695923224116,
+    "PW": 4.3276959232241135,
+    "PZ": 13.460375201827802,
+    "Z": 1.489998168457747
+   },
+   "speed": 379.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 100000000.0,
+      "currentInterestRate": 4.21,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 100703640.42460902,
+      "originalDate": "2015-06-01",
+      "originalInterestRate": 4.21,
+      "remainingTerm": 355,
+      "serviceFee": 0.71
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
      "cpr": 400.0,
      "delinquency": 0.0,
      "prepaymentType": "PSA",
@@ -516,7 +680,18 @@
     "PO": 4.2,
     "PQ": 4.2,
     "PW": 4.2,
-    "PZ": 12.9
+    "PZ": 12.9,
+    "Z": 1.4
+   },
+   "expectedYield": {
+    "PI": {
+     "price": 15.0,
+     "yield": -1.4
+    },
+    "PO": {
+     "price": 89.375,
+     "yield": 2.8
+    }
    },
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
@@ -830,6 +1005,7 @@
     }
    },
    "firstPaymentDate": "2015-12-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -3965,9 +4141,11 @@
    "walScenarios": {
     "absPercentages": [
      0.0,
+     50.0,
      100.0,
      200.0,
      245.0,
+     379.0,
      400.0
     ],
     "assumptions": {
@@ -3992,9 +4170,11 @@
       "walToCall": [],
       "walToMaturity": [
        13.2,
+       null,
        7.1,
        7.1,
        7.1,
+       null,
        4.9
       ]
      },
@@ -4003,9 +4183,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4014,9 +4196,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4025,9 +4209,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4036,9 +4222,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4047,9 +4235,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4058,9 +4248,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4069,21 +4261,43 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       15.0,
+       15.0,
+       null,
+       15.0,
+       15.0,
+       15.0
+      ],
       "trancheName": "PI",
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
+      ],
+      "yieldToMaturity": [
+       null,
+       13.1,
+       8.2,
+       null,
+       8.2,
+       0.0,
+       -1.4
       ]
      },
      {
@@ -4091,9 +4305,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4102,9 +4318,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4113,9 +4331,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4124,9 +4344,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4135,21 +4357,43 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       89.375,
+       89.375,
+       null,
+       89.375,
+       null,
+       89.375
+      ],
       "trancheName": "PO",
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
+      ],
+      "yieldToMaturity": [
+       null,
+       1.6,
+       2.0,
+       null,
+       2.0,
+       null,
+       2.8
       ]
      },
      {
@@ -4157,9 +4401,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4168,9 +4414,11 @@
       "walToCall": [],
       "walToMaturity": [
        11.9,
+       null,
        5.8,
        5.8,
        5.8,
+       null,
        4.2
       ]
      },
@@ -4179,10 +4427,25 @@
       "walToCall": [],
       "walToMaturity": [
        21.7,
+       null,
        18.3,
        18.3,
        18.3,
+       null,
        12.9
+      ]
+     },
+     {
+      "trancheName": "Z",
+      "walToCall": [],
+      "walToMaturity": [
+       26.4,
+       null,
+       19.3,
+       7.3,
+       2.7,
+       null,
+       1.4
       ]
      }
     ]

@@ -256,6 +256,14 @@
    "payDelay": 14,
    "startAccrualPeriod": "2016-07-15"
   },
+  "PC": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2016-07-15"
+  },
   "PD": {
    "addAccrued": true,
    "compounding": "SemiAnnual",
@@ -367,6 +375,14 @@
    "isIo": false,
    "payDelay": 14,
    "startAccrualPeriod": "2016-07-15"
+  },
+  "Z": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2016-07-15"
   }
  },
  "scenarios": [
@@ -434,6 +450,7 @@
     "EQ": 19.3,
     "PA": 10.5,
     "PB": 19.3,
+    "PC": 21.3,
     "PD": 10.5,
     "PE": 10.5,
     "PG": 10.5,
@@ -447,7 +464,8 @@
     "PQ": 10.5,
     "PT": 10.5,
     "PU": 10.5,
-    "PW": 10.5
+    "PW": 10.5,
+    "Z": 25.7
    },
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
@@ -529,6 +547,198 @@
     "assumptions": {
      "advancing": 0.0,
      "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DI": {
+     "price": 9.640625,
+     "yield": 22.2
+    },
+    "EI": {
+     "price": 19.390625,
+     "yield": 12.8
+    },
+    "PI": {
+     "price": 7.8125,
+     "yield": 28.9
+    }
+   },
+   "name": "walToMaturity 50 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DA": 7.1564708616958415,
+    "DB": 7.1564708616958415,
+    "DC": 7.1564708616958415,
+    "DE": 7.1564708616958415,
+    "DG": 7.1564708616958415,
+    "DH": 7.1564708616958415,
+    "DI": 7.1564708616958415,
+    "DJ": 7.1564708616958415,
+    "DK": 7.156470861695829,
+    "DL": 7.156470861695837,
+    "DM": 7.1564708616958415,
+    "DN": 7.156470861695836,
+    "DP": 7.156470861695829,
+    "DQ": 7.15647086169583,
+    "DW": 7.156470861695837,
+    "EA": 13.516500880443791,
+    "EB": 13.516500880443791,
+    "EC": 13.516500880443791,
+    "ED": 13.516500880443791,
+    "EG": 13.516500880443791,
+    "EH": 13.516500880443791,
+    "EI": 13.516500880443791,
+    "EJ": 13.516500880443795,
+    "EK": 13.516500880443798,
+    "EL": 13.516500880443791,
+    "EM": 13.516500880443795,
+    "EN": 13.516500880443795,
+    "EP": 13.516500880443798,
+    "EQ": 13.516500880443798,
+    "PA": 6.202804473643683,
+    "PB": 13.516500880443793,
+    "PC": 19.70468889221099,
+    "PD": 6.202804473643686,
+    "PE": 6.202804473643678,
+    "PG": 6.202804473643674,
+    "PH": 6.20280447364368,
+    "PI": 6.202804473643689,
+    "PJ": 6.202804473643689,
+    "PK": 6.202804473643686,
+    "PL": 6.202804473643674,
+    "PM": 6.202804473643689,
+    "PN": 6.202804473643689,
+    "PQ": 6.202804473643689,
+    "PT": 6.202804473643689,
+    "PU": 6.202804473643689,
+    "PW": 6.202804473643689,
+    "Z": 21.680582577897347
+   },
+   "speed": 50.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 113594082.0,
+      "currentInterestRate": 3.8,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 114279766.60304263,
+      "originalDate": "2016-03-01",
+      "originalInterestRate": 3.8,
+      "remainingTerm": 356,
+      "serviceFee": 0.8
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 80.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "EI": {
+     "price": 19.390625,
+     "yield": 12.2
+    }
+   },
+   "name": "walToMaturity 80 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DA": 6.1339804278557715,
+    "DB": 6.1339804278557715,
+    "DC": 6.1339804278557715,
+    "DE": 6.1339804278557715,
+    "DG": 6.1339804278557715,
+    "DH": 6.1339804278557715,
+    "DI": 6.1339804278557715,
+    "DJ": 6.1339804278557715,
+    "DK": 6.133980427855775,
+    "DL": 6.13398042785579,
+    "DM": 6.1339804278557715,
+    "DN": 6.13398042785578,
+    "DP": 6.133980427855775,
+    "DQ": 6.133980427855781,
+    "DW": 6.13398042785579,
+    "EA": 12.66318709720093,
+    "EB": 12.66318709720093,
+    "EC": 12.66318709720093,
+    "ED": 12.66318709720093,
+    "EG": 12.66318709720093,
+    "EH": 12.66318709720093,
+    "EI": 12.66318709720093,
+    "EJ": 12.663187097200925,
+    "EK": 12.663187097200932,
+    "EL": 12.66318709720093,
+    "EM": 12.663187097200922,
+    "EN": 12.663187097200925,
+    "EP": 12.663187097200925,
+    "EQ": 12.663187097200932,
+    "PA": 5.1549465360587945,
+    "PB": 12.66318709720093,
+    "PC": 19.70468889221099,
+    "PD": 5.154946536058806,
+    "PE": 5.154946536058798,
+    "PG": 5.154946536058804,
+    "PH": 5.154946536058802,
+    "PI": 5.1549465360588,
+    "PJ": 5.1549465360588,
+    "PK": 5.154946536058806,
+    "PL": 5.154946536058804,
+    "PM": 5.1549465360588,
+    "PN": 5.1549465360588,
+    "PQ": 5.1549465360588,
+    "PT": 5.1549465360588,
+    "PU": 5.1549465360588,
+    "PW": 5.1549465360588,
+    "Z": 19.62546517876097
+   },
+   "speed": 80.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 113594082.0,
+      "currentInterestRate": 3.8,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 114279766.60304263,
+      "originalDate": "2016-03-01",
+      "originalInterestRate": 3.8,
+      "remainingTerm": 356,
+      "serviceFee": 0.8
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
      "cpr": 100.0,
      "delinquency": 0.0,
      "prepaymentType": "PSA",
@@ -567,6 +777,7 @@
     "EQ": 12.7,
     "PA": 4.7,
     "PB": 12.7,
+    "PC": 19.7,
     "PD": 4.7,
     "PE": 4.7,
     "PG": 4.7,
@@ -580,7 +791,18 @@
     "PQ": 4.7,
     "PT": 4.7,
     "PU": 4.7,
-    "PW": 4.7
+    "PW": 4.7,
+    "Z": 18.5
+   },
+   "expectedYield": {
+    "DI": {
+     "price": 9.640625,
+     "yield": 17.5
+    },
+    "PI": {
+     "price": 7.8125,
+     "yield": 23.0
+    }
    },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
@@ -700,6 +922,7 @@
     "EQ": 12.7,
     "PA": 4.7,
     "PB": 12.7,
+    "PC": 19.7,
     "PD": 4.7,
     "PE": 4.7,
     "PG": 4.7,
@@ -713,7 +936,8 @@
     "PQ": 4.7,
     "PT": 4.7,
     "PU": 4.7,
-    "PW": 4.7
+    "PW": 4.7,
+    "Z": 16.8
    },
    "name": "walToMaturity 130 PSA",
    "prepaymentType": "PSA",
@@ -833,6 +1057,7 @@
     "EQ": 12.7,
     "PA": 4.7,
     "PB": 12.7,
+    "PC": 19.7,
     "PD": 4.7,
     "PE": 4.7,
     "PG": 4.7,
@@ -846,7 +1071,22 @@
     "PQ": 4.7,
     "PT": 4.7,
     "PU": 4.7,
-    "PW": 4.7
+    "PW": 4.7,
+    "Z": 2.6
+   },
+   "expectedYield": {
+    "DI": {
+     "price": 9.640625,
+     "yield": 17.5
+    },
+    "EI": {
+     "price": 19.390625,
+     "yield": 12.2
+    },
+    "PI": {
+     "price": 7.8125,
+     "yield": 23.0
+    }
    },
    "name": "walToMaturity 300 PSA",
    "prepaymentType": "PSA",
@@ -966,6 +1206,7 @@
     "EQ": 9.8,
     "PA": 3.9,
     "PB": 9.8,
+    "PC": 15.7,
     "PD": 3.9,
     "PE": 3.9,
     "PG": 3.9,
@@ -979,7 +1220,22 @@
     "PQ": 3.9,
     "PT": 3.9,
     "PU": 3.9,
-    "PW": 3.9
+    "PW": 3.9,
+    "Z": 1.8
+   },
+   "expectedYield": {
+    "DI": {
+     "price": 9.640625,
+     "yield": 13.4
+    },
+    "EI": {
+     "price": 19.390625,
+     "yield": 9.1
+    },
+    "PI": {
+     "price": 7.8125,
+     "yield": 18.5
+    }
    },
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
@@ -1033,6 +1289,282 @@
     "Z": 1.7926460008967817
    },
    "speed": 400.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 113594082.0,
+      "currentInterestRate": 3.8,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 114279766.60304263,
+      "originalDate": "2016-03-01",
+      "originalInterestRate": 3.8,
+      "remainingTerm": 356,
+      "serviceFee": 0.8
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 619.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "EI": {
+     "price": 19.390625,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 619 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DA": 3.3421128767647064,
+    "DB": 3.3421128767647064,
+    "DC": 3.3421128767647064,
+    "DE": 3.3421128767647064,
+    "DG": 3.3421128767647064,
+    "DH": 3.3421128767647064,
+    "DI": 3.3421128767647064,
+    "DJ": 3.3421128767647064,
+    "DK": 3.34211287676471,
+    "DL": 3.3421128767647117,
+    "DM": 3.3421128767647064,
+    "DN": 3.3421128767647104,
+    "DP": 3.34211287676471,
+    "DQ": 3.342112876764709,
+    "DW": 3.3421128767647117,
+    "EA": 6.503402755321466,
+    "EB": 6.503402755321466,
+    "EC": 6.503402755321466,
+    "ED": 6.503402755321466,
+    "EG": 6.503402755321466,
+    "EH": 6.503402755321466,
+    "EI": 6.503402755321466,
+    "EJ": 6.5034027553214635,
+    "EK": 6.503402755321464,
+    "EL": 6.503402755321466,
+    "EM": 6.503402755321466,
+    "EN": 6.5034027553214635,
+    "EP": 6.503402755321468,
+    "EQ": 6.503402755321464,
+    "PA": 2.8680874568874377,
+    "PB": 6.503402755321467,
+    "PC": 10.297947544302604,
+    "PD": 2.8680874568874417,
+    "PE": 2.868087456887437,
+    "PG": 2.8680874568874377,
+    "PH": 2.868087456887439,
+    "PI": 2.868087456887439,
+    "PJ": 2.868087456887439,
+    "PK": 2.8680874568874417,
+    "PL": 2.8680874568874377,
+    "PM": 2.868087456887439,
+    "PN": 2.868087456887439,
+    "PQ": 2.868087456887439,
+    "PT": 2.868087456887439,
+    "PU": 2.868087456887439,
+    "PW": 2.868087456887439,
+    "Z": 1.2204201303163857
+   },
+   "speed": 619.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 113594082.0,
+      "currentInterestRate": 3.8,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 114279766.60304263,
+      "originalDate": "2016-03-01",
+      "originalInterestRate": 3.8,
+      "remainingTerm": 356,
+      "serviceFee": 0.8
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 641.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DI": {
+     "price": 9.640625,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 641 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DA": 3.250840827945952,
+    "DB": 3.250840827945952,
+    "DC": 3.250840827945952,
+    "DE": 3.250840827945952,
+    "DG": 3.250840827945952,
+    "DH": 3.250840827945952,
+    "DI": 3.250840827945952,
+    "DJ": 3.250840827945952,
+    "DK": 3.2508408279459515,
+    "DL": 3.2508408279459466,
+    "DM": 3.250840827945952,
+    "DN": 3.2508408279459524,
+    "DP": 3.2508408279459515,
+    "DQ": 3.25084082794595,
+    "DW": 3.2508408279459466,
+    "EA": 6.282326171982905,
+    "EB": 6.282326171982905,
+    "EC": 6.282326171982905,
+    "ED": 6.282326171982905,
+    "EG": 6.282326171982905,
+    "EH": 6.282326171982905,
+    "EI": 6.282326171982905,
+    "EJ": 6.282326171982906,
+    "EK": 6.282326171982907,
+    "EL": 6.282326171982905,
+    "EM": 6.282326171982906,
+    "EN": 6.282326171982906,
+    "EP": 6.282326171982911,
+    "EQ": 6.282326171982907,
+    "PA": 2.7962791875199353,
+    "PB": 6.2823261719829055,
+    "PC": 9.927118874300401,
+    "PD": 2.7962791875199366,
+    "PE": 2.7962791875199358,
+    "PG": 2.796279187519937,
+    "PH": 2.7962791875199358,
+    "PI": 2.7962791875199366,
+    "PJ": 2.7962791875199366,
+    "PK": 2.7962791875199366,
+    "PL": 2.796279187519937,
+    "PM": 2.7962791875199366,
+    "PN": 2.7962791875199366,
+    "PQ": 2.7962791875199366,
+    "PT": 2.7962791875199366,
+    "PU": 2.7962791875199366,
+    "PW": 2.7962791875199366,
+    "Z": 1.186872339489154
+   },
+   "speed": 641.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 113594082.0,
+      "currentInterestRate": 3.8,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 114279766.60304263,
+      "originalDate": "2016-03-01",
+      "originalInterestRate": 3.8,
+      "remainingTerm": 356,
+      "serviceFee": 0.8
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 693.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "PI": {
+     "price": 7.8125,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 693 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "DA": 3.0567664331153903,
+    "DB": 3.0567664331153903,
+    "DC": 3.0567664331153903,
+    "DE": 3.0567664331153903,
+    "DG": 3.0567664331153903,
+    "DH": 3.0567664331153903,
+    "DI": 3.0567664331153903,
+    "DJ": 3.0567664331153903,
+    "DK": 3.0567664331153943,
+    "DL": 3.056766433115389,
+    "DM": 3.0567664331153903,
+    "DN": 3.056766433115392,
+    "DP": 3.0567664331153943,
+    "DQ": 3.0567664331153908,
+    "DW": 3.056766433115389,
+    "EA": 5.812381946915275,
+    "EB": 5.812381946915275,
+    "EC": 5.812381946915275,
+    "ED": 5.812381946915275,
+    "EG": 5.812381946915275,
+    "EH": 5.812381946915275,
+    "EI": 5.812381946915275,
+    "EJ": 5.812381946915275,
+    "EK": 5.812381946915271,
+    "EL": 5.812381946915275,
+    "EM": 5.812381946915272,
+    "EN": 5.812381946915275,
+    "EP": 5.812381946915275,
+    "EQ": 5.812381946915271,
+    "PA": 2.6435706013096567,
+    "PB": 5.812381946915276,
+    "PC": 9.131648990101175,
+    "PD": 2.6435706013096567,
+    "PE": 2.6435706013096567,
+    "PG": 2.643570601309659,
+    "PH": 2.643570601309657,
+    "PI": 2.6435706013096563,
+    "PJ": 2.6435706013096563,
+    "PK": 2.6435706013096567,
+    "PL": 2.643570601309659,
+    "PM": 2.6435706013096563,
+    "PN": 2.6435706013096563,
+    "PQ": 2.6435706013096563,
+    "PT": 2.6435706013096563,
+    "PU": 2.6435706013096563,
+    "PW": 2.6435706013096563,
+    "Z": 1.114301801730917
+   },
+   "speed": 693.0,
    "waterfall": {}
   }
  ],
@@ -1732,6 +2264,7 @@
     }
    },
    "firstPaymentDate": "2016-08-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -5369,10 +5902,15 @@
    "walScenarios": {
     "absPercentages": [
      0.0,
+     50.0,
+     80.0,
      100.0,
      130.0,
      300.0,
-     400.0
+     400.0,
+     619.0,
+     641.0,
+     693.0
     ],
     "assumptions": {
      "prepayConvention": "PSA",
@@ -5396,10 +5934,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5407,10 +5950,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5418,10 +5966,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5429,10 +5982,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5440,10 +5998,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5451,21 +6014,55 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       9.640625,
+       null,
+       9.640625,
+       null,
+       9.640625,
+       9.640625,
+       null,
+       9.640625,
+       null
+      ],
       "trancheName": "DI",
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       22.2,
+       null,
+       17.5,
+       null,
+       17.5,
+       13.4,
+       null,
+       0.0,
+       null
       ]
      },
      {
@@ -5473,10 +6070,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5484,10 +6086,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5495,10 +6102,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5506,10 +6118,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5517,10 +6134,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5528,10 +6150,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5539,10 +6166,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5550,10 +6182,15 @@
       "walToCall": [],
       "walToMaturity": [
        11.7,
+       null,
+       null,
        5.8,
        5.8,
        5.8,
-       4.7
+       4.7,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5561,10 +6198,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5572,10 +6214,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5583,10 +6230,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5594,10 +6246,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5605,10 +6262,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5616,21 +6278,55 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       19.390625,
+       19.390625,
+       null,
+       null,
+       19.390625,
+       19.390625,
+       19.390625,
+       null,
+       null
+      ],
       "trancheName": "EI",
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       12.8,
+       12.2,
+       null,
+       null,
+       12.2,
+       9.1,
+       0.0,
+       null,
+       null
       ]
      },
      {
@@ -5638,10 +6334,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5649,10 +6350,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5660,10 +6366,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5671,10 +6382,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5682,10 +6398,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5693,10 +6414,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5704,10 +6430,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5715,10 +6446,15 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
+       null,
        12.7,
        12.7,
        12.7,
-       9.8
+       9.8,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5726,10 +6462,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5737,10 +6478,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5748,10 +6494,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5759,10 +6510,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5770,21 +6526,55 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       7.8125,
+       null,
+       7.8125,
+       null,
+       7.8125,
+       7.8125,
+       null,
+       null,
+       7.8125
+      ],
       "trancheName": "PI",
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       28.9,
+       null,
+       23.0,
+       null,
+       23.0,
+       18.5,
+       null,
+       null,
+       0.0
       ]
      },
      {
@@ -5792,10 +6582,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5803,10 +6598,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5814,10 +6614,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5825,10 +6630,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5836,10 +6646,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5847,10 +6662,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5858,10 +6678,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5869,10 +6694,15 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
       ]
      },
      {
@@ -5880,10 +6710,47 @@
       "walToCall": [],
       "walToMaturity": [
        10.5,
+       null,
+       null,
        4.7,
        4.7,
        4.7,
-       3.9
+       3.9,
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "trancheName": "PC",
+      "walToCall": [],
+      "walToMaturity": [
+       21.3,
+       null,
+       null,
+       19.7,
+       19.7,
+       19.7,
+       15.7,
+       null,
+       null,
+       null
+      ]
+     },
+     {
+      "trancheName": "Z",
+      "walToCall": [],
+      "walToMaturity": [
+       25.7,
+       null,
+       null,
+       18.5,
+       16.8,
+       2.6,
+       1.8,
+       null,
+       null,
+       null
       ]
      }
     ]

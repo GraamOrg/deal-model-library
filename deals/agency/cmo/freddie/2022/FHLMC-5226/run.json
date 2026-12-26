@@ -2263,22 +2263,24 @@
      "2"
     ],
     "refused": {
-     "3": "Group 3 is backed by underlying certificates (4491 PZ (100%), 4532 ZY (100%)): 0 of its 2 underlying trusts tie their own supplements; 4491 is not modelled: no cut-off or first payment date to date its groups' loans; 4532: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used"
+     "3": "Group 3 is backed by underlying certificates (4491 PZ (100%), 4532 ZY (100%)): 0 of its 2 underlying trusts tie their own supplements; 4491: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4532: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used"
     }
    },
    "assemblyDisclosures": [
-    "Agency CMO: Group 1 and 2 classes are paid on the 25th of each month from 2022-05-25 (cover: 'the 15th of each month with respect to a Group 3 Class, the 25th of each month with respect to a Group 1 or 2 Class'); fixed-rate classes accrue over the preceding calendar month (paid 24 days after it ends); FC and SC accrue from the preceding Payment Date to the day before the current one (no delay)",
+    "Agency CMO: classes FC, SC bear the floating, inverse floating or toggle rates the Terms Sheet's table states on their index, within their minimum and maximum rates; a yield table printed by index level is run at each level it prints, and every other run holds the index at the engine's level",
+    "Agency CMO: classes are paid on day 25 of each month from 2022-05-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2022-04-25, paid 24 days after the period ends)",
+    "Agency CMO: classes FC, SC accrue, as the Accrual Period table states, from day 25 of the month before the Distribution Date through day 24 of its month (30 days on 30/360), and are paid on it",
+    "Agency CMO: classes FC, SC pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
     "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
     "Agency CMO: Group 1's principal follows its Allocation of Principal (page 4); classes AZ, BZ accrue and their Accrual Amounts pay the classes it directs them to",
     "Agency CMO: Group 2's principal follows its Allocation of Principal (page 4)",
     "Agency CMO: each of the 2 Security Groups pays its own classes from its own collateral (Group 1: 6 classes, $195,521,951.00; Group 2: 2 classes, $85,189,929.29)",
     "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-    "Agency CMO: FC pays SOFR + 0.35% (floor 0.35%, cap 6.5%; initial 0.62%) and SC pays 6.15% - SOFR (floor 0.0%, cap 6.15%; initial 5.88%), SOFR = 30-day Average SOFR (Terms Sheet, Interest, page S-4)",
     "Agency CMO: Groups 1, 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
     "Agency CMO: the MX classes AB, AC, AD, AE, AI, AL, V, CL, Z, BA, BC, BD, BE, BI, BL are modelled as exchanges of their REMIC classes (Schedule I, page 25), each paid its components' principal and interest",
     "Agency CMO: the notionals of classes SC, AI, BI follow the classes the Notional Classes table names (page 4)",
-    "Agency CMO: modelled in Groups 1, 2 of 3; Group 3 is not modelled: Group 3 is backed by underlying certificates (4491 PZ (100%), 4532 ZY (100%)): 0 of its 2 underlying trusts tie their own supplements; 4491 is not modelled: no cut-off or first payment date to date its groups' loans; 4532: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used"
+    "Agency CMO: modelled in Groups 1, 2 of 3; Group 3 is not modelled: Group 3 is backed by underlying certificates (4491 PZ (100%), 4532 ZY (100%)): 0 of its 2 underlying trusts tie their own supplements; 4491: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4532: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used"
    ],
    "balanceAtIssuance": 280711880.0,
    "closingDate": "2022-04-29",
@@ -2582,9 +2584,23 @@
      "source": "defaulted"
     }
    },
-   "firstPaymentDate": "2022-05-15",
+   "firstPaymentDate": "2022-05-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
+    {
+     "affects": [
+      "principal",
+      "credit_enhancement"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "triggers",
+     "kind": "not_located",
+     "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_FC, AGENCY_FIRST_ACCRUAL_SC \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+    },
     {
      "affects": [
       "interest",
@@ -3528,10 +3544,10 @@
      125.0,
      200.0,
      250.0,
-     300.0,
-     400.0,
+     262.0,
      285.0,
-     262.0
+     300.0,
+     400.0
     ],
     "assumptions": {
      "prepayConvention": "PSA",
@@ -3648,6 +3664,8 @@
        null,
        5.0,
        null,
+       null,
+       null,
        3.7,
        3.1
       ]
@@ -3660,6 +3678,8 @@
        7.8,
        null,
        5.0,
+       null,
+       null,
        null,
        3.7,
        3.1
@@ -3674,6 +3694,8 @@
        null,
        5.0,
        null,
+       null,
+       null,
        3.7,
        3.1
       ]
@@ -3686,6 +3708,8 @@
        7.8,
        null,
        5.0,
+       null,
+       null,
        null,
        3.7,
        3.1
@@ -3700,6 +3724,8 @@
        null,
        5.0,
        null,
+       null,
+       null,
        3.7,
        3.1
       ]
@@ -3711,10 +3737,10 @@
        null,
        15.25,
        null,
+       null,
        15.25,
        15.25,
-       15.25,
-       null
+       15.25
       ],
       "trancheName": "AI",
       "walToCall": [],
@@ -3723,6 +3749,8 @@
        7.8,
        null,
        5.0,
+       null,
+       null,
        null,
        3.7,
        3.1
@@ -3733,10 +3761,10 @@
        null,
        8.0,
        null,
-       -1.5,
-       -11.0,
+       null,
        0.0,
-       null
+       -1.5,
+       -11.0
       ]
      },
      {
@@ -3747,6 +3775,8 @@
        22.9,
        null,
        16.7,
+       null,
+       null,
        null,
        12.4,
        9.7
@@ -3761,6 +3791,8 @@
        null,
        6.0,
        null,
+       null,
+       null,
        5.6,
        5.0
       ]
@@ -3773,6 +3805,8 @@
        22.9,
        null,
        16.7,
+       null,
+       null,
        null,
        12.9,
        10.3
@@ -3787,6 +3821,8 @@
        null,
        4.3,
        null,
+       null,
+       null,
        3.3,
        2.7
       ]
@@ -3799,6 +3835,8 @@
        6.7,
        null,
        4.3,
+       null,
+       null,
        null,
        3.3,
        2.7
@@ -3813,6 +3851,8 @@
        null,
        4.3,
        null,
+       null,
+       null,
        3.3,
        2.7
       ]
@@ -3825,6 +3865,8 @@
        6.7,
        null,
        4.3,
+       null,
+       null,
        null,
        3.3,
        2.7
@@ -3839,6 +3881,8 @@
        null,
        4.3,
        null,
+       null,
+       null,
        3.3,
        2.7
       ]
@@ -3851,8 +3895,8 @@
        14.0,
        null,
        14.0,
-       14.0,
        null,
+       14.0,
        14.0
       ],
       "trancheName": "BI",
@@ -3863,6 +3907,8 @@
        null,
        4.3,
        null,
+       null,
+       null,
        3.3,
        2.7
       ],
@@ -3872,10 +3918,10 @@
        null,
        6.9,
        null,
-       -4.3,
-       -15.0,
+       0.0,
        null,
-       0.0
+       -4.3,
+       -15.0
       ]
      },
      {
@@ -3886,6 +3932,8 @@
        20.8,
        null,
        14.7,
+       null,
+       null,
        null,
        10.9,
        8.5
@@ -3900,6 +3948,8 @@
        null,
        5.8,
        null,
+       null,
+       null,
        5.1,
        4.4
       ]
@@ -3912,6 +3962,8 @@
        20.8,
        null,
        15.0,
+       null,
+       null,
        null,
        11.5,
        9.2
@@ -3926,6 +3978,8 @@
        null,
        15.8,
        null,
+       null,
+       null,
        11.7,
        9.2
       ]
@@ -3938,6 +3992,8 @@
        6.0,
        null,
        5.9,
+       null,
+       null,
        null,
        5.4,
        4.7
@@ -3952,6 +4008,8 @@
        null,
        16.2,
        null,
+       null,
+       null,
        12.4,
        9.9
       ]
@@ -3965,6 +4023,8 @@
        null,
        4.1,
        null,
+       null,
+       null,
        3.3,
        2.7
       ]
@@ -3977,6 +4037,8 @@
        5.1,
        null,
        4.1,
+       null,
+       null,
        null,
        3.3,
        2.7
@@ -3992,6 +4054,8 @@
        null,
        1.9,
        null,
+       null,
+       null,
        1.2
       ]
      },
@@ -4004,6 +4068,8 @@
        13.1,
        null,
        8.8,
+       null,
+       null,
        null,
        5.9
       ]
