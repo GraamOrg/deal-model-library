@@ -21,12 +21,12 @@ model:
   sha256: 50c2704d9f67705bd436939abaeb6f3761e5f2cedecd38c557c06e64f4c3f021
   builder_version: harmony-89f194de3
   engine: graam-flows
-  engine_version: 2026.12.25-9c3a1f2
+  engine_version: 2026.12.25-809f073
 history:
 - version: 1
   date: 2026-12-25
   change: Initial model.
-  tieout: 141/141
+  tieout: 139/141
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -38,9 +38,9 @@ notes:
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
-  status: tied
-  as_of: 2026-12-25
-  engine: graam-flows 2026.12.25-9c3a1f2
+  status: breaks
+  as_of: 2026-12-26
+  engine: graam-flows 2026.12.25-809f073
   files:
   - tieout/issuance.csv
   - tieout/issuance.xlsx
@@ -49,7 +49,14 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 141
-    tie: 141
-    break: 0
+    tie: 139
+    break: 2
     not_run: 0
-  breaks: []
+  breaks:
+  - class: WI
+    metric: yield
+    cells: 2
+    worst_diff: -0.371
+    reason: At 50 CPR with one-month LIBOR at 4.5785% the class is paid so little that the last dollar of
+      each loan moves its yield. Since graam-flows 2026.12.25-809f073 the engine pays that dollar in the
+      month a loan falls below it; the printed yields lie between that and never paying it.
