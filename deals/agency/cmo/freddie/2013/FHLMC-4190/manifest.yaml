@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FHLMC-4190
+name: FHLMC 4190
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2013
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2013-04-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/54757/4190oc
+  sha256: 316a59298bf43c4eb59b3c21b9a55b81c409ec0fe1ffc42c3957be194b60b341
+  pages: 20
+model:
+  file: run.json
+  sha256: 74eab2ba34f0cf674bdd0f596ac64434db66f10994541303147dfa63d77fd4b8
+  builder_version: harmony-1c5be1875
+  engine: graam-flows
+  engine_version: 2026.12.25-9c3a1f2
+history:
+- version: 1
+  date: 2026-12-25
+  change: Initial model.
+  tieout: 53/53
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-25
+  engine: graam-flows 2026.12.25-9c3a1f2
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 53
+    tie: 53
+    break: 0
+    not_run: 0
+  breaks: []

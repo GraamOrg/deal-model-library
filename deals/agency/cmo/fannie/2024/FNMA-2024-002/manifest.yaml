@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FNMA-2024-002
+name: FNMA 2024-002
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2024
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2024-01-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2675199/FNM_2024-002_SUPPLEMENT
+  sha256: eb3a97407d028a701715ebbfa65dfa729701d414f46e847ad5fe55273a6c28c4
+  pages: 29
+model:
+  file: run.json
+  sha256: a709b39f49a3b4d5996a29e31028638045275842ca47b6ad93cf2e79ae38d1cd
+  builder_version: harmony-1c5be1875
+  engine: graam-flows
+  engine_version: 2026.12.25-9c3a1f2
+history:
+- version: 1
+  date: 2026-12-25
+  change: Initial model.
+  tieout: 40/130
+tieout:
+  status: tied
+  as_of: 2026-12-25
+  engine: graam-flows 2026.12.25-9c3a1f2
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 130
+    tie: 40
+    break: 0
+    not_run: 90
+  breaks: []
