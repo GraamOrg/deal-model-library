@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: GNMA-2014-018
+name: GNMA 2014-018
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2014
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2014-01-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2014Jan23-018.pdf
+  sha256: fd400d00a7d10f5f4b101491de63eb5715ff9a163123c62dca78f8fccbb58572
+  pages: 67
+model:
+  file: run.json
+  sha256: 9ef72e8732b524ebbd0455281f7375bfd1f575a49fcac17825109b30025cbfa2
+  builder_version: harmony-fc24b411b
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-26
+  change: Initial model.
+  tieout: 80/216
+notes:
+- class: QF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-26
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 216
+    tie: 80
+    break: 0
+    not_run: 136
+  breaks: []
