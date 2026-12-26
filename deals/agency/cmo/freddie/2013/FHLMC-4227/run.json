@@ -103,6 +103,22 @@
    "isIo": false,
    "payDelay": 14,
    "startAccrualPeriod": "2013-07-15"
+  },
+  "AZ": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2013-07-15"
+  },
+  "VA": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2013-07-15"
   }
  },
  "scenarios": [
@@ -150,7 +166,9 @@
     "AL": 14.9,
     "AM": 14.9,
     "AN": 14.9,
-    "AV": 10.0
+    "AV": 10.0,
+    "AZ": 27.3,
+    "VA": 21.3
    },
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
@@ -217,7 +235,15 @@
     "AL": 5.7,
     "AM": 5.7,
     "AN": 5.7,
-    "AV": 9.1
+    "AV": 9.1,
+    "AZ": 21.1,
+    "VA": 14.4
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 12.0,
+     "yield": 15.4
+    }
    },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
@@ -284,7 +310,15 @@
     "AL": 3.8,
     "AM": 3.8,
     "AN": 3.8,
-    "AV": 7.2
+    "AV": 7.2,
+    "AZ": 16.6,
+    "VA": 10.5
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 12.0,
+     "yield": 4.0
+    }
    },
    "name": "walToMaturity 184 PSA",
    "prepaymentType": "PSA",
@@ -333,6 +367,65 @@
     "assumptions": {
      "advancing": 0.0,
      "cdr": 0.0,
+     "cpr": 212.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 12.0,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 212 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AB": 3.4668717373865863,
+    "AD": 7.644356055906632,
+    "AE": 3.4668717373865863,
+    "AG": 3.4668717373865863,
+    "AH": 3.4668717373865863,
+    "AI": 3.4668717373865943,
+    "AJ": 3.4668717373865863,
+    "AK": 3.4668717373865863,
+    "AL": 3.4668717373865863,
+    "AM": 3.4668717373865863,
+    "AN": 3.4668717373865863,
+    "AV": 6.666813845911332,
+    "AZ": 15.370323576584822,
+    "VA": 9.54193803616341
+   },
+   "speed": 212.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 137000000.0,
+      "currentInterestRate": 3.99,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 138218577.61660466,
+      "originalDate": "2013-01-01",
+      "originalInterestRate": 3.99,
+      "remainingTerm": 352,
+      "serviceFee": 0.49
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
      "cpr": 300.0,
      "delinquency": 0.0,
      "prepaymentType": "PSA",
@@ -351,7 +444,15 @@
     "AL": 2.7,
     "AM": 2.7,
     "AN": 2.7,
-    "AV": 5.4
+    "AV": 5.4,
+    "AZ": 12.2,
+    "VA": 7.5
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 12.0,
+     "yield": -12.7
+    }
    },
    "name": "walToMaturity 300 PSA",
    "prepaymentType": "PSA",
@@ -418,7 +519,15 @@
     "AL": 2.2,
     "AM": 2.2,
     "AN": 2.2,
-    "AV": 4.4
+    "AV": 4.4,
+    "AZ": 9.7,
+    "VA": 6.0
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 12.0,
+     "yield": -26.6
+    }
    },
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
@@ -652,6 +761,7 @@
     }
    },
    "firstPaymentDate": "2013-08-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -1182,6 +1292,7 @@
      0.0,
      100.0,
      184.0,
+     212.0,
      300.0,
      400.0
     ],
@@ -1209,6 +1320,7 @@
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
       ]
@@ -1220,6 +1332,7 @@
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
       ]
@@ -1231,6 +1344,7 @@
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
       ]
@@ -1242,19 +1356,37 @@
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0
+      ],
       "trancheName": "AI",
       "walToCall": [],
       "walToMaturity": [
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
+      ],
+      "yieldToMaturity": [
+       null,
+       15.4,
+       4.0,
+       0.0,
+       -12.7,
+       -26.6
       ]
      },
      {
@@ -1264,6 +1396,7 @@
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
       ]
@@ -1275,6 +1408,7 @@
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
       ]
@@ -1286,6 +1420,7 @@
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
       ]
@@ -1297,6 +1432,7 @@
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
       ]
@@ -1308,6 +1444,7 @@
        14.9,
        5.7,
        3.8,
+       null,
        2.7,
        2.2
       ]
@@ -1319,6 +1456,7 @@
        13.8,
        10.9,
        8.3,
+       null,
        6.1,
        4.9
       ]
@@ -1330,8 +1468,33 @@
        10.0,
        9.1,
        7.2,
+       null,
        5.4,
        4.4
+      ]
+     },
+     {
+      "trancheName": "AZ",
+      "walToCall": [],
+      "walToMaturity": [
+       27.3,
+       21.1,
+       16.6,
+       null,
+       12.2,
+       9.7
+      ]
+     },
+     {
+      "trancheName": "VA",
+      "walToCall": [],
+      "walToMaturity": [
+       21.3,
+       14.4,
+       10.5,
+       null,
+       7.5,
+       6.0
       ]
      }
     ]

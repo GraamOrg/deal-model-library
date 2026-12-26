@@ -165,6 +165,12 @@
     "LA": 3.7,
     "LY": 15.2
    },
+   "expectedYield": {
+    "IO": {
+     "price": 10.0,
+     "yield": 23.8
+    }
+   },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -360,6 +366,12 @@
     "BA": 4.5,
     "IO": 4.5
    },
+   "expectedYield": {
+    "IO": {
+     "price": 10.0,
+     "yield": 9.0
+    }
+   },
    "name": "walToMaturity 390 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -480,6 +492,73 @@
     "assumptions": {
      "advancing": 0.0,
      "cdr": 0.0,
+     "cpr": 560.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 10.0,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 560 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "BA": 3.39939001068326,
+    "IO": 3.399390010683271,
+    "LA": 1.5301243672864797,
+    "LY": 4.748297499866526
+   },
+   "speed": 560.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 92221809.0,
+      "currentInterestRate": 3.912,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 92492988.28041112,
+      "originalDate": "2020-01-01",
+      "originalInterestRate": 3.912,
+      "remainingTerm": 358,
+      "serviceFee": 0.912
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 400000000.0,
+      "currentInterestRate": 3.486,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 359,
+      "originalBalance": 400634893.6194796,
+      "originalDate": "2020-02-01",
+      "originalInterestRate": 3.486,
+      "remainingTerm": 358,
+      "serviceFee": 0.986
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
      "cpr": 600.0,
      "delinquency": 0.0,
      "prepaymentType": "PSA",
@@ -489,6 +568,12 @@
    "expectedWal": {
     "BA": 3.2,
     "IO": 3.2
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 10.0,
+     "yield": -2.2
+    }
    },
    "name": "walToMaturity 600 PSA",
    "prepaymentType": "PSA",
@@ -555,13 +640,19 @@
     "BA": 2.6,
     "IO": 2.6
    },
+   "expectedYield": {
+    "IO": {
+     "price": 10.0,
+     "yield": -13.1
+    }
+   },
    "name": "walToMaturity 800 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "BA": 2.581405926928953,
-    "IO": 2.581405926928952,
+    "BA": 2.581406175099866,
+    "IO": 2.5814061750998674,
     "LA": 1.2836884542716196,
-    "LY": 3.5612895084238847
+    "LY": 3.5612896035847434
    },
    "speed": 800.0,
    "waterfall": {}
@@ -637,6 +728,7 @@
     }
    },
    "firstPaymentDate": "2020-04-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -1009,6 +1101,7 @@
      300.0,
      390.0,
      400.0,
+     560.0,
      600.0,
      800.0
     ],
@@ -1046,11 +1139,23 @@
        null,
        4.5,
        null,
+       null,
        3.2,
        2.6
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       10.0,
+       null,
+       null,
+       10.0,
+       null,
+       10.0,
+       10.0,
+       10.0
+      ],
       "trancheName": "IO",
       "walToCall": [],
       "walToMaturity": [
@@ -1060,8 +1165,20 @@
        null,
        4.5,
        null,
+       null,
        3.2,
        2.6
+      ],
+      "yieldToMaturity": [
+       null,
+       23.8,
+       null,
+       null,
+       9.0,
+       null,
+       0.0,
+       -2.2,
+       -13.1
       ]
      },
      {
@@ -1074,6 +1191,7 @@
        2.1,
        null,
        1.8,
+       null,
        null,
        null
       ]
@@ -1088,6 +1206,7 @@
        7.8,
        null,
        6.2,
+       null,
        null,
        null
       ]

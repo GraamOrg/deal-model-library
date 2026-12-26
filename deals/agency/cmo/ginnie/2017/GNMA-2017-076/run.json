@@ -35960,9 +35960,9 @@
     "AE": 2.6095884903158337,
     "AK": 2.6095884903158355,
     "AS": 2.6095884903158355,
-    "B": 8.460718630980347,
-    "IO": 3.0713350173975815,
-    "Z": 16.87281368192325
+    "B": 8.460745992250155,
+    "IO": 3.07133862370607,
+    "Z": 16.872995678534483
    },
    "speed": 25.0,
    "waterfall": {}
@@ -36005,9 +36005,9 @@
     "AE": 1.5528741313059504,
     "AK": 1.5528741313059522,
     "AS": 1.5528741313059522,
-    "B": 5.013882248996739,
-    "IO": 1.8257866424585265,
-    "Z": 10.360016056405687
+    "B": 5.013929541692479,
+    "IO": 1.8257926023447009,
+    "Z": 10.360420847949426
    },
    "speed": 40.0,
    "waterfall": {}
@@ -36019,11 +36019,11 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
+    "Agency CMO: classes IO bear the rates the Terms Sheet states on the pool's WACR (its net WAC)",
     "Agency CMO: classes are paid on day 16 of each month from 2017-06-16; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2017-05-16, paid 15 days after the period ends)",
     "Agency CMO: Class RR is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: principal follows the supplement's Allocation of Principal (page 5); classes Z accrue and their Accrual Amounts pay the classes it directs them to",
     "Agency CMO: under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-    "Agency CMO: class IO: coupon from the Terms Sheet's WAC formula '(i) WACR less the weighted average ... divided by (ii) 80%' (page S-4), written by hand (agent-12221524-51, fix.md)",
     "Agency CMO: the collateral is the 53 Exhibit A loans, projected loan by loan (0 on their stepped schedules); the classes take 0.9997761570 of every P&I dollar, the rest is the Trustee Fee",
     "Agency CMO: prepayment penalties are charged on 53 of the 53 loans' voluntary prepayments by their codes (page 29) and paid as the supplement allocates them",
     "Agency CMO: the notionals of classes IO follow the classes the Notional Classes table names (page 5)"
@@ -36107,6 +36107,7 @@
     }
    },
    "firstPaymentDate": "2017-06-16",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -36410,7 +36411,7 @@
      "cashflowType": "IO",
      "classReference": "IO",
      "compounding": "SemiAnnual",
-     "couponFormula": "IF(BEGIN_BALANCE('IO') > 0, MAX(0, collat_net_wac - WAC('A,AC,AD,AE,AK,AS,B,Z')) / 0.8, 0)",
+     "couponFormula": "IF(BEGIN_BALANCE('IO') > 0, MAX(0, (collat_net_wac - WAC('A,AC,AD,AE,AK,AS,B,Z')) * 1.25), 0)",
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2017-06-16",

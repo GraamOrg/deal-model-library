@@ -1836,14 +1836,13 @@
      "2"
     ],
     "refused": {
-     "3": "Group 3 is backed by underlying certificates (4314 KZ (77.8631251%), 4316 BZ (15.07172689%), 4347 BZ (44.5%)): 0 of its 3 underlying trusts tie their own supplements; 4314 is not modelled: no cut-off or first payment date to date its groups' loans; 4316: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 4347 is not modelled: no cut-off or first payment date to date its groups' loans"
+     "3": "Group 3 is backed by underlying certificates (4314 KZ (77.8631251%), 4316 BZ (15.07172689%), 4347 BZ (44.5%)): 0 of its 3 underlying trusts tie their own supplements; 4314: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4316: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 4347: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used"
     }
    },
    "assemblyDisclosures": [
     "Agency CMO: classes FA, SA, FB, SB bear the floating, inverse floating or toggle rates the Terms Sheet's table states on their index, within their minimum and maximum rates; a yield table printed by index level is run at each level it prints, and every other run holds the index at the engine's level",
-    "Agency CMO: classes are paid on day 15 of each month from 2025-11-15; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-    "Agency CMO: Group 1: its classes accrue from closing (2025-10-31), 15 of the first Accrual Period's 30 days to 2025-11-15; the Trust Assets pay a full month, so 343,125.00 of their first-month interest (137,250,000 at their certificate rates for 15 days) is paid to no class",
-    "Agency CMO: Group 2: its classes accrue from closing (2025-10-31), 15 of the first Accrual Period's 30 days to 2025-11-15; the Trust Assets pay a full month, so 533,750.00 of their first-month interest (213,500,000 at their certificate rates for 15 days) is paid to no class",
+    "Agency CMO: classes are paid on day 25 of each month from 2025-11-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2025-10-25, paid 24 days after the period ends)",
+    "Agency CMO: classes FA, SA, FB, SB accrue, as the Accrual Period table states, from day 25 of the month before the Distribution Date through day 24 of its month (30 days on 30/360), and are paid on it",
     "Agency CMO: classes FA, SA, FB, SB pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
     "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
@@ -1854,7 +1853,7 @@
     "Agency CMO: Groups 1, 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
     "Agency CMO: classes PT print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
     "Agency CMO: the notionals of classes SA, SB follow the classes the Notional Classes table names (page 4)",
-    "Agency CMO: modelled in Groups 1, 2 of 3; Group 3 is not modelled: Group 3 is backed by underlying certificates (4314 KZ (77.8631251%), 4316 BZ (15.07172689%), 4347 BZ (44.5%)): 0 of its 3 underlying trusts tie their own supplements; 4314 is not modelled: no cut-off or first payment date to date its groups' loans; 4316: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 4347 is not modelled: no cut-off or first payment date to date its groups' loans"
+    "Agency CMO: modelled in Groups 1, 2 of 3; Group 3 is not modelled: Group 3 is backed by underlying certificates (4314 KZ (77.8631251%), 4316 BZ (15.07172689%), 4347 BZ (44.5%)): 0 of its 3 underlying trusts tie their own supplements; 4314: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4316: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 4347: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used"
    ],
    "balanceAtIssuance": 350750000.0,
    "closingDate": "2025-10-31",
@@ -1909,7 +1908,8 @@
      "source": "defaulted"
     }
    },
-   "firstPaymentDate": "2025-11-15",
+   "firstPaymentDate": "2025-11-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -2189,11 +2189,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2025-11-25",
+     "firstSettleDate": "2025-10-25",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
      "originalBalance": 0.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 4,
      "trancheName": "R",
      "trancheType": "Offered"

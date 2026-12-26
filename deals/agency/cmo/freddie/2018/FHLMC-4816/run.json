@@ -295,6 +295,10 @@
     "BI": {
      "price": 13.71875,
      "yield": 16.1
+    },
+    "EI": {
+     "price": 12.52383,
+     "yield": 18.6
     }
    },
    "name": "walToMaturity 100 PSA",
@@ -594,6 +598,12 @@
    "expectedWal": {
     "EI": 3.6
    },
+   "expectedYield": {
+    "EI": {
+     "price": 12.52383,
+     "yield": 5.1
+    }
+   },
    "name": "walToMaturity 200 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -726,6 +736,78 @@
     "assumptions": {
      "advancing": 0.0,
      "cdr": 0.0,
+     "cpr": 236.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "EI": {
+     "price": 12.52383,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 236 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "B": 12.63419037652472,
+    "BA": 3.1750698725420468,
+    "BI": 3.1750698725420494,
+    "PA": 5.743227110329632,
+    "PI": 5.743227110329629,
+    "VE": 5.432230828658786,
+    "VG": 8.966006404275046,
+    "ZB": 14.600058462726633,
+    "ZP": 8.000939213496792
+   },
+   "speed": 236.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 86000000.0,
+      "currentInterestRate": 4.503,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 358,
+      "originalBalance": 88178946.97708862,
+      "originalDate": "2017-01-01",
+      "originalInterestRate": 4.503,
+      "remainingTerm": 340,
+      "serviceFee": 0.503
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 25761111.0,
+      "currentInterestRate": 4.728,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 26062123.863764387,
+      "originalDate": "2017-10-01",
+      "originalInterestRate": 4.728,
+      "remainingTerm": 351,
+      "serviceFee": 0.728
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
      "cpr": 300.0,
      "delinquency": 0.0,
      "prepaymentType": "PSA",
@@ -748,6 +830,10 @@
     "BI": {
      "price": 13.71875,
      "yield": -14.5
+    },
+    "EI": {
+     "price": 12.52383,
+     "yield": -8.9
     },
     "PI": {
      "price": 17.65625,
@@ -836,6 +922,10 @@
     "BI": {
      "price": 13.71875,
      "yield": -32.1
+    },
+    "EI": {
+     "price": 12.52383,
+     "yield": -22.1
     },
     "PI": {
      "price": 17.65625,
@@ -947,7 +1037,7 @@
      "2"
     ],
     "refused": {
-     "3": "Group 3 is backed by underlying certificates (4779 EI (10.81549408%), 4794 AI (16.03532326%), 4806 AI (8.005750016%), 4806 DI (100%)): 0 of its 3 underlying trusts tie their own supplements; 4779 is not modelled: no cut-off or first payment date to date its groups' loans; 4794 is not modelled: no cut-off or first payment date to date its groups' loans; Group 3: Group 3: no Mortgage Characteristics row; 4806: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used"
+     "3": "Group 3 is backed by underlying certificates (4779 EI (10.81549408%), 4794 AI (16.03532326%), 4806 AI (8.005750016%), 4806 DI (100%)): 0 of its 3 underlying trusts tie their own supplements; 4779: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4794: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4806: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used"
     }
    },
    "assemblyDisclosures": [
@@ -962,7 +1052,7 @@
     "Agency CMO: Groups 1, 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
     "Agency CMO: the MX classes B are modelled as exchanges of their REMIC classes (Schedule I, page 23), each paid its components' principal and interest",
     "Agency CMO: the notionals of classes BI, PI follow the classes the Notional Classes table names (page 3)",
-    "Agency CMO: modelled in Groups 1, 2 of 3; Group 3 is not modelled: Group 3 is backed by underlying certificates (4779 EI (10.81549408%), 4794 AI (16.03532326%), 4806 AI (8.005750016%), 4806 DI (100%)): 0 of its 3 underlying trusts tie their own supplements; 4779 is not modelled: no cut-off or first payment date to date its groups' loans; 4794 is not modelled: no cut-off or first payment date to date its groups' loans; Group 3: Group 3: no Mortgage Characteristics row; 4806: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used"
+    "Agency CMO: modelled in Groups 1, 2 of 3; Group 3 is not modelled: Group 3 is backed by underlying certificates (4779 EI (10.81549408%), 4794 AI (16.03532326%), 4806 AI (8.005750016%), 4806 DI (100%)): 0 of its 3 underlying trusts tie their own supplements; 4779: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4794: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4806: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used"
    ],
    "balanceAtIssuance": 111761111.0,
    "closingDate": "2018-07-31",
@@ -1070,6 +1160,7 @@
     }
    },
    "firstPaymentDate": "2018-08-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -4213,15 +4304,16 @@
    "walScenarios": {
     "absPercentages": [
      0.0,
+     75.0,
      100.0,
      150.0,
      174.0,
      180.0,
      200.0,
+     213.0,
+     236.0,
      300.0,
      400.0,
-     213.0,
-     75.0,
      414.0
     ],
     "assumptions": {
@@ -4253,13 +4345,17 @@
       "walToCall": [],
       "walToMaturity": [
        28.1,
+       null,
        20.2,
        null,
        15.6,
        null,
        null,
+       null,
+       null,
        10.4,
-       7.9
+       7.9,
+       null
       ]
      },
      {
@@ -4267,53 +4363,62 @@
       "walToCall": [],
       "walToMaturity": [
        16.5,
+       null,
        6.2,
        null,
        4.1,
        null,
        null,
+       null,
+       null,
        2.6,
-       2.0
+       2.0,
+       null
       ]
      },
      {
-      "_handAdded": "agent-12221524-564: Pre-Tax Yields p.S-17/S-18, document.txt l.2538-2550",
       "priceToMaturity": [
        null,
-       13.71875,
        null,
        13.71875,
        null,
+       13.71875,
+       null,
+       null,
+       13.71875,
        null,
        13.71875,
        13.71875,
-       13.71875,
-       null,
        null
       ],
       "trancheName": "BI",
       "walToCall": [],
       "walToMaturity": [
        16.5,
+       null,
        6.2,
        null,
        4.1,
        null,
        null,
+       null,
+       null,
        2.6,
-       2.0
+       2.0,
+       null
       ],
       "yieldToMaturity": [
+       null,
        null,
        16.1,
        null,
        5.9,
        null,
        null,
-       -14.5,
-       -32.1,
        0.0,
        null,
+       -14.5,
+       -32.1,
        null
       ]
      },
@@ -4322,13 +4427,17 @@
       "walToCall": [],
       "walToMaturity": [
        6.0,
+       null,
        6.0,
        null,
        5.9,
        null,
        null,
+       null,
+       null,
        4.8,
-       4.0
+       4.0,
+       null
       ]
      },
      {
@@ -4336,13 +4445,17 @@
       "walToCall": [],
       "walToMaturity": [
        15.8,
+       null,
        14.3,
        null,
        11.0,
        null,
        null,
+       null,
+       null,
        7.4,
-       5.8
+       5.8,
+       null
       ]
      },
      {
@@ -4350,13 +4463,17 @@
       "walToCall": [],
       "walToMaturity": [
        28.1,
+       null,
        21.1,
        null,
        17.3,
        null,
        null,
+       null,
+       null,
        12.3,
-       9.7
+       9.7,
+       null
       ]
      },
      {
@@ -4365,26 +4482,30 @@
       "walToMaturity": [
        13.7,
        null,
-       5.7,
        null,
        5.7,
        null,
        5.7,
-       4.6
+       null,
+       null,
+       null,
+       5.7,
+       4.6,
+       null
       ]
      },
      {
-      "_handAdded": "agent-12221524-564: Pre-Tax Yields p.S-17/S-18, document.txt l.2551-2563; the '150% PSA through 300% PSA' column (6.1%) entered at 150 and 300",
       "priceToMaturity": [
        null,
+       17.65625,
        null,
        17.65625,
        null,
        null,
        null,
-       17.65625,
-       17.65625,
        null,
+       null,
+       17.65625,
        17.65625,
        17.65625
       ],
@@ -4393,24 +4514,29 @@
       "walToMaturity": [
        13.7,
        null,
-       5.7,
        null,
        5.7,
        null,
        5.7,
-       4.6
+       null,
+       null,
+       null,
+       5.7,
+       4.6,
+       null
       ],
       "yieldToMaturity": [
        null,
+       11.9,
        null,
        6.1,
+       null,
+       null,
        null,
        null,
        null,
        6.1,
        0.8,
-       null,
-       11.9,
        0.0
       ]
      },
@@ -4420,26 +4546,62 @@
       "walToMaturity": [
        26.6,
        null,
+       null,
        16.8,
        null,
        15.0,
        null,
+       null,
+       null,
        2.1,
-       1.2
+       1.2,
+       null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       null,
+       12.52383,
+       null,
+       null,
+       null,
+       12.52383,
+       null,
+       12.52383,
+       12.52383,
+       12.52383,
+       null
+      ],
       "trancheName": "EI",
       "walToCall": [],
       "walToMaturity": [
        12.9,
+       null,
        5.6,
        null,
        null,
        null,
        3.6,
+       null,
+       null,
        2.7,
-       2.2
+       2.2,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       null,
+       18.6,
+       null,
+       null,
+       null,
+       5.1,
+       null,
+       0.0,
+       -8.9,
+       -22.1,
+       null
       ]
      }
     ]

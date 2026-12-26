@@ -176,6 +176,12 @@
     "IC": 6.1,
     "Z": 21.9
    },
+   "expectedYield": {
+    "IC": {
+     "price": 10.164890625,
+     "yield": 16.8
+    }
+   },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -245,6 +251,12 @@
     "IC": 4.3,
     "Z": 17.4
    },
+   "expectedYield": {
+    "IC": {
+     "price": 10.164890625,
+     "yield": 8.1
+    }
+   },
    "name": "walToMaturity 200 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -255,6 +267,74 @@
     "Z": 17.367142514130478
    },
    "speed": 200.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 118182076.0,
+      "currentInterestRate": 3.834,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 240,
+      "originalBalance": 120898868.41760725,
+      "originalDate": "2014-06-01",
+      "originalInterestRate": 3.834,
+      "remainingTerm": 232,
+      "serviceFee": 0.834
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 65186556.0,
+      "currentInterestRate": 4.006,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 68612842.87536478,
+      "originalDate": "2012-06-01",
+      "originalInterestRate": 4.006,
+      "remainingTerm": 322,
+      "serviceFee": 0.506
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 285.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IC": {
+     "price": 10.164890625,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 285 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 3.47649684602774,
+    "AC": 3.4245196641327027,
+    "DC": 11.65545351350105,
+    "IC": 3.4245196641327036,
+    "Z": 14.006044698008132
+   },
+   "speed": 285.0,
    "waterfall": {}
   },
   {
@@ -313,6 +393,12 @@
     "DC": 11.3,
     "IC": 3.3,
     "Z": 13.5
+   },
+   "expectedYield": {
+    "IC": {
+     "price": 10.164890625,
+     "yield": -1.5
+    }
    },
    "name": "walToMaturity 300 PSA",
    "prepaymentType": "PSA",
@@ -382,6 +468,12 @@
     "DC": 9.3,
     "IC": 2.7,
     "Z": 10.7
+   },
+   "expectedYield": {
+    "IC": {
+     "price": 10.164890625,
+     "yield": -11.7
+    }
    },
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
@@ -476,6 +568,7 @@
     }
    },
    "firstPaymentDate": "2015-03-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -959,6 +1052,7 @@
      0.0,
      100.0,
      200.0,
+     285.0,
      300.0,
      400.0
     ],
@@ -993,19 +1087,37 @@
        10.5,
        6.1,
        4.3,
+       null,
        3.3,
        2.7
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       10.164890625,
+       10.164890625,
+       10.164890625,
+       10.164890625,
+       10.164890625
+      ],
       "trancheName": "IC",
       "walToCall": [],
       "walToMaturity": [
        10.5,
        6.1,
        4.3,
+       null,
        3.3,
        2.7
+      ],
+      "yieldToMaturity": [
+       null,
+       16.8,
+       8.1,
+       0.0,
+       -1.5,
+       -11.7
       ]
      },
      {
@@ -1015,6 +1127,7 @@
        19.0,
        16.5,
        13.9,
+       null,
        11.3,
        9.3
       ]
@@ -1026,6 +1139,7 @@
        16.7,
        7.4,
        4.7,
+       null,
        3.3,
        2.5
       ]
@@ -1037,6 +1151,7 @@
        28.5,
        21.9,
        17.4,
+       null,
        13.5,
        10.7
       ]

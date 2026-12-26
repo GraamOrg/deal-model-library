@@ -557,13 +557,13 @@
    "referenceWal": {
     "BA": 2.6137673629446767,
     "CA": 1.7494144799297546,
-    "CL": 4.884470690235002,
+    "CL": 4.884471598606198,
     "CV": 2.971523182789431,
-    "CZ": 5.618903384996644,
-    "FC": 2.9153698117668414,
-    "IO": 2.9913717517641536,
-    "SC": 2.9153698117668427,
-    "Z": 7.987579904068699
+    "CZ": 5.618904692160432,
+    "FC": 2.9153701767903426,
+    "IO": 2.9913720233430925,
+    "SC": 2.9153701767903426,
+    "Z": 7.98758292268753
    },
    "speed": 678.0,
    "waterfall": {}
@@ -1557,12 +1557,13 @@
      "2"
     ],
     "refused": {
-     "3": "Group 3 is backed by underlying certificates (4745 LZ (100%), 4750 KZ (43.534956%)): 0 of its 2 underlying trusts tie their own supplements; 4745 is not modelled: no cut-off or first payment date to date its groups' loans; 4750: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used"
+     "3": "Group 3 is backed by underlying certificates (4745 LZ (100%), 4750 KZ (43.534956%)): 0 of its 2 underlying trusts tie their own supplements; 4745: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4750: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used"
     }
    },
    "assemblyDisclosures": [
     "Agency CMO: classes FC, SC bear the floating, inverse floating or toggle rates the Terms Sheet's table states on their index, within their minimum and maximum rates; a yield table printed by index level is run at each level it prints, and every other run holds the index at the engine's level",
-    "Agency CMO: Group 1 and 2 classes are paid on day 25 of each month from 2024-01-25 (cover: \"the 15th of each month with respect to a Group 3 Class, the 25th of each month with respect to a Group 1 or 2 Class\"); fixed-rate classes accrue over the preceding calendar month (from 2023-12-01, payment delay 24 days) and FC/SC from the preceding Payment Date (S-9 Accrual Period)",
+    "Agency CMO: classes are paid on day 25 of each month from 2024-01-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2023-12-25, paid 24 days after the period ends)",
+    "Agency CMO: classes FC, SC accrue, as the Accrual Period table states, from day 25 of the month before the Distribution Date through day 24 of its month (30 days on 30/360), and are paid on it",
     "Agency CMO: classes FC, SC pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
     "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
@@ -1574,7 +1575,7 @@
     "Agency CMO: the MX classes CL are modelled as exchanges of their REMIC classes (Schedule I, page 21), each paid its components' principal and interest",
     "Agency CMO: the notionals of classes SC follow the classes the Notional Classes table names (page 4)",
     "Agency CMO: the notionals of classes IO (GROUP_1) follow the share of a group's or a subgroup's Trust Assets the Notional Classes table states (page 4)",
-    "Agency CMO: modelled in Groups 1, 2 of 3; Group 3 is not modelled: Group 3 is backed by underlying certificates (4745 LZ (100%), 4750 KZ (43.534956%)): 0 of its 2 underlying trusts tie their own supplements; 4745 is not modelled: no cut-off or first payment date to date its groups' loans; 4750: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used"
+    "Agency CMO: modelled in Groups 1, 2 of 3; Group 3 is not modelled: Group 3 is backed by underlying certificates (4745 LZ (100%), 4750 KZ (43.534956%)): 0 of its 2 underlying trusts tie their own supplements; 4745: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; 4750: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used"
    ],
    "balanceAtIssuance": 148586462.0,
    "closingDate": "2023-12-29",
@@ -1672,7 +1673,8 @@
      "source": "defaulted"
     }
    },
-   "firstPaymentDate": "2024-01-15",
+   "firstPaymentDate": "2024-01-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -1783,7 +1785,7 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2024-01-25",
-     "firstSettleDate": "2023-12-15",
+     "firstSettleDate": "2023-12-25",
      "fixedCoupon": 6.25,
      "groupNum": "1",
      "kind": "funded_note",
@@ -1813,7 +1815,7 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2024-01-25",
-     "firstSettleDate": "2023-12-15",
+     "firstSettleDate": "2023-12-25",
      "fixedCoupon": 6.5,
      "groupNum": "1",
      "kind": "io_strip",
@@ -1844,7 +1846,7 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2024-01-25",
-     "firstSettleDate": "2023-12-15",
+     "firstSettleDate": "2023-12-25",
      "fixedCoupon": 6.25,
      "groupNum": "1",
      "kind": "funded_note",
@@ -1873,7 +1875,7 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2024-01-25",
-     "firstSettleDate": "2023-12-15",
+     "firstSettleDate": "2023-12-25",
      "fixedCoupon": 5.5,
      "groupNum": "1",
      "kind": "funded_note",
@@ -1903,7 +1905,7 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2024-01-25",
-     "firstSettleDate": "2023-12-15",
+     "firstSettleDate": "2023-12-25",
      "fixedCoupon": 5.5,
      "groupNum": "1",
      "kind": "funded_note",
@@ -1933,7 +1935,7 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2024-01-25",
-     "firstSettleDate": "2023-12-15",
+     "firstSettleDate": "2023-12-25",
      "fixedCoupon": 5.5,
      "groupNum": "1",
      "kind": "funded_note",
@@ -2035,7 +2037,7 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2024-01-25",
-     "firstSettleDate": "2023-12-15",
+     "firstSettleDate": "2023-12-25",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
@@ -2053,7 +2055,7 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2024-01-25",
-     "firstSettleDate": "2023-12-15",
+     "firstSettleDate": "2023-12-25",
      "fixedCoupon": 5.5,
      "groupNum": "1",
      "originalBalance": 8412859.0,
@@ -2501,7 +2503,8 @@
        9.3,
        5.3,
        3.8,
-       3.2
+       3.2,
+       null
       ]
      },
      {
@@ -2520,7 +2523,8 @@
        11.6,
        6.6,
        4.6,
-       3.8
+       3.8,
+       null
       ],
       "yieldToMaturity": [
        null,
@@ -2539,7 +2543,8 @@
        24.7,
        17.7,
        12.8,
-       10.6
+       10.6,
+       null
       ]
      },
      {
@@ -2550,7 +2555,8 @@
        6.3,
        3.4,
        2.4,
-       2.1
+       2.1,
+       null
       ]
      },
      {
@@ -2561,7 +2567,8 @@
        20.3,
        11.8,
        8.0,
-       6.5
+       6.5,
+       null
       ]
      },
      {
@@ -2572,7 +2579,8 @@
        6.0,
        5.2,
        4.1,
-       3.6
+       3.6,
+       null
       ]
      },
      {
@@ -2583,7 +2591,8 @@
        20.3,
        12.8,
        8.9,
-       7.4
+       7.4,
+       null
       ]
      },
      {
@@ -2594,7 +2603,8 @@
        11.5,
        6.5,
        4.5,
-       3.7
+       3.7,
+       null
       ]
      },
      {
@@ -2605,7 +2615,8 @@
        11.5,
        6.5,
        4.5,
-       3.7
+       3.7,
+       null
       ]
      },
      {
@@ -2616,7 +2627,8 @@
        8.4,
        4.9,
        3.2,
-       2.6
+       2.6,
+       null
       ]
      }
     ]

@@ -9,20 +9,20 @@
  "graamflowsRun": 1,
  "pricing": {
   "LA": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
-   "startAccrualPeriod": "2023-08-15"
+   "payDelay": 24,
+   "startAccrualPeriod": "2023-08-25"
   },
   "LZ": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
-   "startAccrualPeriod": "2023-08-15"
+   "payDelay": 24,
+   "startAccrualPeriod": "2023-08-25"
   }
  },
  "scenarios": [
@@ -70,8 +70,8 @@
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "LA": 14.012053476317051,
-    "LZ": 26.54588054688009
+    "LA": 14.021241009173133,
+    "LZ": 26.568931920064646
    },
    "speed": 0.0,
    "waterfall": {}
@@ -120,8 +120,8 @@
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "LA": 7.0657584999606975,
-    "LZ": 20.98244111766841
+    "LA": 7.084386529226613,
+    "LZ": 21.003994518171776
    },
    "speed": 100.0,
    "waterfall": {}
@@ -164,8 +164,8 @@
    "name": "walToMaturity 115 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "LA": 6.596642603711668,
-    "LZ": 20.177391904050626
+    "LA": 6.6159960011371535,
+    "LZ": 20.205010720558164
    },
    "speed": 115.0,
    "waterfall": {}
@@ -209,8 +209,8 @@
    "name": "walToMaturity 150 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "LA": 5.719525003914729,
-    "LZ": 18.343803081242257
+    "LA": 5.740178312399402,
+    "LZ": 18.35611119961399
    },
    "speed": 150.0,
    "waterfall": {}
@@ -254,8 +254,8 @@
    "name": "walToMaturity 175 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "LA": 5.230983270710943,
-    "LZ": 17.1213878879148
+    "LA": 5.252375392237991,
+    "LZ": 17.134456574760843
    },
    "speed": 175.0,
    "waterfall": {}
@@ -299,8 +299,8 @@
    "name": "walToMaturity 200 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "LA": 4.825649730560203,
-    "LZ": 16.001425980654286
+    "LA": 4.847679217903683,
+    "LZ": 16.015207673903117
    },
    "speed": 200.0,
    "waterfall": {}
@@ -343,8 +343,8 @@
    "name": "walToMaturity 250 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "LA": 4.193349019254325,
-    "LZ": 14.011876142608186
+    "LA": 4.2163344235505065,
+    "LZ": 14.037722173626547
    },
    "speed": 250.0,
    "waterfall": {}
@@ -392,8 +392,8 @@
    "name": "walToMaturity 300 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "LA": 3.7239218333462047,
-    "LZ": 12.374402044971582
+    "LA": 3.747575744937893,
+    "LZ": 12.39140187404715
    },
    "speed": 300.0,
    "waterfall": {}
@@ -442,11 +442,683 @@
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "LA": 3.074473967907479,
-    "LZ": 9.912168451013788
+    "LA": 3.099058531897567,
+    "LZ": 9.93156189599475
    },
    "speed": 400.0,
    "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": 18.6
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 4.18851%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 7.084386529226613,
+    "LZ": 21.003994518171776
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.18851
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 175.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": 13.4
+    }
+   },
+   "name": "walToMaturity 175 PSA @ Sofr30Avg 4.18851%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 5.252375392237991,
+    "LZ": 17.134456574760843
+   },
+   "speed": 175.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.18851
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 300.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": 4.4
+    }
+   },
+   "name": "walToMaturity 300 PSA @ Sofr30Avg 4.18851%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 3.747575744937893,
+    "LZ": 12.39140187404715
+   },
+   "speed": 300.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.18851
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": -3.1
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Sofr30Avg 4.18851%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 3.099058531897567,
+    "LZ": 9.93156189599475
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.18851
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": 18.6
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 5.18851%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 7.084386529226613,
+    "LZ": 21.003994518171776
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.18851
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 175.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": 13.4
+    }
+   },
+   "name": "walToMaturity 175 PSA @ Sofr30Avg 5.18851%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 5.252375392237991,
+    "LZ": 17.134456574760843
+   },
+   "speed": 175.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.18851
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 300.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": 4.4
+    }
+   },
+   "name": "walToMaturity 300 PSA @ Sofr30Avg 5.18851%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 3.747575744937893,
+    "LZ": 12.39140187404715
+   },
+   "speed": 300.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.18851
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": -3.1
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Sofr30Avg 5.18851%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 3.099058531897567,
+    "LZ": 9.93156189599475
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.18851
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": 18.6
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 5.67702%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 7.084386529226613,
+    "LZ": 21.003994518171776
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.67702
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 175.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": 13.4
+    }
+   },
+   "name": "walToMaturity 175 PSA @ Sofr30Avg 5.67702%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 5.252375392237991,
+    "LZ": 17.134456574760843
+   },
+   "speed": 175.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.67702
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 300.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": 4.4
+    }
+   },
+   "name": "walToMaturity 300 PSA @ Sofr30Avg 5.67702%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 3.747575744937893,
+    "LZ": 12.39140187404715
+   },
+   "speed": 300.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.67702
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-5",
+      "assetName": "GROUP-5",
+      "currentBalance": 116115601.0,
+      "currentInterestRate": 6.968,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 116405338.60232131,
+      "originalDate": "2023-05-01",
+      "originalInterestRate": 6.968,
+      "remainingTerm": 357,
+      "serviceFee": 0.968
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 0.21875,
+     "yield": -3.1
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Sofr30Avg 5.67702%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "LA": 3.099058531897567,
+    "LZ": 9.93156189599475
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.67702
+      ]
+     ]
+    }
+   }
   }
  ],
  "walDiffDecimals": 3,
@@ -475,14 +1147,13 @@
     ],
     "refused": {
      "1": "Group 1 is backed by underlying certificates (4102 CI (100%), 4102 CX (100%)): 4102 was still being modelled",
-     "2": "Group 2 is backed by underlying certificates (2021-083 Z (100%), 5150 KZ (100%), 5155 MZ (100%), 5161 Z (100%)): 0 of its 4 underlying trusts tie their own supplements; 2021-083 is not modelled: no cut-off or first payment date to date its groups' loans; 5150: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5155: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5161: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used",
+     "2": "Group 2 is backed by underlying certificates (2021-083 Z (100%), 5150 KZ (100%), 5155 MZ (100%), 5161 Z (100%)): 0 of its 4 underlying trusts tie their own supplements; 2021-083: its own supplement's tie-out is refused (run fn-arch-12), so its cashflows are not used; 5150: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5155: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5161: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used",
      "3": "Group 3 is backed by underlying certificates (3417 FC (36.5213283%), 3582 FL (100%), 3587 FD (100%), 3608 FC (83.64719143%) and 5 more): 0 of its 9 underlying trusts tie their own supplements; 3417: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3582: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3587: its supplement is not downloaded (neither the Freddie census nor its archive has it); 3608: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5 more do not",
      "4": "Group 4 is backed by underlying certificates (3641 TB (6.573655946%), 3695 JG (11.42378292%), 3727 PB (59.35339335%), 3795 CE (100%) and 6 more): 0 of its 10 underlying trusts tie their own supplements; 3641: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3695: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3727: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 3795: its tie-out (run fh-arch-13b) is of an earlier build of it; it is re-run first, so its cashflows are not used; 6 more do not"
     }
    },
    "assemblyDisclosures": [
-    "Agency CMO: classes are paid on day 15 of each month from 2023-09-15; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-    "Agency CMO: Group 5: its classes accrue from closing (2023-08-31), 15 of the first Accrual Period's 30 days to 2023-09-15; the Trust Assets pay a full month, so 290,289.00 of their first-month interest (116,115,601 at their certificate rates for 15 days) is paid to no class",
+    "Agency CMO: classes are paid on day 25 of each month from 2023-09-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2023-08-25, paid 24 days after the period ends)",
     "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
     "Agency CMO: Group 5's principal follows its Allocation of Principal (page 5); classes LZ accrue and their Accrual Amounts pay the classes it directs them to",
@@ -490,7 +1161,7 @@
     "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
     "Agency CMO: Groups 5 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
     "Agency CMO: classes B, Z, FC, IO, DT print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
-    "Agency CMO: modelled in Group 5 of 5; Group 1 is not modelled: Group 1 is backed by underlying certificates (4102 CI (100%), 4102 CX (100%)): 4102 was still being modelled; Group 2 is not modelled: Group 2 is backed by underlying certificates (2021-083 Z (100%), 5150 KZ (100%), 5155 MZ (100%), 5161 Z (100%)): 0 of its 4 underlying trusts tie their own supplements; 2021-083 is not modelled: no cut-off or first payment date to date its groups' loans; 5150: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5155: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5161: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used; Group 3 is not modelled: Group 3 is backed by underlying certificates (3417 FC (36.5213283%), 3582 FL (100%), 3587 FD (100%), 3608 FC (83.64719143%) and 5 more): 0 of its 9 underlying trusts tie their own supplements; 3417: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3582: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3587: its supplement is not downloaded (neither the Freddie census nor its archive has it); 3608: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5 more do not; Group 4 is not modelled: Group 4 is backed by underlying certificates (3641 TB (6.573655946%), 3695 JG (11.42378292%), 3727 PB (59.35339335%), 3795 CE (100%) and 6 more): 0 of its 10 underlying trusts tie their own supplements; 3641: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3695: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3727: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 3795: its tie-out (run fh-arch-13b) is of an earlier build of it; it is re-run first, so its cashflows are not used; 6 more do not"
+    "Agency CMO: modelled in Group 5 of 5; Group 1 is not modelled: Group 1 is backed by underlying certificates (4102 CI (100%), 4102 CX (100%)): 4102 was still being modelled; Group 2 is not modelled: Group 2 is backed by underlying certificates (2021-083 Z (100%), 5150 KZ (100%), 5155 MZ (100%), 5161 Z (100%)): 0 of its 4 underlying trusts tie their own supplements; 2021-083: its own supplement's tie-out is refused (run fn-arch-12), so its cashflows are not used; 5150: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5155: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5161: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used; Group 3 is not modelled: Group 3 is backed by underlying certificates (3417 FC (36.5213283%), 3582 FL (100%), 3587 FD (100%), 3608 FC (83.64719143%) and 5 more): 0 of its 9 underlying trusts tie their own supplements; 3417: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3582: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3587: its supplement is not downloaded (neither the Freddie census nor its archive has it); 3608: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 5 more do not; Group 4 is not modelled: Group 4 is backed by underlying certificates (3641 TB (6.573655946%), 3695 JG (11.42378292%), 3727 PB (59.35339335%), 3795 CE (100%) and 6 more): 0 of its 10 underlying trusts tie their own supplements; 3641: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3695: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; 3727: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 3795: its tie-out (run fh-arch-13b) is of an earlier build of it; it is re-run first, so its cashflows are not used; 6 more do not"
    ],
    "balanceAtIssuance": 116115601.0,
    "closingDate": "2023-08-31",
@@ -535,7 +1206,8 @@
      "source": "defaulted"
     }
    },
-   "firstPaymentDate": "2023-09-15",
+   "firstPaymentDate": "2023-09-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -593,12 +1265,14 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
-     "firstPayDate": "2023-09-15",
+     "firstPayDate": "2023-09-25",
+     "firstSettleDate": "2023-08-25",
      "fixedCoupon": 6.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 100000000.0,
-     "payDay": 15,
+     "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 0,
      "trancheName": "LA",
      "trancheType": "Offered"
@@ -621,12 +1295,14 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
-     "firstPayDate": "2023-09-15",
+     "firstPayDate": "2023-09-25",
+     "firstSettleDate": "2023-08-25",
      "fixedCoupon": 6.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 16115601.0,
-     "payDay": 15,
+     "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 1,
      "trancheName": "LZ",
      "trancheType": "Offered"
@@ -652,12 +1328,14 @@
      "classReference": "R",
      "couponType": "None",
      "dayCount": "30/360 SIA",
-     "firstPayDate": "2023-09-15",
+     "firstPayDate": "2023-09-25",
+     "firstSettleDate": "2023-08-25",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
      "originalBalance": 0.0,
-     "payDay": 15,
+     "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 2,
      "trancheName": "R",
      "trancheType": "Offered"
@@ -811,6 +1489,95 @@
      }
     },
     "description": "Annex A yield/WAL sensitivity \u2014 walToMaturity from the to-maturity table, walToCall from the to-redemption-date table",
+    "indexSlices": [
+     {
+      "absPercentages": [
+       100.0,
+       175.0,
+       300.0,
+       400.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 4.18851,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         0.21875,
+         0.21875,
+         0.21875,
+         0.21875
+        ],
+        "trancheName": "IO",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         18.6,
+         13.4,
+         4.4,
+         -3.1
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       100.0,
+       175.0,
+       300.0,
+       400.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 5.18851,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         0.21875,
+         0.21875,
+         0.21875,
+         0.21875
+        ],
+        "trancheName": "IO",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         18.6,
+         13.4,
+         4.4,
+         -3.1
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       100.0,
+       175.0,
+       300.0,
+       400.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 5.67702,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         0.21875,
+         0.21875,
+         0.21875,
+         0.21875
+        ],
+        "trancheName": "IO",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         18.6,
+         13.4,
+         4.4,
+         -3.1
+        ]
+       }
+      ]
+     }
+    ],
     "tranches": [
      {
       "trancheName": "B",

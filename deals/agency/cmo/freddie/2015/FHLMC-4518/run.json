@@ -63,6 +63,14 @@
    "isIo": false,
    "payDelay": 14,
    "startAccrualPeriod": "2015-10-15"
+  },
+  "CZ": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2015-10-15"
   }
  },
  "scenarios": [
@@ -105,7 +113,8 @@
     "CH": 16.7,
     "CI": 16.7,
     "CJ": 16.7,
-    "CV": 11.1
+    "CV": 11.1,
+    "CZ": 28.4
    },
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
@@ -161,7 +170,14 @@
     "CH": 6.2,
     "CI": 6.2,
     "CJ": 6.2,
-    "CV": 10.4
+    "CV": 10.4,
+    "CZ": 20.5
+   },
+   "expectedYield": {
+    "CI": {
+     "price": 12.625,
+     "yield": 14.3
+    }
    },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
@@ -217,7 +233,14 @@
     "CH": 4.7,
     "CI": 4.7,
     "CJ": 4.7,
-    "CV": 9.4
+    "CV": 9.4,
+    "CZ": 18.2
+   },
+   "expectedYield": {
+    "CI": {
+     "price": 12.625,
+     "yield": 7.9
+    }
    },
    "name": "walToMaturity 150 PSA",
    "prepaymentType": "PSA",
@@ -260,6 +283,59 @@
     "assumptions": {
      "advancing": 0.0,
      "cdr": 0.0,
+     "cpr": 205.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "CI": {
+     "price": 12.625,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 205 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "CA": 3.6465021774257926,
+    "CB": 14.30544643922126,
+    "CG": 3.646502177425793,
+    "CH": 3.646502177425793,
+    "CI": 3.6465021774257935,
+    "CJ": 3.646502177425793,
+    "CV": 8.178870475666557,
+    "CZ": 15.764617303313145
+   },
+   "speed": 205.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 159795840.0,
+      "currentInterestRate": 4.06,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 169886037.21937314,
+      "originalDate": "2012-08-01",
+      "originalInterestRate": 4.06,
+      "remainingTerm": 316,
+      "serviceFee": 0.56
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
      "cpr": 300.0,
      "delinquency": 0.0,
      "prepaymentType": "PSA",
@@ -273,7 +349,14 @@
     "CH": 2.6,
     "CI": 2.6,
     "CJ": 2.6,
-    "CV": 6.5
+    "CV": 6.5,
+    "CZ": 12.3
+   },
+   "expectedYield": {
+    "CI": {
+     "price": 12.625,
+     "yield": -15.5
+    }
    },
    "name": "walToMaturity 300 PSA",
    "prepaymentType": "PSA",
@@ -329,7 +412,14 @@
     "CH": 1.9,
     "CI": 1.9,
     "CJ": 1.9,
-    "CV": 5.1
+    "CV": 5.1,
+    "CZ": 9.7
+   },
+   "expectedYield": {
+    "CI": {
+     "price": 12.625,
+     "yield": -33.5
+    }
    },
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
@@ -487,6 +577,7 @@
     }
    },
    "firstPaymentDate": "2015-11-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -879,6 +970,7 @@
      0.0,
      100.0,
      150.0,
+     205.0,
      300.0,
      400.0
     ],
@@ -906,6 +998,7 @@
        16.7,
        6.2,
        4.7,
+       null,
        2.6,
        1.9
       ]
@@ -917,6 +1010,7 @@
        16.7,
        6.2,
        4.7,
+       null,
        2.6,
        1.9
       ]
@@ -928,19 +1022,37 @@
        16.7,
        6.2,
        4.7,
+       null,
        2.6,
        1.9
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       12.625,
+       12.625,
+       12.625,
+       12.625,
+       12.625
+      ],
       "trancheName": "CI",
       "walToCall": [],
       "walToMaturity": [
        16.7,
        6.2,
        4.7,
+       null,
        2.6,
        1.9
+      ],
+      "yieldToMaturity": [
+       null,
+       14.3,
+       7.9,
+       0.0,
+       -15.5,
+       -33.5
       ]
      },
      {
@@ -950,6 +1062,7 @@
        16.7,
        6.2,
        4.7,
+       null,
        2.6,
        1.9
       ]
@@ -961,6 +1074,7 @@
        28.4,
        19.9,
        17.1,
+       null,
        10.7,
        8.2
       ]
@@ -972,8 +1086,21 @@
        11.1,
        10.4,
        9.4,
+       null,
        6.5,
        5.1
+      ]
+     },
+     {
+      "trancheName": "CZ",
+      "walToCall": [],
+      "walToMaturity": [
+       28.4,
+       20.5,
+       18.2,
+       null,
+       12.3,
+       9.7
       ]
      }
     ]

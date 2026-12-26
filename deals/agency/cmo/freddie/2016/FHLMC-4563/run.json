@@ -31,6 +31,14 @@
    "isIo": false,
    "payDelay": 14,
    "startAccrualPeriod": "2016-03-15"
+  },
+  "Z": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2016-03-15"
   }
  },
  "scenarios": [
@@ -69,7 +77,8 @@
    "expectedWal": {
     "A": 15.0,
     "VA": 6.1,
-    "VB": 17.6
+    "VB": 17.6,
+    "Z": 27.4
    },
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
@@ -117,7 +126,8 @@
    "expectedWal": {
     "A": 5.5,
     "VA": 6.1,
-    "VB": 13.5
+    "VB": 13.5,
+    "Z": 20.4
    },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
@@ -165,7 +175,8 @@
    "expectedWal": {
     "A": 3.6,
     "VA": 5.6,
-    "VB": 9.6
+    "VB": 9.6,
+    "Z": 16.0
    },
    "name": "walToMaturity 184 PSA",
    "prepaymentType": "PSA",
@@ -213,7 +224,8 @@
    "expectedWal": {
     "A": 2.4,
     "VA": 4.4,
-    "VB": 6.7
+    "VB": 6.7,
+    "Z": 11.6
    },
    "name": "walToMaturity 300 PSA",
    "prepaymentType": "PSA",
@@ -261,7 +273,8 @@
    "expectedWal": {
     "A": 1.8,
     "VA": 3.6,
-    "VB": 5.2
+    "VB": 5.2,
+    "Z": 9.1
    },
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
@@ -343,6 +356,7 @@
     }
    },
    "firstPaymentDate": "2016-04-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -753,6 +767,17 @@
        9.6,
        6.7,
        5.2
+      ]
+     },
+     {
+      "trancheName": "Z",
+      "walToCall": [],
+      "walToMaturity": [
+       27.4,
+       20.4,
+       16.0,
+       11.6,
+       9.1
       ]
      }
     ]

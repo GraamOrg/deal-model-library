@@ -36891,10 +36891,10 @@
    "name": "walToMaturity 15 CPY",
    "prepaymentType": "CPY",
    "referenceWal": {
-    "A": 4.942804177702325,
-    "AI": 4.942804177702322,
-    "HA": 4.942804177702322,
-    "KA": 4.942804177702322
+    "A": 4.942804387664396,
+    "AI": 4.942804387664365,
+    "HA": 4.942804387664365,
+    "KA": 4.942804387664365
    },
    "speed": 15.0,
    "waterfall": {}
@@ -36926,10 +36926,10 @@
    "name": "walToMaturity 25 CPY",
    "prepaymentType": "CPY",
    "referenceWal": {
-    "A": 3.0605689154017583,
-    "AI": 3.060568915401758,
-    "HA": 3.060568915401758,
-    "KA": 3.060568915401758
+    "A": 3.0605767311134975,
+    "AI": 3.0605767311135113,
+    "HA": 3.0605767311135113,
+    "KA": 3.0605767311135113
    },
    "speed": 25.0,
    "waterfall": {}
@@ -36961,10 +36961,10 @@
    "name": "walToMaturity 40 CPY",
    "prepaymentType": "CPY",
    "referenceWal": {
-    "A": 1.8215753381203148,
-    "AI": 1.8215753381203144,
-    "HA": 1.8215753381203144,
-    "KA": 1.8215753381203144
+    "A": 1.8215838954173411,
+    "AI": 1.8215838954173407,
+    "HA": 1.8215838954173407,
+    "KA": 1.8215838954173407
    },
    "speed": 40.0,
    "waterfall": {}
@@ -36976,6 +36976,8 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
+    "Agency CMO: classes AI bear the rates the Terms Sheet states on the pool's WACR (its net WAC)",
+    "Agency CMO: class AI's rate, the WACR less 0.8%, states no floor and cannot go below 0%: the WACR is a weighted average of the certificate rates, and the lowest Exhibit A prints is 2.37% (pool BR7572, page 28), at least 0.8%. A floor of 0% is applied; it never binds",
     "Agency CMO: classes are paid on day 16 of each month from 2020-07-16; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2020-06-16, paid 15 days after the period ends)",
     "Agency CMO: Class RR is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: principal follows the supplement's Allocation of Principal (page 4)",
@@ -36983,7 +36985,6 @@
     "Agency CMO: the collateral is the 55 Exhibit A loans, projected loan by loan (0 on their stepped schedules); the classes take 0.9996543923 of every P&I dollar, the rest is the Trustee Fee",
     "Agency CMO: prepayment penalties are charged on 55 of the 55 loans' voluntary prepayments by their codes (page 30) and paid as the supplement allocates them",
     "Agency CMO: the MX classes HA, KA are modelled as exchanges of their REMIC classes (Schedule I, page 27), each paid its components' principal and interest",
-    "Agency CMO: MX classes paid only the interest of their components whose rate is read, so no price, yield or interest figure of them is given: HA (leaves out AI); KA (leaves out AI)",
     "Agency CMO: the notionals of classes AI follow the classes the Notional Classes table names (page 5)"
    ],
    "balanceAtIssuance": 130207705.0,
@@ -37070,6 +37071,7 @@
     }
    },
    "firstPaymentDate": "2020-07-16",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -37162,7 +37164,7 @@
      "cashflowType": "IO",
      "classReference": "AI",
      "compounding": "SemiAnnual",
-     "couponFormula": "IF(BEGIN_BALANCE('AI') > 0, MAX(0, collat_net_wac - 0.8), 0)",
+     "couponFormula": "MAX(0, collat_net_wac - 0.8)",
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2020-07-16",
