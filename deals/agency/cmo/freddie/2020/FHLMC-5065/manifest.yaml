@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-5065
+name: FHLMC 5065
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2020
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2020-12-30
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2074065/5065oc
+  sha256: a604b73fe2b644ea3124215b79d8930aa54d77252669bd252d51452557a006a4
+  pages: 61
+model:
+  file: run.json
+  sha256: 56c98073cca9177e9f2effa13c8e6e53fd0f2f9d9d035f59ebab8bdc6fe1252f
+  builder_version: harmony-681186144
+  engine: graam-flows
+  engine_version: 2026.12.25-9c3a1f2
+history:
+- version: 1
+  date: 2026-12-26
+  change: Initial model.
+  tieout: 233/303
+tieout:
+  status: tied
+  as_of: 2026-12-26
+  engine: graam-flows 2026.12.25-9c3a1f2
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 303
+    tie: 233
+    break: 0
+    not_run: 70
+  breaks: []
