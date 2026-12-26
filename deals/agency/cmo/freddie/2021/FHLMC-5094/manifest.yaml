@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: FHLMC-5094
+name: FHLMC 5094
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-03-31
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2121104/5094oc
+  sha256: 9b8c53233155fde2fd9b3c636e61c38d50e615ddeb5b5fc2fe74d0a31a39e6f0
+  pages: 48
+model:
+  file: run.json
+  sha256: d90b1d823b66a0789ae38bd73e1085d4a6615fb1fd73ef45a05736c486c87adf
+  builder_version: harmony-73f82a56a
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-26
+  change: Initial model.
+  tieout: 135/282
+tieout:
+  status: tied
+  as_of: 2026-12-26
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 282
+    tie: 135
+    break: 0
+    not_run: 147
+  breaks: []
