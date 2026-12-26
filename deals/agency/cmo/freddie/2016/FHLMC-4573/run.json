@@ -12,12 +12,28 @@
  "description": "FHLMC 4573: every column of the published tables, posted exactly as Graam's tie-out posted it. expectedWal / expectedYield are the printed tables; referenceWal is what Graam's run of the same request gave.",
  "graamflowsRun": 1,
  "pricing": {
+  "AS": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 0,
+   "startAccrualPeriod": "2016-04-15"
+  },
   "CA": {
    "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
    "payDelay": 14,
+   "startAccrualPeriod": "2016-04-15"
+  },
+  "CS": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 0,
    "startAccrualPeriod": "2016-04-15"
   },
   "CZ": {
@@ -52,6 +68,14 @@
    "payDelay": 14,
    "startAccrualPeriod": "2016-04-15"
   },
+  "FA": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 0,
+   "startAccrualPeriod": "2016-04-15"
+  },
   "IC": {
    "addAccrued": true,
    "compounding": "SemiAnnual",
@@ -66,6 +90,14 @@
    "dayCount": "30/360 SIA",
    "isIo": true,
    "payDelay": 14,
+   "startAccrualPeriod": "2016-04-15"
+  },
+  "SA": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 0,
    "startAccrualPeriod": "2016-04-15"
   }
  },
@@ -172,16 +204,20 @@
     "AL": 8.5,
     "AM": 8.5,
     "AN": 8.5,
+    "AS": 21.0,
     "CA": 18.0,
+    "CS": 21.0,
     "CZ": 29.3,
     "DA": 18.3,
     "DI": 19.3,
     "DZ": 29.5,
     "EI": 13.9,
+    "FA": 21.0,
     "GI": 14.1,
     "HI": 14.0,
     "IC": 19.3,
-    "IO": 19.3
+    "IO": 19.3,
+    "SA": 21.0
    },
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
@@ -303,16 +339,50 @@
     "AL": 6.3,
     "AM": 6.3,
     "AN": 6.3,
+    "AS": 8.6,
     "CA": 8.0,
+    "CS": 7.8,
     "CZ": 22.8,
     "DA": 8.0,
     "DI": 8.8,
     "DZ": 22.5,
     "EI": 8.6,
+    "FA": 8.1,
     "GI": 8.8,
     "HI": 8.7,
     "IC": 9.1,
-    "IO": 9.0
+    "IO": 9.0,
+    "SA": 8.1
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 25.0,
+     "yield": 15.0
+    },
+    "DI": {
+     "price": 15.5,
+     "yield": 12.9
+    },
+    "EI": {
+     "price": 16.5,
+     "yield": 18.1
+    },
+    "GI": {
+     "price": 18.5,
+     "yield": 15.0
+    },
+    "HI": {
+     "price": 17.0,
+     "yield": 17.3
+    },
+    "IC": {
+     "price": 16.5,
+     "yield": 11.7
+    },
+    "IO": {
+     "price": 16.0,
+     "yield": 12.4
+    }
    },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
@@ -432,6 +502,32 @@
     "IC": 5.7,
     "IO": 5.7
    },
+   "expectedYield": {
+    "DI": {
+     "price": 15.5,
+     "yield": 5.0
+    },
+    "EI": {
+     "price": 16.5,
+     "yield": 9.8
+    },
+    "GI": {
+     "price": 18.5,
+     "yield": 7.0
+    },
+    "HI": {
+     "price": 17.0,
+     "yield": 9.1
+    },
+    "IC": {
+     "price": 16.5,
+     "yield": 3.9
+    },
+    "IO": {
+     "price": 16.0,
+     "yield": 4.5
+    }
+   },
    "name": "walToMaturity 215 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -448,6 +544,570 @@
     "SA": 5.4199489471684315
    },
    "speed": 215.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 250.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "AS": 5.0,
+    "CS": 4.8,
+    "FA": 4.9,
+    "SA": 4.9
+   },
+   "name": "walToMaturity 250 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 5.018392584751477,
+    "CA": 4.307251760999523,
+    "CS": 4.769308724810337,
+    "CZ": 17.251837618111953,
+    "DA": 4.39401475624947,
+    "DI": 5.002992448121826,
+    "DZ": 17.7349336830386,
+    "FA": 4.862114214498712,
+    "IC": 5.080413385334278,
+    "IO": 5.062893390900063,
+    "SA": 4.862114214498717
+   },
+   "speed": 250.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 271.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IC": {
+     "price": 16.5,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 271 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 4.702400919999886,
+    "CA": 4.01809035157609,
+    "CS": 4.488318466754326,
+    "CZ": 16.461010502303495,
+    "DA": 4.103742008318888,
+    "DI": 4.681690583099708,
+    "DZ": 16.99177839362745,
+    "FA": 4.568082875864723,
+    "IC": 4.747902738100299,
+    "IO": 4.732919238431413,
+    "SA": 4.568082875864723
+   },
+   "speed": 271.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 279.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 16.0,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 279 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 4.590064503797149,
+    "CA": 3.9164729557976234,
+    "CS": 4.38778690754081,
+    "CZ": 16.165224397009812,
+    "DA": 4.001501653456905,
+    "DI": 4.567855948188408,
+    "DZ": 16.710522968431956,
+    "FA": 4.463152976534572,
+    "IC": 4.630331618361474,
+    "IO": 4.616193667658262,
+    "SA": 4.463152976534574
+   },
+   "speed": 279.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 286.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "DI": {
+     "price": 15.5,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 286 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 4.495151675211856,
+    "CA": 3.831082676567848,
+    "CS": 4.302582355743441,
+    "CZ": 15.914235604807873,
+    "DA": 3.9154990706654575,
+    "DI": 4.471832626355026,
+    "DZ": 16.47031719433374,
+    "FA": 4.374331243834572,
+    "IC": 4.531252069301623,
+    "IO": 4.5178057284642374,
+    "SA": 4.374331243834571
+   },
+   "speed": 286.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 313.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 25.0,
+     "yield": 0.0
+    },
+    "GI": {
+     "price": 18.5,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 313 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 4.15626225900339,
+    "CA": 3.529456123002204,
+    "CS": 3.9963377474402058,
+    "CZ": 14.973786531245894,
+    "DA": 3.6110747309637015,
+    "DI": 4.1301019548922255,
+    "DZ": 15.560242554389104,
+    "FA": 4.055923593798531,
+    "IC": 4.17935390083099,
+    "IO": 4.1682084168083255,
+    "SA": 4.055923593798544
+   },
+   "speed": 313.0,
    "waterfall": {}
   },
   {
@@ -553,6 +1213,12 @@
     "AM": 3.5,
     "AN": 3.5
    },
+   "expectedYield": {
+    "AI": {
+     "price": 25.0,
+     "yield": -0.9
+    }
+   },
    "name": "walToMaturity 325 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -569,6 +1235,230 @@
     "SA": 3.925732859916278
    },
    "speed": 325.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 337.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "HI": {
+     "price": 17.0,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 337 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 3.8874070955579647,
+    "CA": 3.293513114653811,
+    "CS": 3.7510943759793434,
+    "CZ": 14.187397571215948,
+    "DA": 3.3722976409997725,
+    "DI": 3.8601783127601745,
+    "DZ": 14.795583021724651,
+    "FA": 3.8018827678656426,
+    "IC": 3.9021778243585343,
+    "IO": 3.892673532161403,
+    "SA": 3.8018827678656546
+   },
+   "speed": 337.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 344.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "EI": {
+     "price": 16.5,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 344 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 3.81411359152384,
+    "CA": 3.2296572310366107,
+    "CS": 3.6838814412973826,
+    "CZ": 13.96555018614181,
+    "DA": 3.3075941314056525,
+    "DI": 3.7867644770555513,
+    "DZ": 14.575646638016627,
+    "FA": 3.7324042900993484,
+    "IC": 3.826909288281174,
+    "IO": 3.8178247060666077,
+    "SA": 3.7324042900993493
+   },
+   "speed": 344.0,
    "waterfall": {}
   },
   {
@@ -671,6 +1561,32 @@
     "IC": 3.8,
     "IO": 3.8
    },
+   "expectedYield": {
+    "DI": {
+     "price": 15.5,
+     "yield": -4.6
+    },
+    "EI": {
+     "price": 16.5,
+     "yield": -0.4
+    },
+    "GI": {
+     "price": 18.5,
+     "yield": -2.7
+    },
+    "HI": {
+     "price": 17.0,
+     "yield": -1.0
+    },
+    "IC": {
+     "price": 16.5,
+     "yield": -5.7
+    },
+    "IO": {
+     "price": 16.0,
+     "yield": -5.1
+    }
+   },
    "name": "walToMaturity 350 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -687,6 +1603,118 @@
     "SA": 3.6744025674059513
    },
    "speed": 350.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "AS": 3.3,
+    "CS": 3.2,
+    "FA": 3.2,
+    "SA": 3.2
+   },
+   "name": "walToMaturity 400 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 3.2985640070115227,
+    "CA": 2.785441779106314,
+    "CS": 3.2067401548781618,
+    "CZ": 12.351576069209063,
+    "DA": 2.856389516977461,
+    "DI": 3.2722289384758665,
+    "DZ": 12.956478078024066,
+    "FA": 3.240952558541416,
+    "IC": 3.300760895824934,
+    "IO": 3.2943042478954405,
+    "SA": 3.240952558541418
+   },
+   "speed": 400.0,
    "waterfall": {}
   },
   {
@@ -791,16 +1819,50 @@
     "AL": 2.4,
     "AM": 2.4,
     "AN": 2.4,
+    "AS": 2.6,
     "CA": 2.2,
+    "CS": 2.6,
     "CZ": 10.0,
     "DA": 2.3,
     "DI": 2.6,
     "DZ": 10.6,
     "EI": 2.5,
+    "FA": 2.6,
     "GI": 2.6,
     "HI": 2.6,
     "IC": 2.6,
-    "IO": 2.6
+    "IO": 2.6,
+    "SA": 2.6
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 25.0,
+     "yield": -14.1
+    },
+    "DI": {
+     "price": 15.5,
+     "yield": -16.0
+    },
+    "EI": {
+     "price": 16.5,
+     "yield": -12.6
+    },
+    "GI": {
+     "price": 18.5,
+     "yield": -14.2
+    },
+    "HI": {
+     "price": 17.0,
+     "yield": -12.8
+    },
+    "IC": {
+     "price": 16.5,
+     "yield": -17.0
+    },
+    "IO": {
+     "price": 16.0,
+     "yield": -16.4
+    }
    },
    "name": "walToMaturity 500 PSA",
    "prepaymentType": "PSA",
@@ -923,23 +1985,1577 @@
     "AM": 1.7,
     "AN": 1.7
    },
+   "expectedYield": {
+    "AI": {
+     "price": 25.0,
+     "yield": -30.6
+    }
+   },
    "name": "walToMaturity 700 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AS": 1.7624680108173632,
+    "AS": 1.7624705213418912,
     "CA": 1.4916795820880508,
     "CS": 1.741379108167069,
     "CZ": 6.958813610262311,
     "DA": 1.5341751474770546,
     "DI": 1.7509412490246847,
     "DZ": 7.381020197139309,
-    "FA": 1.7492365654136035,
+    "FA": 1.7492375014342008,
     "IC": 1.7579759962597403,
     "IO": 1.756384066003638,
-    "SA": 1.749236565413604
+    "SA": 1.749237501434193
    },
    "speed": 700.0,
    "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": 35.0
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": 25.4
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": 28.3
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Libor1M 0.43275%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 8.609882424850907,
+    "CA": 7.996610336905895,
+    "CS": 7.803738181220842,
+    "CZ": 22.804716031125512,
+    "DA": 7.995721595245013,
+    "DI": 8.776276554651414,
+    "DZ": 22.497192152181892,
+    "FA": 8.104097310500562,
+    "IC": 9.05397145958434,
+    "IO": 8.991130406969821,
+    "SA": 8.104097310500556
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       0.43275
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 250.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": 23.7
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": 14.5
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": 17.2
+    }
+   },
+   "name": "walToMaturity 250 PSA @ Libor1M 0.43275%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 5.018392584751477,
+    "CA": 4.307251760999523,
+    "CS": 4.769308724810337,
+    "CZ": 17.251837618111953,
+    "DA": 4.39401475624947,
+    "DI": 5.002992448121826,
+    "DZ": 17.7349336830386,
+    "FA": 4.862114214498712,
+    "IC": 5.080413385334278,
+    "IO": 5.062893390900063,
+    "SA": 4.862114214498717
+   },
+   "speed": 250.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       0.43275
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": 11.8
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": 3.0
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": 5.6
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Libor1M 0.43275%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 3.2985640070115227,
+    "CA": 2.785441779106314,
+    "CS": 3.2067401548781618,
+    "CZ": 12.351576069209063,
+    "DA": 2.856389516977461,
+    "DI": 3.2722289384758665,
+    "DZ": 12.956478078024066,
+    "FA": 3.240952558541416,
+    "IC": 3.300760895824934,
+    "IO": 3.2943042478954405,
+    "SA": 3.240952558541418
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       0.43275
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 500.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": 3.4
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": -5.1
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": -2.5
+    }
+   },
+   "name": "walToMaturity 500 PSA @ Libor1M 0.43275%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 2.6137237778300393,
+    "CA": 2.2053926841190568,
+    "CS": 2.5611609418720547,
+    "CZ": 10.044489934630574,
+    "DA": 2.264906742473995,
+    "DI": 2.5927034377576095,
+    "DZ": 10.597087304932387,
+    "FA": 2.580745188445248,
+    "IC": 2.609437735533163,
+    "IO": 2.6056508425499025,
+    "SA": 2.5807451884452495
+   },
+   "speed": 500.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       0.43275
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": 26.6
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": 18.5
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": 21.0
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Libor1M 1.43275%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 8.609882424850907,
+    "CA": 7.996610336905895,
+    "CS": 7.803738181220842,
+    "CZ": 22.804716031125512,
+    "DA": 7.995721595245013,
+    "DI": 8.776276554651414,
+    "DZ": 22.497192152181892,
+    "FA": 8.104097310500562,
+    "IC": 9.05397145958434,
+    "IO": 8.991130406969821,
+    "SA": 8.104097310500556
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       1.43275
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 250.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": 15.7
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": 7.9
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": 10.3
+    }
+   },
+   "name": "walToMaturity 250 PSA @ Libor1M 1.43275%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 5.018392584751477,
+    "CA": 4.307251760999523,
+    "CS": 4.769308724810337,
+    "CZ": 17.251837618111953,
+    "DA": 4.39401475624947,
+    "DI": 5.002992448121826,
+    "DZ": 17.7349336830386,
+    "FA": 4.862114214498712,
+    "IC": 5.080413385334278,
+    "IO": 5.062893390900063,
+    "SA": 4.862114214498717
+   },
+   "speed": 250.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       1.43275
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": 4.1
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": -3.3
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": -1.0
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Libor1M 1.43275%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 3.2985640070115227,
+    "CA": 2.785441779106314,
+    "CS": 3.2067401548781618,
+    "CZ": 12.351576069209063,
+    "DA": 2.856389516977461,
+    "DI": 3.2722289384758665,
+    "DZ": 12.956478078024066,
+    "FA": 3.240952558541416,
+    "IC": 3.300760895824934,
+    "IO": 3.2943042478954405,
+    "SA": 3.240952558541418
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       1.43275
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 500.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": -4.0
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": -11.1
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": -8.9
+    }
+   },
+   "name": "walToMaturity 500 PSA @ Libor1M 1.43275%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 2.6137237778300393,
+    "CA": 2.2053926841190568,
+    "CS": 2.5611609418720547,
+    "CZ": 10.044489934630574,
+    "DA": 2.264906742473995,
+    "DI": 2.5927034377576095,
+    "DZ": 10.597087304932387,
+    "FA": 2.580745188445248,
+    "IC": 2.609437735533163,
+    "IO": 2.6056508425499025,
+    "SA": 2.5807451884452495
+   },
+   "speed": 500.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       1.43275
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": 7.1
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": 1.7
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": 3.5
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Libor1M 3.74138%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 8.609882424850907,
+    "CA": 7.996610336905895,
+    "CS": 7.803738181220842,
+    "CZ": 22.804716031125512,
+    "DA": 7.995721595245013,
+    "DI": 8.776276554651414,
+    "DZ": 22.497192152181892,
+    "FA": 8.104097310500562,
+    "IC": 9.05397145958434,
+    "IO": 8.991130406969821,
+    "SA": 8.104097310500556
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       3.74138
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 250.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": -3.0
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": -8.1
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": -6.4
+    }
+   },
+   "name": "walToMaturity 250 PSA @ Libor1M 3.74138%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 5.018392584751477,
+    "CA": 4.307251760999523,
+    "CS": 4.769308724810337,
+    "CZ": 17.251837618111953,
+    "DA": 4.39401475624947,
+    "DI": 5.002992448121826,
+    "DZ": 17.7349336830386,
+    "FA": 4.862114214498712,
+    "IC": 5.080413385334278,
+    "IO": 5.062893390900063,
+    "SA": 4.862114214498717
+   },
+   "speed": 250.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       3.74138
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": -13.6
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": -18.4
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": -16.9
+    }
+   },
+   "name": "walToMaturity 400 PSA @ Libor1M 3.74138%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 3.2985640070115227,
+    "CA": 2.785441779106314,
+    "CS": 3.2067401548781618,
+    "CZ": 12.351576069209063,
+    "DA": 2.856389516977461,
+    "DI": 3.2722289384758665,
+    "DZ": 12.956478078024066,
+    "FA": 3.240952558541416,
+    "IC": 3.300760895824934,
+    "IO": 3.2943042478954405,
+    "SA": 3.240952558541418
+   },
+   "speed": 400.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       3.74138
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 350368603.0,
+      "currentInterestRate": 4.156,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 379558697.69818103,
+      "originalDate": "2012-03-01",
+      "originalInterestRate": 4.156,
+      "remainingTerm": 305,
+      "serviceFee": 0.656
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2A",
+      "assetName": "GROUP-2A",
+      "currentBalance": 7179032.0,
+      "currentInterestRate": 7.05,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 354,
+      "originalBalance": 8039841.395841436,
+      "originalDate": "2008-05-01",
+      "originalInterestRate": 7.05,
+      "remainingTerm": 259,
+      "serviceFee": 0.55
+     },
+     {
+      "_securityGroup": "2",
+      "assetId": "GROUP-2B",
+      "assetName": "GROUP-2B",
+      "currentBalance": 12089020.0,
+      "currentInterestRate": 7.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 348,
+      "originalBalance": 14284448.964633074,
+      "originalDate": "2006-04-01",
+      "originalInterestRate": 7.0,
+      "remainingTerm": 228,
+      "serviceFee": 0.5
+     },
+     {
+      "assetId": "GROUP-3",
+      "assetName": "GROUP-3",
+      "currentBalance": 102476784.0,
+      "currentInterestRate": 4.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "3",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 113199309.77145405,
+      "originalDate": "2011-07-01",
+      "originalInterestRate": 4.0,
+      "remainingTerm": 293,
+      "serviceFee": 0.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 500.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AS": {
+     "price": 13.5,
+     "yield": -21.0
+    },
+    "CS": {
+     "price": 16.5,
+     "yield": -25.7
+    },
+    "SA": {
+     "price": 15.5,
+     "yield": -24.2
+    }
+   },
+   "name": "walToMaturity 500 PSA @ Libor1M 3.74138%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AS": 2.6137237778300393,
+    "CA": 2.2053926841190568,
+    "CS": 2.5611609418720547,
+    "CZ": 10.044489934630574,
+    "DA": 2.264906742473995,
+    "DI": 2.5927034377576095,
+    "DZ": 10.597087304932387,
+    "FA": 2.580745188445248,
+    "IC": 2.609437735533163,
+    "IO": 2.6056508425499025,
+    "SA": 2.5807451884452495
+   },
+   "speed": 500.0,
+   "waterfall": {
+    "marketRates": {
+     "Libor1M": [
+      [
+       0.0,
+       3.74138
+      ]
+     ]
+    }
+   }
   }
  ],
  "walDiffDecimals": 3,
@@ -966,12 +3582,15 @@
     ],
     "refused": {
      "4": "Group 4 is backed by underlying certificates (2517 NU (100%)): 2517: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used",
-     "5": "Group 5 is backed by underlying certificates (4205 IP (100%), 4473 AI (100%)): 0 of its 2 underlying trusts tie their own supplements; 4205: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 4473 is not modelled: no cut-off or first payment date to date its groups' loans",
+     "5": "Group 5 is backed by underlying certificates (4205 IP (100%), 4473 AI (100%)): 0 of its 2 underlying trusts tie their own supplements; 4205: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 4473: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used",
      "6": "Group 6 is backed by underlying certificates (4446 IO (100%)): 4446: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used"
     }
    },
    "assemblyDisclosures": [
+    "Agency CMO: classes AS, CS, FA bear the floating, inverse floating or toggle rates the Terms Sheet's table states on their index, within their minimum and maximum rates; a yield table printed by index level is run at each level it prints, and every other run holds the index at the engine's level",
     "Agency CMO: classes are paid on day 15 of each month from 2016-05-15; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2016-04-15, paid 14 days after the period ends)",
+    "Agency CMO: classes AS, CS, FA accrue, as the Accrual Period table states, from day 15 of the month before the Distribution Date through day 14 of its month (30 days on 30/360), and are paid on it",
+    "Agency CMO: classes AS, CS, FA pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
     "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
     "Agency CMO: Group 1's principal follows its Allocation of Principal (page 4); classes CZ accrue and their Accrual Amounts pay the classes it directs them to",
@@ -979,13 +3598,11 @@
     "Agency CMO: Group 3's principal follows its Allocation of Principal (page 4); classes DZ accrue and their Accrual Amounts pay the classes it directs them to",
     "Agency CMO: each of the 3 Security Groups pays its own classes from its own collateral (Group 1: 3 classes, $350,368,603.00; Group 2: 3 classes, $19,268,052.00; Group 3: 3 classes, $102,476,784.00)",
     "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-    "Agency CMO: classes AS, CS, FA and MACR SA bear the S-3 table's formulas (FA LIBOR + 0.45%, 0.45-6.5%; AS/CS/SA 6.05% - LIBOR, 0-6.05%), their Initial Class Coupon (0.9 / 5.6) for the first Accrual Period (set by hand, agent-12221524-157, see fix.md)",
     "Agency CMO: Groups 1, 2, 3 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
-    "Agency CMO: the MX classes IO are modelled as exchanges of their REMIC classes (Schedule I, page 26), each paid its components' principal and interest",
-    "Agency CMO: MX classes none of whose components' coupons is read, each paid its components' principal only, so no price, yield or interest figure of them is given: SA (of AS, CS)",
+    "Agency CMO: the MX classes IO, SA are modelled as exchanges of their REMIC classes (Schedule I, page 26), each paid its components' principal and interest",
     "Agency CMO: the notionals of classes IC (GROUP_1), AS (SUBGROUP_2A), CS (SUBGROUP_2B), DI (GROUP_3), SA (SUBGROUP_2A,SUBGROUP_2B) follow the share of a group's or a subgroup's Trust Assets the Notional Classes table states (page 4)",
     "Agency CMO: the notionals of classes IO follow the principal classes of each Security Group whose Trust Assets the Notional Classes table states, at its percentage of each (page 4); each group's total its balance",
-    "Agency CMO: modelled in Groups 1, 2, 3 of 6; Group 4 is not modelled: Group 4 is backed by underlying certificates (2517 NU (100%)): 2517: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; Group 5 is not modelled: Group 5 is backed by underlying certificates (4205 IP (100%), 4473 AI (100%)): 0 of its 2 underlying trusts tie their own supplements; 4205: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 4473 is not modelled: no cut-off or first payment date to date its groups' loans; Group 6 is not modelled: Group 6 is backed by underlying certificates (4446 IO (100%)): 4446: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used; MX Class AB exchanges classes of Group 4, which is not modelled; MX Class AC exchanges classes of Group 4, which is not modelled; MX Class AD exchanges classes of Group 4, which is not modelled; MX Class AE exchanges classes of Group 4, which is not modelled; MX Class AG exchanges classes of Group 4, which is not modelled; MX Class AH exchanges classes of Group 4, which is not modelled; MX Class AI exchanges classes of Group 4, which is not modelled; MX Class AJ exchanges classes of Group 4, which is not modelled; MX Class AK exchanges classes of Group 4, which is not modelled; MX Class AL exchanges classes of Group 4, which is not modelled; MX Class AM exchanges classes of Group 4, which is not modelled; MX Class AN exchanges classes of Group 4, which is not modelled; MX Class HI exchanges classes of Group 5, which is not modelled"
+    "Agency CMO: modelled in Groups 1, 2, 3 of 6; Group 4 is not modelled: Group 4 is backed by underlying certificates (2517 NU (100%)): 2517: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; Group 5 is not modelled: Group 5 is backed by underlying certificates (4205 IP (100%), 4473 AI (100%)): 0 of its 2 underlying trusts tie their own supplements; 4205: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; 4473: its own supplement's tie-out is refused (run fh-arch-13), so its cashflows are not used; Group 6 is not modelled: Group 6 is backed by underlying certificates (4446 IO (100%)): 4446: its own supplement's tie-out is partly (run fh-arch-13c), so its cashflows are not used; MX Class AB exchanges classes of Group 4, which is not modelled; MX Class AC exchanges classes of Group 4, which is not modelled; MX Class AD exchanges classes of Group 4, which is not modelled; MX Class AE exchanges classes of Group 4, which is not modelled; MX Class AG exchanges classes of Group 4, which is not modelled; MX Class AH exchanges classes of Group 4, which is not modelled; MX Class AI exchanges classes of Group 4, which is not modelled; MX Class AJ exchanges classes of Group 4, which is not modelled; MX Class AK exchanges classes of Group 4, which is not modelled; MX Class AL exchanges classes of Group 4, which is not modelled; MX Class AM exchanges classes of Group 4, which is not modelled; MX Class AN exchanges classes of Group 4, which is not modelled; MX Class HI exchanges classes of Group 5, which is not modelled"
    ],
    "balanceAtIssuance": 472113439.0,
    "closingDate": "2016-04-29",
@@ -1110,8 +3727,22 @@
     }
    },
    "firstPaymentDate": "2016-05-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
+    {
+     "affects": [
+      "principal",
+      "credit_enhancement"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "triggers",
+     "kind": "not_located",
+     "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_AS, AGENCY_FIRST_ACCRUAL_CS, AGENCY_FIRST_ACCRUAL_FA \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+    },
     {
      "affects": [
       "interest",
@@ -1180,57 +3811,43 @@
      "beginDate": "1900-01-01",
      "endDate": "2016-05-29",
      "groupNum": 2,
-     "value": 1,
+     "value": 1.0,
      "variableName": "AGENCY_FIRST_ACCRUAL_AS"
     },
     {
      "beginDate": "2016-05-30",
      "endDate": "2100-12-31",
      "groupNum": 2,
-     "value": 0,
+     "value": 0.0,
      "variableName": "AGENCY_FIRST_ACCRUAL_AS"
     },
     {
      "beginDate": "1900-01-01",
      "endDate": "2016-05-29",
      "groupNum": 2,
-     "value": 1,
+     "value": 1.0,
      "variableName": "AGENCY_FIRST_ACCRUAL_CS"
     },
     {
      "beginDate": "2016-05-30",
      "endDate": "2100-12-31",
      "groupNum": 2,
-     "value": 0,
+     "value": 0.0,
      "variableName": "AGENCY_FIRST_ACCRUAL_CS"
     },
     {
      "beginDate": "1900-01-01",
      "endDate": "2016-05-29",
      "groupNum": 2,
-     "value": 1,
+     "value": 1.0,
      "variableName": "AGENCY_FIRST_ACCRUAL_FA"
     },
     {
      "beginDate": "2016-05-30",
      "endDate": "2100-12-31",
      "groupNum": 2,
-     "value": 0,
+     "value": 0.0,
      "variableName": "AGENCY_FIRST_ACCRUAL_FA"
-    },
-    {
-     "beginDate": "1900-01-01",
-     "endDate": "2016-05-29",
-     "groupNum": 2,
-     "value": 1,
-     "variableName": "AGENCY_FIRST_ACCRUAL_SA"
-    },
-    {
-     "beginDate": "2016-05-30",
-     "endDate": "2100-12-31",
-     "groupNum": 2,
-     "value": 0,
-     "variableName": "AGENCY_FIRST_ACCRUAL_SA"
     }
    ],
    "tranches": [
@@ -1354,7 +3971,7 @@
      "notionalReference": "SUBGROUP_2A",
      "originalBalance": 7179032.0,
      "payDay": 15,
-     "payDelay": 14,
+     "payDelay": 0,
      "resetSlope": -1.0,
      "subordinationOrder": 3,
      "trancheName": "AS",
@@ -1390,7 +4007,7 @@
      "notionalReference": "SUBGROUP_2B",
      "originalBalance": 12089020.0,
      "payDay": 15,
-     "payDelay": 14,
+     "payDelay": 0,
      "resetSlope": -1.0,
      "subordinationOrder": 4,
      "trancheName": "CS",
@@ -1424,7 +4041,7 @@
      "kind": "funded_note",
      "originalBalance": 19268052.0,
      "payDay": 15,
-     "payDelay": 14,
+     "payDelay": 0,
      "subordinationOrder": 5,
      "trancheName": "FA",
      "trancheType": "Offered"
@@ -1572,25 +4189,17 @@
     },
     {
      "_exchangeCombination": 2,
-     "cap": 6.05,
      "cashflowType": "IO",
      "classReference": "SA",
-     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_SA') > 0, 5.6, MIN(MAX(6.05 + -1 * libor_1m, 0), 6.05))",
-     "couponType": "Formula",
+     "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2016-05-15",
      "firstSettleDate": "2016-04-15",
-     "fixedCoupon": null,
-     "floaterIndex": "Libor1M",
-     "floaterSpread": 605.0,
-     "floaterSpreadUnit": "percent",
-     "floor": 0.0,
      "groupNum": "1",
      "notionalReference": "SUBGROUP_2A,SUBGROUP_2B",
      "originalBalance": 19268052.0,
      "payDay": 15,
-     "payDelay": 14,
-     "resetSlope": -1.0,
+     "payDelay": 0,
      "subordinationOrder": 11,
      "trancheName": "SA",
      "trancheType": "Exchanged"
@@ -1907,8 +4516,16 @@
      0.0,
      100.0,
      215.0,
+     250.0,
+     271.0,
+     279.0,
+     286.0,
+     313.0,
      325.0,
+     337.0,
+     344.0,
      350.0,
+     400.0,
      500.0,
      700.0
     ],
@@ -1949,6 +4566,197 @@
      }
     },
     "description": "Annex A yield/WAL sensitivity \u2014 walToMaturity from the to-maturity table, walToCall from the to-redemption-date table",
+    "indexSlices": [
+     {
+      "absPercentages": [
+       100.0,
+       250.0,
+       400.0,
+       500.0
+      ],
+      "indexName": "Libor1M",
+      "indexRatePct": 0.43275,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         13.5,
+         13.5,
+         13.5,
+         13.5
+        ],
+        "trancheName": "AS",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         35.0,
+         23.7,
+         11.8,
+         3.4
+        ]
+       },
+       {
+        "priceToMaturity": [
+         16.5,
+         16.5,
+         16.5,
+         16.5
+        ],
+        "trancheName": "CS",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         25.4,
+         14.5,
+         3.0,
+         -5.1
+        ]
+       },
+       {
+        "priceToMaturity": [
+         15.5,
+         15.5,
+         15.5,
+         15.5
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         28.3,
+         17.2,
+         5.6,
+         -2.5
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       100.0,
+       250.0,
+       400.0,
+       500.0
+      ],
+      "indexName": "Libor1M",
+      "indexRatePct": 1.43275,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         13.5,
+         13.5,
+         13.5,
+         13.5
+        ],
+        "trancheName": "AS",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         26.6,
+         15.7,
+         4.1,
+         -4.0
+        ]
+       },
+       {
+        "priceToMaturity": [
+         16.5,
+         16.5,
+         16.5,
+         16.5
+        ],
+        "trancheName": "CS",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         18.5,
+         7.9,
+         -3.3,
+         -11.1
+        ]
+       },
+       {
+        "priceToMaturity": [
+         15.5,
+         15.5,
+         15.5,
+         15.5
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         21.0,
+         10.3,
+         -1.0,
+         -8.9
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       100.0,
+       250.0,
+       400.0,
+       500.0
+      ],
+      "indexName": "Libor1M",
+      "indexRatePct": 3.74138,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         13.5,
+         13.5,
+         13.5,
+         13.5
+        ],
+        "trancheName": "AS",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         7.1,
+         -3.0,
+         -13.6,
+         -21.0
+        ]
+       },
+       {
+        "priceToMaturity": [
+         16.5,
+         16.5,
+         16.5,
+         16.5
+        ],
+        "trancheName": "CS",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         1.7,
+         -8.1,
+         -18.4,
+         -25.7
+        ]
+       },
+       {
+        "priceToMaturity": [
+         15.5,
+         15.5,
+         15.5,
+         15.5
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         3.5,
+         -6.4,
+         -16.9,
+         -24.2
+        ]
+       }
+      ]
+     }
+    ],
     "tranches": [
      {
       "trancheName": "CA",
@@ -1958,7 +4766,15 @@
        8.0,
        4.9,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.2,
+       null,
        2.2,
        null
       ]
@@ -1971,12 +4787,37 @@
        22.8,
        18.6,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        13.8,
+       null,
        10.0,
        null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       16.5,
+       16.5,
+       null,
+       16.5,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       16.5,
+       null,
+       16.5,
+       null
+      ],
       "trancheName": "IC",
       "walToCall": [],
       "walToMaturity": [
@@ -1984,12 +4825,54 @@
        9.1,
        5.7,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.8,
+       null,
        2.6,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       11.7,
+       3.9,
+       null,
+       0.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       -5.7,
+       null,
+       -17.0,
        null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       16.0,
+       16.0,
+       null,
+       null,
+       16.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       16.0,
+       null,
+       16.0,
+       null
+      ],
       "trancheName": "IO",
       "walToCall": [],
       "walToMaturity": [
@@ -1997,7 +4880,116 @@
        9.0,
        5.7,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.8,
+       null,
+       2.6,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       12.4,
+       4.5,
+       null,
+       null,
+       0.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       -5.1,
+       null,
+       -16.4,
+       null
+      ]
+     },
+     {
+      "trancheName": "AS",
+      "walToCall": [],
+      "walToMaturity": [
+       21.0,
+       8.6,
+       null,
+       5.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       3.3,
+       2.6,
+       null
+      ]
+     },
+     {
+      "trancheName": "CS",
+      "walToCall": [],
+      "walToMaturity": [
+       21.0,
+       7.8,
+       null,
+       4.8,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       3.2,
+       2.6,
+       null
+      ]
+     },
+     {
+      "trancheName": "FA",
+      "walToCall": [],
+      "walToMaturity": [
+       21.0,
+       8.1,
+       null,
+       4.9,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       3.2,
+       2.6,
+       null
+      ]
+     },
+     {
+      "trancheName": "SA",
+      "walToCall": [],
+      "walToMaturity": [
+       21.0,
+       8.1,
+       null,
+       4.9,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       3.2,
        2.6,
        null
       ]
@@ -2010,12 +5002,37 @@
        8.0,
        5.0,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.3,
+       null,
        2.3,
        null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       15.5,
+       15.5,
+       null,
+       null,
+       null,
+       15.5,
+       null,
+       null,
+       null,
+       null,
+       15.5,
+       null,
+       15.5,
+       null
+      ],
       "trancheName": "DI",
       "walToCall": [],
       "walToMaturity": [
@@ -2023,8 +5040,33 @@
        8.8,
        5.6,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.7,
+       null,
        2.6,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       12.9,
+       5.0,
+       null,
+       null,
+       null,
+       0.0,
+       null,
+       null,
+       null,
+       null,
+       -4.6,
+       null,
+       -16.0,
        null
       ]
      },
@@ -2036,7 +5078,15 @@
        22.5,
        19.0,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        14.4,
+       null,
        10.6,
        null
       ]
@@ -2048,7 +5098,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2061,7 +5119,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2074,7 +5140,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2087,7 +5161,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2100,7 +5182,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2113,7 +5203,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2126,23 +5224,73 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       25.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       25.0,
+       25.0,
+       null,
+       null,
+       null,
+       null,
+       25.0,
+       25.0
+      ],
       "trancheName": "AI",
       "walToCall": [],
       "walToMaturity": [
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
+      ],
+      "yieldToMaturity": [
+       null,
+       15.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.0,
+       -0.9,
+       null,
+       null,
+       null,
+       null,
+       -14.1,
+       -30.6
       ]
      },
      {
@@ -2152,7 +5300,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2165,7 +5321,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2178,7 +5342,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2191,7 +5363,15 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
@@ -2204,13 +5384,38 @@
        8.5,
        6.3,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.5,
+       null,
+       null,
+       null,
        null,
        2.4,
        1.7
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       16.5,
+       16.5,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       16.5,
+       16.5,
+       null,
+       16.5,
+       null
+      ],
       "trancheName": "EI",
       "walToCall": [],
       "walToMaturity": [
@@ -2218,12 +5423,54 @@
        8.6,
        5.5,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.6,
+       null,
        2.5,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       18.1,
+       9.8,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.0,
+       -0.4,
+       null,
+       -12.6,
        null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       17.0,
+       17.0,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       17.0,
+       null,
+       17.0,
+       null,
+       17.0,
+       null
+      ],
       "trancheName": "HI",
       "walToCall": [],
       "walToMaturity": [
@@ -2231,12 +5478,54 @@
        8.7,
        5.6,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.7,
+       null,
        2.6,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       17.3,
+       9.1,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       0.0,
+       null,
+       -1.0,
+       null,
+       -12.8,
        null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       18.5,
+       18.5,
+       null,
+       null,
+       null,
+       null,
+       18.5,
+       null,
+       null,
+       null,
+       18.5,
+       null,
+       18.5,
+       null
+      ],
       "trancheName": "GI",
       "walToCall": [],
       "walToMaturity": [
@@ -2244,8 +5533,33 @@
        8.8,
        5.7,
        null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
        3.7,
+       null,
        2.6,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       15.0,
+       7.0,
+       null,
+       null,
+       null,
+       null,
+       0.0,
+       null,
+       null,
+       null,
+       -2.7,
+       null,
+       -14.2,
        null
       ]
      }
