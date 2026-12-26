@@ -97233,7 +97233,7 @@
     "BA": 3.542151329263061,
     "C": 10.760195392287441,
     "IO": 5.656992264926993,
-    "Z": 21.78055569030687
+    "Z": 21.78055761988531
    },
    "speed": 15.0,
    "waterfall": {}
@@ -97276,7 +97276,7 @@
     "BA": 2.6981362930520976,
     "C": 7.271917341817513,
     "IO": 4.038225007977455,
-    "Z": 14.860556886178674
+    "Z": 14.86070491357682
    },
    "speed": 25.0,
    "waterfall": {}
@@ -97319,7 +97319,7 @@
     "BA": 2.130214366335597,
     "C": 5.035129412321227,
     "IO": 2.981335972166089,
-    "Z": 9.723240174621123
+    "Z": 9.723411325829922
    },
    "speed": 40.0,
    "waterfall": {}
@@ -97331,16 +97331,15 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
-    "Agency CMO: classes C, Z bear the rates the Terms Sheet states on the pool's WACR (its net WAC)",
+    "Agency CMO: classes C, Z, IO bear the rates the Terms Sheet states on the pool's WACR (its net WAC)",
     "Agency CMO: classes are paid on day 16 of each month from 2012-04-16; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2012-03-16, paid 15 days after the period ends)",
     "Agency CMO: Class RR is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: principal follows the supplement's Allocation of Principal (page 5); classes Z accrue and their Accrual Amounts pay the classes it directs them to",
     "Agency CMO: under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
-    "Agency CMO: Class IO bears 125.6% of WACR less the weighted average of the Interest Rates of Classes A, AB, AC, BA and C (Terms Sheet p.S-4; set by hand, initial 1.07021%)",
     "Agency CMO: the collateral is the 102 Exhibit A loans, projected loan by loan (1 on their stepped schedules); the classes take 0.9999098337 of every P&I dollar, the rest is the Trustee Fee",
-    "Agency CMO: MX Class B (combination 1: BA $45,000,000 + C $5,000,000 + IO $50,000,000 notional, Schedule I p.S-I-1) is modelled as an exchange of its REMIC classes, paid its components' principal and interest (set by hand)",
-    "Agency CMO: the notionals of classes IO follow the classes the Notional Classes table names (page 5)",
-    "Agency CMO: prepayment penalties are charged on 100 of the 102 loans' voluntary prepayments by their codes (page 34) and paid as the supplement allocates them"
+    "Agency CMO: prepayment penalties are charged on 100 of the 102 loans' voluntary prepayments by their codes (page 34) and paid as the supplement allocates them",
+    "Agency CMO: the MX classes B are modelled as exchanges of their REMIC classes (Schedule I, page 31), each paid its components' principal and interest",
+    "Agency CMO: the notionals of classes IO follow the classes the Notional Classes table names (page 5)"
    ],
    "balanceAtIssuance": 321632856.0,
    "closingDate": "2012-03-30",
@@ -97357,12 +97356,12 @@
        "trancheName": "BA"
       },
       {
-       "shareAmount": 5000000.0,
-       "trancheName": "C"
-      },
-      {
        "shareAmount": 50000000.0,
        "trancheName": "IO"
+      },
+      {
+       "shareAmount": 5000000.0,
+       "trancheName": "C"
       }
      ]
     }
@@ -97382,6 +97381,10 @@
      "clause": "the class's rate in the capital structure",
      "page": 1,
      "source": "read"
+    },
+    "coupon.B": {
+     "from": "the deal's structure (a class the capital structure does not list)",
+     "source": "derived"
     },
     "coupon.BA": {
      "clause": "the class's rate in the capital structure",
@@ -97408,6 +97411,10 @@
      "page": 1,
      "source": "read"
     },
+    "exchange": {
+     "from": "the class balances (a combination sums to its components)",
+     "source": "derived"
+    },
     "waterfall.excess": {
      "assumed": "the excess cash flow order of the default step-down waterfall",
      "clause": "not found",
@@ -97430,6 +97437,7 @@
     }
    },
    "firstPaymentDate": "2012-04-16",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -97673,12 +97681,12 @@
      "cashflowType": "IO",
      "classReference": "IO",
      "compounding": "SemiAnnual",
-     "couponFormula": "IF(BEGIN_BALANCE('IO') > 0, MAX(0, 1.256 * (collat_net_wac - (2.83 * BEGIN_BALANCE('A,AB,AC') + 2.575 * BEGIN_BALANCE('BA') + MIN(3.25, collat_net_wac) * BEGIN_BALANCE('C')) / MAX(BEGIN_BALANCE('A,AB,AC,BA,C'), 0.01))), 0)",
+     "couponFormula": "IF(BEGIN_BALANCE('IO') > 0, MAX(0, (collat_net_wac - WAC('A,AB,AC,BA,C')) * 1.256), 0)",
      "couponType": "Formula",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2012-04-16",
      "firstSettleDate": "2012-03-16",
-     "fixedCoupon": 1.07021,
+     "fixedCoupon": null,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "A,AB,AC,BA,C",
