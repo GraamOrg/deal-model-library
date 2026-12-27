@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: JPMCC-2017-JP5
+name: JPMCC Commercial Mortgage Securities Trust 2017-JP5
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: jpmcc
+  vintage: 2017
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2017-03-29
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1695154/000153949717000518/n882_424b2-x10.htm
+  sha256: 32a5b1fd460fc31d850ba02060710ea5b9e7d92ef9b712425a7409d96b3d6c7e
+model:
+  file: run.json
+  sha256: a03258c63b09bd03330ae956d6656f0e04b7dc03c45b79484c137bfcfc1c6edd
+  builder_version: harmony-a5874c034
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

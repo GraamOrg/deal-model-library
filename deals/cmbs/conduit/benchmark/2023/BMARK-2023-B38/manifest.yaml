@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMARK-2023-B38
+name: Benchmark 2023-B38 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: benchmark
+  vintage: 2023
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2023-04-21
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1966002/000153949723000712/n3503-x14_424b2.htm
+  sha256: 0ad7672ff7b18ae7b7ab9273913eea6c25bd39d587e80cfd137803e5dc3d7146
+model:
+  file: run.json
+  sha256: f5e4d825de0cff767bed7dcd64599d028961ea75a3adfa051e7c083f0c1cc27b
+  builder_version: harmony-a5874c034
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []

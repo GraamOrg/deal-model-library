@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMARK-2020-B20
+name: Benchmark 2020-B20 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: benchmark
+  vintage: 2020
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2020-10-30
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1824482/000153949720001341/n2322-x19_424b2.htm
+  sha256: df4935c8d2cd8d434bd0242a0974c3695bfde0fc36c43b59391fd90ffcd15145
+model:
+  file: run.json
+  sha256: 0b45c5a3338596240ffc2a545097a2a62ee6f465a7b15c05354e4f6c04bf37b6
+  builder_version: harmony-a5874c034
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

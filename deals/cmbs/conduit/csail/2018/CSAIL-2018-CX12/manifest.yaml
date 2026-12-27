@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CSAIL-2018-CX12
+name: CSAIL 2018-CX12 Commercial Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: csail
+  vintage: 2018
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2018-08-22
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1745511/000153949718001365/n1326_x13-424b2.htm
+  sha256: d4c5503315038469a305e2bee29d3b74a889c3973b7799ffa2f43fed7b8d5135
+model:
+  file: run.json
+  sha256: c9e62bf52fc2048295570e9c9150ef5ce8051217bfafd26073f6a6437dbd536a
+  builder_version: harmony-4066c3aab
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []

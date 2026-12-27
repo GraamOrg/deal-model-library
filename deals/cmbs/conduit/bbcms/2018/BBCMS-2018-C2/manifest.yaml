@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BBCMS-2018-C2
+name: BBCMS Mortgage Trust 2018-C2
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: bbcms
+  vintage: 2018
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2018-12-20
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1754913/000153949718002047/n1428_424b2-x8.htm
+  sha256: c313f0562bf38806338839bf59bd5133c9cdc3e0a3fa2028d026202703132323
+model:
+  file: run.json
+  sha256: 54d38b4a5ceecdeaa9639f629957fdb8cdfd6817ddef772fd0d2cc37b050beae
+  builder_version: harmony-a5874c034
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

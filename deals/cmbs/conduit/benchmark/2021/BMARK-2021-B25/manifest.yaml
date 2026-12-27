@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMARK-2021-B25
+name: Benchmark 2021-B25 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: benchmark
+  vintage: 2021
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2021-04-29
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1851115/000153949721000580/n2497-x20_424b2.htm
+  sha256: 762c23b31c74b9c9d3015da74ca6e2edeebc03e91cb629736e10099b4879abf7
+model:
+  file: run.json
+  sha256: 7bdbc9c57bf8e85928a475dbf33bc3a6f342c42084288c642b7791e30a2f14f5
+  builder_version: harmony-4066c3aab
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: JPMDB-2018-C8
+name: JPMDB Commercial Mortgage Securities Trust 2018-C8
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: jpmdb
+  vintage: 2018
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2018-06-15
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1735646/000153949718000869/n1245_424b2-x13.htm
+  sha256: 8c0031ec45f0693aa44a38a1eb38fde36c6ec7139da4a744d5661318ebfc628f
+model:
+  file: run.json
+  sha256: df9a5dbb4c176e37c3eb67b20f7d3dd592246203f07c8199a8078228f605a781
+  builder_version: harmony-a5874c034
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []
