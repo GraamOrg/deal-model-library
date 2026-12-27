@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WFCM-2017-RC1
+name: Wells Fargo Commercial Mortgage Trust 2017-RC1
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: wfcm
+  vintage: 2017
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2017-03-14
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1695924/000153949717000433/n858_424b2-x22.htm
+  sha256: cca4a4b1875ed771cf3d1a1729520788c14090d23ba09ca745b255fc01d8cc12
+model:
+  file: run.json
+  sha256: d380461084f12a2ba5eca973640ed14599f832aaa4df2e0c682faabf0d39db1c
+  builder_version: harmony-7b8c1f214
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []

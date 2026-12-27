@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BANK-2018-BNK10
+name: BANK 2018-BNK10
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: bank
+  vintage: 2018
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2018-02-13
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1728085/000153949718000207/n1164_424b2-x16.htm
+  sha256: 3bf817a52e9203cf0cf17b16127166e6b36f0164ae43aff599d224116b5ed491
+model:
+  file: run.json
+  sha256: 177d8774d4a7a2544cfbe8d80066487cf02e14ace54ba4eacc1dd7d947ed8435
+  builder_version: harmony-7b8c1f214
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []
