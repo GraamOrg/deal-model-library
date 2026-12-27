@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CSAIL-2017-C8
+name: CSAIL 2017-C8 Commercial Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: csail
+  vintage: 2017
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2017-06-29
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1708131/000153949717001069/n951_424b2-x15.htm
+  sha256: 22d764ce14bb71e638b8f4d71e8e0a907b5df8233c69e55da7826e6d9cccd977
+model:
+  file: run.json
+  sha256: 8e1ea8a9c7c33069822421d666ee3b4acfb6626744feb60bd2cfd11abc39399c
+  builder_version: harmony-0e2a09445
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []
