@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: STACR-2018-SPI3
+name: Freddie Mac STACR Securitized Participation Interests Trust 2018-SPI3
+classification:
+  sector: agency
+  subsector: crt
+  shelf: stacr
+  vintage: 2018
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2018-09-26
+sources:
+- kind: private-placement-memorandum
+  url: https://capitalmarkets.freddiemac.com/crt/docs/legal-documents/stacr/stacr-2018-spi3/stacr_2018-spi3_ppm_black.pdf
+  sha256: c1d1029430d1d47e19eafae3dab01a5253d37e133823d1f2ac0c4627194d9722
+  pages: 225
+model:
+  file: run.json
+  sha256: 207172638ea0ce4db2f64e94705eed38c06e85597a249cb3c6b45ae6a2cca6de
+  builder_version: harmony-a33e31199+primitives-a0bd8305a+crt-loop
+  engine: graam-flows
+  engine_version: 2026.12.27-be878fb
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 1031/1031
+notes:
+- class: PCX
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.27-be878fb
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 1031
+    tie: 1031
+    break: 0
+    not_run: 0
+  breaks: []
