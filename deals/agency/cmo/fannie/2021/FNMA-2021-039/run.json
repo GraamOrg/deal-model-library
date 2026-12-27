@@ -9,75 +9,75 @@
  "graamflowsRun": 1,
  "pricing": {
   "BA": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-05-25"
   },
   "BC": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-05-25"
   },
   "BD": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-05-25"
   },
   "BE": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-05-25"
   },
   "BG": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-05-25"
   },
   "BH": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-05-25"
   },
   "BI": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-05-25"
   },
   "BK": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-05-25"
   },
   "BT": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-05-25"
   }
  },
@@ -167,6 +167,60 @@
     "assumptions": {
      "advancing": 0.0,
      "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "BI": {
+     "price": 13.84375,
+     "yield": 12.8
+    }
+   },
+   "name": "walToMaturity 50 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "BA": 13.31974830773434,
+    "BC": 13.31974830773434,
+    "BD": 13.31974830773434,
+    "BE": 13.319748307734333,
+    "BG": 13.31974830773434,
+    "BH": 13.31974830773434,
+    "BI": 13.319748307734333,
+    "BK": 13.319748307734338,
+    "BT": 13.319748307734361
+   },
+   "speed": 50.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 1000000000.0,
+      "currentInterestRate": 3.26,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 1001643583.7081571,
+      "originalDate": "2021-04-01",
+      "originalInterestRate": 3.26,
+      "remainingTerm": 359,
+      "serviceFee": 0.76
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
      "cpr": 100.0,
      "delinquency": 0.0,
      "prepaymentType": "PSA",
@@ -183,6 +237,12 @@
     "BI": 10.6,
     "BK": 10.6,
     "BT": 10.6
+   },
+   "expectedYield": {
+    "BI": {
+     "price": 13.84375,
+     "yield": 10.3
+    }
    },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
@@ -243,6 +303,12 @@
     "BK": 6.0,
     "BT": 6.0
    },
+   "expectedYield": {
+    "BI": {
+     "price": 13.84375,
+     "yield": 1.3
+    }
+   },
    "name": "walToMaturity 270 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -301,6 +367,12 @@
     "BI": 4.1,
     "BK": 4.1,
     "BT": 4.1
+   },
+   "expectedYield": {
+    "BI": {
+     "price": 13.84375,
+     "yield": -8.5
+    }
    },
    "name": "walToMaturity 450 PSA",
    "prepaymentType": "PSA",
@@ -361,6 +433,12 @@
     "BK": 3.5,
     "BT": 3.5
    },
+   "expectedYield": {
+    "BI": {
+     "price": 13.84375,
+     "yield": -14.1
+    }
+   },
    "name": "walToMaturity 550 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -420,18 +498,24 @@
     "BK": 2.6,
     "BT": 2.6
    },
+   "expectedYield": {
+    "BI": {
+     "price": 13.84375,
+     "yield": -31.4
+    }
+   },
    "name": "walToMaturity 850 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "BA": 2.5593457292733555,
-    "BC": 2.5593457292733555,
-    "BD": 2.5593457292733555,
-    "BE": 2.559345729273358,
-    "BG": 2.5593457292733555,
-    "BH": 2.5593457292733555,
-    "BI": 2.559345729273358,
-    "BK": 2.559345729273352,
-    "BT": 2.5593457292733577
+    "BA": 2.559345753388089,
+    "BC": 2.559345753388089,
+    "BD": 2.559345753388089,
+    "BE": 2.559345753388086,
+    "BG": 2.559345753388089,
+    "BH": 2.559345753388089,
+    "BI": 2.559345753388086,
+    "BK": 2.5593457533880906,
+    "BT": 2.5593457533881065
    },
    "speed": 850.0,
    "waterfall": {}
@@ -443,7 +527,8 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
-    "Agency CMO: classes are paid on day 25 of each month from 2021-06-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
+    "Agency CMO: classes are paid on day 25 of each month from 2021-06-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2021-05-25, paid 24 days after the period ends)",
+    "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated July 1, 2020, which it incorporates (PDF p. 34, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/FNM_REMIC_Base_20200701.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
     "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
     "Agency CMO: Group 1's principal follows its Allocation of Principal (page 9)",
@@ -602,6 +687,7 @@
     }
    },
    "firstPaymentDate": "2021-06-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -660,11 +746,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 2.5,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 1000000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 0,
      "trancheName": "BT",
      "trancheType": "Offered"
@@ -692,11 +780,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
      "originalBalance": 0.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 1,
      "trancheName": "R",
      "trancheType": "Offered"
@@ -709,10 +799,12 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 1.5,
      "groupNum": "1",
      "originalBalance": 1000000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 2,
      "trancheName": "BA",
      "trancheType": "Exchanged"
@@ -725,10 +817,12 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 1.75,
      "groupNum": "1",
      "originalBalance": 1000000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 3,
      "trancheName": "BC",
      "trancheType": "Exchanged"
@@ -741,10 +835,12 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 2.0,
      "groupNum": "1",
      "originalBalance": 1000000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 4,
      "trancheName": "BG",
      "trancheType": "Exchanged"
@@ -757,10 +853,12 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 2.25,
      "groupNum": "1",
      "originalBalance": 1000000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 5,
      "trancheName": "BH",
      "trancheType": "Exchanged"
@@ -773,10 +871,12 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 2.5,
      "groupNum": "1",
      "originalBalance": 1000000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 6,
      "trancheName": "BD",
      "trancheType": "Exchanged"
@@ -789,10 +889,12 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 2.75,
      "groupNum": "1",
      "originalBalance": 800000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 7,
      "trancheName": "BE",
      "trancheType": "Exchanged"
@@ -805,10 +907,12 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 3.0,
      "groupNum": "1",
      "originalBalance": 666666666.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 8,
      "trancheName": "BK",
      "trancheType": "Exchanged"
@@ -821,11 +925,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-06-25",
+     "firstSettleDate": "2021-05-25",
      "fixedCoupon": 2.5,
      "groupNum": "1",
      "notionalReference": "BT",
      "originalBalance": 400000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 9,
      "trancheName": "BI",
      "trancheType": "Exchanged"
@@ -900,6 +1006,7 @@
    "walScenarios": {
     "absPercentages": [
      0.0,
+     50.0,
      100.0,
      270.0,
      450.0,
@@ -928,6 +1035,7 @@
       "walToCall": [],
       "walToMaturity": [
        18.7,
+       null,
        10.6,
        6.0,
        4.1,
@@ -940,6 +1048,7 @@
       "walToCall": [],
       "walToMaturity": [
        18.7,
+       null,
        10.6,
        6.0,
        4.1,
@@ -952,6 +1061,7 @@
       "walToCall": [],
       "walToMaturity": [
        18.7,
+       null,
        10.6,
        6.0,
        4.1,
@@ -964,6 +1074,7 @@
       "walToCall": [],
       "walToMaturity": [
        18.7,
+       null,
        10.6,
        6.0,
        4.1,
@@ -976,6 +1087,7 @@
       "walToCall": [],
       "walToMaturity": [
        18.7,
+       null,
        10.6,
        6.0,
        4.1,
@@ -988,6 +1100,7 @@
       "walToCall": [],
       "walToMaturity": [
        18.7,
+       null,
        10.6,
        6.0,
        4.1,
@@ -1000,6 +1113,7 @@
       "walToCall": [],
       "walToMaturity": [
        18.7,
+       null,
        10.6,
        6.0,
        4.1,
@@ -1012,6 +1126,7 @@
       "walToCall": [],
       "walToMaturity": [
        18.7,
+       null,
        10.6,
        6.0,
        4.1,
@@ -1020,15 +1135,34 @@
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       13.84375,
+       13.84375,
+       13.84375,
+       13.84375,
+       13.84375,
+       13.84375
+      ],
       "trancheName": "BI",
       "walToCall": [],
       "walToMaturity": [
        18.7,
+       null,
        10.6,
        6.0,
        4.1,
        3.5,
        2.6
+      ],
+      "yieldToMaturity": [
+       null,
+       12.8,
+       10.3,
+       1.3,
+       -8.5,
+       -14.1,
+       -31.4
       ]
      }
     ]

@@ -1,0 +1,58 @@
+schema_version: 1
+deal_id: FNMA-2022-004
+name: FNMA 2022-004
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2022
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2022-01-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2275131/FNM_2022-004_SUPPLEMENT
+  sha256: 0b4756fa046a17800980b3ed6936bfa6c0468f20d5333006f356d8e13e587d93
+  pages: 122
+model:
+  file: run.json
+  sha256: a06bb8b77fca8521dcb34b118b4fd5a9a86841e86ea01991ac0ad0dca33f5cb4
+  builder_version: harmony-fc24b411b
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-26
+  change: Initial model.
+  tieout: 850/2226
+notes:
+- class: JF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: GF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: JU
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: GU
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-26
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 2226
+    tie: 850
+    break: 0
+    not_run: 1376
+  breaks: []

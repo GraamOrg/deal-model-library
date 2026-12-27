@@ -9,19 +9,19 @@
  "graamflowsRun": 1,
  "pricing": {
   "A": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-02-25"
   },
   "AI": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-02-25"
   }
  },
@@ -97,6 +97,53 @@
     "assumptions": {
      "advancing": 0.0,
      "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 8.75,
+     "yield": 36.9
+    }
+   },
+   "name": "walToMaturity 50 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 13.176249555283814,
+    "AI": 13.176249555283826
+   },
+   "speed": 50.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 250000000.0,
+      "currentInterestRate": 4.384,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 254185467.62032345,
+      "originalDate": "2020-02-01",
+      "originalInterestRate": 4.384,
+      "remainingTerm": 348,
+      "serviceFee": 0.884
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
      "cpr": 100.0,
      "delinquency": 0.0,
      "prepaymentType": "PSA",
@@ -106,6 +153,12 @@
    "expectedWal": {
     "A": 10.3,
     "AI": 10.3
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 8.75,
+     "yield": 33.9
+    }
    },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
@@ -152,6 +205,12 @@
     "A": 3.3,
     "AI": 3.3
    },
+   "expectedYield": {
+    "AI": {
+     "price": 8.75,
+     "yield": 9.5
+    }
+   },
    "name": "walToMaturity 482 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -197,11 +256,17 @@
     "A": 2.1,
     "AI": 2.1
    },
+   "expectedYield": {
+    "AI": {
+     "price": 8.75,
+     "yield": -9.5
+    }
+   },
    "name": "walToMaturity 750 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "A": 2.131072604018625,
-    "AI": 2.131072604018629
+    "A": 2.1310727055403578,
+    "AI": 2.1310727055403738
    },
    "speed": 750.0,
    "waterfall": {}
@@ -242,11 +307,17 @@
     "A": 1.6,
     "AI": 1.6
    },
+   "expectedYield": {
+    "AI": {
+     "price": 8.75,
+     "yield": -29.0
+    }
+   },
    "name": "walToMaturity 1000 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "A": 1.596820076970227,
-    "AI": 1.5968200769702279
+    "A": 1.59682014968886,
+    "AI": 1.59682015115984
    },
    "speed": 1000.0,
    "waterfall": {}
@@ -287,11 +358,17 @@
     "A": 1.3,
     "AI": 1.3
    },
+   "expectedYield": {
+    "AI": {
+     "price": 8.75,
+     "yield": -51.0
+    }
+   },
    "name": "walToMaturity 1250 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "A": 1.2625704214237274,
-    "AI": 1.262570421423726
+    "A": 1.2625704736523324,
+    "AI": 1.2625704763025187
    },
    "speed": 1250.0,
    "waterfall": {}
@@ -303,7 +380,8 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
-    "Agency CMO: classes are paid on day 25 of each month from 2021-03-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
+    "Agency CMO: classes are paid on day 25 of each month from 2021-03-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2021-02-25, paid 24 days after the period ends)",
+    "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated July 1, 2020, which it incorporates (PDF p. 34, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/FNM_REMIC_Base_20200701.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
     "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
     "Agency CMO: Group 1's principal follows its Allocation of Principal (page 8)",
@@ -356,6 +434,7 @@
     }
    },
    "firstPaymentDate": "2021-03-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -415,11 +494,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-03-25",
+     "firstSettleDate": "2021-02-25",
      "fixedCoupon": 3.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 250000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 0,
      "trancheName": "A",
      "trancheType": "Offered"
@@ -444,12 +525,14 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-03-25",
+     "firstSettleDate": "2021-02-25",
      "fixedCoupon": 3.5,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "A",
      "originalBalance": 35714285.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 1,
      "trancheName": "AI",
      "trancheType": "Offered"
@@ -477,11 +560,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-03-25",
+     "firstSettleDate": "2021-02-25",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
      "originalBalance": 0.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 2,
      "trancheName": "R",
      "trancheType": "Offered"
@@ -560,6 +645,7 @@
    "walScenarios": {
     "absPercentages": [
      0.0,
+     50.0,
      100.0,
      482.0,
      750.0,
@@ -588,6 +674,7 @@
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
        10.3,
        3.3,
        2.1,
@@ -596,15 +683,34 @@
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       8.75,
+       8.75,
+       8.75,
+       8.75,
+       8.75,
+       8.75
+      ],
       "trancheName": "AI",
       "walToCall": [],
       "walToMaturity": [
        19.3,
+       null,
        10.3,
        3.3,
        2.1,
        1.6,
        1.3
+      ],
+      "yieldToMaturity": [
+       null,
+       36.9,
+       33.9,
+       9.5,
+       -9.5,
+       -29.0,
+       -51.0
       ]
      }
     ]
