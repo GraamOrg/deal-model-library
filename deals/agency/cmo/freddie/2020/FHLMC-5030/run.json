@@ -89,11 +89,11 @@
    "startAccrualPeriod": "2020-09-25"
   },
   "PI": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2020-09-25"
   },
   "PZ": {
@@ -1423,12 +1423,7 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
-    "Agency CMO: classes are paid on day 25 of each month from 2020-10-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-    "Agency CMO: Group 1: its classes accrue from closing (2020-09-30), 25 of the first Accrual Period's 30 days to 2020-10-25; the Trust Assets pay a full month, so 7,723.55 of their first-month interest (27,804,769 at their certificate rates for 5 days) is paid to no class",
-    "Agency CMO: Group 2: its classes accrue from closing (2020-09-30), 25 of the first Accrual Period's 30 days to 2020-10-25; the Trust Assets pay a full month, so 41,987.27 of their first-month interest (151,154,158 at their certificate rates for 5 days) is paid to no class",
-    "Agency CMO: Group 3: its classes accrue from closing (2020-09-30), 25 of the first Accrual Period's 30 days to 2020-10-25; the Trust Assets pay a full month, so 24,789.75 of their first-month interest (50,996,061 at their certificate rates for 5 days) is paid to no class",
-    "Agency CMO: Group 4: its classes accrue from closing (2020-09-30), 25 of the first Accrual Period's 30 days to 2020-10-25; the Trust Assets pay a full month, so 69,444.44 of their first-month interest (250,000,000 at their certificate rates for 5 days) is paid to no class",
-    "Agency CMO: Group 5: its classes accrue from closing (2020-09-30), 25 of the first Accrual Period's 30 days to 2020-10-25; the Trust Assets pay a full month, so 33,129.48 of their first-month interest (43,369,495 at their certificate rates for 5 days) is paid to no class",
+    "Agency CMO: classes are paid on day 25 of each month from 2020-10-25; each class's first Accrual Period is dated as the supplement states it",
     "Agency CMO: Classes R and RS are residual classes: entitled to the proceeds of any assets remaining after the regular classes of their Security Groups are retired, which the model does not project, so they are paid nothing",
     "Agency CMO: classes PE are paid down to their Schedule II balances first and the classes beside them the rest, as the Allocation of Principal orders them",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
@@ -4147,12 +4142,14 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2020-10-25",
+     "firstSettleDate": "2020-09-25",
      "fixedCoupon": 2.0,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "PE",
      "originalBalance": 12000000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 0,
      "trancheName": "PI",
      "trancheType": "Offered"
