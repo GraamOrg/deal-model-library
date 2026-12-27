@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FNMA-2022-040
+name: FNMA 2022-040
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2022
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2022-06-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2351671/FNM_2022-040_SUPPLEMENT
+  sha256: 4f51ce5536958d3422e5b665a277ea8949c7045c636c59702bb7d04295e667fc
+  pages: 29
+model:
+  file: run.json
+  sha256: 4581e83f2ef79f9b6ca182dfedfdba65325bed5e97492fd4f0f7abf270393f12
+  builder_version: harmony-fc24b411b
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-26
+  change: Initial model.
+  tieout: 168/212
+notes:
+- class: PF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-26
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 212
+    tie: 168
+    break: 0
+    not_run: 44
+  breaks: []
