@@ -1,0 +1,100 @@
+schema_version: 1
+deal_id: GNMA-2025-002O
+name: GNMA 2025-002O
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2025
+  collateral:
+  - hecm
+offering:
+  type: agency
+  closing_date: 2025-01-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Jan24-002O.pdf
+  sha256: ba535a1270425378d28f4d0dd912bf5c9f3ab876716828bc98eb84cb3b1e095f
+  pages: 59
+model:
+  file: run.json
+  sha256: 0bfd76cd029912cd33e64879ed3431601f406c0cea269b9d6fefb9d0a75eea88
+  builder_version: harmony-872c9dfbd
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-26
+  change: Initial model.
+  tieout: 187/187
+notes:
+- class: AI
+  note: 'Exception to the offering document: Exhibit A prints an Initial Available Line of Credit of $0.00
+    for 9 HECM rows of Security Group 1 under 12 months old, which would bar their unscheduled draws in
+    the first 12 months. The model does not apply that limit to those rows; limits printed above $0.00
+    are applied. The document''s own tables fit only this way: 158 of 187 printed cells tie with the $0.00
+    limit applied, all 187 without it. The reason is not known; if the limit is real, the model draws
+    too much in the first year and average lives are too short.'
+- class: FA
+  note: 'Exception to the offering document: Exhibit A prints an Initial Available Line of Credit of $0.00
+    for 9 HECM rows of Security Group 1 under 12 months old, which would bar their unscheduled draws in
+    the first 12 months. The model does not apply that limit to those rows; limits printed above $0.00
+    are applied. The document''s own tables fit only this way: 158 of 187 printed cells tie with the $0.00
+    limit applied, all 187 without it. The reason is not known; if the limit is real, the model draws
+    too much in the first year and average lives are too short.'
+- class: EI
+  note: 'Exception to the offering document: Exhibit A prints an Initial Available Line of Credit of $0.00
+    for 9 HECM rows of Security Group 1 under 12 months old, which would bar their unscheduled draws in
+    the first 12 months. The model does not apply that limit to those rows; limits printed above $0.00
+    are applied. The document''s own tables fit only this way: 158 of 187 printed cells tie with the $0.00
+    limit applied, all 187 without it. The reason is not known; if the limit is real, the model draws
+    too much in the first year and average lives are too short.'
+- class: BI
+  note: 'Exception to the offering document: Exhibit A prints an Initial Available Line of Credit of $0.00
+    for 9 HECM rows of Security Group 2 under 12 months old, which would bar their unscheduled draws in
+    the first 12 months. The model does not apply that limit to those rows; limits printed above $0.00
+    are applied. The document''s own tables fit only this way: 158 of 187 printed cells tie with the $0.00
+    limit applied, all 187 without it. The reason is not known; if the limit is real, the model draws
+    too much in the first year and average lives are too short.'
+- class: FB
+  note: 'Exception to the offering document: Exhibit A prints an Initial Available Line of Credit of $0.00
+    for 9 HECM rows of Security Group 2 under 12 months old, which would bar their unscheduled draws in
+    the first 12 months. The model does not apply that limit to those rows; limits printed above $0.00
+    are applied. The document''s own tables fit only this way: 158 of 187 printed cells tie with the $0.00
+    limit applied, all 187 without it. The reason is not known; if the limit is real, the model draws
+    too much in the first year and average lives are too short.'
+- class: EI
+  note: 'Exception to the offering document: Exhibit A prints an Initial Available Line of Credit of $0.00
+    for 9 HECM rows of Security Group 2 under 12 months old, which would bar their unscheduled draws in
+    the first 12 months. The model does not apply that limit to those rows; limits printed above $0.00
+    are applied. The document''s own tables fit only this way: 158 of 187 printed cells tie with the $0.00
+    limit applied, all 187 without it. The reason is not known; if the limit is real, the model draws
+    too much in the first year and average lives are too short.'
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-26
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 187
+    tie: 187
+    break: 0
+    not_run: 0
+  breaks: []
