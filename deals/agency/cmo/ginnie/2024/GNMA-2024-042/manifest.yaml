@@ -1,0 +1,64 @@
+schema_version: 1
+deal_id: GNMA-2024-042
+name: GNMA 2024-042
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2024
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2024-03-28
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2024March22-042.pdf
+  sha256: a020ea1d4ea22b6ee47cd2d40b5b1923e56f9e8573410baf935a9884a9272e55
+  pages: 42
+model:
+  file: run.json
+  sha256: b982cd7c4fdc6bfe3dd2c6613ec195f20c0a1cbcd5afb3c1d0344d9bec5143c3
+  builder_version: harmony-709553cee
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 261/345
+notes:
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FE
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 345
+    tie: 261
+    break: 0
+    not_run: 84
+  breaks: []
