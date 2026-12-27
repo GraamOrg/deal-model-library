@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: GNMA-2017-019O
+name: GNMA 2017-019O
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2017
+  collateral:
+  - hecm
+offering:
+  type: agency
+  closing_date: 2017-09-29
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2017Sep22-019O.pdf
+  sha256: 42dd91278f6b4cbc309b776545db7703b9b58cbcc8fc14fcf5f2380477766626
+  pages: 44
+model:
+  file: run.json
+  sha256: e1aeab7439da9222ba3dfd47aec63de10720fc7d19a90773a6febb2dccd65ba1
+  builder_version: harmony-84ea989d6
+  engine: graam-flows
+  engine_version: 2026.12.27-be878fb
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 114/114
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AH
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.27-be878fb
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 114
+    tie: 114
+    break: 0
+    not_run: 0
+  breaks: []
