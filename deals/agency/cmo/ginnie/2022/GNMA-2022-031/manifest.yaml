@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: GNMA-2022-031
+name: GNMA 2022-031
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2022
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2022-02-28
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022Feb22-031.pdf
+  sha256: 70bc83da60bca4d24774a7f430970e5eab5a798f45825665f28662c415125545
+  pages: 44
+model:
+  file: run.json
+  sha256: b684193a2fbb2926631c8e5952b17227f15b7279a6902b361df53ff5fe6a5dcd
+  builder_version: harmony-84ea989d6
+  engine: graam-flows
+  engine_version: 2026.12.27-be878fb
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 290/290
+notes:
+- class: FM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.27-be878fb
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 290
+    tie: 290
+    break: 0
+    not_run: 0
+  breaks: []
