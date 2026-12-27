@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMARK-2020-IG1
+name: Benchmark 2020-IG1 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: benchmark
+  vintage: 2020
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2020-02-28
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1801338/000153949720000481/n1982-x19_424b2.htm
+  sha256: 19f7552a9c9b1adfa6cd79add5c78683466645394f378de60b98067916fd08a7
+model:
+  file: run.json
+  sha256: 059132758ebd3dcb250a7e59ed1ba5c2f34f34bae3b8e941b1b2a69b829db2f5
+  builder_version: harmony-daa7fb77e
+  engine: graam-flows
+  engine_version: 2026.12.27-be878fb
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 35/35
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.27-be878fb
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 35
+    tie: 35
+    break: 0
+    not_run: 0
+  breaks: []

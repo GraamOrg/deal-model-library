@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: JPMDB-2017-C7
+name: JPMDB Commercial Mortgage Securities Trust 2017-C7
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: jpmdb
+  vintage: 2017
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2017-10-31
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1716186/000153949717001903/n1063_424b2-x11.htm
+  sha256: 32955e7d655f4ff114072ead6eac420559fb1c9bac079b34e342756cd2583889
+model:
+  file: run.json
+  sha256: 0922ecb868bb5efdbd79cc68e9f66f2be1e10b5042ccfcaad9e0cf21d0bf0a9e
+  builder_version: harmony-daa7fb77e
+  engine: graam-flows
+  engine_version: 2026.12.27-be878fb
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.27-be878fb
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []
