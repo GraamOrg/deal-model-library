@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BMO-2023-C6
+name: BMO 2023-C6 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: bmo
+  vintage: 2023
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2023-08-30
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1987419/000153949723001517/n3719_x14-424b2.htm
+  sha256: 280e33a6160dfcf22b85f6e73a8f734dfb28cbb72b841f58cf0aff21daafdc93
+model:
+  file: run.json
+  sha256: db17ee1ecc7b56abe81eb6be0f6dd9e5e884ef6c83d7c5caf1971f2f32eabd53
+  builder_version: harmony-79b8a9b05
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []

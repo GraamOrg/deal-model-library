@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CGCMT-2018-B2
+name: Citigroup Commercial Mortgage Trust 2018-B2
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: cgcmt
+  vintage: 2018
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2018-03-20
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1731044/000153949718000465/n1192_424b2-x12.htm
+  sha256: 1df2374f8a817d25e112cdee8934f5f538825f713a6fc52835bfad4a40472d7b
+model:
+  file: run.json
+  sha256: a10f4a49e5f1061cc9c09bb9bdd9d46214eed4326b5ac59582a47676c6aac777
+  builder_version: harmony-79b8a9b05
+  engine: graam-flows
+  engine_version: 2026.12.25-809f073
+history:
+- version: 1
+  date: 2026-12-26
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-26
+  engine: graam-flows 2026.12.25-809f073
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []
