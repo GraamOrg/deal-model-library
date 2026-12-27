@@ -1,0 +1,4527 @@
+{
+ "calcCollateral": {
+  "projectionDate": "2023-04-28",
+  "settleDate": "2023-04-28"
+ },
+ "collateralDate": "2023-04-01",
+ "dealName": "FNMA 2023-018",
+ "description": "FNMA 2023-018: every column of the published tables, posted exactly as Graam's tie-out posted it. expectedWal / expectedYield are the printed tables; referenceWal is what Graam's run of the same request gave.",
+ "graamflowsRun": 1,
+ "pricing": {
+  "F": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 0,
+   "startAccrualPeriod": "2023-04-25"
+  },
+  "FA": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 0,
+   "startAccrualPeriod": "2023-04-25"
+  },
+  "S": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 0,
+   "startAccrualPeriod": "2023-04-25"
+  },
+  "SA": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 0,
+   "startAccrualPeriod": "2023-04-25"
+  }
+ },
+ "scenarios": [
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 9.5,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 361,
+      "originalBalance": 46627076.47268269,
+      "originalDate": "2023-03-01",
+      "originalInterestRate": 9.5,
+      "remainingTerm": 360,
+      "serviceFee": 2.5
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 9.0,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 361,
+      "originalBalance": 48886253.808168575,
+      "originalDate": "2023-03-01",
+      "originalInterestRate": 9.0,
+      "remainingTerm": 360,
+      "serviceFee": 2.5
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 0.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "F": 21.3,
+    "FA": 21.1,
+    "S": 21.3,
+    "SA": 21.1
+   },
+   "name": "walToMaturity 0 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 21.329301596099317,
+    "FA": 21.06546081190915,
+    "S": 21.329301596099317,
+    "SA": 21.06546081190915
+   },
+   "speed": 0.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "F": 11.5,
+    "FA": 11.6,
+    "S": 11.5,
+    "SA": 11.6
+   },
+   "name": "walToMaturity 100 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 11.47447737889327,
+    "FA": 11.570856805921437,
+    "S": 11.474477378893274,
+    "SA": 11.570856805921416
+   },
+   "speed": 100.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 340.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FA": 5.1,
+    "SA": 5.1
+   },
+   "name": "walToMaturity 340 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 5.00443528671175,
+    "FA": 5.130945939509314,
+    "S": 5.004435286711761,
+    "SA": 5.130945939509345
+   },
+   "speed": 340.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 449.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "F": 4.0,
+    "S": 4.0
+   },
+   "name": "walToMaturity 449 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.9588790345873925,
+    "FA": 4.090598497917332,
+    "S": 3.9588790345873806,
+    "SA": 4.090598497917336
+   },
+   "speed": 449.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 550.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FA": 3.5,
+    "SA": 3.5
+   },
+   "name": "walToMaturity 550 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.3288343339489788,
+    "FA": 3.463160025949955,
+    "S": 3.3288343339489685,
+    "SA": 3.463160025949958
+   },
+   "speed": 550.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 700.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "F": 2.7,
+    "FA": 2.8,
+    "S": 2.7,
+    "SA": 2.8
+   },
+   "name": "walToMaturity 700 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.708972985487318,
+    "FA": 2.845230760375777,
+    "S": 2.7089729854873092,
+    "SA": 2.8452307603757756
+   },
+   "speed": 700.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 900.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "F": 2.2,
+    "S": 2.2
+   },
+   "name": "walToMaturity 900 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.188292983543548,
+    "FA": 2.3254962180912004,
+    "S": 2.1882929835435423,
+    "SA": 2.325496218091191
+   },
+   "speed": 900.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1050.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "FA": 2.1,
+    "SA": 2.1
+   },
+   "name": "walToMaturity 1050 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.920980853241967,
+    "FA": 2.058349909882326,
+    "S": 1.920980853241966,
+    "SA": 2.0583499098823257
+   },
+   "speed": 1050.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "F": 1.6,
+    "S": 1.6
+   },
+   "name": "walToMaturity 1350 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.5524049983385877,
+    "FA": 1.6895579624528656,
+    "S": 1.552404998338588,
+    "SA": 1.6895579624528656
+   },
+   "speed": 1350.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 92.1
+    },
+    "SA": {
+     "price": 3.59375,
+     "yield": 135.5
+    }
+   },
+   "name": "walToMaturity 50 PSA @ Sofr30Avg 1.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 14.843321250035576,
+    "FA": 14.932592608379338,
+    "S": 14.843321250035569,
+    "SA": 14.932592608379343
+   },
+   "speed": 50.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       1.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 89.8
+    },
+    "SA": {
+     "price": 3.59375,
+     "yield": 133.5
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 1.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 11.47447737889327,
+    "FA": 11.570856805921437,
+    "S": 11.474477378893274,
+    "SA": 11.570856805921416
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       1.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 340.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": 123.6
+    }
+   },
+   "name": "walToMaturity 340 PSA @ Sofr30Avg 1.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 5.00443528671175,
+    "FA": 5.130945939509314,
+    "S": 5.004435286711761,
+    "SA": 5.130945939509345
+   },
+   "speed": 340.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       1.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 449.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 72.7
+    }
+   },
+   "name": "walToMaturity 449 PSA @ Sofr30Avg 1.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.9588790345873925,
+    "FA": 4.090598497917332,
+    "S": 3.9588790345873806,
+    "SA": 4.090598497917336
+   },
+   "speed": 449.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       1.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 550.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": 114.8
+    }
+   },
+   "name": "walToMaturity 550 PSA @ Sofr30Avg 1.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.3288343339489788,
+    "FA": 3.463160025949955,
+    "S": 3.3288343339489685,
+    "SA": 3.463160025949958
+   },
+   "speed": 550.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       1.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 700.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 59.9
+    },
+    "SA": {
+     "price": 3.59375,
+     "yield": 108.4
+    }
+   },
+   "name": "walToMaturity 700 PSA @ Sofr30Avg 1.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.708972985487318,
+    "FA": 2.845230760375777,
+    "S": 2.7089729854873092,
+    "SA": 2.8452307603757756
+   },
+   "speed": 700.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       1.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 900.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 49.4
+    }
+   },
+   "name": "walToMaturity 900 PSA @ Sofr30Avg 1.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.188292983543548,
+    "FA": 2.3254962180912004,
+    "S": 2.1882929835435423,
+    "SA": 2.325496218091191
+   },
+   "speed": 900.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       1.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1050.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": 93.0
+    }
+   },
+   "name": "walToMaturity 1050 PSA @ Sofr30Avg 1.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.920980853241967,
+    "FA": 2.058349909882326,
+    "S": 1.920980853241966,
+    "SA": 2.0583499098823257
+   },
+   "speed": 1050.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       1.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 24.3
+    }
+   },
+   "name": "walToMaturity 1350 PSA @ Sofr30Avg 1.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.5524049983385877,
+    "FA": 1.6895579624528656,
+    "S": 1.552404998338588,
+    "SA": 1.6895579624528656
+   },
+   "speed": 1350.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       1.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 50.2
+    },
+    "SA": {
+     "price": 3.59375,
+     "yield": 64.6
+    }
+   },
+   "name": "walToMaturity 50 PSA @ Sofr30Avg 3.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 14.843321250035576,
+    "FA": 14.932592608379338,
+    "S": 14.843321250035569,
+    "SA": 14.932592608379343
+   },
+   "speed": 50.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 47.7
+    },
+    "SA": {
+     "price": 3.59375,
+     "yield": 62.3
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 3.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 11.47447737889327,
+    "FA": 11.570856805921437,
+    "S": 11.474477378893274,
+    "SA": 11.570856805921416
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 340.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": 51.2
+    }
+   },
+   "name": "walToMaturity 340 PSA @ Sofr30Avg 3.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 5.00443528671175,
+    "FA": 5.130945939509314,
+    "S": 5.004435286711761,
+    "SA": 5.130945939509345
+   },
+   "speed": 340.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 449.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 29.5
+    }
+   },
+   "name": "walToMaturity 449 PSA @ Sofr30Avg 3.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.9588790345873925,
+    "FA": 4.090598497917332,
+    "S": 3.9588790345873806,
+    "SA": 4.090598497917336
+   },
+   "speed": 449.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 550.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": 41.3
+    }
+   },
+   "name": "walToMaturity 550 PSA @ Sofr30Avg 3.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.3288343339489788,
+    "FA": 3.463160025949955,
+    "S": 3.3288343339489685,
+    "SA": 3.463160025949958
+   },
+   "speed": 550.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 700.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 15.7
+    },
+    "SA": {
+     "price": 3.59375,
+     "yield": 34.1
+    }
+   },
+   "name": "walToMaturity 700 PSA @ Sofr30Avg 3.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.708972985487318,
+    "FA": 2.845230760375777,
+    "S": 2.7089729854873092,
+    "SA": 2.8452307603757756
+   },
+   "speed": 700.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 900.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 4.2
+    }
+   },
+   "name": "walToMaturity 900 PSA @ Sofr30Avg 3.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.188292983543548,
+    "FA": 2.3254962180912004,
+    "S": 2.1882929835435423,
+    "SA": 2.325496218091191
+   },
+   "speed": 900.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1050.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": 16.7
+    }
+   },
+   "name": "walToMaturity 1050 PSA @ Sofr30Avg 3.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.920980853241967,
+    "FA": 2.058349909882326,
+    "S": 1.920980853241966,
+    "SA": 2.0583499098823257
+   },
+   "speed": 1050.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": -23.2
+    }
+   },
+   "name": "walToMaturity 1350 PSA @ Sofr30Avg 3.28408%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.5524049983385877,
+    "FA": 1.6895579624528656,
+    "S": 1.552404998338588,
+    "SA": 1.6895579624528656
+   },
+   "speed": 1350.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       3.28408
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 24.9
+    },
+    "SA": {
+     "price": 3.59375,
+     "yield": 23.3
+    }
+   },
+   "name": "walToMaturity 50 PSA @ Sofr30Avg 4.56815%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 14.843321250035576,
+    "FA": 14.932592608379338,
+    "S": 14.843321250035569,
+    "SA": 14.932592608379343
+   },
+   "speed": 50.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.56815
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 22.2
+    },
+    "SA": {
+     "price": 3.59375,
+     "yield": 20.7
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 4.56815%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 11.47447737889327,
+    "FA": 11.570856805921437,
+    "S": 11.474477378893274,
+    "SA": 11.570856805921416
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.56815
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 340.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": 7.9
+    }
+   },
+   "name": "walToMaturity 340 PSA @ Sofr30Avg 4.56815%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 5.00443528671175,
+    "FA": 5.130945939509314,
+    "S": 5.004435286711761,
+    "SA": 5.130945939509345
+   },
+   "speed": 340.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.56815
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 449.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 2.6
+    }
+   },
+   "name": "walToMaturity 449 PSA @ Sofr30Avg 4.56815%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.9588790345873925,
+    "FA": 4.090598497917332,
+    "S": 3.9588790345873806,
+    "SA": 4.090598497917336
+   },
+   "speed": 449.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.56815
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 550.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": -3.8
+    }
+   },
+   "name": "walToMaturity 550 PSA @ Sofr30Avg 4.56815%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.3288343339489788,
+    "FA": 3.463160025949955,
+    "S": 3.3288343339489685,
+    "SA": 3.463160025949958
+   },
+   "speed": 550.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.56815
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 700.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": -12.5
+    },
+    "SA": {
+     "price": 3.59375,
+     "yield": -12.5
+    }
+   },
+   "name": "walToMaturity 700 PSA @ Sofr30Avg 4.56815%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.708972985487318,
+    "FA": 2.845230760375777,
+    "S": 2.7089729854873092,
+    "SA": 2.8452307603757756
+   },
+   "speed": 700.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.56815
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 900.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": -25.2
+    }
+   },
+   "name": "walToMaturity 900 PSA @ Sofr30Avg 4.56815%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.188292983543548,
+    "FA": 2.3254962180912004,
+    "S": 2.1882929835435423,
+    "SA": 2.325496218091191
+   },
+   "speed": 900.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.56815
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1050.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": -33.5
+    }
+   },
+   "name": "walToMaturity 1050 PSA @ Sofr30Avg 4.56815%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.920980853241967,
+    "FA": 2.058349909882326,
+    "S": 1.920980853241966,
+    "SA": 2.0583499098823257
+   },
+   "speed": 1050.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.56815
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": -56.0
+    }
+   },
+   "name": "walToMaturity 1350 PSA @ Sofr30Avg 4.56815%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.5524049983385877,
+    "FA": 1.6895579624528656,
+    "S": 1.552404998338588,
+    "SA": 1.6895579624528656
+   },
+   "speed": 1350.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       4.56815
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": 8.4
+    }
+   },
+   "name": "walToMaturity 50 PSA @ Sofr30Avg 5.03407%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 14.843321250035576,
+    "FA": 14.932592608379338,
+    "S": 14.843321250035569,
+    "SA": 14.932592608379343
+   },
+   "speed": 50.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.03407
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": 5.7
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 5.03407%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 11.47447737889327,
+    "FA": 11.570856805921437,
+    "S": 11.474477378893274,
+    "SA": 11.570856805921416
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.03407
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 340.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": -8.0
+    }
+   },
+   "name": "walToMaturity 340 PSA @ Sofr30Avg 5.03407%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 5.00443528671175,
+    "FA": 5.130945939509314,
+    "S": 5.004435286711761,
+    "SA": 5.130945939509345
+   },
+   "speed": 340.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.03407
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 550.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": -20.6
+    }
+   },
+   "name": "walToMaturity 550 PSA @ Sofr30Avg 5.03407%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.3288343339489788,
+    "FA": 3.463160025949955,
+    "S": 3.3288343339489685,
+    "SA": 3.463160025949958
+   },
+   "speed": 550.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.03407
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 700.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": -30.2
+    }
+   },
+   "name": "walToMaturity 700 PSA @ Sofr30Avg 5.03407%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.708972985487318,
+    "FA": 2.845230760375777,
+    "S": 2.7089729854873092,
+    "SA": 2.8452307603757756
+   },
+   "speed": 700.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.03407
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1050.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "SA": {
+     "price": 3.59375,
+     "yield": -54.2
+    }
+   },
+   "name": "walToMaturity 1050 PSA @ Sofr30Avg 5.03407%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.920980853241967,
+    "FA": 2.058349909882326,
+    "S": 1.920980853241966,
+    "SA": 2.0583499098823257
+   },
+   "speed": 1050.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.03407
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 9.2
+    }
+   },
+   "name": "walToMaturity 50 PSA @ Sofr30Avg 5.35908%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 14.843321250035576,
+    "FA": 14.932592608379338,
+    "S": 14.843321250035569,
+    "SA": 14.932592608379343
+   },
+   "speed": 50.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.35908
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": 6.5
+    }
+   },
+   "name": "walToMaturity 100 PSA @ Sofr30Avg 5.35908%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 11.47447737889327,
+    "FA": 11.570856805921437,
+    "S": 11.474477378893274,
+    "SA": 11.570856805921416
+   },
+   "speed": 100.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.35908
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 449.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": -14.2
+    }
+   },
+   "name": "walToMaturity 449 PSA @ Sofr30Avg 5.35908%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 3.9588790345873925,
+    "FA": 4.090598497917332,
+    "S": 3.9588790345873806,
+    "SA": 4.090598497917336
+   },
+   "speed": 449.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.35908
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 700.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": -30.4
+    }
+   },
+   "name": "walToMaturity 700 PSA @ Sofr30Avg 5.35908%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.708972985487318,
+    "FA": 2.845230760375777,
+    "S": 2.7089729854873092,
+    "SA": 2.8452307603757756
+   },
+   "speed": 700.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.35908
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 900.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": -44.3
+    }
+   },
+   "name": "walToMaturity 900 PSA @ Sofr30Avg 5.35908%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 2.188292983543548,
+    "FA": 2.3254962180912004,
+    "S": 2.1882929835435423,
+    "SA": 2.325496218091191
+   },
+   "speed": 900.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.35908
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 46604333.0,
+      "currentInterestRate": 7.955,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 357,
+      "originalBalance": 46768335.85034191,
+      "originalDate": "2022-11-01",
+      "originalInterestRate": 7.955,
+      "remainingTerm": 352,
+      "serviceFee": 0.955
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 48859764.0,
+      "currentInterestRate": 7.509,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 48969277.055195585,
+      "originalDate": "2023-01-01",
+      "originalInterestRate": 7.509,
+      "remainingTerm": 357,
+      "serviceFee": 1.009
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 1350.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "S": {
+     "price": 5.78125,
+     "yield": -79.4
+    }
+   },
+   "name": "walToMaturity 1350 PSA @ Sofr30Avg 5.35908%",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "F": 1.5524049983385877,
+    "FA": 1.6895579624528656,
+    "S": 1.552404998338588,
+    "SA": 1.6895579624528656
+   },
+   "speed": 1350.0,
+   "waterfall": {
+    "marketRates": {
+     "Sofr30Avg": [
+      [
+       0.0,
+       5.35908
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "walDiffDecimals": 3,
+ "walField": "balanceWal",
+ "walTolerance": 0.15,
+ "waterfall": {
+  "deal": {
+   "assemblyDisclosures": [
+    "Agency CMO: classes F, S, FA, SA bear the floating, inverse floating or toggle rates the Terms Sheet's table states on their index, within their minimum and maximum rates; a yield table printed by index level is run at each level it prints, and every other run holds the index at the engine's level",
+    "Agency CMO: classes are paid on day 25 of each month from 2023-05-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: dated 2023-04-25, paid 24 days after the period ends)",
+    "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated July 1, 2020, which it incorporates (PDF p. 34, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/FNM_REMIC_Base_20200701.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+    "Agency CMO: classes F, S, FA, SA accrue, as the REMIC Prospectus states, from day 25 of the month before the Distribution Date through day 24 of its month (30 days on 30/360), and are paid on it",
+    "Agency CMO: classes R: the Accrual Period table has no row that covers these, so their first Accrual Period is not stated and runs from closing",
+    "Agency CMO: classes F, S, FA, SA pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
+    "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
+    "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
+    "Agency CMO: Group 1's principal follows its Allocation of Principal (page 9)",
+    "Agency CMO: Group 2's principal follows its Allocation of Principal (page 9)",
+    "Agency CMO: each of the 2 Security Groups pays its own classes from its own collateral (Group 1: 2 classes, $46,604,333.00; Group 2: 2 classes, $48,859,764.00)",
+    "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
+    "Agency CMO: Groups 1, 2 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
+    "Agency CMO: the notionals of classes S, SA follow the classes the Notional Classes table names (page 1)"
+   ],
+   "balanceAtIssuance": 95464097.0,
+   "closingDate": "2023-04-28",
+   "collateralBalance": 95464097.0,
+   "cutoffDate": "2023-04-01",
+   "dealName": "FNMA 2023-018",
+   "dealType": "agency_cmo",
+   "fieldProvenance": {
+    "coupon.F": {
+     "clause": "the class's coupon basis in the capital structure (floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.FA": {
+     "clause": "the class's coupon basis in the capital structure (floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.R": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.S": {
+     "clause": "the class's coupon basis in the capital structure (inverse_floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.SA": {
+     "clause": "the class's coupon basis in the capital structure (inverse_floating; no rate printed)",
+     "page": 1,
+     "source": "read"
+    },
+    "waterfall.excess": {
+     "assumed": "the excess cash flow order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.interest": {
+     "assumed": "the interest order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.loss_allocation": {
+     "assumed": "losses written down in the reverse of the principal order",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.principal": {
+     "assumed": "the principal order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    }
+   },
+   "firstPaymentDate": "2023-05-25",
+   "groupFirstPayDates": null,
+   "interestTreatment": "Guaranteed",
+   "modelGaps": [
+    {
+     "affects": [
+      "principal",
+      "credit_enhancement"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "triggers",
+     "kind": "not_located",
+     "model_has": "the standard trigger pack's AGENCY_FIRST_ACCRUAL_F, AGENCY_FIRST_ACCRUAL_FA, AGENCY_FIRST_ACCRUAL_S, AGENCY_FIRST_ACCRUAL_SA \u2014 no cumulative-loss or delinquency trigger definition was located, so these are market defaults, not the document's covenants"
+    },
+    {
+     "affects": [
+      "interest",
+      "yield"
+     ],
+     "classes": [
+      "S",
+      "SA",
+      "R"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "what the class accrues interest on (the read did not run or did not finish)",
+     "kind": "not_located",
+     "model_has": "the build its name and class type give (the read did not run or did not finish)"
+    }
+   ],
+   "poolInformation": {
+    "loanCount": null,
+    "weightedAverageLTV": null,
+    "weightedAverageOriginalTerm": null,
+    "weightedAverageRemainingTerm": null
+   },
+   "poolStratification": {
+    "pools": [
+     {
+      "aggregateBalance": 46604333.0,
+      "grossApr": 7.955,
+      "group": "1",
+      "originalTermMonths": 357,
+      "poolNum": 1,
+      "remainingTermMonths": 352
+     },
+     {
+      "aggregateBalance": 48859764.0,
+      "grossApr": 7.509,
+      "group": "2",
+      "originalTermMonths": 360,
+      "poolNum": 2,
+      "remainingTermMonths": 357
+     }
+    ]
+   },
+   "scheduledVariables": [
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2023-06-08",
+     "groupNum": 1,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_F"
+    },
+    {
+     "beginDate": "2023-06-09",
+     "endDate": "2100-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_F"
+    },
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2023-06-08",
+     "groupNum": 1,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_S"
+    },
+    {
+     "beginDate": "2023-06-09",
+     "endDate": "2100-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_S"
+    },
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2023-06-08",
+     "groupNum": 2,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_FA"
+    },
+    {
+     "beginDate": "2023-06-09",
+     "endDate": "2100-12-31",
+     "groupNum": 2,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_FA"
+    },
+    {
+     "beginDate": "1900-01-01",
+     "endDate": "2023-06-08",
+     "groupNum": 2,
+     "value": 1.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_SA"
+    },
+    {
+     "beginDate": "2023-06-09",
+     "endDate": "2100-12-31",
+     "groupNum": 2,
+     "value": 0.0,
+     "variableName": "AGENCY_FIRST_ACCRUAL_SA"
+    }
+   ],
+   "tranches": [
+    {
+     "_coverTypes": {
+      "interest": [
+       "FLT"
+      ],
+      "page": 1,
+      "principal": [
+       "PT"
+      ],
+      "printed": "PT/FLT"
+     },
+     "cap": 7.0,
+     "cashflowType": "PI",
+     "classReference": "F",
+     "compounding": "SemiAnnual",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_F') > 0, 5.41815, MIN(MAX(0.85 + 1 * sofr_30avg, 0.85), 7))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2023-05-25",
+     "firstSettleDate": "2023-04-25",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 85.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 0.85,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 46604333.0,
+     "payDay": 25,
+     "payDelay": 0,
+     "subordinationOrder": 0,
+     "trancheName": "F",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "INV",
+       "IO"
+      ],
+      "page": 1,
+      "principal": [
+       "NTL(PT)"
+      ],
+      "printed": "NTL(PT)/INV/IO"
+     },
+     "cap": 6.15,
+     "cashflowType": "IO",
+     "classReference": "S",
+     "compounding": "SemiAnnual",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_S') > 0, 1.58185, MIN(MAX(6.15 + -1 * sofr_30avg, 0), 6.15))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2023-05-25",
+     "firstSettleDate": "2023-04-25",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 615.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 0.0,
+     "groupNum": "1",
+     "kind": "io_strip",
+     "notionalReference": "F",
+     "originalBalance": 46604333.0,
+     "payDay": 25,
+     "payDelay": 0,
+     "resetSlope": -1.0,
+     "subordinationOrder": 1,
+     "trancheName": "S",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FLT"
+      ],
+      "page": 1,
+      "principal": [
+       "PT"
+      ],
+      "printed": "PT/FLT"
+     },
+     "cap": 6.5,
+     "cashflowType": "PI",
+     "classReference": "FA",
+     "compounding": "SemiAnnual",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_FA') > 0, 5.56815, MIN(MAX(1 + 1 * sofr_30avg, 1), 6.5))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2023-05-25",
+     "firstSettleDate": "2023-04-25",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 100.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 1.0,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 48859764.0,
+     "payDay": 25,
+     "payDelay": 0,
+     "subordinationOrder": 2,
+     "trancheName": "FA",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "INV",
+       "IO"
+      ],
+      "page": 1,
+      "principal": [
+       "NTL(PT)"
+      ],
+      "printed": "NTL(PT)/INV/IO"
+     },
+     "cap": 5.5,
+     "cashflowType": "IO",
+     "classReference": "SA",
+     "compounding": "SemiAnnual",
+     "couponFormula": "IF(VAR('AGENCY_FIRST_ACCRUAL_SA') > 0, 0.93185, MIN(MAX(5.5 + -1 * sofr_30avg, 0), 5.5))",
+     "couponType": "Formula",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2023-05-25",
+     "firstSettleDate": "2023-04-25",
+     "fixedCoupon": null,
+     "floaterIndex": "Sofr30Avg",
+     "floaterSpread": 550.0,
+     "floaterSpreadUnit": "percent",
+     "floor": 0.0,
+     "groupNum": "1",
+     "kind": "io_strip",
+     "notionalReference": "FA",
+     "originalBalance": 48859764.0,
+     "payDay": 25,
+     "payDelay": 0,
+     "resetSlope": -1.0,
+     "subordinationOrder": 3,
+     "trancheName": "SA",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "NPR"
+      ],
+      "page": 1,
+      "principal": [
+       "NPR"
+      ],
+      "printed": "NPR/NPR"
+     },
+     "_kindFromName": {
+      "kind": "residual",
+      "reads": [
+       "capital_structure class_type: 'NPR/NPR'"
+      ]
+     },
+     "cashflowType": "PI",
+     "classReference": "R",
+     "compounding": "SemiAnnual",
+     "couponType": "None",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2023-05-25",
+     "fixedCoupon": 0.0,
+     "groupNum": "1",
+     "kind": "residual",
+     "originalBalance": 0.0,
+     "payDay": 25,
+     "subordinationOrder": 4,
+     "trancheName": "R",
+     "trancheType": "Offered"
+    }
+   ],
+   "triggers": [],
+   "unifiedWaterfall": {
+    "executionOrder": [
+     "INTEREST",
+     "PRINCIPAL_SCHEDULED",
+     "PRINCIPAL_UNSCHEDULED",
+     "PRINCIPAL_RECOVERY",
+     "WRITEDOWN"
+    ],
+    "groups": [
+     {
+      "groupNum": "2",
+      "steps": [
+       {
+        "groupNum": 2,
+        "structure": {
+         "children": [
+          {
+           "tranche": "FA",
+           "type": "SINGLE"
+          },
+          {
+           "tranche": "SA",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "INTEREST"
+       },
+       {
+        "default": {
+         "tranche": "FA",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "scheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "FA",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "unscheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "FA",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "recovery",
+        "type": "PRINCIPAL"
+       },
+       {
+        "groupNum": 2,
+        "structure": {
+         "children": [
+          {
+           "tranche": "FA",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "WRITEDOWN"
+       }
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "F",
+         "type": "SINGLE"
+        },
+        {
+         "tranche": "S",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "INTEREST"
+     },
+     {
+      "default": {
+       "tranche": "F",
+       "type": "SINGLE"
+      },
+      "groupNum": 1,
+      "source": "scheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "tranche": "F",
+       "type": "SINGLE"
+      },
+      "groupNum": 1,
+      "source": "unscheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "tranche": "F",
+       "type": "SINGLE"
+      },
+      "groupNum": 1,
+      "source": "recovery",
+      "type": "PRINCIPAL"
+     },
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "F",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "WRITEDOWN"
+     }
+    ]
+   },
+   "walScenarios": {
+    "absPercentages": [
+     0.0,
+     100.0,
+     340.0,
+     449.0,
+     550.0,
+     700.0,
+     900.0,
+     1050.0,
+     1350.0
+    ],
+    "assumptions": {
+     "prepayConvention": "PSA",
+     "zeroPsaLoans": {
+      "statements": [
+       {
+        "groups": [
+         "1"
+        ],
+        "rate_over_certificate_pct": 2.5,
+        "term_months": 360
+       },
+       {
+        "groups": [
+         "2"
+        ],
+        "rate_over_certificate_pct": 2.5,
+        "term_months": 360
+       }
+      ],
+      "status": "read"
+     }
+    },
+    "description": "Annex A yield/WAL sensitivity \u2014 walToMaturity from the to-maturity table, walToCall from the to-redemption-date table",
+    "indexSlices": [
+     {
+      "absPercentages": [
+       50.0,
+       100.0,
+       340.0,
+       449.0,
+       550.0,
+       700.0,
+       900.0,
+       1050.0,
+       1350.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 1.28408,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         5.78125,
+         5.78125,
+         null,
+         5.78125,
+         null,
+         5.78125,
+         5.78125,
+         null,
+         5.78125
+        ],
+        "trancheName": "S",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         92.1,
+         89.8,
+         null,
+         72.7,
+         null,
+         59.9,
+         49.4,
+         null,
+         24.3
+        ]
+       },
+       {
+        "priceToMaturity": [
+         3.59375,
+         3.59375,
+         3.59375,
+         null,
+         3.59375,
+         3.59375,
+         null,
+         3.59375,
+         null
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         135.5,
+         133.5,
+         123.6,
+         null,
+         114.8,
+         108.4,
+         null,
+         93.0,
+         null
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       50.0,
+       100.0,
+       340.0,
+       449.0,
+       550.0,
+       700.0,
+       900.0,
+       1050.0,
+       1350.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 3.28408,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         5.78125,
+         5.78125,
+         null,
+         5.78125,
+         null,
+         5.78125,
+         5.78125,
+         null,
+         5.78125
+        ],
+        "trancheName": "S",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         50.2,
+         47.7,
+         null,
+         29.5,
+         null,
+         15.7,
+         4.2,
+         null,
+         -23.2
+        ]
+       },
+       {
+        "priceToMaturity": [
+         3.59375,
+         3.59375,
+         3.59375,
+         null,
+         3.59375,
+         3.59375,
+         null,
+         3.59375,
+         null
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         64.6,
+         62.3,
+         51.2,
+         null,
+         41.3,
+         34.1,
+         null,
+         16.7,
+         null
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       50.0,
+       100.0,
+       340.0,
+       449.0,
+       550.0,
+       700.0,
+       900.0,
+       1050.0,
+       1350.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 4.56815,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         5.78125,
+         5.78125,
+         null,
+         5.78125,
+         null,
+         5.78125,
+         5.78125,
+         null,
+         5.78125
+        ],
+        "trancheName": "S",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         24.9,
+         22.2,
+         null,
+         2.6,
+         null,
+         -12.5,
+         -25.2,
+         null,
+         -56.0
+        ]
+       },
+       {
+        "priceToMaturity": [
+         3.59375,
+         3.59375,
+         3.59375,
+         null,
+         3.59375,
+         3.59375,
+         null,
+         3.59375,
+         null
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         23.3,
+         20.7,
+         7.9,
+         null,
+         -3.8,
+         -12.5,
+         null,
+         -33.5,
+         null
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       50.0,
+       100.0,
+       340.0,
+       550.0,
+       700.0,
+       1050.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 5.03407,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         3.59375,
+         3.59375,
+         3.59375,
+         3.59375,
+         3.59375,
+         3.59375
+        ],
+        "trancheName": "SA",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         8.4,
+         5.7,
+         -8.0,
+         -20.6,
+         -30.2,
+         -54.2
+        ]
+       }
+      ]
+     },
+     {
+      "absPercentages": [
+       50.0,
+       100.0,
+       449.0,
+       700.0,
+       900.0,
+       1350.0
+      ],
+      "indexName": "Sofr30Avg",
+      "indexRatePct": 5.35908,
+      "tranches": [
+       {
+        "priceToMaturity": [
+         5.78125,
+         5.78125,
+         5.78125,
+         5.78125,
+         5.78125,
+         5.78125
+        ],
+        "trancheName": "S",
+        "walToCall": [],
+        "walToMaturity": [],
+        "yieldToMaturity": [
+         9.2,
+         6.5,
+         -14.2,
+         -30.4,
+         -44.3,
+         -79.4
+        ]
+       }
+      ]
+     }
+    ],
+    "tranches": [
+     {
+      "trancheName": "F",
+      "walToCall": [],
+      "walToMaturity": [
+       21.3,
+       11.5,
+       null,
+       4.0,
+       null,
+       2.7,
+       2.2,
+       null,
+       1.6
+      ]
+     },
+     {
+      "trancheName": "S",
+      "walToCall": [],
+      "walToMaturity": [
+       21.3,
+       11.5,
+       null,
+       4.0,
+       null,
+       2.7,
+       2.2,
+       null,
+       1.6
+      ]
+     },
+     {
+      "trancheName": "FA",
+      "walToCall": [],
+      "walToMaturity": [
+       21.1,
+       11.6,
+       5.1,
+       null,
+       3.5,
+       2.8,
+       null,
+       2.1,
+       null
+      ]
+     },
+     {
+      "trancheName": "SA",
+      "walToCall": [],
+      "walToMaturity": [
+       21.1,
+       11.6,
+       5.1,
+       null,
+       3.5,
+       2.8,
+       null,
+       2.1,
+       null
+      ]
+     }
+    ]
+   }
+  },
+  "projectionDate": "2023-04-28",
+  "settleDate": "2023-04-28"
+ }
+}

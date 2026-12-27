@@ -39,6 +39,14 @@
    "isIo": false,
    "payDelay": 14,
    "startAccrualPeriod": "2015-12-15"
+  },
+  "ZJ": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 14,
+   "startAccrualPeriod": "2015-12-15"
   }
  },
  "scenarios": [
@@ -78,7 +86,8 @@
     "JA": 15.9,
     "JI": 15.9,
     "Z": 27.5,
-    "ZA": 29.7
+    "ZA": 29.7,
+    "ZJ": 27.9
    },
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
@@ -86,9 +95,60 @@
     "JA": 15.902169815592044,
     "JI": 15.902169815592044,
     "Z": 27.549914405758646,
-    "ZA": 29.716620027756672
+    "ZA": 29.716620027756672,
+    "ZJ": 27.906881271959378
    },
    "speed": 0.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 99034000.0,
+      "currentInterestRate": 4.77,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 361,
+      "originalBalance": 99533446.99477239,
+      "originalDate": "2015-08-01",
+      "originalInterestRate": 4.77,
+      "remainingTerm": 357,
+      "serviceFee": 0.77
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 15.78125,
+     "yield": 16.2
+    }
+   },
+   "name": "walToMaturity 100 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "JA": 7.872840248044019,
+    "JI": 7.872840248044043,
+    "Z": 21.47174668569978,
+    "ZA": 27.95815493740494,
+    "ZJ": 22.769821452349156
+   },
+   "speed": 100.0,
    "waterfall": {}
   },
   {
@@ -127,7 +187,14 @@
     "JA": 6.1,
     "JI": 6.1,
     "Z": 16.3,
-    "ZA": 25.4
+    "ZA": 25.4,
+    "ZJ": 18.7
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 15.78125,
+     "yield": 11.3
+    }
    },
    "name": "walToMaturity 175 PSA",
    "prepaymentType": "PSA",
@@ -135,7 +202,8 @@
     "JA": 6.131975054265534,
     "JI": 6.131975054265538,
     "Z": 16.268000836949867,
-    "ZA": 25.411829614308616
+    "ZA": 25.411829614308616,
+    "ZJ": 18.744078182713338
    },
    "speed": 175.0,
    "waterfall": {}
@@ -176,7 +244,8 @@
     "JA": 6.1,
     "JI": 6.1,
     "Z": 11.9,
-    "ZA": 24.1
+    "ZA": 24.1,
+    "ZJ": 15.6
    },
    "name": "walToMaturity 205 PSA",
    "prepaymentType": "PSA",
@@ -184,7 +253,8 @@
     "JA": 6.131975054265534,
     "JI": 6.131975054265533,
     "Z": 11.9129728457565,
-    "ZA": 24.132963675156734
+    "ZA": 24.132963675156734,
+    "ZJ": 15.647699517000655
    },
    "speed": 205.0,
    "waterfall": {}
@@ -225,7 +295,14 @@
     "JA": 6.1,
     "JI": 6.1,
     "Z": 2.5,
-    "ZA": 22.1
+    "ZA": 22.1,
+    "ZJ": 7.7
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 15.78125,
+     "yield": 11.3
+    }
    },
    "name": "walToMaturity 250 PSA",
    "prepaymentType": "PSA",
@@ -233,9 +310,60 @@
     "JA": 6.131975054265534,
     "JI": 6.131975054265541,
     "Z": 2.5316428679871463,
-    "ZA": 22.140929277332095
+    "ZA": 22.140929277332095,
+    "ZJ": 7.695474115871082
    },
    "speed": 250.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 99034000.0,
+      "currentInterestRate": 4.77,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 361,
+      "originalBalance": 99533446.99477239,
+      "originalDate": "2015-08-01",
+      "originalInterestRate": 4.77,
+      "remainingTerm": 357,
+      "serviceFee": 0.77
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 449.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 15.78125,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 449 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "JA": 3.982162319404538,
+    "JI": 3.982162319404538,
+    "Z": 0.9567340255307702,
+    "ZA": 14.802239749595703,
+    "ZJ": 3.874167959541018
+   },
+   "speed": 449.0,
    "waterfall": {}
   },
   {
@@ -274,7 +402,14 @@
     "JA": 3.7,
     "JI": 3.7,
     "Z": 0.9,
-    "ZA": 13.5
+    "ZA": 13.5,
+    "ZJ": 3.4
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 15.78125,
+     "yield": -3.2
+    }
    },
    "name": "walToMaturity 500 PSA",
    "prepaymentType": "PSA",
@@ -282,7 +417,8 @@
     "JA": 3.661033402452653,
     "JI": 3.661033402452659,
     "Z": 0.8557332744615388,
-    "ZA": 13.465532204140857
+    "ZA": 13.465532204140857,
+    "ZJ": 3.4231056942575
    },
    "speed": 500.0,
    "waterfall": {}
@@ -323,15 +459,23 @@
     "JA": 2.7,
     "JI": 2.7,
     "Z": 0.6,
-    "ZA": 0.7
+    "ZA": 0.7,
+    "ZJ": 0.6
+   },
+   "expectedYield": {
+    "JI": {
+     "price": 15.78125,
+     "yield": -17.8
+    }
    },
    "name": "walToMaturity 800 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "JA": 2.684037311868095,
-    "JI": 2.684037311868095,
+    "JA": 2.6840375782164174,
+    "JI": 2.684037578216421,
     "Z": 0.6022464704203044,
-    "ZA": 0.7165772123025559
+    "ZA": 0.7165772123025559,
+    "ZJ": 0.6183639140974587
    },
    "speed": 800.0,
    "waterfall": {}
@@ -351,7 +495,7 @@
     "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 1: 4 classes, $99,034,000.00)",
     "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
     "Agency CMO: Groups 1 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
-    "Agency CMO: MX classes not modelled: combination 1 (not read: text the grammar does not read: 'REMIC Certificates MACR Certificate REMIC Class Original Balance Exchange Proportions(1) MACR Class Maximum Original Balance Exchange Proportions(1) Principal T')",
+    "Agency CMO: the MX classes ZJ are modelled as exchanges of their REMIC classes (Schedule I, page 19), each paid its components' principal and interest",
     "Agency CMO: the notionals of classes JI follow the classes the Notional Classes table names (page 1)"
    ],
    "balanceAtIssuance": 99034000.0,
@@ -360,6 +504,21 @@
    "cutoffDate": "2015-12-01",
    "dealName": "FHLMC 4539",
    "dealType": "agency_cmo",
+   "exchangeShares": [
+    {
+     "exchangeTranche": "ZJ",
+     "shares": [
+      {
+       "shareAmount": 9049000.0,
+       "trancheName": "Z"
+      },
+      {
+       "shareAmount": 1485000.0,
+       "trancheName": "ZA"
+      }
+     ]
+    }
+   ],
    "fieldProvenance": {
     "coupon.JA": {
      "clause": "the class's rate in the capital structure",
@@ -391,6 +550,14 @@
      "page": 1,
      "source": "read"
     },
+    "coupon.ZJ": {
+     "from": "the deal's structure (a class the capital structure does not list)",
+     "source": "derived"
+    },
+    "exchange": {
+     "from": "the class balances (a combination sums to its components)",
+     "source": "derived"
+    },
     "waterfall.excess": {
      "assumed": "the excess cash flow order of the default step-down waterfall",
      "clause": "not found",
@@ -413,6 +580,7 @@
     }
    },
    "firstPaymentDate": "2016-01-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -3772,6 +3940,23 @@
      "subordinationOrder": 5,
      "trancheName": "RS",
      "trancheType": "Offered"
+    },
+    {
+     "_exchangeCombination": 1,
+     "cashflowType": "PI",
+     "classReference": "ZJ",
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2016-01-15",
+     "firstSettleDate": "2015-12-15",
+     "fixedCoupon": 4.0,
+     "groupNum": "1",
+     "originalBalance": 10534000.0,
+     "payDay": 15,
+     "payDelay": 14,
+     "subordinationOrder": 6,
+     "trancheName": "ZJ",
+     "trancheType": "Exchanged"
     }
    ],
    "triggers": [],
@@ -3999,9 +4184,11 @@
    "walScenarios": {
     "absPercentages": [
      0.0,
+     100.0,
      175.0,
      205.0,
      250.0,
+     449.0,
      500.0,
      800.0
     ],
@@ -4027,23 +4214,47 @@
       "walToCall": [],
       "walToMaturity": [
        15.9,
+       null,
        6.1,
        6.1,
        6.1,
+       null,
        3.7,
        2.7
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       15.78125,
+       15.78125,
+       null,
+       15.78125,
+       15.78125,
+       15.78125,
+       15.78125
+      ],
       "trancheName": "JI",
       "walToCall": [],
       "walToMaturity": [
        15.9,
+       null,
        6.1,
        6.1,
        6.1,
+       null,
        3.7,
        2.7
+      ],
+      "yieldToMaturity": [
+       null,
+       16.2,
+       11.3,
+       null,
+       11.3,
+       0.0,
+       -3.2,
+       -17.8
       ]
      },
      {
@@ -4051,9 +4262,11 @@
       "walToCall": [],
       "walToMaturity": [
        27.5,
+       null,
        16.3,
        11.9,
        2.5,
+       null,
        0.9,
        0.6
       ]
@@ -4063,11 +4276,27 @@
       "walToCall": [],
       "walToMaturity": [
        29.7,
+       null,
        25.4,
        24.1,
        22.1,
+       null,
        13.5,
        0.7
+      ]
+     },
+     {
+      "trancheName": "ZJ",
+      "walToCall": [],
+      "walToMaturity": [
+       27.9,
+       null,
+       18.7,
+       15.6,
+       7.7,
+       null,
+       3.4,
+       0.6
       ]
      }
     ]
