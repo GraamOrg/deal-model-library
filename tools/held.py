@@ -91,6 +91,38 @@ def _minus_days_30_360(date: str, days: int) -> str:
     return f"{n // 360:04d}-{n % 360 // 30 + 1:02d}-{n % 30 + 1:02d}"
 
 
+#: LIBOR's last day. From the first reset after it a class on one-month LIBOR is on its statutory
+#: replacement (Regulation ZZ, 12 CFR 253.4): 30-day Average SOFR for a Fannie Mae or Freddie Mac
+#: class (253.4(b)(3)), one-month CME Term SOFR for a Ginnie Mae one (253.4(b)(1)(ii)), each plus
+#: 0.11448% (253.4(c)(2)); its floor, cap and multiplier stand.
+LAST_LIBOR_DATE = "2023-06-30"
+LIBOR_SPREAD = 0.11448
+REPLACEMENT = {"fannie": ("Sofr30Avg", "sofr_30avg"), "freddie": ("Sofr30Avg", "sofr_30avg"),
+               "ginnie": ("TermSofr1M", "term_sofr_1m")}
+
+
+def on_replacement(tranche: dict, model: str) -> None:
+    """A held class on LIBOR as a run after LIBOR's last day pays it. Mutates ``tranche``."""
+    index, formula = tranche.get("floaterIndex"), str(tranche.get("couponFormula") or "")
+    read = set(re.findall(r"\blibor_\w+", formula)) | (
+        {str(index)} if str(index or "").startswith("Libor") else set())
+    if not read:
+        return
+    agency = next((a for a in REPLACEMENT if a in model.split("/")), None)
+    if read - {"libor_1m", "Libor1M"} or agency is None:
+        raise PointerError(f"{model}: class {tranche['trancheName']} is on {', '.join(sorted(read))}, "
+                           "which has no replacement here")
+    member, symbol = REPLACEMENT[agency]
+    if index:
+        tranche["floaterIndex"] = member
+    if formula:
+        tranche["couponFormula"] = re.sub(r"\blibor_1m\b", f"({symbol} + {LIBOR_SPREAD})", formula)
+    if tranche.get("floaterSpread") is not None:  # basis points
+        slope = float(tranche["resetSlope"]) if tranche.get("resetSlope") is not None else 1.0
+        tranche["floaterSpread"] = round(
+            float(tranche["floaterSpread"]) + slope * LIBOR_SPREAD * 100, 8)
+
+
 def cut(held: dict, pointer: dict, first_payment: str, closing: str, cutoff: str) -> dict:
     """The held deal's own model, run on the pointer's groups and classes from the parent's first
     payment date. Pure."""
@@ -150,6 +182,9 @@ def cut(held: dict, pointer: dict, first_payment: str, closing: str, cutoff: str
         if "firstSettleDate" in t:
             paid = f"{first_payment[:7]}-{int(t.get('payDay') or first_payment[8:10]):02d}"
             t["firstSettleDate"] = _minus_days_30_360(paid, 30 + int(t.get("payDelay") or 0))
+    if closing > LAST_LIBOR_DATE:
+        for t in deal["tranches"]:
+            on_replacement(t, who)
     deal["exchangeShares"] = [x for x in deal.get("exchangeShares") or []
                               if x.get("exchangeTranche") in keep]
     deal["triggers"] = [{**v, **({"groupNum": in_run(v["groupNum"])} if "groupNum" in v else {})}

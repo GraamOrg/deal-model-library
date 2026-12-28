@@ -138,6 +138,26 @@ class Held(unittest.TestCase):
         with self.assertRaisesRegex(held.PointerError, "not one deal"):
             resolve(psa, {**CHILD, "triggers": [{"triggerName": "X"}]})
 
+    def test_a_held_libor_class_is_on_its_replacement_after_june_2023(self):
+        child = copy.deepcopy(CHILD)
+        by = {t["trancheName"]: t for t in child["tranches"]}
+        by["IA"].update(couponType="Formula", floaterIndex="Libor1M", floaterSpread=615.0, resetSlope=-1.0,
+                        couponFormula="MIN(MAX(6.15 + -1 * libor_1m, 0), 6.15)")
+        def ia(model, closing):
+            deal = held.cut(child, {**POINTER, "model": model}, "2024-08-25", closing, "2024-07-01")
+            return next(t for t in deal["tranches"] if t["trancheName"] == "IA")
+        t = ia("agency/cmo/fannie/2021/HELD", "2024-07-30")
+        self.assertEqual((t["floaterIndex"], t["floaterSpread"]), ("Sofr30Avg", 603.552))
+        self.assertEqual(t["couponFormula"], "MIN(MAX(6.15 + -1 * (sofr_30avg + 0.11448), 0), 6.15)")
+        self.assertEqual(ia("agency/cmo/ginnie/2021/HELD", "2023-07-28")["floaterIndex"], "TermSofr1M")
+        # Before, it is on LIBOR as printed; a tenor with no replacement here is refused after.
+        self.assertEqual(ia("agency/cmo/fannie/2021/HELD", "2023-06-30"), by["IA"] | {
+            k: ia("agency/cmo/fannie/2021/HELD", "2023-06-30")[k] for k in ("groupNum", "firstPayDate",
+                                                                           "firstSettleDate", "notionalReference")})
+        by["IA"].update(floaterIndex="Libor12M", couponFormula="libor_12m")
+        with self.assertRaises(held.PointerError):
+            ia("agency/cmo/fannie/2021/HELD", "2024-07-30")
+
     def test_a_pointer_outside_the_library_is_refused(self):
         with self.assertRaisesRegex(held.PointerError, "not in the library"):
             held.model_file({"model": "../../etc"})
