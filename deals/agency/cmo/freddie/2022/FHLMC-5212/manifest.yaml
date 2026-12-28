@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2022-03-31
+underlying:
+- agency/cmo/freddie/2017/FHLMC-4652
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2306271/5212oc
@@ -18,8 +20,8 @@ sources:
   pages: 26
 model:
   file: run.json
-  sha256: 4dd69521c4a0b3586ac89249d0bbabe5aa26ddb628a1d7c2bbb56a88405597f6
-  builder_version: harmony-73f82a56a
+  sha256: d23e11ac7f4f7b3d881529a48f76eef4ebefc6b9ef7d0e3b7e7dc1e62f179115
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,6 +33,10 @@ history:
   date: 2026-12-26
   change: Rebuilt with the current reader, which changes the model; the same 44 published figures tie.
   tieout: 44/54
+- version: 3
+  date: 2026-12-28
+  change: 'Group 1, skipped before, runs on the held deal''s own model: FHLMC 4652.'
+  tieout: 49/54
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -50,7 +56,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 54
-    tie: 44
+    tie: 49
     break: 0
-    not_run: 10
+    not_run: 5
   breaks: []

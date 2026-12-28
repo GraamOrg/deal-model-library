@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2022-09-30
+underlying:
+- agency/cmo/freddie/2022/FHLMC-5244
+- agency/cmo/freddie/2022/FHLMC-5254
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2394523/5263oc
@@ -18,8 +21,8 @@ sources:
   pages: 29
 model:
   file: run.json
-  sha256: ee5bdc8c1eae998d1458d7bea362e2321dc298576c9bcbd67798dd9c895272cf
-  builder_version: harmony-a7c2bcda0
+  sha256: 630fc74737b6430090a2cd2891b6b09f3f5e1751ede6145421b7f06105d116c9
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +30,10 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 30/55
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 3, 4, skipped before, run on the held deals'' own model: FHLMC 5244 and FHLMC 5254.'
+  tieout: 55/55
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -39,7 +46,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 55
-    tie: 30
+    tie: 55
     break: 0
-    not_run: 25
+    not_run: 0
   breaks: []

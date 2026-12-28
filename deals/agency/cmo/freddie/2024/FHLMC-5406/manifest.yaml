@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2024-03-28
+underlying:
+- agency/cmo/fannie/2020/FNMA-2020-080
+- agency/cmo/freddie/2021/FHLMC-5073
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2729510/5406oc
@@ -18,8 +21,8 @@ sources:
   pages: 26
 model:
   file: run.json
-  sha256: 63c1c22800b9d9222d2e0d16e8ce5095e5ceaa927065d24eafbfc3ff165f4370
-  builder_version: harmony-681186144
+  sha256: 14dc7d4b8a8d06855e2680cbfcc5c73b51cbf47daa6dab13e15941dceb4afd4e
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +30,10 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 19/44
+- version: 2
+  date: 2026-12-28
+  change: 'Group 3, skipped before, runs on the held deals'' own model: FHLMC 5073 and FNMA 2020-080.'
+  tieout: 29/44
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -39,7 +46,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 44
-    tie: 19
+    tie: 29
     break: 0
-    not_run: 25
+    not_run: 15
   breaks: []

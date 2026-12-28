@@ -54,6 +54,42 @@
     "originalInterestRate": 3.357,
     "remainingTerm": 333,
     "serviceFee": 0.857
+   },
+   {
+    "assetId": "2020-080:GROUP-5",
+    "assetName": "2020-080:GROUP-5",
+    "currentBalance": 68493372.29,
+    "currentInterestRate": 2.89,
+    "dayCount": "30/360",
+    "forbearanceAmt": 0,
+    "groupNum": "2020-080:1",
+    "interestRateType": "FRM",
+    "ioTerm": 0,
+    "isIo": false,
+    "originalAmortizationTerm": 353,
+    "originalBalance": 74568411.98576234,
+    "originalDate": "2020-08-01",
+    "originalInterestRate": 2.89,
+    "remainingTerm": 310,
+    "serviceFee": 0.89
+   },
+   {
+    "assetId": "5073:GROUP-4",
+    "assetName": "5073:GROUP-4",
+    "currentBalance": 38266855.0,
+    "currentInterestRate": 2.912,
+    "dayCount": "30/360",
+    "forbearanceAmt": 0,
+    "groupNum": "5073:1",
+    "interestRateType": "FRM",
+    "ioTerm": 0,
+    "isIo": false,
+    "originalAmortizationTerm": 354,
+    "originalBalance": 41543985.96601689,
+    "originalDate": "2020-09-01",
+    "originalInterestRate": 2.912,
+    "remainingTerm": 312,
+    "serviceFee": 0.912
    }
   ],
   "projectionDate": "2024-03-28",
@@ -64,6 +100,14 @@
  "description": "FHLMC 5406: every column of the published tables, posted exactly as Graam's tie-out posted it. expectedWal / expectedYield are the printed tables; referenceWal is what Graam's run of the same request gave.",
  "graamflowsRun": 1,
  "pricing": {
+  "IA": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": true,
+   "payDelay": 24,
+   "startAccrualPeriod": "2024-03-25"
+  },
   "IO": {
    "addAccrued": true,
    "compounding": "SemiAnnual",
@@ -105,6 +149,7 @@
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 14.596883447427281,
     "IO": 15.956909445433023,
     "PO": 15.956909445433023
    },
@@ -145,6 +190,7 @@
    "name": "walToMaturity 50 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 11.249192004377171,
     "IO": 12.063723371858956,
     "PO": 12.06372337185897
    },
@@ -185,6 +231,7 @@
    "name": "walToMaturity 75 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 9.972680591750008,
     "IO": 10.610108890075292,
     "PO": 10.610108890075304
    },
@@ -211,6 +258,7 @@
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 8.896614886067,
     "IO": 9.399796959954957,
     "PO": 9.399796959954973
    },
@@ -237,6 +285,7 @@
    "name": "walToMaturity 160 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 6.927955483765198,
     "IO": 7.224986776909355,
     "PO": 7.2249867769093585
    },
@@ -264,6 +313,7 @@
    "name": "walToMaturity 184 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 6.323290603804658,
     "IO": 6.568132399285105,
     "PO": 6.568132399285097
    },
@@ -291,6 +341,7 @@
    "name": "walToMaturity 207 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 5.818133403578336,
     "IO": 6.023644195954975,
     "PO": 6.023644195954978
    },
@@ -331,6 +382,7 @@
    "name": "walToMaturity 250 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 5.0307698637004306,
     "IO": 5.1829628537102534,
     "PO": 5.18296285371024
    },
@@ -357,6 +409,7 @@
    "name": "walToMaturity 300 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 4.311986569323775,
     "IO": 4.424161876548813,
     "PO": 4.424161876548813
    },
@@ -400,6 +453,7 @@
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
+    "IA": 3.2935387394138833,
     "IO": 3.3630723665541185,
     "PO": 3.363072366554132
    },
@@ -417,17 +471,14 @@
      "2": [
       "AB",
       "AL"
-     ],
-     "3": [
-      "IA"
      ]
     },
     "modelled": [
-     "1"
+     "1",
+     "3"
     ],
     "refused": {
-     "2": "Group 2 is backed by underlying certificates (5250 MA (60.56782334%), 5255 AM (87.61533222%)): 0 of its 2 underlying trusts tie their own supplements; 5250 is not modelled: Group 1's Allocation of Principal was not read (no terminal phrase: 'to the PAC Classes, until reduced to their Aggregate Scheduled Principal Balance for that Distribution Date, as follows: WD(1) 30.94724 12\u2026); Group 2: Group 2: its Assets are Multiclass Assets and PCs together, which are not read; Group 3 is backed by underlying certificates (classes of another trust, paid by that trust's waterfall); 5255: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used",
-     "3": "Group 3 is backed by underlying certificates (2020-080 DI (19.6748677%), 5073 CI (33.33333333%)): 0 of its 2 underlying trusts tie their own supplements; 2020-080: its own supplement's tie-out is partly (run fn-arch-12), so its cashflows are not used; 5073: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used"
+     "2": "Group 2 is backed by underlying certificates (5250 MA (60.56782334%), 5255 AM (87.61533222%)): 1 of its 2 underlying trusts tie their own supplements; 5250: its finished model does not run the held class MA, so its cashflows are not used"
     }
    },
    "assemblyDisclosures": [
@@ -435,19 +486,30 @@
     "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
     "Agency CMO: Group 1's principal follows its Allocation of Principal (page 4)",
-    "Agency CMO: each of the 1 Security Groups pays its own classes from its own collateral (Group 1: 2 classes, $68,683,475.88)",
+    "Agency CMO: Group 3's principal follows its Allocation of Principal (page 4)",
+    "Agency CMO: each of the 2 Security Groups pays its own classes from its own collateral (Group 1: 2 classes, $68,683,475.88; Group 3: 1 classes, $19,673,699.00)",
     "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
+    "Agency CMO: Group 3 is paid from 2020-080 DI (19.6748677%): 2020-080 modelled whole on its own 1 collateral lines, aged to its classes' 2024-03 balances in Fannie Mae's class factor file",
+    "Agency CMO: 2020-080 aged: Group 1's mortgages at the WA rate, remaining term and loan age the parent prints",
+    "Agency CMO: Group 3 is paid from 5073 CI (33.33333333%): 5073 modelled whole on its own 1 collateral lines, aged to its classes' 2024-03 balances in Freddie Mac's class factor file",
+    "Agency CMO: 5073 aged: Group 1's mortgages at the WA rate, remaining term and loan age the parent prints",
     "Agency CMO: Groups 1 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
     "Agency CMO: the notionals of classes IO follow the classes the Notional Classes table names (page 4)",
-    "Agency CMO: modelled in Group 1 of 3; Group 2 is not modelled: Group 2 is backed by underlying certificates (5250 MA (60.56782334%), 5255 AM (87.61533222%)): 0 of its 2 underlying trusts tie their own supplements; 5250 is not modelled: Group 1's Allocation of Principal was not read (no terminal phrase: 'to the PAC Classes, until reduced to their Aggregate Scheduled Principal Balance for that Distribution Date, as follows: WD(1) 30.94724 12\u2026); Group 2: Group 2: its Assets are Multiclass Assets and PCs together, which are not read; Group 3 is backed by underlying certificates (classes of another trust, paid by that trust's waterfall); 5255: its tie-out (run fh-arch-13) is of an earlier build of it; it is re-run first, so its cashflows are not used; Group 3 is not modelled: Group 3 is backed by underlying certificates (2020-080 DI (19.6748677%), 5073 CI (33.33333333%)): 0 of its 2 underlying trusts tie their own supplements; 2020-080: its own supplement's tie-out is partly (run fn-arch-12), so its cashflows are not used; 5073: its own supplement's tie-out is partly (run fh-arch-13), so its cashflows are not used; MX Class A exchanges classes of Group 2, which is not modelled"
+    "Agency CMO: the notionals of classes IA follow their group's Trust Assets, as the Notional Classes table states (page 4)",
+    "Agency CMO: modelled in Groups 1, 3 of 3; Group 2 is not modelled: Group 2 is backed by underlying certificates (5250 MA (60.56782334%), 5255 AM (87.61533222%)): 1 of its 2 underlying trusts tie their own supplements; 5250: its finished model does not run the held class MA, so its cashflows are not used; MX Class A exchanges classes of Group 2, which is not modelled"
    ],
-   "balanceAtIssuance": 68683476.0,
+   "balanceAtIssuance": 88357175.0,
    "closingDate": "2024-03-28",
-   "collateralBalance": 68683476.0,
+   "collateralBalance": 88357175.0,
    "cutoffDate": "2024-03-01",
    "dealName": "FHLMC 5406",
    "dealType": "agency_cmo",
    "fieldProvenance": {
+    "coupon.IA": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
     "coupon.IO": {
      "clause": "the class's rate in the capital structure",
      "page": 1,
@@ -495,6 +557,7 @@
      ],
      "classes": [
       "IO",
+      "IA",
       "R"
      ],
      "document_says": {
@@ -605,6 +668,37 @@
     {
      "_coverTypes": {
       "interest": [
+       "FIX",
+       "IO"
+      ],
+      "page": 1,
+      "principal": [
+       "SC",
+       "NTL(PT)"
+      ],
+      "printed": "SC/NTL(PT)/FIX/IO"
+     },
+     "_initialCoupon": 2.0,
+     "cashflowType": "IO",
+     "classReference": "IA",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2024-04-25",
+     "firstSettleDate": "2024-03-01",
+     "fixedCoupon": 2.0,
+     "groupNum": "1",
+     "kind": "io_strip",
+     "originalBalance": 19673698.0,
+     "payDay": 25,
+     "payDelay": 24,
+     "subordinationOrder": 2,
+     "trancheName": "IA",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
        "NPR"
       ],
       "page": 1,
@@ -631,7 +725,7 @@
      "originalBalance": 0.0,
      "payDay": 25,
      "payDelay": 24,
-     "subordinationOrder": 2,
+     "subordinationOrder": 3,
      "trancheName": "R",
      "trancheType": "Offered"
     }
@@ -645,7 +739,104 @@
      "PRINCIPAL_RECOVERY",
      "WRITEDOWN"
     ],
-    "groups": [],
+    "groups": [
+     {
+      "groupNum": "2",
+      "steps": [
+       {
+        "groupNum": 2,
+        "structure": {
+         "children": [
+          {
+           "tranche": "IA",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "INTEREST"
+       },
+       {
+        "default": {
+         "tranche": "IA",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "scheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "IA",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "unscheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "IA",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "recovery",
+        "type": "PRINCIPAL"
+       },
+       {
+        "groupNum": 2,
+        "structure": {
+         "children": [
+          {
+           "tranche": "IA",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "WRITEDOWN"
+       }
+      ],
+      "underlying": [
+       {
+        "collateralGroups": {
+         "5": "2020-080:1"
+        },
+        "currentBalances": {
+         "DI": 51370029.02,
+         "DT": 68493372.29
+        },
+        "factorMonth": "2024-03",
+        "holdings": [
+         {
+          "class": "DI",
+          "fraction": 0.196748677006
+         }
+        ],
+        "model": "agency/cmo/fannie/2020/FNMA-2020-080",
+        "modelSha256": "26f5f115dd90d2896ca1c923c9c9d0c8ab95a5167ed835699a7e976da37ae698"
+       },
+       {
+        "collateralGroups": {
+         "4": "5073:1"
+        },
+        "currentBalances": {
+         "C": 38266855.0,
+         "CI": 28700141.25
+        },
+        "factorMonth": "2024-03",
+        "holdings": [
+         {
+          "class": "CI",
+          "fraction": 0.33333333333299997
+         }
+        ],
+        "model": "agency/cmo/freddie/2021/FHLMC-5073",
+        "modelSha256": "0694a6c81cc09545e160a9dfdfbdad06e30695468576abeae98839e640f5bd3a"
+       }
+      ]
+     }
+    ],
     "steps": [
      {
       "groupNum": 1,
@@ -894,6 +1085,9 @@
      }
     ]
    }
+  },
+  "output": {
+   "underlyingDeals": false
   },
   "projectionDate": "2024-03-28",
   "settleDate": "2024-03-28"

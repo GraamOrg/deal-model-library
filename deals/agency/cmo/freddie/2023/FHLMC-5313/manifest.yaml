@@ -11,6 +11,11 @@ classification:
 offering:
   type: agency
   closing_date: 2023-05-31
+underlying:
+- agency/cmo/freddie/2013/FHLMC-4182
+- agency/cmo/freddie/2013/FHLMC-4219
+- agency/cmo/freddie/2017/FHLMC-4746
+- agency/cmo/freddie/2018/FHLMC-4841
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2523783/5313oc
@@ -18,8 +23,8 @@ sources:
   pages: 25
 model:
   file: run.json
-  sha256: 2689214afe0cd061db265ba0bc6769faae5a3c6a2f7795a9f375fcd17e9bb85d
-  builder_version: harmony-73f82a56a
+  sha256: 8797b3444c21c7de9417139eb6e2e8ab01f33606a4e993b9060c2c56c643ce34
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,6 +36,11 @@ history:
   date: 2026-12-26
   change: Rebuilt with the current reader, which changes the model; the same 5 published figures tie.
   tieout: 5/20
+- version: 3
+  date: 2026-12-28
+  change: 'Groups 2, 3, 4, skipped before, run on the held deals'' own model: FHLMC 4182 and FHLMC 4219
+    and FHLMC 4746 and FHLMC 4841.'
+  tieout: 20/20
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -43,7 +53,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 20
-    tie: 5
+    tie: 20
     break: 0
-    not_run: 15
+    not_run: 0
   breaks: []

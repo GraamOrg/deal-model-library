@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: FHLMC-5287
+name: FHLMC 5287
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2022
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2022-12-30
+underlying:
+- agency/cmo/freddie/2020/FHLMC-4968
+- agency/cmo/freddie/2020/FHLMC-5036
+- agency/cmo/freddie/2020/FHLMC-5067
+- agency/cmo/freddie/2021/FHLMC-5072
+- agency/cmo/freddie/2021/FHLMC-5080
+- agency/cmo/freddie/2021/FHLMC-5107
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2428716/5287OC
+  sha256: d8086c00384b5bc0329b58b13359e06350608f07a237229610fdd74c3a51831a
+  pages: 23
+model:
+  file: run.json
+  sha256: 5c3ae90f80ac9f03526519d3fcda5b0972386c2aa3d9bda56c026e6aba9b32e9
+  builder_version: harmony-1d4c1ae14
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-28
+  change: Initial model.
+  tieout: 20/20
+tieout:
+  status: tied
+  as_of: 2026-12-28
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 20
+    tie: 20
+    break: 0
+    not_run: 0
+  breaks: []
