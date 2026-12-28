@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CSAIL-2020-C19
+name: CSAIL 2020-C19 Commercial Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: csail
+  vintage: 2020
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2020-03-30
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1803702/000153949720000606/n2039_424b2-x10.htm
+  sha256: 20dafbaf9acf18b0397e97be1dcb8dd0e9136b09b9b23e07477a5a156f716ea4
+model:
+  file: run.json
+  sha256: 1870038c0f72858f8677b2ea71b3855f527eed0df6f730eaba001c2293185ad5
+  builder_version: harmony-ffd30b7b1
+  engine: graam-flows
+  engine_version: 2026.12.27-be878fb
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 35/35
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.27-be878fb
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 35
+    tie: 35
+    break: 0
+    not_run: 0
+  breaks: []
