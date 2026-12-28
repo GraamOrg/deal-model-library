@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: GNMA-2021-048
+name: GNMA 2021-048
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2021
+  collateral:
+  - multifamily
+offering:
+  type: agency
+  closing_date: 2021-03-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Mar24-048.pdf
+  sha256: 5b84d9ab6342ddee29aa62707daf25e54561c18be6433bf3defaefdb2529c9d7
+  pages: 41
+model:
+  file: run.json
+  sha256: c3cc807db866835550a053786ce3e502033e77d23bf30bfbca3c89035420382b
+  builder_version: harmony-cd2bf7651
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-28
+  change: Initial model.
+  tieout: 80/80
+notes:
+- class: FT
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AT
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-28
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 80
+    tie: 80
+    break: 0
+    not_run: 0
+  breaks: []
