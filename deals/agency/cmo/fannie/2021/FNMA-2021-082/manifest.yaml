@@ -1,0 +1,55 @@
+schema_version: 1
+deal_id: FNMA-2021-082
+name: FNMA 2021-082
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-11-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2256585/FNM_2021-082_SUPPLEMENT
+  sha256: 854c53a83f7abd34411c5029e5e1eb151e2d7c9cfb63f348e571c75cef9ab0b9
+  pages: 61
+model:
+  file: run.json
+  sha256: 48585db8e2fff2f8b721cc0cc22a8b308b8521ee6ef6012308f4b8fbdf78cae0
+  builder_version: harmony-2537297e4
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-28
+  change: Initial model.
+  tieout: 332/397
+notes:
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: SA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-28
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 397
+    tie: 332
+    break: 0
+    not_run: 65
+  breaks: []
