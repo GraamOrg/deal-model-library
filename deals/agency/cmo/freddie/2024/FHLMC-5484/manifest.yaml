@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2024-11-29
+underlying:
+- agency/cmo/freddie/2016/FHLMC-4623
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2846653/5484OC
@@ -18,8 +20,8 @@ sources:
   pages: 33
 model:
   file: run.json
-  sha256: e22a7fd108f1a8b17c75c20c81d2a4dba8f4953c749773e77d6ee2feb9e5ca6b
-  builder_version: harmony-73f82a56a
+  sha256: 5cf59c69047c352fe8ecd4dd1685000dabb1b544cfa26e722332ddf799d267b8
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,6 +33,10 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 128 published figures tie, 80 in the version before.'
   tieout: 128/133
+- version: 3
+  date: 2026-12-28
+  change: 'Group 4, skipped before, runs on the held deal''s own model: FHLMC 4623.'
+  tieout: 133/133
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -56,7 +62,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 133
-    tie: 128
+    tie: 133
     break: 0
-    not_run: 5
+    not_run: 0
   breaks: []

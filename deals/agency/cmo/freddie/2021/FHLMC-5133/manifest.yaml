@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2021-07-30
+underlying:
+- agency/cmo/freddie/2019/FHLMC-4870
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2179316/5133oc
@@ -18,8 +20,8 @@ sources:
   pages: 37
 model:
   file: run.json
-  sha256: ba6971943e7263d50987f041732cfef6fa4b9736e601df5d19e502b070b74029
-  builder_version: harmony-73f82a56a
+  sha256: 94ace9447927051d6ff475d2632b163820f3bdc05d9a857a157bb33d99ba30f2
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,6 +33,10 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 175 published figures tie, 150 in the version before.'
   tieout: 175/185
+- version: 3
+  date: 2026-12-28
+  change: 'Group 5, skipped before, runs on the held deal''s own model: FHLMC 4870.'
+  tieout: 180/185
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -43,7 +49,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 185
-    tie: 175
+    tie: 180
     break: 0
-    not_run: 10
+    not_run: 5
   breaks: []

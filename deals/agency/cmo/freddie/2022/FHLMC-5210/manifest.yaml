@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2022-03-31
+underlying:
+- agency/cmo/fannie/2017/FNMA-2017-004
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2306258/5210oc
@@ -18,8 +20,8 @@ sources:
   pages: 49
 model:
   file: run.json
-  sha256: f68ae780b5d29c622cd9eb3c4c6999c7887c38bfd7cf98042876821df00215ba
-  builder_version: harmony-73f82a56a
+  sha256: c232dd8fbe4e26a09575eecd9b960951b581cbb483ef2843f8e50f71df8896b6
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +29,10 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 199/209
+- version: 2
+  date: 2026-12-28
+  change: 'Group 3, skipped before, runs on the held deal''s own model: FNMA 2017-004.'
+  tieout: 204/209
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -39,7 +45,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 209
-    tie: 199
+    tie: 204
     break: 0
-    not_run: 10
+    not_run: 5
   breaks: []

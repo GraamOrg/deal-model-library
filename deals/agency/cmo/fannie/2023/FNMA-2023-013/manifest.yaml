@@ -11,6 +11,13 @@ classification:
 offering:
   type: agency
   closing_date: 2023-03-31
+underlying:
+- agency/cmo/fannie/2013/FNMA-2013-013
+- agency/cmo/fannie/2013/FNMA-2013-067
+- agency/cmo/fannie/2013/FNMA-2013-095
+- agency/cmo/fannie/2013/FNMA-2013-139
+- agency/cmo/fannie/2020/FNMA-2020-075
+- agency/cmo/fannie/2020/FNMA-2020-081
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2465503/FNM_2023-013_SUPPLEMENT
@@ -18,8 +25,8 @@ sources:
   pages: 22
 model:
   file: run.json
-  sha256: cd4d3ed535057544e19c3b4422a31dd7f8d1d2e49596258992ca10e9b39d6759
-  builder_version: harmony-b68507cd4
+  sha256: b6cb5192553602bc708f505ec6977e1bb2e8efbcc972cb152bcb72d21f66c426
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +34,15 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 24/42
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 1, 4, skipped before, run on the held deals'' own model: FNMA 2013-013 and FNMA 2013-067
+    and FNMA 2013-095 and FNMA 2013-139 and FNMA 2020-075 and FNMA 2020-081.'
+  tieout: 66/66
+notes:
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +54,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 42
-    tie: 24
+    cells: 66
+    tie: 66
     break: 0
-    not_run: 18
+    not_run: 0
   breaks: []

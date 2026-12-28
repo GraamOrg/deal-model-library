@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2021-01-29
+underlying:
+- agency/cmo/freddie/2020/FHLMC-5021
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2089415/5075oc
@@ -18,8 +20,8 @@ sources:
   pages: 35
 model:
   file: run.json
-  sha256: 4c73eaf1d9004c29ad0351ec35a044051ccece5a1da79431a282df37abbfe7b4
-  builder_version: harmony-8d47388cd
+  sha256: 0cfacde478302c504db5ed68b2bd678e50da912005f001042d5c0f07abc19acf
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -33,6 +35,10 @@ history:
     those printed characteristics at the deal''s own aging convention, which ties all 15 Group 3 cells
     (PZ 200% PSA 9.312 vs 9.3) and moves no other cell.'
   tieout: 105/105
+- version: 2
+  date: 2026-12-28
+  change: 'Group 3, skipped before, runs on the held deal''s own model: FHLMC 5021.'
+  tieout: 125/125
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -44,8 +50,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 105
-    tie: 105
+    cells: 125
+    tie: 125
     break: 0
     not_run: 0
   breaks: []

@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2024-01-31
+underlying:
+- agency/cmo/fannie/2013/FNMA-2013-013
+- agency/cmo/fannie/2016/FNMA-2016-026
+- agency/cmo/fannie/2016/FNMA-2016-035
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2675191/FNM_2024-004_SUPPLEMENT
@@ -18,8 +22,8 @@ sources:
   pages: 30
 model:
   file: run.json
-  sha256: ceff1a7766d503284a7c260d2650115c0305cb67f821c6350b89a42f5f2e048f
-  builder_version: harmony-b68507cd4
+  sha256: f585ac7665f026ffa5a9a3f5e19ebd50b58d3a5815e766cd19abb05e7539e1f8
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +31,15 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 48/60
+- version: 2
+  date: 2026-12-28
+  change: 'Group 2, skipped before, runs on the held deals'' own model: FNMA 2013-013 and FNMA 2016-026
+    and FNMA 2016-035.'
+  tieout: 98/98
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +51,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 60
-    tie: 48
+    cells: 98
+    tie: 98
     break: 0
-    not_run: 12
+    not_run: 0
   breaks: []

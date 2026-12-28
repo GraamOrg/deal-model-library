@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2020-11-30
+underlying:
+- agency/cmo/fannie/2019/FNMA-2019-054
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2059987/FNM_2020-090_SUPPLEMENT
@@ -18,8 +20,8 @@ sources:
   pages: 38
 model:
   file: run.json
-  sha256: f5b2a1238b8fab77541e72102ed8b905a93e240d369a4d1b49bd7df2b59fc91f
-  builder_version: harmony-d47dbc4fb
+  sha256: 99f628f79a7b302ec6acfed17eadd89a07d2653ce0f17171418eed7298cf787e
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +29,10 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 142/222
+- version: 2
+  date: 2026-12-28
+  change: 'Group 4, skipped before, runs on the held deal''s own model: FNMA 2019-054.'
+  tieout: 274/274
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +44,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 222
-    tie: 142
+    cells: 274
+    tie: 274
     break: 0
-    not_run: 80
+    not_run: 0
   breaks: []

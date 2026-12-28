@@ -11,6 +11,12 @@ classification:
 offering:
   type: agency
   closing_date: 2023-06-30
+underlying:
+- agency/cmo/fannie/2020/FNMA-2020-056
+- agency/cmo/fannie/2020/FNMA-2020-057
+- agency/cmo/fannie/2020/FNMA-2020-070
+- agency/cmo/fannie/2020/FNMA-2020-099
+- agency/cmo/fannie/2021/FNMA-2021-007
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2538211/FNM_2023-029_SUPPLEMENT
@@ -18,8 +24,8 @@ sources:
   pages: 26
 model:
   file: run.json
-  sha256: 922fb12d68a78ea2ab070ac4fbdc70a82fce4848d0dff8f607fcc08b354dfc2e
-  builder_version: harmony-b68507cd4
+  sha256: aeea26f66f24c366cd1cabc6c10716f678e5adbb905090432ba9730478b05f82
+  builder_version: harmony-1d4c1ae14
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +33,11 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 24/120
+- version: 2
+  date: 2026-12-28
+  change: 'Group 4, skipped before, runs on the held deals'' own model: FNMA 2020-056 and FNMA 2020-057
+    and FNMA 2020-070 and FNMA 2020-099 and FNMA 2021-007.'
+  tieout: 162/168
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +49,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 120
-    tie: 24
+    cells: 168
+    tie: 162
     break: 0
-    not_run: 96
+    not_run: 6
   breaks: []
