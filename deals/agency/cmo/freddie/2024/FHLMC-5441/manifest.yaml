@@ -12,6 +12,8 @@ offering:
   type: agency
   closing_date: 2024-07-31
 underlying:
+- agency/cmo/freddie/2020/FHLMC-4983
+- agency/cmo/freddie/2021/FHLMC-5080
 - agency/cmo/freddie/2024/FHLMC-5417
 - agency/cmo/freddie/2024/FHLMC-5422
 sources:
@@ -21,8 +23,8 @@ sources:
   pages: 44
 model:
   file: run.json
-  sha256: 75004891639a13dca5dc428d304db8d74d07c0cf566ae3ab056508acdbfb9f82
-  builder_version: harmony-1d4c1ae14
+  sha256: 1e1897668099bf92fb609c2afe64cfa8afe71345a6351e71e9a6cb7c8820ae80
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -34,6 +36,11 @@ history:
   date: 2026-12-28
   change: 'Group 8, skipped before, runs on the held deals'' own model: FHLMC 5417 and FHLMC 5422.'
   tieout: 201/250
+- version: 3
+  date: 2026-12-28
+  change: 'Groups 8, 9, skipped before, run on the held deals'' own model: FHLMC 4983 and FHLMC 5080 and
+    FHLMC 5417 and FHLMC 5422.'
+  tieout: 211/250
 notes:
 - class: AF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -68,7 +75,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 250
-    tie: 201
+    tie: 211
     break: 0
-    not_run: 49
+    not_run: 39
   breaks: []
