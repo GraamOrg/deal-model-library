@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: STACR-2020-HQA5
+name: Freddie Mac STACR REMIC Trust 2020-HQA5
+classification:
+  sector: agency
+  subsector: crt
+  shelf: stacr
+  vintage: 2020
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2020-11-20
+sources:
+- kind: private-placement-memorandum
+  url: https://capitalmarkets.freddiemac.com/crt/docs/legal-documents/stacr/stacr-2020-hqa5/stacr-2020-hqa5-ppm-final.pdf
+  sha256: f79a7ecd59aeb964a719710e58df8bcc9290a8bf02e746f4475c1a1bdbe32d4e
+  pages: 292
+model:
+  file: run.json
+  sha256: 9f264c2b0f3fcf1451aabbe71b773dccb6b66ec5bea37518d46b65e696b32628
+  builder_version: harmony-a33e31199+primitives-a0bd8305a+crt-loop
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 8060/8712
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 8712
+    tie: 8060
+    break: 0
+    not_run: 652
+  breaks: []
