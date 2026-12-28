@@ -33,6 +33,10 @@ DEALS = Path(__file__).resolve().parent.parent / "deals"
 FIELDS = {"model", "modelSha256", "factorMonth", "collateralGroups", "currentBalances",
           "holdings", "subgroup"}
 GROUP = "GROUP_"
+#: What a model says of its document and its tables, not of what it pays. A held model's scenarios
+#: may differ here (a table's speeds in CPR beside others in PSA) and be one deal.
+NOTES = ("walScenarios", "poolStratification", "pool", "fieldProvenance", "agencyCoverage",
+         "modelGaps", "assemblyDisclosures")
 
 
 class PointerError(ValueError):
@@ -95,8 +99,7 @@ def cut(held: dict, pointer: dict, first_payment: str, closing: str, cutoff: str
         if subs & set(pointer["collateralGroups"]):
             raise PointerError(f"{who}: a held group paid by subgroup is not run from a pointer")
     deal = copy.deepcopy(held)
-    for key in ("groupFirstPayDates", "collateralSubgroups", "walScenarios", "poolStratification",
-                "pool", "fieldProvenance", "agencyCoverage", "modelGaps", "assemblyDisclosures"):
+    for key in ("groupFirstPayDates", "collateralSubgroups", *NOTES):
         deal.pop(key, None)
     wf = deal["unifiedWaterfall"]
     bodies = {str(g["groupNum"]): g for g in wf.get("groups") or []}
@@ -181,7 +184,7 @@ def resolve(deal: dict, deals: Path = DEALS) -> dict:
         sha = hashlib.sha256(text).hexdigest()
         if sha != e.get("modelSha256"):
             raise PointerError(f"held deal {e['model']} has changed since this model was tied on it")
-        stated = list(deals_of(json.loads(text)))
+        stated = [{k: v for k, v in d.items() if k not in NOTES} for d in deals_of(json.loads(text))]
         if not stated or any(d != stated[0] for d in stated[1:]):
             raise PointerError(f"held deal {e['model']} is not one deal in every scenario")
         number = {g: str(i) for i, g in enumerate(

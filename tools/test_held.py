@@ -118,6 +118,24 @@ class Held(unittest.TestCase):
                 held.resolve(parent, Path(tmp))
             self.assertIn("has changed", held.problems(run, [POINTER["model"]], Path(tmp))[0])
 
+    def test_a_held_models_scenarios_may_differ_only_in_what_they_say_of_the_tables(self):
+        def resolve(*deals):
+            with tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp) / POINTER["model"]
+                folder.mkdir(parents=True)
+                text = json.dumps({"waterfall": {}, "scenarios": [{"waterfall": {"deal": d}} for d in deals]})
+                (folder / "run.json").write_text(text)
+                pointer = {**POINTER, "modelSha256": hashlib.sha256(text.encode()).hexdigest()}
+                return held.resolve({"firstPaymentDate": "2024-08-25", "closingDate": "2024-07-30",
+                                     "cutoffDate": "2024-07-01",
+                                     "unifiedWaterfall": {"steps": [], "underlying": [pointer]}}, Path(tmp))
+        psa = {**CHILD, "walScenarios": {"prepayConvention": "PSA"}}
+        cpr = {**CHILD, "walScenarios": {"prepayConvention": "CPR"}}
+        entry = resolve(psa, cpr)["unifiedWaterfall"]["underlying"][0]
+        self.assertNotIn("walScenarios", entry["deal"])
+        with self.assertRaisesRegex(held.PointerError, "not one deal"):
+            resolve(psa, {**CHILD, "triggers": [{"triggerName": "X"}]})
+
     def test_a_pointer_outside_the_library_is_refused(self):
         with self.assertRaisesRegex(held.PointerError, "not in the library"):
             held.model_file({"model": "../../etc"})
