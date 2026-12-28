@@ -18,6 +18,7 @@ underlying:
 - agency/cmo/fannie/2021/FNMA-2021-049
 - agency/cmo/fannie/2021/FNMA-2021-063
 - agency/cmo/fannie/2021/FNMA-2021-092
+- agency/cmo/freddie/2021/FHLMC-5180
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2351671/FNM_2022-040_SUPPLEMENT
@@ -25,8 +26,8 @@ sources:
   pages: 29
 model:
   file: run.json
-  sha256: 27091e6aefb5dcadee8f79b0028d2a0cfab2c3d47a47414c6216200e5930bb9b
-  builder_version: harmony-1d4c1ae14
+  sha256: 91016adbca2065a2a31fdbe0ec8e197ebbb350b4c312ceb057523b9715aea368
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -43,6 +44,11 @@ history:
   date: 2026-12-28
   change: Tied again on the new model of FNMA-2021-063, which it holds.
   tieout: 188/212
+- version: 4
+  date: 2026-12-28
+  change: 'Groups 2, 3, 4, skipped before, run on the held deals'' own model: FHLMC 5180 and FNMA 2020-056
+    and FNMA 2021-032 and FNMA 2021-035 and FNMA 2021-049 and FNMA 2021-063 and FNMA 2021-092.'
+  tieout: 200/212
 notes:
 - class: PF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -59,7 +65,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 212
-    tie: 188
+    tie: 200
     break: 0
-    not_run: 24
+    not_run: 12
   breaks: []

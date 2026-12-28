@@ -12,7 +12,11 @@ offering:
   type: agency
   closing_date: 2022-11-30
 underlying:
+- agency/cmo/freddie/2020/FHLMC-5008
+- agency/cmo/freddie/2020/FHLMC-5068
+- agency/cmo/freddie/2021/FHLMC-5071
 - agency/cmo/freddie/2021/FHLMC-5080
+- agency/cmo/freddie/2021/FHLMC-5082
 - agency/cmo/freddie/2021/FHLMC-5162
 sources:
 - kind: offering-circular-supplement
@@ -21,8 +25,8 @@ sources:
   pages: 23
 model:
   file: run.json
-  sha256: 784e51e5b19b8561ca3b8a645d5342ec0035628880889107f8cdc34bbe4bd1d4
-  builder_version: harmony-1d4c1ae14
+  sha256: c757ad6f659d40d4d0a2fcc312d9b291fb522eadb206e05c5eae92112c1d8c86
+  builder_version: harmony-f784d4669
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -30,6 +34,11 @@ history:
   date: 2026-12-28
   change: Initial model.
   tieout: 10/20
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 1, 2, skipped before, run on the held deals'' own model: FHLMC 5008 and FHLMC 5068 and
+    FHLMC 5071 and FHLMC 5080 and FHLMC 5082 and FHLMC 5162.'
+  tieout: 20/20
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -42,7 +51,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 20
-    tie: 10
+    tie: 20
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []

@@ -1,0 +1,985 @@
+{
+ "calcCollateral": {
+  "assets": [
+   {
+    "assetId": "2021-011:GROUP-5",
+    "assetName": "2021-011:GROUP-5",
+    "currentBalance": 25536348.4,
+    "currentInterestRate": 4.045,
+    "dayCount": "30/360",
+    "forbearanceAmt": 0,
+    "groupNum": "2021-011:1",
+    "interestRateType": "FRM",
+    "ioTerm": 0,
+    "isIo": false,
+    "originalAmortizationTerm": 404,
+    "originalBalance": 32469784.21155478,
+    "originalDate": "2011-07-01",
+    "originalInterestRate": 4.045,
+    "remainingTerm": 261,
+    "serviceFee": 0.545
+   },
+   {
+    "assetId": "2022-012:GROUP-11",
+    "assetName": "2022-012:GROUP-11",
+    "currentBalance": 102748702.72,
+    "currentInterestRate": 4.604,
+    "dayCount": "30/360",
+    "forbearanceAmt": 0,
+    "groupNum": "2022-012:1",
+    "interestRateType": "FRM",
+    "ioTerm": 0,
+    "isIo": false,
+    "originalAmortizationTerm": 309,
+    "originalBalance": 157749718.23309577,
+    "originalDate": "2010-10-01",
+    "originalInterestRate": 4.604,
+    "remainingTerm": 157,
+    "serviceFee": 0.604
+   },
+   {
+    "assetId": "2020-071:GROUP-12",
+    "assetName": "2020-071:GROUP-12",
+    "currentBalance": 67129850.04,
+    "currentInterestRate": 3.911,
+    "dayCount": "30/360",
+    "forbearanceAmt": 0,
+    "groupNum": "2020-071:1",
+    "interestRateType": "FRM",
+    "ioTerm": 0,
+    "isIo": false,
+    "originalAmortizationTerm": 356,
+    "originalBalance": 71178718.08693412,
+    "originalDate": "2020-06-01",
+    "originalInterestRate": 3.911,
+    "remainingTerm": 320,
+    "serviceFee": 0.411
+   }
+  ],
+  "projectionDate": "2023-06-30",
+  "settleDate": "2023-06-30"
+ },
+ "collateralDate": "2023-06-01",
+ "dealName": "FNMA 2023-033",
+ "description": "FNMA 2023-033: every column of the published tables, posted exactly as Graam's tie-out posted it. expectedWal / expectedYield are the printed tables; referenceWal is what Graam's run of the same request gave.",
+ "graamflowsRun": 1,
+ "pricing": {
+  "A": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 24,
+   "startAccrualPeriod": "2023-06-25"
+  },
+  "B": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 24,
+   "startAccrualPeriod": "2023-06-25"
+  },
+  "C": {
+   "addAccrued": true,
+   "compounding": "SemiAnnual",
+   "dayCount": "30/360 SIA",
+   "isIo": false,
+   "payDelay": 24,
+   "startAccrualPeriod": "2023-06-25"
+  }
+ },
+ "scenarios": [
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 0.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 12.5,
+    "B": 7.2,
+    "BZ": 26.0,
+    "C": 15.6
+   },
+   "name": "walToMaturity 0 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 12.474589422188622,
+    "B": 7.220982164876199,
+    "C": 15.634189284208237
+   },
+   "speed": 0.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 100.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 8.1,
+    "B": 5.5,
+    "BZ": 20.8,
+    "C": 9.3
+   },
+   "name": "walToMaturity 100 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 8.129534685710658,
+    "B": 5.5489428533429965,
+    "C": 9.311873021851735
+   },
+   "speed": 100.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 150.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 6.7,
+    "B": 4.9,
+    "C": 7.5
+   },
+   "name": "walToMaturity 150 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 6.7338287942057065,
+    "B": 4.9004982362923535,
+    "C": 7.479773008045802
+   },
+   "speed": 150.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 200.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "BZ": 15.7
+   },
+   "name": "walToMaturity 200 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 5.666140600861911,
+    "B": 4.34924122432966,
+    "C": 6.14931539245162
+   },
+   "speed": 200.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 250.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 4.8,
+    "B": 3.9,
+    "C": 5.2
+   },
+   "name": "walToMaturity 250 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 4.836430131925574,
+    "B": 3.8787439615302612,
+    "C": 5.158741715424822
+   },
+   "speed": 250.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 300.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 4.2,
+    "B": 3.5,
+    "BZ": 12.1,
+    "C": 4.4
+   },
+   "name": "walToMaturity 300 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 4.181280211695386,
+    "B": 3.4754338898426607,
+    "C": 4.403042623320884
+   },
+   "speed": 300.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 400.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "BZ": 9.7
+   },
+   "name": "walToMaturity 400 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 3.22765167479629,
+    "B": 2.82750987247454,
+    "C": 3.3425914873708735
+   },
+   "speed": 400.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 450.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "A": 2.9,
+    "B": 2.6,
+    "C": 3.0
+   },
+   "name": "walToMaturity 450 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 2.8738697489823735,
+    "B": 2.5660158846767382,
+    "C": 2.960070623911431
+   },
+   "speed": 450.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 600.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedWal": {
+    "BZ": 6.9
+   },
+   "name": "walToMaturity 600 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "A": 2.1103295263507227,
+    "B": 1.9584224590620738,
+    "C": 2.151535510638582
+   },
+   "speed": 600.0,
+   "waterfall": {}
+  }
+ ],
+ "walDiffDecimals": 3,
+ "walField": "balanceWal",
+ "walTolerance": 0.15,
+ "waterfall": {
+  "deal": {
+   "agencyCoverage": {
+    "classes": {
+     "1": [
+      "BZ"
+     ]
+    },
+    "modelled": [
+     "2",
+     "3",
+     "4"
+    ],
+    "refused": {
+     "1": "Group 1 is backed by underlying certificates, and its Allocation of Principal allocates no Accrual Amount of BZ"
+    }
+   },
+   "assemblyDisclosures": [
+    "Agency CMO: classes are paid on day 25 of each month from 2023-07-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: from 2023-06-01, paid 24 days after the period ends)",
+    "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated May 1, 2023, which it incorporates (PDF p. 30, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/FNM_REMIC_Base_20230501.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
+    "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
+    "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
+    "Agency CMO: Group 2's principal follows its Allocation of Principal (page 10)",
+    "Agency CMO: Group 3's principal follows its Allocation of Principal (page 10)",
+    "Agency CMO: Group 4's principal follows its Allocation of Principal (page 10)",
+    "Agency CMO: each of the 3 Security Groups pays its own classes from its own collateral (Group 2: 1 classes, $25,536,348.40; Group 3: 1 classes, $16,513,578.39; Group 4: 1 classes, $26,228,503.43)",
+    "Agency CMO: the collateral is the stated pool; prepayment penalties paid to an IO class, the PLD default curve and stepped payment schedules are not modelled. Under the guaranty a class takes no loss, but a run with a loss severity writes the classes down: run it with none",
+    "Agency CMO: Group 2 is paid from 2021-011 BK (100%): 2021-011 modelled whole on its own 1 collateral lines, aged to its classes' 2023-06 balances in Fannie Mae's class factor file",
+    "Agency CMO: 2021-011 aged: Group 1's mortgages at the WA rate, remaining term and loan age the parent prints",
+    "Agency CMO: Group 2 is paid from 2021-011 KI (50%): 2021-011 modelled whole on its own 1 collateral lines, aged to its classes' 2023-06 balances in Fannie Mae's class factor file",
+    "Agency CMO: 2021-011 aged: Group 1's mortgages at the WA rate, remaining term and loan age the parent prints",
+    "Agency CMO: Group 3 is paid from 2022-012 KI (5.357270477%): 2022-012 modelled whole on its own 1 collateral lines, aged to its classes' 2023-06 balances in Fannie Mae's class factor file",
+    "Agency CMO: 2022-012 aged: Group 1's mortgages at the WA rate, remaining term and loan age the parent prints",
+    "Agency CMO: Group 3 is paid from 2022-012 KL (16.07181206%): 2022-012 modelled whole on its own 1 collateral lines, aged to its classes' 2023-06 balances in Fannie Mae's class factor file",
+    "Agency CMO: 2022-012 aged: Group 1's mortgages at the WA rate, remaining term and loan age the parent prints",
+    "Agency CMO: Group 4 is paid from 2020-071 CA (39.07129751%): 2020-071 modelled whole on its own 1 collateral lines, aged to its classes' 2023-06 balances in Fannie Mae's class factor file",
+    "Agency CMO: 2020-071 aged: Group 1's mortgages at the WA rate, remaining term and loan age the parent prints",
+    "Agency CMO: Group 4 is paid from 2020-071 CI (39.07129793%): 2020-071 modelled whole on its own 1 collateral lines, aged to its classes' 2023-06 balances in Fannie Mae's class factor file",
+    "Agency CMO: 2020-071 aged: Group 1's mortgages at the WA rate, remaining term and loan age the parent prints",
+    "Agency CMO: classes BZ print decrement rows but are not in the deal (no Schedule I combination is read, so an MX class the cover does not list is not modelled): their printed rows are not run",
+    "Agency CMO: modelled in Groups 2, 3, 4 of 4; Group 1 is not modelled: Group 1 is backed by underlying certificates, and its Allocation of Principal allocates no Accrual Amount of BZ"
+   ],
+   "balanceAtIssuance": 68278430.0,
+   "closingDate": "2023-06-30",
+   "collateralBalance": 68278430.0,
+   "cutoffDate": "2023-06-01",
+   "dealName": "FNMA 2023-033",
+   "dealType": "agency_cmo",
+   "fieldProvenance": {
+    "coupon.A": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.B": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.C": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "coupon.R": {
+     "clause": "the class's rate in the capital structure",
+     "page": 1,
+     "source": "read"
+    },
+    "waterfall.excess": {
+     "assumed": "the excess cash flow order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.interest": {
+     "assumed": "the interest order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.loss_allocation": {
+     "assumed": "losses written down in the reverse of the principal order",
+     "clause": "not found",
+     "source": "defaulted"
+    },
+    "waterfall.principal": {
+     "assumed": "the principal order of the default step-down waterfall",
+     "clause": "not found",
+     "source": "defaulted"
+    }
+   },
+   "firstPaymentDate": "2023-07-25",
+   "groupFirstPayDates": null,
+   "interestTreatment": "Guaranteed",
+   "modelGaps": [
+    {
+     "affects": [
+      "interest",
+      "yield"
+     ],
+     "classes": [
+      "R"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "what the class accrues interest on (the read did not run or did not finish)",
+     "kind": "not_located",
+     "model_has": "the build its name and class type give (the read did not run or did not finish)"
+    }
+   ],
+   "poolInformation": {
+    "loanCount": null,
+    "weightedAverageLTV": null,
+    "weightedAverageOriginalTerm": null,
+    "weightedAverageRemainingTerm": null
+   },
+   "poolStratification": {
+    "pools": [
+     {
+      "aggregateBalance": 68278430,
+      "grossApr": null,
+      "nextPaymentDate": "2023-07-25",
+      "originalTermMonths": 360,
+      "poolNum": 1,
+      "remainingTermMonths": 360
+     }
+    ]
+   },
+   "scheduledVariables": [],
+   "tranches": [
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX"
+      ],
+      "page": 1,
+      "principal": [
+       "SC",
+       "PT"
+      ],
+      "printed": "SC/PT/FIX"
+     },
+     "_initialCoupon": 3.5,
+     "cashflowType": "PI",
+     "classReference": "A",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2023-07-25",
+     "firstSettleDate": "2023-06-01",
+     "fixedCoupon": 3.5,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 25536348.0,
+     "payDay": 25,
+     "payDelay": 24,
+     "subordinationOrder": 0,
+     "trancheName": "A",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX"
+      ],
+      "page": 1,
+      "principal": [
+       "SC",
+       "PT"
+      ],
+      "printed": "SC/PT/FIX"
+     },
+     "_initialCoupon": 4.0,
+     "cashflowType": "PI",
+     "classReference": "B",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2023-07-25",
+     "firstSettleDate": "2023-06-01",
+     "fixedCoupon": 4.0,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 16513578.0,
+     "payDay": 25,
+     "payDelay": 24,
+     "subordinationOrder": 1,
+     "trancheName": "B",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "FIX"
+      ],
+      "page": 1,
+      "principal": [
+       "SC",
+       "PT"
+      ],
+      "printed": "SC/PT/FIX"
+     },
+     "_initialCoupon": 3.5,
+     "cashflowType": "PI",
+     "classReference": "C",
+     "couponFormula": null,
+     "couponType": "Fixed",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2023-07-25",
+     "firstSettleDate": "2023-06-01",
+     "fixedCoupon": 3.5,
+     "groupNum": "1",
+     "kind": "funded_note",
+     "originalBalance": 26228503.0,
+     "payDay": 25,
+     "payDelay": 24,
+     "subordinationOrder": 2,
+     "trancheName": "C",
+     "trancheType": "Offered"
+    },
+    {
+     "_coverTypes": {
+      "interest": [
+       "NPR"
+      ],
+      "page": 1,
+      "principal": [
+       "NPR"
+      ],
+      "printed": "NPR/NPR"
+     },
+     "_kindFromName": {
+      "kind": "residual",
+      "reads": [
+       "capital_structure class_type: 'NPR/NPR'"
+      ]
+     },
+     "cashflowType": "PI",
+     "classReference": "R",
+     "couponType": "None",
+     "dayCount": "30/360 SIA",
+     "firstPayDate": "2023-07-25",
+     "firstSettleDate": "2023-06-01",
+     "fixedCoupon": 0.0,
+     "groupNum": "1",
+     "kind": "residual",
+     "originalBalance": 0.0,
+     "payDay": 25,
+     "payDelay": 24,
+     "subordinationOrder": 3,
+     "trancheName": "R",
+     "trancheType": "Offered"
+    }
+   ],
+   "triggers": [],
+   "unifiedWaterfall": {
+    "executionOrder": [
+     "INTEREST",
+     "PRINCIPAL_SCHEDULED",
+     "PRINCIPAL_UNSCHEDULED",
+     "PRINCIPAL_RECOVERY",
+     "WRITEDOWN"
+    ],
+    "groups": [
+     {
+      "groupNum": "2",
+      "steps": [
+       {
+        "groupNum": 2,
+        "structure": {
+         "children": [
+          {
+           "tranche": "B",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "INTEREST"
+       },
+       {
+        "default": {
+         "tranche": "B",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "scheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "B",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "unscheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "B",
+         "type": "SINGLE"
+        },
+        "groupNum": 2,
+        "source": "recovery",
+        "type": "PRINCIPAL"
+       },
+       {
+        "groupNum": 2,
+        "structure": {
+         "children": [
+          {
+           "tranche": "B",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "WRITEDOWN"
+       }
+      ],
+      "underlying": [
+       {
+        "collateralGroups": {
+         "6": "2022-012:1"
+        },
+        "currentBalances": {
+         "K": 102748702.72,
+         "KI": 77061526.46,
+         "KL": 102748702.72
+        },
+        "factorMonth": "2023-06",
+        "holdings": [
+         {
+          "class": "KI",
+          "fraction": 0.05357270476640404
+         }
+        ],
+        "model": "agency/cmo/fannie/2022/FNMA-2022-012",
+        "modelSha256": "d6803085b6febf8887b02e50a340094837ef9348d6f07003828414c7080a1aaa",
+        "subgroup": "3NTL"
+       },
+       {
+        "collateralGroups": {
+         "6": "2022-012:1"
+        },
+        "currentBalances": {
+         "K": 102748702.72,
+         "KI": 77061526.46,
+         "KL": 102748702.72
+        },
+        "factorMonth": "2023-06",
+        "holdings": [
+         {
+          "class": "KL",
+          "fraction": 0.16071812058563853
+         }
+        ],
+        "model": "agency/cmo/fannie/2022/FNMA-2022-012",
+        "modelSha256": "d6803085b6febf8887b02e50a340094837ef9348d6f07003828414c7080a1aaa",
+        "subgroup": "3PRIN"
+       }
+      ]
+     },
+     {
+      "groupNum": "3",
+      "steps": [
+       {
+        "groupNum": 3,
+        "structure": {
+         "children": [
+          {
+           "tranche": "C",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "INTEREST"
+       },
+       {
+        "default": {
+         "tranche": "C",
+         "type": "SINGLE"
+        },
+        "groupNum": 3,
+        "source": "scheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "C",
+         "type": "SINGLE"
+        },
+        "groupNum": 3,
+        "source": "unscheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "tranche": "C",
+         "type": "SINGLE"
+        },
+        "groupNum": 3,
+        "source": "recovery",
+        "type": "PRINCIPAL"
+       },
+       {
+        "groupNum": 3,
+        "structure": {
+         "children": [
+          {
+           "tranche": "C",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "SEQ"
+        },
+        "type": "WRITEDOWN"
+       }
+      ],
+      "underlying": [
+       {
+        "collateralGroups": {
+         "12": "2020-071:1"
+        },
+        "currentBalances": {
+         "CA": 67129850.04,
+         "CI": 47949892.38
+        },
+        "factorMonth": "2023-06",
+        "holdings": [
+         {
+          "class": "CA",
+          "fraction": 0.3907129751016619
+         }
+        ],
+        "model": "agency/cmo/fannie/2020/FNMA-2020-071",
+        "modelSha256": "e984deb50bb21c716ef9a683192dd7b8737ac12978cada66e4ec65b85e99750f",
+        "subgroup": "4PRIN"
+       },
+       {
+        "collateralGroups": {
+         "12": "2020-071:1"
+        },
+        "currentBalances": {
+         "CA": 67129850.04,
+         "CI": 47949892.38
+        },
+        "factorMonth": "2023-06",
+        "holdings": [
+         {
+          "class": "CI",
+          "fraction": 0.39071297928234017
+         }
+        ],
+        "model": "agency/cmo/fannie/2020/FNMA-2020-071",
+        "modelSha256": "e984deb50bb21c716ef9a683192dd7b8737ac12978cada66e4ec65b85e99750f",
+        "subgroup": "4NTL"
+       }
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "A",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "INTEREST"
+     },
+     {
+      "default": {
+       "tranche": "A",
+       "type": "SINGLE"
+      },
+      "groupNum": 1,
+      "source": "scheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "tranche": "A",
+       "type": "SINGLE"
+      },
+      "groupNum": 1,
+      "source": "unscheduled",
+      "type": "PRINCIPAL"
+     },
+     {
+      "default": {
+       "tranche": "A",
+       "type": "SINGLE"
+      },
+      "groupNum": 1,
+      "source": "recovery",
+      "type": "PRINCIPAL"
+     },
+     {
+      "groupNum": 1,
+      "structure": {
+       "children": [
+        {
+         "tranche": "A",
+         "type": "SINGLE"
+        }
+       ],
+       "type": "SEQ"
+      },
+      "type": "WRITEDOWN"
+     }
+    ],
+    "underlying": [
+     {
+      "collateralGroups": {
+       "5": "2021-011:1"
+      },
+      "currentBalances": {
+       "BK": 25536348.4,
+       "BT": 25536348.4,
+       "KI": 14592198.54
+      },
+      "factorMonth": "2023-06",
+      "holdings": [
+       {
+        "class": "BK",
+        "fraction": 1.0
+       }
+      ],
+      "model": "agency/cmo/fannie/2021/FNMA-2021-011",
+      "modelSha256": "6387209ce8b422aee0766f53d1b7e35dcc2931194775ac005e7f3f0f31f885b5",
+      "subgroup": "2PRIN"
+     },
+     {
+      "collateralGroups": {
+       "5": "2021-011:1"
+      },
+      "currentBalances": {
+       "BK": 25536348.4,
+       "BT": 25536348.4,
+       "KI": 14592198.54
+      },
+      "factorMonth": "2023-06",
+      "holdings": [
+       {
+        "class": "KI",
+        "fraction": 0.5
+       }
+      ],
+      "model": "agency/cmo/fannie/2021/FNMA-2021-011",
+      "modelSha256": "6387209ce8b422aee0766f53d1b7e35dcc2931194775ac005e7f3f0f31f885b5",
+      "subgroup": "2NTL"
+     }
+    ]
+   },
+   "walScenarios": {
+    "absPercentages": [
+     0.0,
+     100.0,
+     150.0,
+     200.0,
+     250.0,
+     300.0,
+     400.0,
+     450.0,
+     600.0
+    ],
+    "assumptions": {
+     "prepayConvention": "PSA"
+    },
+    "description": "Annex A yield/WAL sensitivity \u2014 walToMaturity from the to-maturity table, walToCall from the to-redemption-date table",
+    "tranches": [
+     {
+      "trancheName": "BZ",
+      "walToCall": [],
+      "walToMaturity": [
+       26.0,
+       20.8,
+       null,
+       15.7,
+       null,
+       12.1,
+       9.7,
+       null,
+       6.9
+      ]
+     },
+     {
+      "trancheName": "A",
+      "walToCall": [],
+      "walToMaturity": [
+       12.5,
+       8.1,
+       6.7,
+       null,
+       4.8,
+       4.2,
+       null,
+       2.9,
+       null
+      ]
+     },
+     {
+      "trancheName": "B",
+      "walToCall": [],
+      "walToMaturity": [
+       7.2,
+       5.5,
+       4.9,
+       null,
+       3.9,
+       3.5,
+       null,
+       2.6,
+       null
+      ]
+     },
+     {
+      "trancheName": "C",
+      "walToCall": [],
+      "walToMaturity": [
+       15.6,
+       9.3,
+       7.5,
+       null,
+       5.2,
+       4.4,
+       null,
+       3.0,
+       null
+      ]
+     }
+    ]
+   }
+  },
+  "output": {
+   "underlyingDeals": false
+  },
+  "projectionDate": "2023-06-30",
+  "settleDate": "2023-06-30"
+ }
+}

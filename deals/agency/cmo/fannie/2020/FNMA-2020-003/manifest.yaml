@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2020-01-31
+underlying:
+- agency/cmo/fannie/2012/FNMA-2012-126
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/1915190/FNM_2020-003_SUPPLEMENT
@@ -18,8 +20,8 @@ sources:
   pages: 24
 model:
   file: run.json
-  sha256: b8c55e5af3c01caba31f204386314dd9915cd825bffe246befcc29592927a4ff
-  builder_version: harmony-d47dbc4fb
+  sha256: 986f61e56b4e6ca2a5279ada266a7588fac1afb7a8c888d0abd514df65833bff
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +29,10 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 160/167
+- version: 2
+  date: 2026-12-28
+  change: 'Group 5, skipped before, runs on the held deal''s own model: FNMA 2012-126.'
+  tieout: 182/182
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +44,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 167
-    tie: 160
+    cells: 182
+    tie: 182
     break: 0
-    not_run: 7
+    not_run: 0
   breaks: []

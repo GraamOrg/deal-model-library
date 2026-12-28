@@ -1,0 +1,56 @@
+schema_version: 1
+deal_id: FNMA-2023-048
+name: FNMA 2023-048
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2023
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2023-09-29
+underlying:
+- agency/cmo/fannie/2013/FNMA-2013-018
+- agency/cmo/fannie/2013/FNMA-2013-053
+- agency/cmo/fannie/2013/FNMA-2013-055
+- agency/cmo/fannie/2019/FNMA-2019-069
+- agency/cmo/fannie/2019/FNMA-2019-071
+- agency/cmo/fannie/2019/FNMA-2019-081
+- agency/cmo/fannie/2020/FNMA-2020-046
+- agency/cmo/fannie/2020/FNMA-2020-056
+- agency/cmo/fannie/2021/FNMA-2021-049
+- agency/cmo/fannie/2021/FNMA-2021-092
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2624552/FNM_2023-048_SUPPLEMENT
+  sha256: 776e28f5f65f607bfc6a1351a8a02f1c85096f6fdd059dfb7b02a8af6f6e791c
+  pages: 23
+model:
+  file: run.json
+  sha256: 8e6d7f150ee10a63d0c4362de5356fbe4dade7b38df8c990b5f0f500055b2b2a
+  builder_version: harmony-eeb1886f7
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-28
+  change: Initial model.
+  tieout: 103/138
+tieout:
+  status: tied
+  as_of: 2026-12-28
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 138
+    tie: 103
+    break: 0
+    not_run: 35
+  breaks: []

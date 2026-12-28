@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2024-05-31
+underlying:
+- agency/cmo/freddie/2024/FHLMC-5386
+- agency/cmo/freddie/2024/FHLMC-5400
+- agency/cmo/freddie/2024/FHLMC-5408
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2758033/5421OC
@@ -18,8 +22,8 @@ sources:
   pages: 41
 model:
   file: run.json
-  sha256: 7b250d08911b7f50cbe346d622fc3bf0ac2c7fee93a4657aeb49787feac1f147
-  builder_version: harmony-a7c2bcda0
+  sha256: c3a9ae433abec626b8271cec55cc4a4903b46a03aed4f06d4986f29cc28a5f5d
+  builder_version: harmony-eeb1886f7
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +31,21 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 70/85
+- version: 2
+  date: 2026-12-28
+  change: 'Group 7, skipped before, runs on the held deals'' own model: FHLMC 5386 and FHLMC 5400 and
+    FHLMC 5408.'
+  tieout: 112/122
+notes:
+- class: EF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +57,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 85
-    tie: 70
+    cells: 122
+    tie: 112
     break: 0
-    not_run: 15
+    not_run: 10
   breaks: []

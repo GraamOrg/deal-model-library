@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2025-11-28
+underlying:
+- agency/cmo/fannie/2025/FNMA-2025-007
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/3047601/FNM_2025-103_SUPPLEMENT
@@ -18,8 +20,8 @@ sources:
   pages: 24
 model:
   file: run.json
-  sha256: 36317101396d2450d67ea820566377cb15df6409a96caab3a9b508aa0866d940
-  builder_version: harmony-b68507cd4
+  sha256: 715fa4c5fa7d3b92ae4478cff3bda2ec34b7f33da854069a8662bab5c391d51d
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +29,17 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 42/70
+- version: 2
+  date: 2026-12-28
+  change: 'Group 1, skipped before, runs on the held deal''s own model: FNMA 2025-007.'
+  tieout: 147/252
+notes:
+- class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: DF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +51,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 70
-    tie: 42
+    cells: 252
+    tie: 147
     break: 0
-    not_run: 28
+    not_run: 105
   breaks: []

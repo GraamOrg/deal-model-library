@@ -11,6 +11,18 @@ classification:
 offering:
   type: agency
   closing_date: 2024-09-30
+underlying:
+- agency/cmo/fannie/2012/FNMA-2012-118
+- agency/cmo/fannie/2013/FNMA-2013-058
+- agency/cmo/fannie/2013/FNMA-2013-066
+- agency/cmo/fannie/2013/FNMA-2013-079
+- agency/cmo/fannie/2013/FNMA-2013-083
+- agency/cmo/fannie/2013/FNMA-2013-092
+- agency/cmo/fannie/2013/FNMA-2013-110
+- agency/cmo/fannie/2013/FNMA-2013-122
+- agency/cmo/fannie/2014/FNMA-2014-005
+- agency/cmo/fannie/2014/FNMA-2014-014
+- agency/cmo/fannie/2014/FNMA-2014-018
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2815986/FNM_2024-071_SUPPLEMENT
@@ -18,8 +30,8 @@ sources:
   pages: 23
 model:
   file: run.json
-  sha256: 03a89497a4ce35dfdbf04bbb489e0d2765f4683f4026d6c464e855418fd45f91
-  builder_version: harmony-b68507cd4
+  sha256: c65f488b68de7902ea52eb6456f32afd0ace9a67ae5c73f87fa90d7e5632dd0f
+  builder_version: harmony-eeb1886f7
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +39,12 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 50/57
+- version: 2
+  date: 2026-12-28
+  change: 'Group 3, skipped before, runs on the held deals'' own model: FNMA 2012-118 and FNMA 2013-058
+    and FNMA 2013-066 and FNMA 2013-079 and FNMA 2013-083 and FNMA 2013-092 and FNMA 2013-110 and FNMA
+    2013-122 and FNMA 2014-005 and FNMA 2014-014 and FNMA 2014-018.'
+  tieout: 69/69
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +56,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 57
-    tie: 50
+    cells: 69
+    tie: 69
     break: 0
-    not_run: 7
+    not_run: 0
   breaks: []
