@@ -11,6 +11,13 @@ classification:
 offering:
   type: agency
   closing_date: 2022-06-30
+underlying:
+- agency/cmo/fannie/2012/FNMA-2012-111
+- agency/cmo/fannie/2019/FNMA-2019-015
+- agency/cmo/fannie/2019/FNMA-2019-024
+- agency/cmo/fannie/2022/FNMA-2022-022
+- agency/cmo/freddie/2022/FHLMC-5225
+- agency/cmo/freddie/2022/FHLMC-5226
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2351670/FNM_2022-041_SUPPLEMENT
@@ -18,8 +25,8 @@ sources:
   pages: 26
 model:
   file: run.json
-  sha256: d1ee80c684965514554b443b4a47775bd154266cd3698efdd2c114fe05e8eefe
-  builder_version: harmony-af8ca647f
+  sha256: d11b938cc2074408a39e1e9d5ed37759002be0b3b093133e8d50d33cf82842ae
+  builder_version: harmony-0c3ca5ee0
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,13 +34,18 @@ history:
   date: 2026-12-25
   change: Initial model.
   tieout: 150/210
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 3, 4, 5, skipped before, run on the held deals'' own model: FHLMC 5225 and FHLMC 5226
+    and FNMA 2012-111 and FNMA 2019-015 and FNMA 2019-024 and FNMA 2022-022.'
+  tieout: 210/210
 notes:
 - class: JF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-28
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -43,7 +55,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 210
-    tie: 150
+    tie: 210
     break: 0
-    not_run: 60
+    not_run: 0
   breaks: []
