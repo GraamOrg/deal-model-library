@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: FNMA-2020-060
+name: FNMA 2020-060
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2020
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2020-08-31
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/2013218/FNM_2020-060_SUPPLEMENT
+  sha256: d19407bb774d14f81034a82dc0242621165b40e074399648fb07859e15327f56
+  pages: 38
+model:
+  file: run.json
+  sha256: 11f21b18a0415b9585e723547c213e9650a1a5317ebf76aa0e5cf47ea41d8c62
+  builder_version: harmony-481353d0c
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-28
+  change: Initial model.
+  tieout: 151/189
+notes:
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: IO
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-28
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 189
+    tie: 151
+    break: 0
+    not_run: 38
+  breaks: []
