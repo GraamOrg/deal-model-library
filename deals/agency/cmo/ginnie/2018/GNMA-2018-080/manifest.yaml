@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2018-06-29
+underlying:
+- agency/cmo/ginnie/2017/GNMA-2017-125
+- agency/cmo/ginnie/2018/GNMA-2018-021
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2018Jun22-080.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 29
 model:
   file: run.json
-  sha256: 8a80cf76182a79d59efefe927305ef9a815ece0264534731c69acf1edc82f78a
-  builder_version: harmony-0b5e325cf
+  sha256: 2721dce4c99d79620cf72b4a9ac1e57f12f66c6e13bb9d13d823aa426f7cb46b
+  builder_version: harmony-3c40e71de
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +30,20 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 20/72
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 2, 3, skipped before, run on the held deals'' own model: GNMA 2017-125 and GNMA 2018-021.'
+  tieout: 72/72
+notes:
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: CA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: CB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -39,7 +56,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 72
-    tie: 20
+    tie: 72
     break: 0
-    not_run: 52
+    not_run: 0
   breaks: []

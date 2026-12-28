@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2022-02-28
+underlying:
+- agency/cmo/fannie/2022/FNMA-2022-007
+- agency/cmo/freddie/2022/FHLMC-5189
+- agency/cmo/freddie/2022/FHLMC-5198
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2289167/5202oc
@@ -18,8 +22,8 @@ sources:
   pages: 86
 model:
   file: run.json
-  sha256: 4c9a17769cadab1f191adf7b4c13e13a7f3aecfa9701f51a26564327373e62fd
-  builder_version: harmony-fd2b66f2b
+  sha256: 06aa7ea7b233b91316b3913d883a187734407a615bbc7a2b8e3fd68b199ef12f
+  builder_version: harmony-3c40e71de
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,13 +31,18 @@ history:
   date: 2026-12-25
   change: Initial model.
   tieout: 497/502
+- version: 2
+  date: 2026-12-28
+  change: 'Group 7, skipped before, runs on the held deals'' own model: FHLMC 5189 and FHLMC 5198 and
+    FNMA 2022-007.'
+  tieout: 502/502
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-28
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -43,7 +52,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 502
-    tie: 497
+    tie: 502
     break: 0
-    not_run: 5
+    not_run: 0
   breaks: []
