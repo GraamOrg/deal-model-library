@@ -23,7 +23,7 @@ offering:
   type: agency                         # taxonomy.yaml offering_types
   closing_date: 2025-07-30
 
-underlying:                            # deals this one is backed by (a re-REMIC's parents)
+underlying:                            # deals this one holds classes of (docs/gate.md)
   - agency/cmo/ginnie/2025/GNMA-2025-076
 
 sources:                               # the public documents the model was built from

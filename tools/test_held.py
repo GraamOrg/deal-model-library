@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""tools/held.py on a small deal: `python3 tools/test_held.py` (tools/ci.sh runs it)."""
+import copy
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import held
+
+
+def step(kind, group, *classes):
+    return {"type": kind, "groupNum": group, "structure": [{"tranche": c} for c in classes]}
+
+
+def tranche(name, group, balance, **more):
+    return {"trancheName": name, "groupNum": str(group), "originalBalance": balance,
+            "firstPayDate": "2021-07-25", "firstSettleDate": "2021-06-01", "payDelay": 24,
+            "payDay": 25, **more}
+
+
+CHILD = {
+    "dealName": "HELD", "closingDate": "2021-06-30", "cutoffDate": "2021-06-01",
+    "firstPaymentDate": "2021-07-25", "groupFirstPayDates": {"1": "2021-07-25"},
+    "tranches": [
+        tranche("A", 1, 50.0), tranche("Z", 1, 50.0),
+        tranche("DA", 3, 100.0), tranche("DV", 3, 20.0),
+        tranche("IA", 3, 60.0, notionalReference="GROUP_3"),
+        tranche("DM", 3, 120.0), tranche("AM", 1, 50.0), tranche("R", 1, 0.0),
+    ],
+    "exchangeShares": [
+        {"exchangeTranche": "DM", "shares": [{"trancheName": "DA", "shareAmount": 100.0},
+                                             {"trancheName": "DV", "shareAmount": 20.0}]},
+        {"exchangeTranche": "AM", "shares": [{"trancheName": "A", "shareAmount": 50.0}]},
+    ],
+    "scheduledVariables": [{"groupNum": 1, "variableName": "S1"}, {"groupNum": 3, "variableName": "S3"}],
+    "triggers": [],
+    "unifiedWaterfall": {
+        "steps": [step("INTEREST", 1, "A", "Z"), step("ACCRUAL", 1, "Z")],
+        "groups": [
+            {"groupNum": "2", "steps": [step("INTEREST", 2, "B")]},
+            {"groupNum": "3", "steps": [step("INTEREST", 3, "DA", "IA"), step("PRINCIPAL", 3, "DV", "DA")]},
+        ],
+        "executionOrder": ["INTEREST", "PRINCIPAL", "ACCRUAL", "RESERVE"],
+    },
+}
+POINTER = {
+    "model": "agency/cmo/fannie/2021/HELD", "factorMonth": "2024-06",
+    "collateralGroups": {"3": "2021-041:1"},
+    "currentBalances": {"DA": 70.0, "DV": 0.0, "IA": 42.0},
+    "holdings": [{"class": "DA", "fraction": 0.5}],
+}
+
+
+class Held(unittest.TestCase):
+    def cut(self, **more):
+        return held.cut(CHILD, {**POINTER, **more}, "2024-08-25", "2024-07-30", "2024-07-01")
+
+    def test_only_the_held_group_runs_and_heads_the_waterfall(self):
+        d = self.cut()
+        self.assertEqual([t["trancheName"] for t in d["tranches"]], ["DA", "DV", "IA"])
+        wf = d["unifiedWaterfall"]
+        self.assertEqual([(s["type"], s["groupNum"]) for s in wf["steps"]],
+                         [("INTEREST", 1), ("PRINCIPAL", 1)])
+        self.assertEqual(wf["groups"], [])
+        self.assertEqual(wf["executionOrder"], ["INTEREST", "PRINCIPAL", "RESERVE"])
+        self.assertEqual(d["exchangeShares"], [])
+        # The group's number keeps the type the model writes it in: the engine reads a number here.
+        self.assertEqual(d["scheduledVariables"], [{"groupNum": 1, "variableName": "S3"}])
+        self.assertEqual(d["tranches"][2]["notionalReference"], "GROUP_1")
+
+    def test_it_pays_first_on_the_parents_date_and_keeps_its_original_balances(self):
+        d = self.cut()
+        self.assertEqual(d["firstPaymentDate"], "2024-08-25")
+        self.assertEqual({t["firstPayDate"] for t in d["tranches"]}, {"2024-08-25"})
+        # 30 days, ended 24 days before August 25.
+        self.assertEqual({t["firstSettleDate"] for t in d["tranches"]}, {"2024-07-01"})
+        self.assertEqual(d["tranches"][0]["originalBalance"], 100.0)
+        self.assertNotIn("groupFirstPayDates", d)
+
+    def test_an_exchange_class_is_run_only_when_its_balance_is_stated(self):
+        d = self.cut(currentBalances={**POINTER["currentBalances"], "DM": 70.0})
+        self.assertEqual([x["exchangeTranche"] for x in d["exchangeShares"]], ["DM"])
+
+    def test_a_class_the_waterfall_pays_must_state_its_balance(self):
+        with self.assertRaisesRegex(held.PointerError, "no balance for class DV"):
+            self.cut(currentBalances={"DA": 70.0, "IA": 42.0})
+
+    def test_a_group_or_class_the_model_does_not_have_is_refused(self):
+        with self.assertRaisesRegex(held.PointerError, "runs no group 9"):
+            self.cut(collateralGroups={"9": "x"})
+        with self.assertRaisesRegex(held.PointerError, "states no class Q"):
+            self.cut(currentBalances={**POINTER["currentBalances"], "Q": 1.0})
+
+    def test_resolving_checks_the_model_it_was_tied_on(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / POINTER["model"]
+            folder.mkdir(parents=True)
+            text = json.dumps({"waterfall": {"deal": CHILD}, "scenarios": [{}]})
+            (folder / "run.json").write_text(text)
+            pointer = {**POINTER, "modelSha256": hashlib.sha256(text.encode()).hexdigest()}
+            parent = {"firstPaymentDate": "2024-08-25", "closingDate": "2024-07-30",
+                      "cutoffDate": "2024-07-01",
+                      "unifiedWaterfall": {"steps": [], "underlying": [pointer]}}
+            before = copy.deepcopy(parent)
+            entry = held.resolve(parent, Path(tmp))["unifiedWaterfall"]["underlying"][0]
+            self.assertEqual(set(entry), {"deal", "collateralGroups", "currentBalances", "holdings"})
+            self.assertEqual(entry["collateralGroups"], {"1": "2021-041:1"})
+            self.assertEqual(parent, before)
+            run = {"waterfall": {"deal": parent}}
+            self.assertEqual(held.problems(run, [POINTER["model"]], Path(tmp)), [])
+            self.assertIn("not in the manifest", held.problems(run, [], Path(tmp))[0])
+            (folder / "run.json").write_text(text + " ")
+            with self.assertRaisesRegex(held.PointerError, "has changed"):
+                held.resolve(parent, Path(tmp))
+            self.assertIn("has changed", held.problems(run, [POINTER["model"]], Path(tmp))[0])
+
+    def test_a_pointer_outside_the_library_is_refused(self):
+        with self.assertRaisesRegex(held.PointerError, "not in the library"):
+            held.model_file({"model": "../../etc"})
+
+
+if __name__ == "__main__":
+    unittest.main()

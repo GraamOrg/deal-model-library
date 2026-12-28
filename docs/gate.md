@@ -91,6 +91,41 @@ description of the deal that a reader would have to rebuild:
 - `unscored` (library extension) lists printed numbers the model runs no scenario for, so the
   tie-out counts them as not run instead of leaving them out.
 
+## Deals that hold other deals (re-REMICs)
+
+A model whose loans are classes of another deal in this library points to that deal. It never
+carries a copy of it. Where the engine takes an underlying deal (the `underlying` list of
+`unifiedWaterfall`, or of one of its `groups`), the run file states a pointer:
+
+```json
+{"model": "agency/cmo/fannie/2021/FNMA-2021-041",
+ "modelSha256": "9ab2...",
+ "factorMonth": "2024-06",
+ "collateralGroups": {"10": "2021-041:1"},
+ "currentBalances": {"DA": 962626962.5, "IA": 192525392.5},
+ "holdings": [{"class": "DA", "fraction": 0.0759877152}]}
+```
+
+| field | meaning |
+|-------|---------|
+| `model` | the held deal, by its folder under `deals/`; the manifest's `underlying` lists the same path |
+| `modelSha256` | the held `run.json` this model was tied on |
+| `collateralGroups` | each held group, by the held model's own number, and the group number its loans carry in this file's `calcCollateral` |
+| `factorMonth`, `currentBalances` | every class of the held groups at its balance that month; 0 once paid off |
+| `holdings` | the class held and the share of it |
+| `subgroup` | optional: the subgroup of this deal the holding pays |
+
+The loans are the parent's own statement: its document prints their rate, remaining term and age. No
+pool data is stored. The held deal supplies its classes and its waterfall.
+
+`tools/held.py` turns a pointer into what the engine runs: the held model on those groups and classes
+alone, each class at the balance stated, paying first on the parent's first payment date. It refuses
+a held model that has changed since (`modelSha256`), a class the held waterfall pays with no balance
+stated, a group paid by subgroup, and a held group that is itself backed by another deal.
+
+When a held deal's model changes, every deal that points to it is gated again: `--since` selects
+them, and `tools/validate.py` refuses a pointer whose `modelSha256` is not the held file's.
+
 ## Revolving trusts (credit card master trusts)
 
 A credit card trust's prospectus prints no weighted average life or yield table: its notes are

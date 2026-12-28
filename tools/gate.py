@@ -35,6 +35,8 @@ from typing import Any
 
 import yaml
 
+import held
+
 ROOT = Path(__file__).resolve().parent.parent
 DEALS = ROOT / "deals"
 POLICY = yaml.safe_load((ROOT / "gate.yaml").read_text())
@@ -331,6 +333,9 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
         raise ValueError("run.json is not a graam-flows run file, version 1")
     if is_revolving(run):
         return run_revolving(run, engine)
+    for body in (run, *(run.get("scenarios") or [])):
+        if (body.get("waterfall") or {}).get("deal"):
+            body["waterfall"]["deal"] = held.resolve(body["waterfall"]["deal"])
     pricing = run.get("pricing") or {}
     wal_field = POLICY.get("wal_field", "balanceWal")
     wal_definition = run.get("walDefinition") or "balance"
@@ -719,11 +724,23 @@ def changed_deals(ref: str) -> list[Path] | None:
                          capture_output=True, text=True, check=True).stdout.split()
     if any(p in ("gate.yaml", "tools/gate.py") for p in out):
         return None
-    folders = set()
+    folders, models = set(), set()
     for p in out:
         parts = p.split("/")
         if parts[0] == "deals" and len(parts) >= 7:
             folders.add(ROOT.joinpath(*parts[:6]))
+            if parts[6] == "run.json":
+                models.add("/".join(parts[1:6]))
+    # A deal that holds classes of another is tied on that deal's model: it is gated again when the
+    # model changes, or how a pointer is run does.
+    how = "tools/held.py" in out
+    if how or models:
+        for m in DEALS.glob("*/*/*/*/*/manifest.yaml"):
+            text = m.read_text()
+            if "\nunderlying:" in text and (
+                how or models & set((yaml.safe_load(text) or {}).get("underlying") or [])
+            ):
+                folders.add(m.parent)
     return sorted(f for f in folders if (f / "manifest.yaml").is_file())
 
 

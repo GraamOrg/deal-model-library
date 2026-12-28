@@ -19,6 +19,8 @@ import sys
 from pathlib import Path
 
 import yaml
+
+import held
 from build_catalog import catalog_is_current
 from gate import CSV_COLUMNS, WAL_DEFINITIONS
 
@@ -260,6 +262,8 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
             for i, u in enumerate(run.get("unscored") or []):
                 if not (u.get("class") and u.get("metric") and u.get("reason")):
                     err(f"run.json unscored[{i}] needs class, metric and reason")
+            for problem in held.problems(run, m.get("underlying") or []):
+                err(f"run.json {problem}")
             for jpath, key, _ in walk_json(run):
                 if key is not None and INTERNAL_KEY.match(key):
                     err(f"run.json {jpath}.{key}: internal identifier key must be stripped")
