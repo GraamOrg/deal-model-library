@@ -14,6 +14,7 @@ JOBS=${JOBS:-4}
 since=${1:-origin/main}
 
 "$PY" tools/test_held.py
+"$PY" tools/test_class_wal.py
 "$PY" tools/validate.py
 
 engine=${GATE_ENGINE:-}

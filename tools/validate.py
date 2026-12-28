@@ -22,7 +22,7 @@ import yaml
 
 import held
 from build_catalog import catalog_is_current
-from gate import CSV_COLUMNS, WAL_DEFINITIONS
+from gate import CSV_COLUMNS, WAL_DEFINITIONS, class_wal_problems
 
 ROOT = Path(__file__).resolve().parent.parent
 DEALS = ROOT / "deals"
@@ -233,6 +233,8 @@ def validate_deal(folder: Path, taxonomy: dict) -> list[str]:
                 err("run.json must be a graam-flows run file (graamflowsRun: 1)")
             if (run.get("walDefinition") or "balance") not in WAL_DEFINITIONS:
                 err(f"run.json walDefinition must be one of {sorted(WAL_DEFINITIONS)}")
+            for problem in class_wal_problems(run):
+                err(problem)
             scs = run.get("scenarios") or []
             revolving = run.get("route") == "revolving"
             if revolving and not (run.get("revolving") or {}).get("series"):

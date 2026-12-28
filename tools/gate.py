@@ -230,6 +230,29 @@ def net_reduction_wal(cfs: list[dict], settle: str) -> float | None:
 WAL_DEFINITIONS = {"balance": None, "net-reduction": net_reduction_wal}
 
 
+def accreting_classes(deal: dict) -> set[str]:
+    """The classes a deal's ACCRETING_PASS_THROUGH steps pay principal: their balance grows with
+    the certificates behind them, growth the engine's balanceWal nets off."""
+    wf = (deal or {}).get("unifiedWaterfall") or {}
+    steps = [*(wf.get("steps") or []), *(s for g in wf.get("groups") or [] for s in g.get("steps") or [])]
+    return {c for s in steps if s.get("type") == "ACCRETING_PASS_THROUGH"
+            for c in s.get("principalClasses") or []}
+
+
+def class_wal_problems(run: dict) -> list[str]:
+    """What a run file's ``classWalDefinitions`` gets wrong: a definition the gate does not know,
+    or a class no ACCRETING_PASS_THROUGH step pays, for which the engine's WAL stands."""
+    stated = run.get("classWalDefinitions") or {}
+    deals = [((b.get("waterfall") or {}).get("deal")) for b in (run, *(run.get("scenarios") or []))]
+    accreting = set().union(*(accreting_classes(d) for d in deals if d))
+    return [
+        *(f"run.json classWalDefinitions {c}: {d!r} is not one of {sorted(WAL_DEFINITIONS)}"
+          for c, d in stated.items() if d not in WAL_DEFINITIONS),
+        *(f"run.json classWalDefinitions {c}: no ACCRETING_PASS_THROUGH step pays it"
+          for c in stated if c not in accreting),
+    ]
+
+
 def io_tail(cfs: list[dict], settle: str, yield_pct: float, compounding: str) -> str | None:
     """Why an interest-only yield is not checked: when, discounted at the printed yield, most of
     its present value is a few dollars paid decades out (gate.yaml io_tail), the printed number
@@ -342,6 +365,9 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
     if wal_definition not in WAL_DEFINITIONS:
         raise ValueError(f"run.json walDefinition {wal_definition!r} is not one of {sorted(WAL_DEFINITIONS)}")
     wal_of = WAL_DEFINITIONS[wal_definition]
+    if class_wal_problems(run):
+        raise ValueError("; ".join(class_wal_problems(run)))
+    class_wal = {c: WAL_DEFINITIONS[d] for c, d in (run.get("classWalDefinitions") or {}).items()}
     rows: list[dict] = []
 
     def row(table, basis, scenario, cls, metric, printed, page="") -> dict:
@@ -384,10 +410,11 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
         for cls in sorted(set(ewal) | set(eyld)):
             if cls in ewal:
                 r = row(table, basis, scenario, cls, "wal", fmt(ewal[cls]))
-                if wal_of is None:
+                measure = class_wal.get(cls, wal_of)
+                if measure is None:
                     wal = (summary.get(cls) or {}).get(wal_field)
                 else:
-                    wal = wal_of(cfs_by.get(cls) or [], settle) if not error else None
+                    wal = measure(cfs_by.get(cls) or [], settle) if not error else None
                 if error:
                     r["note"] = error
                 elif wal is None:

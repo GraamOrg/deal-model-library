@@ -88,6 +88,11 @@ description of the deal that a reader would have to rebuild:
   distribution date, over the sum of the reductions. The gate computes it from the engine's
   class cashflows. The graam-flows CLI does not read this field, so it scores such a model on
   `balanceWal`.
+- `classWalDefinitions` (library extension): the same, for single classes, `{"ZA": "net-reduction"}`.
+  Only a class an `ACCRETING_PASS_THROUGH` step pays may be named. Such a class of an ordinary
+  re-REMIC (Ginnie Mae 2018-070's ZA) grows with the accrual class behind it, and its supplement
+  defines the WAL on "the net reduction, if any" of its balance; `balanceWal` nets the growth off.
+  Every other class of the deal keeps the engine's WAL.
 - `unscored` (library extension) lists printed numbers the model runs no scenario for, so the
   tie-out counts them as not run instead of leaving them out.
 
