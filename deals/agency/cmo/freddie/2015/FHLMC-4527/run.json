@@ -9,43 +9,43 @@
  "graamflowsRun": 1,
  "pricing": {
   "CA": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 14,
    "startAccrualPeriod": "2015-11-15"
   },
   "CI": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
-   "payDelay": 0,
+   "payDelay": 14,
    "startAccrualPeriod": "2015-11-15"
   },
   "CZ": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 14,
    "startAccrualPeriod": "2015-11-15"
   },
   "GA": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 14,
    "startAccrualPeriod": "2015-11-15"
   },
   "GZ": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 14,
    "startAccrualPeriod": "2015-11-15"
   }
  },
@@ -110,11 +110,11 @@
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "CA": 17.78735511169657,
-    "CI": 17.78735511169656,
-    "CZ": 29.127957195034682,
-    "GA": 17.530526275567848,
-    "GZ": 29.138970550483364
+    "CA": 17.784047608724347,
+    "CI": 17.784047608724386,
+    "CZ": 29.12661997712194,
+    "GA": 17.52769419851627,
+    "GZ": 29.13896002356881
    },
    "speed": 0.0,
    "waterfall": {}
@@ -176,14 +176,20 @@
     "GA": 8.0,
     "GZ": 23.5
    },
+   "expectedYield": {
+    "CI": {
+     "price": 16.0,
+     "yield": 11.2
+    }
+   },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "CA": 7.992042856185264,
-    "CI": 7.9920428561852646,
-    "CZ": 23.073655862854032,
-    "GA": 7.991822218173042,
-    "GZ": 23.46588540869497
+    "CA": 7.990000038344908,
+    "CI": 7.990000038344906,
+    "CZ": 23.0697317683297,
+    "GA": 7.9900000259052275,
+    "GZ": 23.46234315756193
    },
    "speed": 100.0,
    "waterfall": {}
@@ -245,11 +251,11 @@
    "name": "walToMaturity 150 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "CA": 6.3004070788146915,
-    "CI": 6.300407078814683,
-    "CZ": 21.207537806725966,
-    "GA": 6.281655111098984,
-    "GZ": 21.455120431529497
+    "CA": 6.298721633239552,
+    "CI": 6.298721633239552,
+    "CZ": 21.202449640686503,
+    "GA": 6.280148304770608,
+    "GZ": 21.45177120442792
    },
    "speed": 150.0,
    "waterfall": {}
@@ -309,16 +315,90 @@
     "CI": 5.7,
     "CZ": 20.2
    },
+   "expectedYield": {
+    "CI": {
+     "price": 16.0,
+     "yield": 4.9
+    }
+   },
    "name": "walToMaturity 175 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "CA": 5.661162312509816,
-    "CI": 5.66116231250981,
-    "CZ": 20.181308049127214,
-    "GA": 5.6384375948959695,
-    "GZ": 20.36532895278544
+    "CA": 5.65963325930297,
+    "CI": 5.659633259302979,
+    "CZ": 20.17589450051669,
+    "GA": 5.637071289240673,
+    "GZ": 20.360561294074557
    },
    "speed": 175.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 235000000.0,
+      "currentInterestRate": 4.04,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 353,
+      "originalBalance": 249966061.13296127,
+      "originalDate": "2012-09-01",
+      "originalInterestRate": 4.04,
+      "remainingTerm": 315,
+      "serviceFee": 0.54
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 105127771.0,
+      "currentInterestRate": 3.62,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 352,
+      "originalBalance": 110674091.45664042,
+      "originalDate": "2013-05-01",
+      "originalInterestRate": 3.62,
+      "remainingTerm": 322,
+      "serviceFee": 0.62
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 228.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "CI": {
+     "price": 16.0,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 228 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "CA": 4.614649978727916,
+    "CI": 4.614649978727921,
+    "CZ": 17.975985140584047,
+    "GA": 4.589062693675515,
+    "GZ": 18.045553488568252
+   },
+   "speed": 228.0,
    "waterfall": {}
   },
   {
@@ -378,14 +458,20 @@
     "GA": 3.6,
     "GZ": 15.2
    },
+   "expectedYield": {
+    "CI": {
+     "price": 16.0,
+     "yield": -7.1
+    }
+   },
    "name": "walToMaturity 300 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "CA": 3.6398383231644345,
-    "CI": 3.6398383231644393,
-    "CZ": 15.236151274037523,
-    "GA": 3.614969173896056,
-    "GZ": 15.211914238275526
+    "CA": 3.638853605888936,
+    "CI": 3.6388536058889356,
+    "CZ": 15.230900327024951,
+    "GA": 3.6140902266369292,
+    "GZ": 15.207337869732331
    },
    "speed": 300.0,
    "waterfall": {}
@@ -447,14 +533,20 @@
     "GA": 2.7,
     "GZ": 12.1
    },
+   "expectedYield": {
+    "CI": {
+     "price": 16.0,
+     "yield": -18.0
+    }
+   },
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "CA": 2.7621033188352038,
-    "CI": 2.7621033188352064,
-    "CZ": 12.168996744389247,
-    "GA": 2.7406026015223666,
-    "GZ": 12.086246905608906
+    "CA": 2.7613660751394535,
+    "CI": 2.7613660751394518,
+    "CZ": 12.16457049237205,
+    "GA": 2.7399412832640873,
+    "GZ": 12.082450670897025
    },
    "speed": 400.0,
    "waterfall": {}
@@ -466,9 +558,7 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
-    "Agency CMO: classes are paid on day 15 of each month from 2015-12-15; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-    "Agency CMO: Group 1: its classes accrue from closing (2015-11-30), 15 of the first Accrual Period's 30 days to 2015-12-15; the Trust Assets pay a full month, so 342,708.33 of their first-month interest (235,000,000 at their certificate rates for 15 days) is paid to no class",
-    "Agency CMO: Group 2: its classes accrue from closing (2015-11-30), 15 of the first Accrual Period's 30 days to 2015-12-15; the Trust Assets pay a full month, so 131,409.71 of their first-month interest (105,127,771 at their certificate rates for 15 days) is paid to no class",
+    "Agency CMO: classes are paid on day 15 of each month from 2015-12-15; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: from 2015-11-01, paid 14 days after the period ends)",
     "Agency CMO: Classes R and RS are residual classes: entitled to the proceeds of any assets remaining after the regular classes of their Security Groups are retired, which the model does not project, so they are paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
     "Agency CMO: Group 1's principal follows its Allocation of Principal (page 3); classes CZ accrue and their Accrual Amounts pay the classes it directs them to",
@@ -542,6 +632,7 @@
     }
    },
    "firstPaymentDate": "2015-12-15",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -609,11 +700,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2015-12-15",
+     "firstSettleDate": "2015-11-01",
      "fixedCoupon": 3.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 224374281.0,
      "payDay": 15,
+     "payDelay": 14,
      "subordinationOrder": 0,
      "trancheName": "CA",
      "trancheType": "Offered"
@@ -637,12 +730,14 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2015-12-15",
+     "firstSettleDate": "2015-11-01",
      "fixedCoupon": 3.5,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "CA",
      "originalBalance": 32053468.0,
      "payDay": 15,
+     "payDelay": 14,
      "subordinationOrder": 1,
      "trancheName": "CI",
      "trancheType": "Offered"
@@ -666,11 +761,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2015-12-15",
+     "firstSettleDate": "2015-11-01",
      "fixedCoupon": 3.5,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 10625719.0,
      "payDay": 15,
+     "payDelay": 14,
      "subordinationOrder": 2,
      "trancheName": "CZ",
      "trancheType": "Offered"
@@ -693,11 +790,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2015-12-15",
+     "firstSettleDate": "2015-11-01",
      "fixedCoupon": 3.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 100000000.0,
      "payDay": 15,
+     "payDelay": 14,
      "subordinationOrder": 3,
      "trancheName": "GA",
      "trancheType": "Offered"
@@ -721,11 +820,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2015-12-15",
+     "firstSettleDate": "2015-11-01",
      "fixedCoupon": 3.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 5127771.0,
      "payDay": 15,
+     "payDelay": 14,
      "subordinationOrder": 4,
      "trancheName": "GZ",
      "trancheType": "Offered"
@@ -752,11 +853,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2015-12-15",
+     "firstSettleDate": "2015-11-01",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
      "originalBalance": 0.0,
      "payDay": 15,
+     "payDelay": 14,
      "subordinationOrder": 5,
      "trancheName": "R",
      "trancheType": "Offered"
@@ -779,11 +882,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2015-12-15",
+     "firstSettleDate": "2015-11-01",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 0.0,
      "payDay": 15,
+     "payDelay": 14,
      "subordinationOrder": 6,
      "trancheName": "RS",
      "trancheType": "Offered"
@@ -1031,6 +1136,7 @@
      100.0,
      150.0,
      175.0,
+     228.0,
      300.0,
      400.0
     ],
@@ -1066,11 +1172,21 @@
        8.0,
        null,
        5.7,
+       null,
        3.6,
        2.8
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       16.0,
+       null,
+       16.0,
+       16.0,
+       16.0,
+       16.0
+      ],
       "trancheName": "CI",
       "walToCall": [],
       "walToMaturity": [
@@ -1078,8 +1194,18 @@
        8.0,
        null,
        5.7,
+       null,
        3.6,
        2.8
+      ],
+      "yieldToMaturity": [
+       null,
+       11.2,
+       null,
+       4.9,
+       0.0,
+       -7.1,
+       -18.0
       ]
      },
      {
@@ -1090,6 +1216,7 @@
        23.1,
        null,
        20.2,
+       null,
        15.2,
        12.2
       ]
@@ -1102,6 +1229,7 @@
        8.0,
        6.3,
        null,
+       null,
        3.6,
        2.7
       ]
@@ -1113,6 +1241,7 @@
        29.1,
        23.5,
        21.5,
+       null,
        null,
        15.2,
        12.1

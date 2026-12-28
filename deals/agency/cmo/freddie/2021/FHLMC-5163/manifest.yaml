@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2021-10-29
+underlying:
+- agency/cmo/fannie/2020/FNMA-2020-084
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2226542/5163oc
@@ -18,8 +20,8 @@ sources:
   pages: 41
 model:
   file: run.json
-  sha256: e1f17e8db2308178d622d93be47f7c619bb3731431504c5ce5b0d85104ccd71b
-  builder_version: harmony-b68507cd4
+  sha256: 09f616d4aa04315fba57300fc58f7ccb342640c4e0643454f70694f30ff41cda
+  builder_version: harmony-d211384c5
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +29,10 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 321/336
+- version: 2
+  date: 2026-12-28
+  change: 'Group 7, skipped before, runs on the held deal''s own model: FNMA 2020-084.'
+  tieout: 361/381
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +44,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 336
-    tie: 321
+    cells: 381
+    tie: 361
     break: 0
-    not_run: 15
+    not_run: 20
   breaks: []

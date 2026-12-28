@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2026-09-30
+underlying:
+- agency/cmo/fannie/2024/FNMA-2024-093
+- agency/cmo/fannie/2024/FNMA-2024-100
+- agency/cmo/freddie/2024/FHLMC-5478
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/3396321/5713OC
@@ -18,8 +22,8 @@ sources:
   pages: 43
 model:
   file: run.json
-  sha256: 2d6c488da040ee5b300068d939bf9e991f8d920b930a0d2eb063fcd1069ec056
-  builder_version: harmony-c195d1f20
+  sha256: bee069735864f5e86c0559bc93e6b53bd076ae43ab54d219ebced112abc47ec6
+  builder_version: harmony-84ef8461c
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +31,18 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 160/165
+- version: 2
+  date: 2026-12-28
+  change: 'Group 5, skipped before, runs on the held deals'' own model: FHLMC 5478 and FNMA 2024-093 and
+    FNMA 2024-100.'
+  tieout: 223/223
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +54,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 165
-    tie: 160
+    cells: 223
+    tie: 223
     break: 0
-    not_run: 5
+    not_run: 0
   breaks: []

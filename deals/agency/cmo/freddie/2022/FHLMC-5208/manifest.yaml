@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2022-03-31
+underlying:
+- agency/cmo/fannie/2020/FNMA-2020-012
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2306278/5208oc
@@ -18,8 +20,8 @@ sources:
   pages: 50
 model:
   file: run.json
-  sha256: 4fb0f4a91f0e7d364b0bb25eb88b6c41e75660e079167747b3a364bddc3f14fc
-  builder_version: harmony-73f82a56a
+  sha256: cdcc98b234abb53893d91c382861006b8ece6c36d2ad8b02a82630ac25ae7c32
+  builder_version: harmony-d211384c5
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,6 +33,10 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 255 published figures tie, 238 in the version before.'
   tieout: 255/260
+- version: 3
+  date: 2026-12-28
+  change: 'Group 6, skipped before, runs on the held deal''s own model: FNMA 2020-012.'
+  tieout: 260/260
 notes:
 - class: FB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -59,7 +65,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 260
-    tie: 255
+    tie: 260
     break: 0
-    not_run: 5
+    not_run: 0
   breaks: []

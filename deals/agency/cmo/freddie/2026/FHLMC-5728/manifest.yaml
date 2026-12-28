@@ -1,0 +1,48 @@
+schema_version: 1
+deal_id: FHLMC-5728
+name: FHLMC 5728
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2026
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2026-11-30
+underlying:
+- agency/cmo/freddie/2025/FHLMC-5560
+- agency/cmo/freddie/2025/FHLMC-5563
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/3436167/5728OC
+  sha256: 5012d292a50229e4383daa3ff1f81ebf4896c4da325e153c1466f359c0b2e43e
+  pages: 26
+model:
+  file: run.json
+  sha256: 3f0ab4e0cefd9294af476f8ef9f1f7e713c3d9ce11ba1145a282b8eb8f92c320
+  builder_version: harmony-84ef8461c
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-28
+  change: Initial model.
+  tieout: 18/18
+tieout:
+  status: tied
+  as_of: 2026-12-28
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 18
+    tie: 18
+    break: 0
+    not_run: 0
+  breaks: []

@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2016-09-30
+underlying:
+- agency/cmo/ginnie/2015/GNMA-2015-105
+- agency/cmo/ginnie/2016/GNMA-2016-027
+- agency/cmo/ginnie/2016/GNMA-2016-107
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2016Sep23-126.PDF
@@ -18,8 +22,8 @@ sources:
   pages: 139
 model:
   file: run.json
-  sha256: d4d527cb5eee0e74c08b9f405ed5cab61360290c8f6961f8818badba806bc4db
-  builder_version: harmony-84ea989d6
+  sha256: 8b2ebb2f6ae075be1d4533c52af02ffb0dc07ed0de54784af6fa08dcb328d34c
+  builder_version: harmony-84ef8461c
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +31,11 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 594/671
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 5, 10, skipped before, run on the held deals'' own model: GNMA 2015-105 and GNMA 2016-027
+    and GNMA 2016-107.'
+  tieout: 661/671
 notes:
 - class: NF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -43,7 +52,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 671
-    tie: 594
+    tie: 661
     break: 0
-    not_run: 77
+    not_run: 10
   breaks: []
