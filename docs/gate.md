@@ -114,14 +114,20 @@ carries a copy of it. Where the engine takes an underlying deal (the `underlying
 | `factorMonth`, `currentBalances` | every class of the held groups at its balance that month; 0 once paid off |
 | `holdings` | the class held and the share of it |
 | `subgroup` | optional: the subgroup of this deal the holding pays |
+| `underlying` | optional: for a held group that is itself backed by other deals, `{the held model's group: [pointers]}` |
 
 The loans are the parent's own statement: its document prints their rate, remaining term and age. No
 pool data is stored. The held deal supplies its classes and its waterfall.
 
 `tools/held.py` turns a pointer into what the engine runs: the held model on those groups and classes
 alone, each class at the balance stated, paying first on the parent's first payment date. It refuses
-a held model that has changed since (`modelSha256`), a class the held waterfall pays with no balance
-stated, a group paid by subgroup, and a held group that is itself backed by another deal.
+a held model that has changed since (`modelSha256`) and a class the held waterfall pays with no
+balance stated.
+
+A held group paid by subgroup carries its loans by the held model's own subgroup names. A held group
+backed by other deals states them again inside the pointer, at the parent's `factorMonth`; they must
+be the deals, classes and shares the held model itself states, or the pointer is refused. Every deal
+at every level is listed in the manifest's `underlying`.
 
 When a held deal's model changes, every deal that points to it is gated again: `--since` selects
 them, and `tools/validate.py` refuses a pointer whose `modelSha256` is not the held file's.

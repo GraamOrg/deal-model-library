@@ -32,7 +32,8 @@ from typing import Any, Iterator
 
 DEALS = Path(__file__).resolve().parent.parent / "deals"
 FIELDS = {"model", "modelSha256", "factorMonth", "collateralGroups", "currentBalances",
-          "holdings", "subgroup"}
+          "holdings", "subgroup", "underlying"}
+OPTIONAL = {"subgroup", "underlying"}
 GROUP = "GROUP_"
 #: What a model says of its document and its tables, not of what it pays. A held model's scenarios
 #: may differ here (a table's speeds in CPR beside others in PSA) and be one deal.
@@ -65,6 +66,14 @@ def pointers(run: dict) -> list[dict]:
     for deal in deals_of(run):
         found += [e for e in entries(deal) if "model" in e and e not in found]
     return found
+
+
+def every(found: list[dict]) -> Iterator[dict]:
+    """Each pointer, and each one inside it."""
+    for e in found:
+        yield e
+        for below in (e.get("underlying") or {}).values():
+            yield from every(below)
 
 
 def model_file(pointer: dict, deals: Path = DEALS) -> Path:
@@ -123,14 +132,17 @@ def on_replacement(tranche: dict, model: str) -> None:
             float(tranche["floaterSpread"]) + slope * LIBOR_SPREAD * 100, 8)
 
 
+def _place(entry: dict) -> tuple:
+    """What a pointer inside a held deal must share with that deal's own: the deal, what it holds of
+    it, and where its rows go. The month and the balances are the parent's."""
+    return (entry.get("model"), entry.get("subgroup"),
+            sorted((h["class"], round(float(h["fraction"]), 9)) for h in entry.get("holdings") or []))
+
+
 def cut(held: dict, pointer: dict, first_payment: str, closing: str, cutoff: str) -> dict:
     """The held deal's own model, run on the pointer's groups and classes from the parent's first
     payment date. Pure."""
     who = pointer["model"]
-    if held.get("collateralSubgroups"):
-        subs = {str(v) for v in held["collateralSubgroups"].values()}
-        if subs & set(pointer["collateralGroups"]):
-            raise PointerError(f"{who}: a held group paid by subgroup is not run from a pointer")
     deal = copy.deepcopy(held)
     for key in ("groupFirstPayDates", "collateralSubgroups", *NOTES):
         deal.pop(key, None)
@@ -138,12 +150,17 @@ def cut(held: dict, pointer: dict, first_payment: str, closing: str, cutoff: str
     bodies = {str(g["groupNum"]): g for g in wf.get("groups") or []}
     if wf.get("steps"):
         bodies["1"] = {"steps": wf["steps"], "underlying": wf.get("underlying")}
-    wanted = sorted(map(str, pointer["collateralGroups"]), key=lambda g: (len(g), g))
+    below = pointer.get("underlying") or {}  # a held group itself paid by deals it holds
+    wanted = sorted({*map(str, pointer["collateralGroups"]), *map(str, below)}, key=lambda g: (len(g), g))
     lost = [g for g in wanted if g not in bodies]
     if lost or not wanted:
         raise PointerError(f"{who} runs no group {', '.join(lost) or '(none is named)'}")
-    if any(bodies[g].get("underlying") for g in wanted):
-        raise PointerError(f"{who}: a held group itself backed by another deal is not run yet")
+    for g in wanted:
+        if [_place(e) for e in bodies[g].get("underlying") or []] != [_place(e) for e in below.get(g) or []]:
+            raise PointerError(f"{who}: the pointer does not state the deals its group {g} holds, as its "
+                               "own model does")
+        if below.get(g):
+            bodies[g]["underlying"] = copy.deepcopy(below[g])
     number = {g: str(i) for i, g in enumerate(wanted, start=1)}
 
     keep = set(pointer["currentBalances"])
@@ -206,18 +223,17 @@ def cut(held: dict, pointer: dict, first_payment: str, closing: str, cutoff: str
     wf["steps"] = bodies[wanted[0]]["steps"]
     wf["groups"] = [{**bodies[g], "groupNum": number[g]} for g in wanted[1:]]
     wf.pop("underlying", None)
+    if below.get(wanted[0]):
+        wf["underlying"] = bodies[wanted[0]]["underlying"]
     if wf.get("executionOrder"):
         wf["executionOrder"] = [k for k in wf["executionOrder"] if k in ran or k not in kinds]
     deal.update(firstPaymentDate=first_payment, closingDate=closing, cutoffDate=cutoff)
     return deal
 
 
-def resolve(deal: dict, deals: Path = DEALS) -> dict:
-    """The parent's deal with each pointer replaced by what the engine runs. A deal with none is
-    returned as it is."""
-    if not any("model" in e for e in entries(deal)):
-        return deal
-    deal = copy.deepcopy(deal)
+def _resolve(deal: dict, deals: Path, first_payment: str, closing: str, cutoff: str) -> None:
+    """Each pointer in ``deal`` replaced by the held deal, on the parent's dates, and each pointer
+    in that one likewise. Mutates ``deal``."""
     for e in entries(deal):
         if "model" not in e:
             continue
@@ -228,13 +244,23 @@ def resolve(deal: dict, deals: Path = DEALS) -> dict:
         stated = [{k: v for k, v in d.items() if k not in NOTES} for d in deals_of(json.loads(text))]
         if not stated or any(d != stated[0] for d in stated[1:]):
             raise PointerError(f"held deal {e['model']} is not one deal in every scenario")
-        number = {g: str(i) for i, g in enumerate(
-            sorted(map(str, e["collateralGroups"]), key=lambda g: (len(g), g)), start=1)}
+        groups = {*map(str, e["collateralGroups"]), *map(str, e.get("underlying") or {})}
+        number = {g: str(i) for i, g in enumerate(sorted(groups, key=lambda g: (len(g), g)), start=1)}
         rows = {number[str(g)]: row for g, row in e["collateralGroups"].items()}
-        held = cut(stated[0], e, deal["firstPaymentDate"], deal["closingDate"], deal["cutoffDate"])
-        for key in ("model", "modelSha256", "factorMonth"):
+        held = cut(stated[0], e, first_payment, closing, cutoff)
+        _resolve(held, deals, first_payment, closing, cutoff)
+        for key in ("model", "modelSha256", "factorMonth", "underlying"):
             e.pop(key, None)
         e.update(deal=held, collateralGroups=rows)
+
+
+def resolve(deal: dict, deals: Path = DEALS) -> dict:
+    """The parent's deal with each pointer replaced by what the engine runs. A deal with none is
+    returned as it is."""
+    if not any("model" in e for e in entries(deal)):
+        return deal
+    deal = copy.deepcopy(deal)
+    _resolve(deal, deals, deal["firstPaymentDate"], deal["closingDate"], deal["cutoffDate"])
     return deal
 
 
@@ -242,10 +268,9 @@ def problems(run: dict, underlying: list[str], deals: Path = DEALS) -> list[str]
     """What a run file's pointers get wrong, for the validator: ``underlying`` is the manifest's
     list."""
     out = []
-    found = pointers(run)
-    for e in found:
+    for e in every(pointers(run)):
         who = str(e.get("model"))
-        missing = sorted(FIELDS - {"subgroup"} - set(e))
+        missing = sorted(FIELDS - OPTIONAL - set(e))
         extra = sorted(set(e) - FIELDS)
         if missing or extra:
             out.append(f"pointer to {who}: missing {missing}, unknown {extra}")

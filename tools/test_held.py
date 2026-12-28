@@ -138,6 +138,16 @@ class Held(unittest.TestCase):
         with self.assertRaisesRegex(held.PointerError, "not one deal"):
             resolve(psa, {**CHILD, "triggers": [{"triggerName": "X"}]})
 
+    def test_a_held_group_paid_by_subgroup_runs_on_its_own_subgroup_names(self):
+        # The parent's rows state each subgroup by the held deal's name for it ("3A").
+        child = copy.deepcopy(CHILD)
+        child["collateralSubgroups"] = {"3A": "3", "3B": "3"}
+        next(t for t in child["tranches"] if t["trancheName"] == "IA")["notionalReference"] = "SUBGROUP_3A"
+        deal = held.cut(child, POINTER, "2024-08-25", "2024-07-30", "2024-07-01")
+        ia = next(t for t in deal["tranches"] if t["trancheName"] == "IA")
+        self.assertEqual((ia["groupNum"], ia["notionalReference"]), ("1", "SUBGROUP_3A"))
+        self.assertNotIn("collateralSubgroups", deal)
+
     def test_a_held_libor_class_is_on_its_replacement_after_june_2023(self):
         child = copy.deepcopy(CHILD)
         by = {t["trancheName"]: t for t in child["tranches"]}
@@ -157,6 +167,44 @@ class Held(unittest.TestCase):
         by["IA"].update(floaterIndex="Libor12M", couponFormula="libor_12m")
         with self.assertRaises(held.PointerError):
             ia("agency/cmo/fannie/2021/HELD", "2024-07-30")
+
+    def test_a_held_deal_that_holds_one_is_run_with_it_on_the_parents_month(self):
+        # A chain: MIDDLE's group 1 holds HELD's DA; the parent holds MIDDLE's MA.
+        with tempfile.TemporaryDirectory() as tmp:
+            deals = Path(tmp).resolve()
+            def put(name, deal):
+                text = json.dumps({"waterfall": {"deal": deal}}).encode()
+                folder = deals / f"agency/cmo/fannie/2021/{name}"
+                folder.mkdir(parents=True)
+                (folder / "run.json").write_bytes(text)
+                return hashlib.sha256(text).hexdigest()
+            own = {**POINTER, "modelSha256": put("HELD", CHILD)}
+            middle = {
+                "dealName": "MIDDLE", "closingDate": "2022-06-30", "cutoffDate": "2022-06-01",
+                "firstPaymentDate": "2022-07-25", "tranches": [tranche("MA", 1, 50.0)],
+                "unifiedWaterfall": {"steps": [step("PRINCIPAL", 1, "MA")], "groups": [], "underlying": [own]},
+            }
+            sha = put("MIDDLE", middle)
+            now = {**own, "factorMonth": "2025-01", "currentBalances": {"DA": 40.0, "DV": 0.0, "IA": 24.0}}
+            def parent(*below):
+                pointer = {"model": "agency/cmo/fannie/2021/MIDDLE", "modelSha256": sha, "factorMonth": "2025-01",
+                           "collateralGroups": {}, "currentBalances": {"MA": 20.0},
+                           "holdings": [{"class": "MA", "fraction": 1.0}], "underlying": {"1": list(below)}}
+                return {"closingDate": "2025-02-28", "cutoffDate": "2025-02-01", "firstPaymentDate": "2025-03-25",
+                        "unifiedWaterfall": {"steps": [], "underlying": [pointer]}}
+            (e,) = held.entries(held.resolve(parent(now), deals))
+            self.assertEqual((e["deal"]["dealName"], e["collateralGroups"]), ("MIDDLE", {}))
+            (below,) = held.entries(e["deal"])
+            self.assertEqual((below["deal"]["dealName"], below["currentBalances"]["DA"]), ("HELD", 40.0))
+            self.assertEqual(below["deal"]["firstPaymentDate"], "2025-03-25")
+            self.assertEqual(below["collateralGroups"], {"1": "2021-041:1"})
+            self.assertEqual(held.problems({"waterfall": {"deal": parent(now)}},
+                                           ["agency/cmo/fannie/2021/MIDDLE"], deals),
+                             ["held deal agency/cmo/fannie/2021/HELD is not in the manifest's underlying list"])
+            # What the middle deal holds is its own model's to say.
+            for wrong in ((), ({**now, "holdings": [{"class": "DA", "fraction": 1.0}]},)):
+                with self.assertRaises(held.PointerError):
+                    held.resolve(parent(*wrong), deals)
 
     def test_a_pointer_outside_the_library_is_refused(self):
         with self.assertRaisesRegex(held.PointerError, "not in the library"):
