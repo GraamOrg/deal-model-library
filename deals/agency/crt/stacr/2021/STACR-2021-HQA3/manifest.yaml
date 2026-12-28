@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: STACR-2021-HQA3
+name: Freddie Mac STACR REMIC Trust 2021-HQA3
+classification:
+  sector: agency
+  subsector: crt
+  shelf: stacr
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-09-30
+sources:
+- kind: private-placement-memorandum
+  url: https://capitalmarkets.freddiemac.com/crt/docs/legal-documents/stacr/stacr-2021-hqa3/stacr-2021-hqa3-ppm-final.pdf
+  sha256: b25318fd899200fcd5dd69799713155cdf085150f725c5274f7b53db320469e6
+  pages: 293
+model:
+  file: run.json
+  sha256: afd64e1b71f8dcd740a9f1af9a2d6cbe3c02084f8d5c00aaebfa9256d3bb7d1e
+  builder_version: harmony-a33e31199+primitives-a0bd8305a+crt-loop
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 7820/8712
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 8712
+    tie: 7820
+    break: 0
+    not_run: 892
+  breaks: []
