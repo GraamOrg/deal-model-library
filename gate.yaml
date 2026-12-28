@@ -20,6 +20,18 @@ io_tail:
   pv_share: 0.90
   cash_usd: 10.0
 
+# An interest-only yield of a class the model pays nothing after its first payment is not checked
+# (owner 2026-12-27): a reverse-mortgage group's bonds are at their rate cap and take all of the
+# pool's interest, and the class is owed no deferred interest, so its printed yield rests on later
+# payments the deal's terms do not make. Ginnie Mae's monthly class factors show the same: in 1,948
+# of 1,951 such months the class's actual rate was zero. Three conditions, all required: the yield
+# misses; after its first payment the class is paid, and is owed, less than later_cash_usd in all
+# (io_tail's "few dollars"); and every printed yield where the class is paid more than that ties,
+# at least one of them at another index level. Applied to the classes whose pricing terms set
+# ioTailCheck.
+io_no_cash:
+  later_cash_usd: 10.0
+
 # A revolving trust (credit card master trust) is held to its monthly trustee reports (EDGAR
 # 10-D): every printed allocation, interest and account figure the model replays is compared on
 # these bands, written to tieout/trustee.csv. Only revolving deals read them, so a change here

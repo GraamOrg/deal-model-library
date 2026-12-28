@@ -77,7 +77,9 @@ description of the deal that a reader would have to rebuild:
   - `statedAccruedPct`: the accrued interest, in percent of the class balance, that the document
     says it added to its printed prices (a HECM REMIC's IO yield table);
   - `ioTailCheck`: an interest-only yield is not checked when it is decided by its tail (the
-    `io_tail` rule in `gate.yaml`).
+    `io_tail` rule in `gate.yaml`), or when it misses where the class is paid nothing after
+    its first payment and every yield where the class is paid ties (`io_no_cash`). Such a row keeps
+    both yields, its status is `not-run` and its note says why.
 
   A yield is struck at the printed price, or at par when the document prints none.
 - `walDefinition` (library extension): the WAL the document defines. `balance` (the default) is

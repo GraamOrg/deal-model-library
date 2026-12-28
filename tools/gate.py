@@ -257,6 +257,31 @@ def io_tail(cfs: list[dict], settle: str, yield_pct: float, compounding: str) ->
             f"from ${tail_cash:,.2f} paid after year {rule['after_years']:g}")
 
 
+def cash_after_first(cfs: list[dict], settle: str) -> float:
+    """What the class is paid after its first payment following settlement, or the most interest it is
+    owed after it if that is more (gate.yaml io_no_cash)."""
+    later = [cf for cf in cfs if str(cf.get("cashflowDate") or "")[:10] >= settle[:10]][1:]
+    paid = sum(float(cf.get(k) or 0.0) for cf in later
+               for k in ("interest", "scheduledPrincipal", "unscheduledPrincipal"))
+    return max([paid, *(float(cf.get("accumInterestShortfall") or 0.0) for cf in later)])
+
+
+def not_checked_without_cash(cells: list[tuple[dict, str, float]]) -> None:
+    """gate.yaml io_no_cash, over one class's yields as (row, index level, cash_after_first): a yield
+    that misses where the class is paid nothing after its first payment is not checked, when each of
+    its yields where it is paid ties, at least one of them at another index level."""
+    limit = float((POLICY.get("io_no_cash") or {}).get("later_cash_usd") or 0.0)
+    paid = [(r, level) for r, level, cash in cells if cash >= limit]
+    if not limit or any(r["status"] != "tie" for r, _level in paid):
+        return
+    for r, level, cash in cells:
+        if cash < limit and r["status"] == "break" and any(other != level for _r, other in paid):
+            why = (f"not checked: the class is paid ${cash:,.2f} after its first payment, its group's "
+                   "bonds at their rate cap and no deferred interest owed; every yield where it is "
+                   "paid more ties")
+            r.update(status="not-run", diff="", note="; ".join(x for x in (r["note"], why) if x))
+
+
 def merge(shared: dict, overrides: dict | None) -> dict:
     """A scenario's request: the file's shared body with the scenario's top-level keys over it
     (the graam-flows CLI's RunFile.Merge)."""
@@ -330,6 +355,7 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
     # first coupon), so it is asked once per class and first coupon, and at a yield (always
     # solvable) rather than a price an interest-only class may never return.
     accrued: dict[tuple, float] = {}
+    io_yields: dict[str, list[tuple[dict, str, float]]] = {}  # class -> its yields, for io_no_cash
     for sc in run.get("scenarios") or []:
         ewal, eyld = sc.get("expectedWal") or {}, sc.get("expectedYield") or {}
         if not ewal and not eyld:
@@ -412,6 +438,9 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
                 if why:
                     r["note"] = "; ".join(x for x in (r["note"], why) if x)
                 elif e.get("yield") is not None:
+                    if terms.get("ioTailCheck"):
+                        level = scenario.partition(" @ ")[2]
+                        io_yields.setdefault(cls, []).append((r, level, cash_after_first(cfs, settle)))
                     diff = round(modeled - float(e["yield"]), 3)
                     r.update(diff=fmt(diff, 3), status="tie" if abs(diff) <= TOL["yield_pct"] else "break")
                     if r["status"] == "break" and terms.get("isIo") and BRACKET and \
@@ -450,6 +479,8 @@ def run_deal(folder: Path, engine: Engine) -> list[dict]:
                 else:
                     r["status"] = "tie" if modeled < float(e["yieldMax"]) else "break"
 
+    for cells in io_yields.values():
+        not_checked_without_cash(cells)
     for u in run.get("unscored") or []:
         scenario = f"{u.get('speed', 0):g}" + (f" @ {u['slice']}" if u.get("slice") else "")
         r = row(BASIS_TABLE.get(u.get("basis") or "", u.get("basis") or ""), "", scenario,
