@@ -18,19 +18,33 @@ sources:
   pages: 25
 model:
   file: run.json
-  sha256: d1bd6f5657d43f7ba4a31c43a5dd0fc7a415c800c53f325269176cd61771adee
-  builder_version: harmony-9d87f892f
+  sha256: eb50edc470599b6bd9e8d67b53a0342d126c0ae40bc5da0c10d17e7f107a53fd
+  builder_version: harmony-ed67d24e9
   engine: graam-flows
-  engine_version: 2026.12.27-be878fb
+  engine_version: 2026.12.27-78d2178
 history:
 - version: 1
   date: 2026-12-19
   change: Initial model.
   tieout: 296/296
+- version: 2
+  date: 2026-12-27
+  change: Rebuilt with each class's printed accrual period and payment delay, and yields scored.
+  tieout: 416/416
+notes:
+- class: PF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FP
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: PT
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-27
-  engine: graam-flows 2026.12.27-be878fb
+  engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
   - tieout/issuance.xlsx
@@ -38,8 +52,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 296
-    tie: 296
+    cells: 416
+    tie: 416
     break: 0
     not_run: 0
   breaks: []

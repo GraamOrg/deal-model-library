@@ -18,15 +18,19 @@ sources:
   pages: 65
 model:
   file: run.json
-  sha256: de135ccf9d21276d86d24778a1f392f338deb7f695007593298a5348d5c90541
-  builder_version: harmony-84ea989d6
+  sha256: f41cf7f50b66de2a4c44a34a7804c7ac2de14ea6425fbca23bf5a04cd854262e
+  builder_version: harmony-9c416306e
   engine: graam-flows
-  engine_version: 2026.12.27-be878fb
+  engine_version: 2026.12.27-78d2178
 history:
 - version: 1
   date: 2026-12-27
   change: Initial model.
   tieout: 145/555
+- version: 2
+  date: 2026-12-27
+  change: Each yield to a Redemption Date listed once, with its date.
+  tieout: 145/326
 notes:
 - class: FH
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -37,7 +41,7 @@ notes:
 tieout:
   status: tied
   as_of: 2026-12-27
-  engine: graam-flows 2026.12.27-be878fb
+  engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
   - tieout/issuance.xlsx
@@ -45,8 +49,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 555
+    cells: 326
     tie: 145
     break: 0
-    not_run: 410
+    not_run: 181
   breaks: []
