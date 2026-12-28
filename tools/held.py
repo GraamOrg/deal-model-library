@@ -26,6 +26,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -151,10 +152,15 @@ def cut(held: dict, pointer: dict, first_payment: str, closing: str, cutoff: str
             t["firstSettleDate"] = _minus_days_30_360(paid, 30 + int(t.get("payDelay") or 0))
     deal["exchangeShares"] = [x for x in deal.get("exchangeShares") or []
                               if x.get("exchangeTranche") in keep]
-    for key in ("scheduledVariables", "triggers"):
-        deal[key] = [{**v, **({"groupNum": in_run(v["groupNum"])} if "groupNum" in v else {})}
-                     for v in deal.get(key) or []
-                     if "groupNum" not in v or str(v["groupNum"]) in number]
+    deal["triggers"] = [{**v, **({"groupNum": in_run(v["groupNum"])} if "groupNum" in v else {})}
+                        for v in deal.get("triggers") or []
+                        if "groupNum" not in v or str(v["groupNum"]) in number]
+    # A schedule is read by its name alone; some models number it as the document does (GNMA
+    # 2012-057's Group 3, run as group 1).
+    used = set(re.findall(r"\w+", json.dumps(
+        [[bodies[g] for g in wanted], deal["tranches"], deal["triggers"]])))
+    deal["scheduledVariables"] = [v for v in deal.get("scheduledVariables") or []
+                                  if str(v["variableName"]) in used]
 
     kinds = {s["type"] for b in bodies.values() for s in b["steps"]}
     ran = {s["type"] for g in wanted for s in bodies[g]["steps"]}

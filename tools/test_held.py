@@ -12,8 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import held
 
 
-def step(kind, group, *classes):
-    return {"type": kind, "groupNum": group, "structure": [{"tranche": c} for c in classes]}
+def step(kind, group, *classes, schedule=None):
+    return {"type": kind, "groupNum": group, "structure": [{"tranche": c} for c in classes],
+            **({"scheduleVariable": schedule} if schedule else {})}
 
 
 def tranche(name, group, balance, **more):
@@ -36,13 +37,14 @@ CHILD = {
                                              {"trancheName": "DV", "shareAmount": 20.0}]},
         {"exchangeTranche": "AM", "shares": [{"trancheName": "A", "shareAmount": 50.0}]},
     ],
-    "scheduledVariables": [{"groupNum": 1, "variableName": "S1"}, {"groupNum": 3, "variableName": "S3"}],
+    # Numbered as the document numbers its groups: S3 is of engine group 3, whatever it says.
+    "scheduledVariables": [{"groupNum": 3, "variableName": "S1"}, {"groupNum": 7, "variableName": "S3"}],
     "triggers": [],
     "unifiedWaterfall": {
-        "steps": [step("INTEREST", 1, "A", "Z"), step("ACCRUAL", 1, "Z")],
+        "steps": [step("INTEREST", 1, "A", "Z"), step("ACCRUAL", 1, "Z", schedule="S1")],
         "groups": [
             {"groupNum": "2", "steps": [step("INTEREST", 2, "B")]},
-            {"groupNum": "3", "steps": [step("INTEREST", 3, "DA", "IA"), step("PRINCIPAL", 3, "DV", "DA")]},
+            {"groupNum": "3", "steps": [step("INTEREST", 3, "DA", "IA"), step("PRINCIPAL", 3, "DV", "DA", schedule="S3")]},
         ],
         "executionOrder": ["INTEREST", "PRINCIPAL", "ACCRUAL", "RESERVE"],
     },
@@ -69,7 +71,7 @@ class Held(unittest.TestCase):
         self.assertEqual(wf["executionOrder"], ["INTEREST", "PRINCIPAL", "RESERVE"])
         self.assertEqual(d["exchangeShares"], [])
         # The group's number keeps the type the model writes it in: the engine reads a number here.
-        self.assertEqual(d["scheduledVariables"], [{"groupNum": 1, "variableName": "S3"}])
+        self.assertEqual([v["variableName"] for v in d["scheduledVariables"]], ["S3"])
         self.assertEqual(d["tranches"][2]["notionalReference"], "GROUP_1")
 
     def test_it_pays_first_on_the_parents_date_and_keeps_its_original_balances(self):
