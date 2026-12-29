@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2024-05-31
+underlying:
+- agency/cmo/fannie/2021/FNMA-2021-041
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2758098/FNM_2024-033_SUPPLEMENT
@@ -18,8 +20,8 @@ sources:
   pages: 43
 model:
   file: run.json
-  sha256: fa33ff480971dd2db82efac42f4ae01ebd8ef6521fe0f5b8101498033d5161a1
-  builder_version: harmony-73f82a56a
+  sha256: 86f569de096c75706e8bfa45d7deab6e4d576b0e39ea2aa8754b83dd0ee5ba2a
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,6 +33,10 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 476 published figures tie, 284 in the version before.'
   tieout: 476/511
+- version: 3
+  date: 2026-12-28
+  change: 'Group 4, skipped before, runs on the held deal''s own model: FNMA 2021-041.'
+  tieout: 511/511
 notes:
 - class: QF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -71,7 +77,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 511
-    tie: 476
+    tie: 511
     break: 0
-    not_run: 35
+    not_run: 0
   breaks: []

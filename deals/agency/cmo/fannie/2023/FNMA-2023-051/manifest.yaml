@@ -12,6 +12,7 @@ offering:
   type: agency
   closing_date: 2023-10-31
 underlying:
+- agency/cmo/fannie/2021/FNMA-2021-016
 - agency/cmo/fannie/2021/FNMA-2021-091
 sources:
 - kind: offering-circular-supplement
@@ -20,8 +21,8 @@ sources:
   pages: 35
 model:
   file: run.json
-  sha256: 81a954674b97001911f1fc3d91fef24364e889e9c1e97f2b17e2f0ed69af7428
-  builder_version: harmony-1d4c1ae14
+  sha256: 919163b59470e8d7438de1c646068f45984dc431e800cfe0cd9a0af0acac772c
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -33,6 +34,10 @@ history:
   date: 2026-12-28
   change: 'Group 6, skipped before, runs on the held deal''s own model: FNMA 2021-091.'
   tieout: 301/350
+- version: 3
+  date: 2026-12-28
+  change: 'Groups 5, 6, skipped before, run on the held deals'' own model: FNMA 2021-016 and FNMA 2021-091.'
+  tieout: 308/350
 notes:
 - class: FD
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -61,7 +66,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 350
-    tie: 301
+    tie: 308
     break: 0
-    not_run: 49
+    not_run: 42
   breaks: []

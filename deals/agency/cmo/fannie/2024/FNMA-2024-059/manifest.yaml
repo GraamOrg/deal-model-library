@@ -11,6 +11,17 @@ classification:
 offering:
   type: agency
   closing_date: 2024-08-30
+underlying:
+- agency/cmo/fannie/2012/FNMA-2012-099
+- agency/cmo/fannie/2012/FNMA-2012-148
+- agency/cmo/fannie/2013/FNMA-2013-032
+- agency/cmo/fannie/2013/FNMA-2013-062
+- agency/cmo/fannie/2013/FNMA-2013-066
+- agency/cmo/fannie/2013/FNMA-2013-080
+- agency/cmo/fannie/2013/FNMA-2013-086
+- agency/cmo/fannie/2014/FNMA-2014-020
+- agency/cmo/fannie/2014/FNMA-2014-026
+- agency/cmo/fannie/2020/FNMA-2020-096
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2802019/FNM_2024-059_SUPPLEMENT
@@ -18,8 +29,8 @@ sources:
   pages: 28
 model:
   file: run.json
-  sha256: ffc5e51259e69a512c7e27e923f1a083bdec535ae73e4917832bd25da21689e2
-  builder_version: harmony-b68507cd4
+  sha256: a50e7e2d899951adf9ada7756d8fb0bed3860261b4b13978e466b54372b1a921
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +38,22 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 114/149
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 3, 4, 5, skipped before, run on the held deals'' own model: FNMA 2012-099 and FNMA 2012-148
+    and FNMA 2013-032 and FNMA 2013-062 and FNMA 2013-066 and FNMA 2013-080 and FNMA 2013-086 and FNMA
+    2014-020 and FNMA 2014-026 and FNMA 2020-096.'
+  tieout: 257/257
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +65,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 149
-    tie: 114
+    cells: 257
+    tie: 257
     break: 0
-    not_run: 35
+    not_run: 0
   breaks: []

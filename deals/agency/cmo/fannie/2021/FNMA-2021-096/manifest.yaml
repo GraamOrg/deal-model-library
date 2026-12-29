@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2021-12-30
+underlying:
+- agency/cmo/fannie/2021/FNMA-2021-081
+- agency/cmo/freddie/2021/FHLMC-5162
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2257702/FNM_2021-096_SUPPLEMENT
@@ -18,8 +21,8 @@ sources:
   pages: 34
 model:
   file: run.json
-  sha256: 2fb318ff41f53315634818cd8a732db5276c059c6b1c5c9fb071049dd6740014
-  builder_version: harmony-b68507cd4
+  sha256: ac6303b29659666b008e3650934acd4f0667f0c688eb00a4466f286a983bd939
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +30,10 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 236/252
+- version: 2
+  date: 2026-12-28
+  change: 'Group 6, skipped before, runs on the held deals'' own model: FHLMC 5162 and FNMA 2021-081.'
+  tieout: 306/306
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +45,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 252
-    tie: 236
+    cells: 306
+    tie: 306
     break: 0
-    not_run: 16
+    not_run: 0
   breaks: []

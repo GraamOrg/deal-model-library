@@ -11,6 +11,11 @@ classification:
 offering:
   type: agency
   closing_date: 2022-08-30
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-133
+- agency/cmo/ginnie/2020/GNMA-2020-160
+- agency/cmo/ginnie/2020/GNMA-2020-188
+- agency/cmo/ginnie/2021/GNMA-2021-001
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022Aug24-148.pdf
@@ -18,8 +23,8 @@ sources:
   pages: 45
 model:
   file: run.json
-  sha256: 98810d80bbaf6073aadf4ebbf85ec65bd65a3d0d442942431fb5ca724a380797
-  builder_version: harmony-d9ab6c40d
+  sha256: 40c44959ffc8b115b57e334c80f6c8cfaf74d7c0aa4d93981037b12831169d05
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +32,27 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 235/245
+- version: 2
+  date: 2026-12-28
+  change: 'Group 2, skipped before, runs on the held deals'' own model: GNMA 2020-133 and GNMA 2020-160
+    and GNMA 2020-188 and GNMA 2021-001.'
+  tieout: 245/245
+notes:
+- class: JF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FJ
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: DF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: BF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -39,7 +65,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 245
-    tie: 235
+    tie: 245
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []

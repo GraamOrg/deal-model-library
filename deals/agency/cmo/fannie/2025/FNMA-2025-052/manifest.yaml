@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2025-06-30
+underlying:
+- agency/cmo/fannie/2025/FNMA-2025-007
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2960695/FNM_2025-052_SUPPLEMENT
@@ -18,8 +20,8 @@ sources:
   pages: 34
 model:
   file: run.json
-  sha256: b3eb969b919278b12bf8e72365d7dc3dd83104479229facfa25a36a4574afe36
-  builder_version: harmony-b68507cd4
+  sha256: f1d50b18103b79c0846d793c2170f7ae1a3e7693805d7a766a47710965a017d1
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +29,35 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 216/222
+- version: 2
+  date: 2026-12-28
+  change: 'Group 3, skipped before, runs on the held deal''s own model: FNMA 2025-007.'
+  tieout: 390/390
+notes:
+- class: AF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: GF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FL
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +69,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 222
-    tie: 216
+    cells: 390
+    tie: 390
     break: 0
-    not_run: 6
+    not_run: 0
   breaks: []

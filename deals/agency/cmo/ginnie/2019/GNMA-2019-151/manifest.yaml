@@ -11,6 +11,16 @@ classification:
 offering:
   type: agency
   closing_date: 2019-12-30
+underlying:
+- agency/cmo/ginnie/2012/GNMA-2012-056
+- agency/cmo/ginnie/2013/GNMA-2013-027
+- agency/cmo/ginnie/2015/GNMA-2015-043
+- agency/cmo/ginnie/2015/GNMA-2015-094
+- agency/cmo/ginnie/2015/GNMA-2015-102
+- agency/cmo/ginnie/2015/GNMA-2015-186
+- agency/cmo/ginnie/2016/GNMA-2016-083
+- agency/cmo/ginnie/2016/GNMA-2016-104
+- agency/cmo/ginnie/2016/GNMA-2016-116
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2019Dec23-151.pdf
@@ -18,8 +28,8 @@ sources:
   pages: 65
 model:
   file: run.json
-  sha256: 83eefd339517211c8094f9db1a872f2381021b722152840f4dc70602d0502715
-  builder_version: harmony-681186144
+  sha256: 5b204375db04bb38533d81454916e2c99f10f71c6af6f82c073f6e1d622c2a33
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +37,12 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 225/494
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 1, 2, 4, 10, skipped before, run on the held deals'' own model: GNMA 2012-056 and GNMA
+    2013-027 and GNMA 2015-043 and GNMA 2015-094 and GNMA 2015-102 and GNMA 2015-186 and GNMA 2016-083
+    and GNMA 2016-104 and GNMA 2016-116.'
+  tieout: 329/494
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -39,7 +55,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 494
-    tie: 225
+    tie: 329
     break: 0
-    not_run: 269
+    not_run: 165
   breaks: []
