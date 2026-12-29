@@ -11,6 +11,11 @@ classification:
 offering:
   type: agency
   closing_date: 2026-07-30
+underlying:
+- agency/cmo/ginnie/2026/GNMA-2026-025
+- agency/cmo/ginnie/2026/GNMA-2026-067
+- agency/cmo/ginnie/2026/GNMA-2026-088
+- agency/cmo/ginnie/2026/GNMA-2026-100
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/2026-07/2026July24-121.pdf
@@ -18,8 +23,8 @@ sources:
   pages: 95
 model:
   file: run.json
-  sha256: 4450b85b6c478d70b653a6b6068a50bcffe3a9097f5ea832442712d532e38bb1
-  builder_version: harmony-84ea989d6
+  sha256: ce5e9ac07cfea274f90df5c681a40ca9c88f1fbab973822db3ee0dd929f06276
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +32,11 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 1564/1678
+- version: 2
+  date: 2026-12-29
+  change: 'Groups 3, 6, skipped before, run on the held deals'' own model: GNMA 2026-025 and GNMA 2026-067
+    and GNMA 2026-088 and GNMA 2026-100.'
+  tieout: 1678/1678
 notes:
 - class: BF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -43,10 +53,16 @@ notes:
 - class: FL
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: FT
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: TF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: CF
@@ -106,6 +122,33 @@ notes:
 - class: MF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: AH
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AJ
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AK
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AL
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AN
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AP
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AQ
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AT
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: LF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
@@ -123,7 +166,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -133,7 +176,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 1678
-    tie: 1564
+    tie: 1678
     break: 0
-    not_run: 114
+    not_run: 0
   breaks: []
