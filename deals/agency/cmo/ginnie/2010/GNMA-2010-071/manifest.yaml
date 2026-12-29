@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: GNMA-2010-071
+name: GNMA 2010-071
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2010
+  collateral:
+  - multifamily
+offering:
+  type: agency
+  closing_date: 2010-06-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2010Jun23-071.pdf
+  sha256: ddeaad56739b8ef283cfa2cd3966b8b5191ff1ddf2d3b2ce2f3080992168717f
+  pages: 35
+model:
+  file: run.json
+  sha256: 40fbc885f09795779b66aa5367c81d0939bd2826e2a1e47c521a117c5c664f27
+  builder_version: harmony-9e8eb518e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 44/44
+notes:
+- class: C
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: Z
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 44
+    tie: 44
+    break: 0
+    not_run: 0
+  breaks: []

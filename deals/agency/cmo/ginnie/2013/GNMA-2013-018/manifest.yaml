@@ -7,19 +7,19 @@ classification:
   shelf: ginnie
   vintage: 2013
   collateral:
-  - hecm
+  - single-family
 offering:
   type: agency
-  closing_date: 2013-08-29
+  closing_date: 2013-02-28
 sources:
 - kind: offering-circular-supplement
-  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2013Aug22-0180.pdf.pdf
-  sha256: 69d9d6fea995cf3f684f8b855bfc52dec0617421dacfd7682399c425e635729c
-  pages: 68
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2013Feb21-018.pdf
+  sha256: 8acb49070c3e3ddb1a5163157a0555d5d20a17d9de9aa1e2457b120fb5a04731
+  pages: 94
 model:
   file: run.json
-  sha256: 13c09f2f93ad76f12de257bb07d049ad3722350627657a4cf00bf0119c90d39d
-  builder_version: harmony-e20c066b8
+  sha256: f9ff69ac1c959bcf866ef927678b0562f46d70fa946ce9596920bc2074669bd1
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,34 +27,15 @@ history:
   date: 2026-12-25
   change: Initial model.
   tieout: 619/619
-notes:
-- class: TA
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: FA
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: CA
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: EA
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: GA
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: QA
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: BA
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: JA
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
+- version: 2
+  date: 2026-12-29
+  change: 'Built from the wrong document: the published model was of Ginnie Mae REMIC Trust 2013-H18 (August
+    2013, now GNMA-2013-018O). This one is of Trust 2013-018, from its own supplement of February 21,
+    2013.'
+  tieout: 184/232
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -63,8 +44,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 619
-    tie: 619
+    cells: 232
+    tie: 184
     break: 0
-    not_run: 0
+    not_run: 48
   breaks: []

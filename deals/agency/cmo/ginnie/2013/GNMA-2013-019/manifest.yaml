@@ -7,19 +7,19 @@ classification:
   shelf: ginnie
   vintage: 2013
   collateral:
-  - hecm
+  - single-family
 offering:
   type: agency
-  closing_date: 2013-08-29
+  closing_date: 2013-02-28
 sources:
 - kind: offering-circular-supplement
-  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2013Aug22-0190.pdf.pdf
-  sha256: 449bb226eb11dae0f953f77e8aa2d95da88414cb554cf2ce2e9787bf2e1c3861
-  pages: 66
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2013Feb21-019.pdf
+  sha256: 625696e9058b0af387b7e363b1ddc28c578b424555b18481e2b9fabbffa27cd7
+  pages: 32
 model:
   file: run.json
-  sha256: 58d11e4a919a590a1a4265d30da2cdd8a7edd10c1b95f9635896818172bd1894
-  builder_version: harmony-84ea989d6
+  sha256: d060b8b6fcd7a5b9bbd3b015ded20eef6fff5017f5688428740f3a5f46c54d8b
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,28 +27,25 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 504/504
+- version: 2
+  date: 2026-12-29
+  change: 'Built from the wrong document: the published model was of Ginnie Mae REMIC Trust 2013-H19 (August
+    2013, now GNMA-2013-019O). This one is of Trust 2013-019, from its own supplement of February 21,
+    2013.'
+  tieout: 67/67
 notes:
-- class: HB
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: S
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
-- class: FB
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: FC
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: FD
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
-- class: DF
-  note: Coupon formula read from the offering document; the document prints no yield for this class, so
-    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -57,8 +54,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 504
-    tie: 504
+    cells: 67
+    tie: 67
     break: 0
     not_run: 0
   breaks: []
