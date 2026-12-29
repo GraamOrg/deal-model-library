@@ -11,6 +11,12 @@ classification:
 offering:
   type: agency
   closing_date: 2021-03-31
+underlying:
+- agency/cmo/fannie/2017/FNMA-2017-099
+- agency/cmo/fannie/2018/FNMA-2018-014
+- agency/cmo/fannie/2018/FNMA-2018-060
+- agency/cmo/fannie/2020/FNMA-2020-001
+- agency/cmo/fannie/2020/FNMA-2020-009
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2121056/FNM_2021-021_SUPPLEMENT
@@ -18,8 +24,8 @@ sources:
   pages: 34
 model:
   file: run.json
-  sha256: 72d5833e0ae77aa6158f4a1f9f39282fc0d29e7e24811f5da4c2eb3d9d5a56b5
-  builder_version: harmony-73f82a56a
+  sha256: c5c57b111feb2364727917fba920bc54c12dc5a14eaf25e9429f394bd8dfe5ca
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,6 +37,11 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 414 published figures tie, 270 in the version before.'
   tieout: 414/672
+- version: 3
+  date: 2026-12-28
+  change: 'Groups 4, 5, skipped before, run on the held deals'' own model: FNMA 2017-099 and FNMA 2018-014
+    and FNMA 2018-060 and FNMA 2020-001 and FNMA 2020-009.'
+  tieout: 672/672
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -43,7 +54,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 672
-    tie: 414
+    tie: 672
     break: 0
-    not_run: 258
+    not_run: 0
   breaks: []
