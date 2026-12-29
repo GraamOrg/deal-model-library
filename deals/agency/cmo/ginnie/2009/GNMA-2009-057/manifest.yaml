@@ -1,0 +1,58 @@
+schema_version: 1
+deal_id: GNMA-2009-057
+name: GNMA 2009-057
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2009
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2009-07-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2009Jul23-057.pdf
+  sha256: f20647f331453781a1c49ec21b4e9a230b0b5523a7316a05ae831762560ea65f
+  pages: 90
+model:
+  file: run.json
+  sha256: 10c9164cab5aeb590c24c0114358c72bd92c82c906407f7e9c9c23af44d132c6
+  builder_version: harmony-9e8eb518e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 291/562
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: UF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: WF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 562
+    tie: 291
+    break: 0
+    not_run: 271
+  breaks: []
