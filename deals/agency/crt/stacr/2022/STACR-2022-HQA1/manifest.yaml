@@ -1,0 +1,45 @@
+schema_version: 1
+deal_id: STACR-2022-HQA1
+name: Freddie Mac STACR REMIC Trust 2022-HQA1
+classification:
+  sector: agency
+  subsector: crt
+  shelf: stacr
+  vintage: 2022
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2022-03-18
+sources:
+- kind: private-placement-memorandum
+  url: https://capitalmarkets.freddiemac.com/crt/docs/legal-documents/stacr/stacr-2022-hqa1/stacr-2022-hqa1-ppm.pdf
+  sha256: 3bae931eae4fe7be692d6e5348d420a5cb4df00c2cfa40f7a3cf5972b0fb0532
+  pages: 309
+model:
+  file: run.json
+  sha256: 9f1267a0f3c99f967374882915d50ac55a831cda475d2a0d999650b63d68ce31
+  builder_version: harmony-a33e31199+primitives-a0bd8305a+crt-loop
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-27
+  change: Initial model.
+  tieout: 10618/11616
+tieout:
+  status: tied
+  as_of: 2026-12-27
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 11616
+    tie: 10618
+    break: 0
+    not_run: 998
+  breaks: []
