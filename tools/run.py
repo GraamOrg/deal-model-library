@@ -4,7 +4,7 @@
 A deal's run.json holds the scenarios its offering document prints (a prepayment speed, to call
 or to maturity, an index level). This runs one of them on the engine, exactly as the gate does,
 and shows what each class is paid. You can also replace the scenario's prepayment, default and
-severity assumptions with your own.
+severity assumptions with your own, and run it to call or to maturity.
 
     python tools/run.py DEAL                         # the deal's scenarios and classes
     python tools/run.py DEAL 3                       # scenario 3: a summary of every class
@@ -14,6 +14,7 @@ severity assumptions with your own.
     python tools/run.py DEAL 3 --csv flows.csv       # every class, every period, every field
     python tools/run.py DEAL 3 --cpr 10 --cdr 2 --severity 40    # your own assumptions
     python tools/run.py DEAL 3 --index Sofr30Avg=4.5 # a floating index held at 4.5%
+    python tools/run.py DEAL 3 --to maturity         # the same scenario with the call not exercised
 
 DEAL is a deal folder (deals/consumer/auto-loan/eart/2023/EART-2023-1). Rates are percents:
 --cdr 2 is 2% a year. The engine must be running; see the README, or --engine URL.
@@ -109,13 +110,25 @@ def pick(run: dict, which: str) -> dict:
     return named[0]
 
 
+def call_of(run: dict) -> list[dict] | None:
+    """How the model exercises the deal's call: the forced triggers its to-call scenarios state.
+    None when the model has no to-call scenario, which is a document that prints no such table."""
+    for sc in run.get("scenarios") or []:
+        forecasts = (sc.get("waterfall") or {}).get("triggerForecasts")
+        if sc.get("basis") == "walToCall" and forecasts:
+            return json.loads(json.dumps(forecasts))
+    return None
+
+
 def with_assumptions(run: dict, sc: dict, cpr: float | None, cdr: float | None,
                      severity: float | None, prepay_type: str | None,
-                     indices: list[str] | None = None) -> tuple[dict, list[str]]:
+                     indices: list[str] | None = None,
+                     to: str | None = None) -> tuple[dict, list[str]]:
     """The scenario with the caller's assumptions over its own, and what was changed. Each one
     given replaces the scenario's; the others stay as the scenario states them. A prepayment
     speed replaces any per-loan prepayment curve the scenario carries, so it is the only speed."""
-    if cpr is None and cdr is None and severity is None and prepay_type is None and not indices:
+    if (cpr is None and cdr is None and severity is None and prepay_type is None
+            and not indices and to is None):
         return sc, []
     sc = json.loads(json.dumps(sc))
     cc = sc.setdefault("calcCollateral", {})
@@ -148,6 +161,18 @@ def with_assumptions(run: dict, sc: dict, cpr: float | None, cdr: float | None,
             except ValueError:
                 raise SystemExit(f"--index {item}: write it as NAME=PERCENT, such as Sofr30Avg=4.5")
             changed.append(f"{name} {float(level):g}%")
+    if to is not None:
+        wf = sc.setdefault("waterfall", {})
+        if to == "call":
+            forecasts = call_of(run)
+            if forecasts is None:
+                raise SystemExit("--to call: the model states no call. The deal's offering document "
+                                 "prints no to-call table, so there is no call here to exercise.")
+            wf["triggerForecasts"] = forecasts
+        else:
+            wf["triggerForecasts"] = []
+        if sc.get("basis") != {"call": "walToCall", "maturity": "walToMaturity"}[to]:
+            changed.append(f"run to {to}")
     return sc, changed
 
 
@@ -235,6 +260,8 @@ def listing(folder: Path, run: dict) -> str:
     names = [t.get("trancheName") or t.get("name") or "" for t in deal.get("tranches") or []]
     if any(names):
         out += ["", "classes: " + ", ".join(n for n in names if n)]
+    if call_of(run) is not None:
+        out += ["", "call: add --to call or --to maturity to run any scenario either way"]
     for index in indices_of(run):
         out += ["", f"floating index: {index} (hold it at a level with --index {index}=4.5)"]
     out += ["", f"run one:  python tools/run.py {folder} 1"]
@@ -255,6 +282,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--severity", type=float, help="your loss severity, in percent")
     ap.add_argument("--index", action="append", metavar="NAME=PERCENT",
                     help="hold a floating index at this level, such as Sofr30Avg=4.5")
+    ap.add_argument("--to", choices=("call", "maturity"),
+                    help="exercise the deal's call, or do not, whatever the scenario does")
     ap.add_argument("--engine", default="http://127.0.0.1:5200")
     args = ap.parse_args(argv)
 
@@ -264,7 +293,7 @@ def main(argv: list[str]) -> int:
         print(listing(folder, run))
         return 0
     sc, changed = with_assumptions(run, pick(run, args.scenario), args.cpr, args.cdr,
-                                   args.severity, args.prepay_type, args.index)
+                                   args.severity, args.prepay_type, args.index, args.to)
     engine = Recorder(args.engine)
     try:
         engine.health()

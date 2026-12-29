@@ -81,6 +81,38 @@ class Assumptions(unittest.TestCase):
             runner.with_assumptions(RUN, RUN["scenarios"][0], None, None, None, None, ["Sofr30Avg"])
 
 
+class CallOrMaturity(unittest.TestCase):
+    CALL = [{"alwaysTrigger": True, "groupNum": 1, "triggerName": "CleanUp"}]
+    BOTH = {"graamflowsRun": 1, "waterfall": {"deal": {}}, "scenarios": [
+        {"name": "walToMaturity 1 ABS", "basis": "walToMaturity", "waterfall": {}},
+        {"name": "walToCall 1 ABS", "basis": "walToCall", "waterfall": {"triggerForecasts": CALL}},
+    ]}
+
+    def run_to(self, n, to):
+        return runner.with_assumptions(self.BOTH, self.BOTH["scenarios"][n], None, None, None,
+                                       None, None, to)
+
+    def test_to_call_takes_the_call_the_model_states(self):
+        out, changed = self.run_to(0, "call")
+        self.assertEqual(out["waterfall"]["triggerForecasts"], self.CALL)
+        self.assertEqual(changed, ["run to call"])
+
+    def test_to_maturity_drops_the_call(self):
+        out, changed = self.run_to(1, "maturity")
+        self.assertEqual(out["waterfall"]["triggerForecasts"], [])
+        self.assertEqual(changed, ["run to maturity"])
+        self.assertEqual(self.BOTH["scenarios"][1]["waterfall"]["triggerForecasts"], self.CALL)
+
+    def test_asking_for_what_the_scenario_already_does_changes_nothing_said(self):
+        self.assertEqual(self.run_to(1, "call")[1], [])
+        self.assertEqual(self.run_to(0, "maturity")[1], [])
+
+    def test_a_model_with_no_call_refuses_to_call(self):
+        self.assertIsNone(runner.call_of(RUN))
+        with self.assertRaises(SystemExit):
+            runner.with_assumptions(RUN, RUN["scenarios"][0], None, None, None, None, None, "call")
+
+
 class Output(unittest.TestCase):
     RES = {
         "trancheCashflows": {

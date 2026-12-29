@@ -199,14 +199,19 @@ To run your own assumptions in place of the scenario's, state them. Rates are pe
 ```bash
 python tools/run.py $D 3 --cpr 15 --cdr 8 --severity 50     # prepayment, defaults, loss severity
 python tools/run.py $D 3 --cpr 300 --prepay-type PSA        # a speed in another convention
+python tools/run.py $D 3 --to maturity                      # the same scenario, call not exercised
+python tools/run.py $D 9 --to call --cdr 8 --severity 50    # your losses, run to the call
 python tools/run.py deals/agency/cmo/ginnie/2025/GNMA-2025-121 2 --index Sofr30Avg=4.5   # a floating index
 ```
 
-Each assumption you state replaces the scenario's; the rest stay as the scenario has them. The
-scenario still decides whether the deal runs to call or to maturity, so pick a `walToCall`
-scenario for the first and a `walToMaturity` one for the second. A deal with a floating class
-lists its index when you run it with no scenario; if you set no level and the scenario carries
-none, the engine assumes one and the tool says so.
+Each assumption you state replaces the scenario's; the rest stay as the scenario has them.
+
+`--to call` and `--to maturity` run any scenario either way. To call, the deal's call is
+exercised as the model's own to-call scenarios exercise it; a deal whose offering document
+prints no to-call table has no call in its model, and the tool says so.
+
+A deal with a floating class lists its index when you run it with no scenario. If you set no
+level and the scenario carries none, the engine assumes one and the tool says so.
 
 If you fetched one deal as above, fetch another the same way before you run it:
 `git sparse-checkout add deals/agency/cmo/ginnie/2025/GNMA-2025-121`. A deal that holds classes
