@@ -9,43 +9,43 @@
  "graamflowsRun": 1,
  "pricing": {
   "AE": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-11-25"
   },
   "AI": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-11-25"
   },
   "AZ": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-11-25"
   },
   "D": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-11-25"
   },
   "DI": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2021-11-25"
   }
  },
@@ -110,13 +110,85 @@
    "name": "walToMaturity 0 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AE": 15.828020791145944,
-    "AI": 15.828020791145967,
-    "AZ": 28.246724985600448,
+    "AE": 15.826397068250822,
+    "AI": 15.826397068250802,
+    "AZ": 28.246057182225147,
     "D": 18.96866421378668,
     "DI": 18.96866421378668
    },
    "speed": 0.0,
+   "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "assetId": "GROUP-1",
+      "assetName": "GROUP-1",
+      "currentBalance": 73127623.0,
+      "currentInterestRate": 2.98,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 360,
+      "originalBalance": 73380649.20019495,
+      "originalDate": "2021-09-01",
+      "originalInterestRate": 2.98,
+      "remainingTerm": 358,
+      "serviceFee": 0.48
+     },
+     {
+      "assetId": "GROUP-2",
+      "assetName": "GROUP-2",
+      "currentBalance": 112150403.0,
+      "currentInterestRate": 3.71,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "2",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 355,
+      "originalBalance": 116857532.17851676,
+      "originalDate": "2019-10-01",
+      "originalInterestRate": 3.71,
+      "remainingTerm": 330,
+      "serviceFee": 0.71
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 50.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "AI": {
+     "price": 12.5,
+     "yield": 13.0
+    },
+    "DI": {
+     "price": 12.0,
+     "yield": 19.5
+    }
+   },
+   "name": "walToMaturity 50 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AE": 10.260286297531493,
+    "AI": 10.260286297531488,
+    "AZ": 25.67003022141844,
+    "D": 12.155034835910401,
+    "DI": 12.155034835910389
+   },
+   "speed": 50.0,
    "waterfall": {}
   },
   {
@@ -176,12 +248,22 @@
     "D": 9.5,
     "DI": 9.5
    },
+   "expectedYield": {
+    "AI": {
+     "price": 12.5,
+     "yield": 9.3
+    },
+    "DI": {
+     "price": 12.0,
+     "yield": 16.2
+    }
+   },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AE": 7.837391386098442,
-    "AI": 7.8373913860984254,
-    "AZ": 23.027385742989885,
+    "AE": 7.836396401345312,
+    "AI": 7.836396401345324,
+    "AZ": 23.0273857429899,
     "D": 9.47208024999214,
     "DI": 9.472080249992123
    },
@@ -242,12 +324,18 @@
     "D": 4.1,
     "DI": 4.1
    },
+   "expectedYield": {
+    "DI": {
+     "price": 12.0,
+     "yield": 0.1
+    }
+   },
    "name": "walToMaturity 330 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AE": 3.818327249578547,
-    "AI": 3.8183272495785516,
-    "AZ": 12.743624115477452,
+    "AE": 3.8178899957824823,
+    "AI": 3.817889995782484,
+    "AZ": 12.742322135919457,
     "D": 4.086043772123333,
     "DI": 4.086043772123337
    },
@@ -309,12 +397,18 @@
     "AI": 3.8,
     "AZ": 12.5
    },
+   "expectedYield": {
+    "AI": {
+     "price": 12.5,
+     "yield": -10.5
+    }
+   },
    "name": "walToMaturity 337 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AE": 3.7644872434861614,
-    "AI": 3.764487243486153,
-    "AZ": 12.534841222850101,
+    "AE": 3.7640545433059684,
+    "AI": 3.7640545433059684,
+    "AZ": 12.533582711607865,
     "D": 4.006359864187347,
     "DI": 4.0063598641873615
    },
@@ -375,12 +469,18 @@
     "D": 2.7,
     "DI": 2.7
    },
+   "expectedYield": {
+    "DI": {
+     "price": 12.0,
+     "yield": -12.6
+    }
+   },
    "name": "walToMaturity 500 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AE": 2.880677585570677,
-    "AI": 2.88067758557068,
-    "AZ": 9.018794826956462,
+    "AE": 2.880372900914977,
+    "AI": 2.8803729009149768,
+    "AZ": 9.017917251171342,
     "D": 2.6914848670198603,
     "DI": 2.69148486701986
    },
@@ -442,12 +542,18 @@
     "AI": 2.7,
     "AZ": 8.3
    },
+   "expectedYield": {
+    "AI": {
+     "price": 12.5,
+     "yield": -28.7
+    }
+   },
    "name": "walToMaturity 550 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AE": 2.7016217128721975,
-    "AI": 2.7016217128722015,
-    "AZ": 8.275469966653981,
+    "AE": 2.7013425632021826,
+    "AI": 2.701342563202185,
+    "AZ": 8.27467670301728,
     "D": 2.4256234344452037,
     "DI": 2.42562343444522
    },
@@ -511,14 +617,24 @@
     "D": 1.8,
     "DI": 1.8
    },
+   "expectedYield": {
+    "AI": {
+     "price": 12.5,
+     "yield": -40.6
+    },
+    "DI": {
+     "price": 12.0,
+     "yield": -28.9
+    }
+   },
    "name": "walToMaturity 700 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AE": 2.3016482203816904,
-    "AI": 2.3016482203816913,
-    "AZ": 6.598340980885568,
-    "D": 1.835554227639498,
-    "DI": 1.835554227639499
+    "AE": 2.301427426851226,
+    "AI": 2.3014274268512276,
+    "AZ": 6.597726883871683,
+    "D": 1.835554414946566,
+    "DI": 1.835554414946578
    },
    "speed": 700.0,
    "waterfall": {}
@@ -577,14 +693,20 @@
     "D": 1.1,
     "DI": 1.1
    },
+   "expectedYield": {
+    "DI": {
+     "price": 12.0,
+     "yield": -57.0
+    }
+   },
    "name": "walToMaturity 1000 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AE": 1.8298625970213709,
-    "AI": 1.829862597021369,
-    "AZ": 4.608917356152882,
-    "D": 1.1482817408270771,
-    "DI": 1.1482817408270753
+    "AE": 1.829702469633976,
+    "AI": 1.8297024696339748,
+    "AZ": 4.608558892078009,
+    "D": 1.1482819031923461,
+    "DI": 1.1482819031923441
    },
    "speed": 1000.0,
    "waterfall": {}
@@ -644,14 +766,20 @@
     "AI": 1.8,
     "AZ": 4.4
    },
+   "expectedYield": {
+    "AI": {
+     "price": 12.5,
+     "yield": -64.6
+    }
+   },
    "name": "walToMaturity 1050 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
-    "AE": 1.7746866105568664,
-    "AI": 1.7746866105568668,
-    "AZ": 4.3784676904476685,
-    "D": 1.0683012317149123,
-    "DI": 1.068301231714911
+    "AE": 1.774534429839298,
+    "AI": 1.7745344298392982,
+    "AZ": 4.378131181591464,
+    "D": 1.0683013743522523,
+    "DI": 1.0683013783139368
    },
    "speed": 1050.0,
    "waterfall": {}
@@ -663,9 +791,8 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
-    "Agency CMO: classes are paid on day 25 of each month from 2021-12-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-    "Agency CMO: Group 1: its classes accrue from closing (2021-11-30), 25 of the first Accrual Period's 30 days to 2021-12-25; the Trust Assets pay a full month, so 25,391.54 of their first-month interest (73,127,623 at their certificate rates for 5 days) is paid to no class",
-    "Agency CMO: Group 2: its classes accrue from closing (2021-11-30), 25 of the first Accrual Period's 30 days to 2021-12-25; the Trust Assets pay a full month, so 46,729.33 of their first-month interest (112,150,403 at their certificate rates for 5 days) is paid to no class",
+    "Agency CMO: classes are paid on day 25 of each month from 2021-12-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: from 2021-11-01, paid 24 days after the period ends)",
+    "Agency CMO: the supplement names its Delay and No-Delay Classes; their periods are the REMIC Prospectus's dated July 1, 2020, which it incorporates (PDF p. 34, https://capitalmarkets.fanniemae.com/sites/capmrkt/files/syndicated/mbs/remicpros/FNM_REMIC_Base_20200701.pdf): \u201cDelay Class: The calendar month preceding the month in which the related distribution date occurs. No Delay Class: The one-month period beginning on the 25th day of the month preceding the month in which the related distribution date occurs.\u201d",
     "Agency CMO: Classes R and RL are residual classes: entitled to the proceeds of any assets remaining after the regular classes of their Security Groups are retired, which the model does not project, so they are paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
     "Agency CMO: Group 1's principal follows its Allocation of Principal (page 9); classes AZ accrue and their Accrual Amounts pay the classes it directs them to",
@@ -739,6 +866,7 @@
     }
    },
    "firstPaymentDate": "2021-12-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -809,11 +937,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-12-25",
+     "firstSettleDate": "2021-11-01",
      "fixedCoupon": 1.75,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 64932000.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 0,
      "trancheName": "AE",
      "trancheType": "Offered"
@@ -838,12 +968,14 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-12-25",
+     "firstSettleDate": "2021-11-01",
      "fixedCoupon": 2.5,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "AE",
      "originalBalance": 19479600.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 1,
      "trancheName": "AI",
      "trancheType": "Offered"
@@ -868,11 +1000,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-12-25",
+     "firstSettleDate": "2021-11-01",
      "fixedCoupon": 2.5,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 8195623.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 2,
      "trancheName": "AZ",
      "trancheType": "Offered"
@@ -896,11 +1030,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-12-25",
+     "firstSettleDate": "2021-11-01",
      "fixedCoupon": 2.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 112150403.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 3,
      "trancheName": "D",
      "trancheType": "Offered"
@@ -925,12 +1061,14 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-12-25",
+     "firstSettleDate": "2021-11-01",
      "fixedCoupon": 3.0,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "D",
      "originalBalance": 37383467.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 4,
      "trancheName": "DI",
      "trancheType": "Offered"
@@ -958,11 +1096,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-12-25",
+     "firstSettleDate": "2021-11-01",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
      "originalBalance": 0.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 5,
      "trancheName": "R",
      "trancheType": "Offered"
@@ -986,11 +1126,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2021-12-25",
+     "firstSettleDate": "2021-11-01",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 0.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 6,
      "trancheName": "RL",
      "trancheType": "Offered"
@@ -1186,6 +1328,7 @@
    "walScenarios": {
     "absPercentages": [
      0.0,
+     50.0,
      100.0,
      330.0,
      337.0,
@@ -1224,6 +1367,7 @@
       "walToCall": [],
       "walToMaturity": [
        15.8,
+       null,
        7.8,
        null,
        3.8,
@@ -1235,10 +1379,23 @@
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       12.5,
+       12.5,
+       null,
+       12.5,
+       null,
+       12.5,
+       12.5,
+       null,
+       12.5
+      ],
       "trancheName": "AI",
       "walToCall": [],
       "walToMaturity": [
        15.8,
+       null,
        7.8,
        null,
        3.8,
@@ -1247,6 +1404,18 @@
        2.3,
        null,
        1.8
+      ],
+      "yieldToMaturity": [
+       null,
+       13.0,
+       9.3,
+       null,
+       -10.5,
+       null,
+       -28.7,
+       -40.6,
+       null,
+       -64.6
       ]
      },
      {
@@ -1254,6 +1423,7 @@
       "walToCall": [],
       "walToMaturity": [
        28.2,
+       null,
        23.0,
        null,
        12.5,
@@ -1269,6 +1439,7 @@
       "walToCall": [],
       "walToMaturity": [
        19.0,
+       null,
        9.5,
        4.1,
        null,
@@ -1280,10 +1451,23 @@
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       12.0,
+       12.0,
+       12.0,
+       null,
+       12.0,
+       null,
+       12.0,
+       12.0,
+       null
+      ],
       "trancheName": "DI",
       "walToCall": [],
       "walToMaturity": [
        19.0,
+       null,
        9.5,
        4.1,
        null,
@@ -1291,6 +1475,18 @@
        null,
        1.8,
        1.1,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       19.5,
+       16.2,
+       0.1,
+       null,
+       -12.6,
+       null,
+       -28.9,
+       -57.0,
        null
       ]
      }

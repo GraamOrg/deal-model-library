@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2023-12-28
+underlying:
+- agency/cmo/fannie/2012/FNMA-2012-038
+- agency/cmo/fannie/2023/FNMA-2023-006
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2662318/FNM_2023-070_SUPPLEMENT
@@ -18,8 +21,8 @@ sources:
   pages: 25
 model:
   file: run.json
-  sha256: 250aa51792b942e8a70b7de933eb50fce1cb912f07a2cd8d4125002336a58d52
-  builder_version: harmony-73f82a56a
+  sha256: d4c3bd17239fc691d938bc49c69235b65060295d99c963860fa5aa54967b6ed0
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,6 +34,10 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 192 published figures tie, 78 in the version before.'
   tieout: 192/216
+- version: 3
+  date: 2026-12-28
+  change: 'Groups 1, 3, skipped before, run on the held deals'' own model: FNMA 2012-038 and FNMA 2023-006.'
+  tieout: 216/216
 notes:
 - class: FB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -47,7 +54,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 216
-    tie: 192
+    tie: 216
     break: 0
-    not_run: 24
+    not_run: 0
   breaks: []

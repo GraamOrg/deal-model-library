@@ -18,8 +18,8 @@ sources:
   pages: 25
 model:
   file: run.json
-  sha256: afb757ce28447817d6aa3dc3770a71bb0bcbb8d79d36a93e1a8b53c5ec04e59e
-  builder_version: harmony-9d87f892f
+  sha256: ef7e67d65162e5f4ad8aff06ee288f40020947213098fd394cb8d7721ab89118
+  builder_version: harmony-334ebea7f
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +27,15 @@ history:
   date: 2026-12-19
   change: Initial model.
   tieout: 70/70
+- version: 2
+  date: 2026-12-28
+  change: Each class states its own payment delay and first settlement date, as the supplement prints
+    them; the published copy did not. A deal that holds this one needs them.
+  tieout: 87/87
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -38,8 +47,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 70
-    tie: 70
+    cells: 87
+    tie: 87
     break: 0
     not_run: 0
   breaks: []
