@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2025-10-30
+underlying:
+- agency/cmo/ginnie/2025/GNMA-2025-139
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Oct24-177.pdf
@@ -18,8 +20,8 @@ sources:
   pages: 42
 model:
   file: run.json
-  sha256: 02e6637aac12e9d4de436f8105c92e84ef96bf38feee3786ca169e770a395159
-  builder_version: harmony-c99d3cc55
+  sha256: dbec31b3b1bc2db1412c3b9c7cb7cd981475be5a78489788cdcf2d8a36accf59
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -32,6 +34,24 @@ history:
     late and Class TA yielded 0.5 to 3.8 points over the printed table. This is a calibration to the tables;
     it ties all 23 Group 2 cells and changes no other group.
   tieout: 122/122
+- version: 2
+  date: 2026-12-28
+  change: The held deals of Group 2 run by pointer on the library's own models (GNMA 2025-139), not on
+    copies inside this one.
+  tieout: 122/122
+notes:
+- class: FG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FY
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28

@@ -11,6 +11,12 @@ classification:
 offering:
   type: agency
   closing_date: 2025-09-30
+underlying:
+- agency/cmo/ginnie/2022/GNMA-2022-195
+- agency/cmo/ginnie/2022/GNMA-2022-197
+- agency/cmo/ginnie/2022/GNMA-2022-209
+- agency/cmo/ginnie/2023/GNMA-2023-053
+- agency/cmo/ginnie/2024/GNMA-2024-132
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Sep25-164.pdf
@@ -18,8 +24,8 @@ sources:
   pages: 45
 model:
   file: run.json
-  sha256: ed92c6cce818402110ab922cf08616bcc62ef85f334702dbcbc26b1478db2df0
-  builder_version: harmony-d47dbc4fb
+  sha256: 8aef500855fd38a23a5fab5d5d15c7cd07e822d5683ff65bf6b613edd04bab19
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,9 +33,18 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 321/415
+- version: 2
+  date: 2026-12-28
+  change: The held deals of Group 2 run by pointer on the library's own models (GNMA 2022-195 and GNMA
+    2022-197 and GNMA 2022-209 and GNMA 2023-053 and GNMA 2024-132), not on copies inside this one.
+  tieout: 321/415
+notes:
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-28
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
