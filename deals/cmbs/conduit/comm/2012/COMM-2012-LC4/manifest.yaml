@@ -1,0 +1,60 @@
+schema_version: 1
+deal_id: COMM-2012-LC4
+name: COMM 2012-LC4 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: comm
+  vintage: 2012
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2012-03-20
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1543042/000153949712000079/comm_2012-lc4.htm
+  sha256: 730febdfc31bedfb572c5d45e064e0d9d6d3f11cf390f048f73c775f9e01dffc
+model:
+  file: run.json
+  sha256: f3a77612440e5fcd8424f413f4fc933812e09848ea8aadee6119f8d52a09724c
+  builder_version: harmony-645e2aa84
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 35/35
+notes:
+- class: B
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: C
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: XA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: XB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: D
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 35
+    tie: 35
+    break: 0
+    not_run: 0
+  breaks: []
