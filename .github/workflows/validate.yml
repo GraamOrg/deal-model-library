@@ -27,7 +27,7 @@ jobs:
       - name: Start the pinned engine
         run: |
           image=$(python -c "import yaml; e=yaml.safe_load(open('gate.yaml'))['engine']; print(f\"{e['image']}:{e['version']}\")")
-          docker run -d --name engine -p 127.0.0.1:5200:5200 "$image"
+          docker run -d --name engine -e BIND_ADDRESS=0.0.0.0 -e GRAAMFLOWS_ALLOW_UNAUTHENTICATED=true -p 127.0.0.1:5200:5200 "$image"
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:5200/health && exit 0; sleep 2; done
           docker logs engine; exit 1
       - name: Gate
