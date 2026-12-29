@@ -138,9 +138,84 @@ python tools/gate.py --check deals/consumer/auto-loan/eart/2023/EART-2023-1
 `1 deal(s) gated, 0 problem(s)` means the published tie-out is exactly what the model produces
 on that engine. Without `--check`, the gate writes the tie-out files instead of comparing them.
 
-A model is a set of requests to the engine. To run your own scenario, change a prepayment
-speed or a default rate in `run.json` and post the requests as the gate does
-([docs/gate.md](docs/gate.md#what-the-gate-does)).
+## Run a deal and print its cashflows
+
+With the engine running (above), [`tools/run.py`](tools/run.py) runs a deal and shows what
+each class is paid. Give it a deal folder to see the scenarios its offering document prints:
+
+```bash
+python tools/run.py deals/consumer/auto-loan/eart/2023/EART-2023-1
+```
+
+```
+Exeter Automobile Receivables Trust 2023-1
+
+scenarios:
+    1  walToCall 0 ABS
+    2  walToCall 1 ABS
+    3  walToCall 1.5 ABS
+    ...
+classes: A1, A2, A3, B, C, D, E, RESERVE, CERTIFICATE
+```
+
+Add a scenario, by its number or its name, for a summary of every class:
+
+```bash
+python tools/run.py deals/consumer/auto-loan/eart/2023/EART-2023-1 3
+```
+
+```
+Exeter Automobile Receivables Trust 2023-1: walToCall 1.5 ABS
+
+class                          balance  WAL (yrs)           principal          interest       writedown
+A1                       63,000,000.00      0.125       63,000,000.00        393,761.21            0.00
+A2                      135,000,000.00      0.513      135,000,000.00      4,048,928.02            0.00
+A3                       52,020,000.00      1.059       52,020,000.00      3,251,589.56            0.00
+B                        75,720,000.00      1.631       75,720,000.00      7,385,567.96            0.00
+...
+```
+
+Then choose what to print:
+
+```bash
+D=deals/consumer/auto-loan/eart/2023/EART-2023-1
+python tools/run.py $D 3 --class A2            # one class, period by period
+python tools/run.py $D 3 --collateral          # the pool, period by period
+python tools/run.py $D 3 --csv flows.csv       # every class, every period, every field
+```
+
+```
+class A2
+period        date       begin balance         principal          interest       writedown         end balance   coupon
+     1  2023-03-15      135,000,000.00              0.00        372,937.50            0.00      135,000,000.00    5.850
+     2  2023-04-15      135,000,000.00              0.00        658,125.00            0.00      135,000,000.00    5.850
+     3  2023-05-15      135,000,000.00      4,054,010.03        658,125.00            0.00      130,945,989.97    5.850
+...
+```
+
+To run your own assumptions in place of the scenario's, state them. Rates are percents:
+`--cdr 2` is 2% a year.
+
+```bash
+python tools/run.py $D 3 --cpr 15 --cdr 8 --severity 50     # prepayment, defaults, loss severity
+python tools/run.py $D 3 --cpr 300 --prepay-type PSA        # a speed in another convention
+python tools/run.py $D 3 --to maturity                      # the same scenario, call not exercised
+python tools/run.py $D 9 --to call --cdr 8 --severity 50    # your losses, run to the call
+python tools/run.py deals/agency/cmo/ginnie/2025/GNMA-2025-121 2 --index Sofr30Avg=4.5   # a floating index
+```
+
+Each assumption you state replaces the scenario's; the rest stay as the scenario has them.
+
+`--to call` and `--to maturity` run any scenario either way. To call, the deal's call is
+exercised as the model's own to-call scenarios exercise it; a deal whose offering document
+prints no to-call table has no call in its model, and the tool says so.
+
+A deal with a floating class lists its index when you run it with no scenario. If you set no
+level and the scenario carries none, the engine assumes one and the tool says so.
+
+If you fetched one deal as above, fetch another the same way before you run it:
+`git sparse-checkout add deals/agency/cmo/ginnie/2025/GNMA-2025-121`. A deal that holds classes
+of other deals (a re-REMIC) needs those deals too; the tool names the folders to fetch.
 
 ## The gate
 
