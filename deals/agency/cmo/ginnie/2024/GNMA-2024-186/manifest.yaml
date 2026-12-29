@@ -11,6 +11,13 @@ classification:
 offering:
   type: agency
   closing_date: 2024-11-29
+underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-155
+- agency/cmo/ginnie/2021/GNMA-2021-174
+- agency/cmo/ginnie/2022/GNMA-2022-197
+- agency/cmo/ginnie/2022/GNMA-2022-218
+- agency/cmo/ginnie/2023/GNMA-2023-013
+- agency/cmo/ginnie/2023/GNMA-2023-017
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2024Nov22-186.pdf
@@ -18,8 +25,8 @@ sources:
   pages: 35
 model:
   file: run.json
-  sha256: 422e6f0102d177cadc65a271e907faed93108affb5050e201532284b4921b803
-  builder_version: harmony-c99d3cc55
+  sha256: 81c0419dde900fac373254ae73cc1b054d8b99d72b70dff360eeb3b2540f3324
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -32,9 +39,28 @@ history:
     the multiplier before the index ("78.65000393% - (13.00000065 x 30-day Average SOFR)"), so their yields
     were priced with 28 days of accrued interest instead of 9.'
   tieout: 267/267
+- version: 2
+  date: 2026-12-28
+  change: The held deals of Groups 4, 5 run by pointer on the library's own models (GNMA 2021-155 and
+    GNMA 2021-174 and GNMA 2022-197 and GNMA 2022-218 and GNMA 2023-013 and GNMA 2023-017), not on copies
+    inside this one.
+  tieout: 267/267
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-28
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv

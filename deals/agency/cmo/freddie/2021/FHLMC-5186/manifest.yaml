@@ -1,0 +1,47 @@
+schema_version: 1
+deal_id: FHLMC-5186
+name: FHLMC 5186
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: freddie
+  vintage: 2021
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2021-12-15
+underlying:
+- agency/cmo/freddie/2015/FHLMC-4503
+sources:
+- kind: offering-circular-supplement
+  url: https://freddiemac.mbs-securities.com/api/report/download/2251322/5186_OC
+  sha256: 7b00f6525d78e9c3aae74bd7c92e0e55eea8b15f0bc6956765575b005ff1b4ef
+  pages: 23
+model:
+  file: run.json
+  sha256: c3a71da1243c06e82922b030732728f47c253480136903ff8b840da149f36224
+  builder_version: harmony-9e8eb518e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-28
+  change: Initial model.
+  tieout: 5/10
+tieout:
+  status: tied
+  as_of: 2026-12-28
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 10
+    tie: 5
+    break: 0
+    not_run: 5
+  breaks: []
