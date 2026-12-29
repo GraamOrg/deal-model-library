@@ -11,6 +11,12 @@ classification:
 offering:
   type: agency
   closing_date: 2024-12-30
+underlying:
+- agency/cmo/ginnie/2013/GNMA-2013-034
+- agency/cmo/ginnie/2013/GNMA-2013-149
+- agency/cmo/ginnie/2015/GNMA-2015-036
+- agency/cmo/ginnie/2015/GNMA-2015-053
+- agency/cmo/ginnie/2020/GNMA-2020-074
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2024Dec23-198.pdf
@@ -18,8 +24,8 @@ sources:
   pages: 47
 model:
   file: run.json
-  sha256: e0344c9c15622a438ddfd47a61357f0a4ec83ee8787b2f02a9591a271cf39861
-  builder_version: harmony-12a5b7f07
+  sha256: 71378d0d2c08c60689cfc18d325b307c40dd14cc1b46f7dcc4228de0831b81a2
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,9 +33,30 @@ history:
   date: 2026-12-20
   change: Initial model.
   tieout: 285/285
+- version: 2
+  date: 2026-12-28
+  change: The held deals of Groups 5, 9 run by pointer on the library's own models (GNMA 2013-034 and
+    GNMA 2013-149 and GNMA 2015-036 and GNMA 2015-053 and GNMA 2020-074), not on copies inside this one.
+  tieout: 285/285
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: BF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-28
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
