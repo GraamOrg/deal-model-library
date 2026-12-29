@@ -17,8 +17,8 @@ sources:
   sha256: e14d6dfd9ce1c0c85f26f4cc8e7b3a9071aa04b93b6f27d28248742713b297fd
 model:
   file: run.json
-  sha256: addee7598631c34aac7ef388d98df1d4272f0950e3430e83e6640537259828f4
-  builder_version: harmony-f63689f1e
+  sha256: 4f9fb1f85ded5dd26f71595ebefb4b03eb50879036685f33c568dc860a71c5f0
+  builder_version: harmony-a1655165c
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -26,6 +26,40 @@ history:
   date: 2026-12-29
   change: Initial model.
   tieout: 35/35
+- version: 2
+  date: 2026-12-29
+  change: Class AFL is paid the fixed rate the trust pays on its regular interest; the swap to LIBOR is
+    not modeled. Class coupons follow the pass-through rate rules the prospectus states, not their first
+    month's rate.
+  tieout: 35/35
+notes:
+- class: C
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: XA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: XB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: D
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: E
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: G
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: H
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AFL
+  note: 'A swap converts this class''s interest to LIBOR plus a margin. The swap is not modeled: the class
+    shows the 2.96% the trust pays on its regular interest, not what its holders receive.'
 tieout:
   status: tied
   as_of: 2026-12-29

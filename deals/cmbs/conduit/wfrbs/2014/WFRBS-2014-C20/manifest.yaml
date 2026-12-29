@@ -17,8 +17,8 @@ sources:
   sha256: 106a0148a41c4676db41decd96145812f02f01cd5d3915ab8c90f48ae0247b8b
 model:
   file: run.json
-  sha256: 03c37155e3b93a96c55c8260338786fe5101df82cb991fa1a3787a22529f5ad2
-  builder_version: harmony-f63689f1e
+  sha256: f364ef239a3f42d7b9a5c91e48a9a73fce2fcac8e10f47532f18727ac6fe0455
+  builder_version: harmony-a1655165c
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -26,6 +26,28 @@ history:
   date: 2026-12-29
   change: Initial model.
   tieout: 45/45
+- version: 2
+  date: 2026-12-29
+  change: Class ASFL is paid the fixed rate the trust pays on its regular interest; the swap to LIBOR
+    is not modeled. Class coupons follow the pass-through rate rules the prospectus states, not their
+    first month's rate.
+  tieout: 45/45
+notes:
+- class: XA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: XB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: C
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: XC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: ASFL
+  note: 'A swap converts this class''s interest to LIBOR plus 0.95%. The swap is not modeled: the class
+    shows the 4.176% the trust pays on its regular interest, not what its holders receive.'
 tieout:
   status: tied
   as_of: 2026-12-29
