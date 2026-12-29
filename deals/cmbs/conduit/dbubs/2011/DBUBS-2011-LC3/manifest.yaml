@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: DBUBS-2011-LC3
+name: DBUBS 2011-LC3 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: dbubs
+  vintage: 2011
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2011-08-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1527531/000152153611000160/q1100133_424b5-dbubs.htm
+  sha256: 8cc95b19ac5732e1f2e5e047d5322e5dcb45acf41199e661af18f98442a26c7a
+model:
+  file: run.json
+  sha256: fbada005850f64146fb025ce89e1c6c68e46a0f18db93963af65b8f616910875
+  builder_version: harmony-d245f4627
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 20/20
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 20
+    tie: 20
+    break: 0
+    not_run: 0
+  breaks: []

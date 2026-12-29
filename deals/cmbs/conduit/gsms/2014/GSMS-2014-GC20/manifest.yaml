@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: GSMS-2014-GC20
+name: GS Mortgage Securities Trust 2014-GC20
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: gsms
+  vintage: 2014
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2014-04-15
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1601744/000153949714000480/n302_prosx19.htm
+  sha256: eefc37c97de1e6d5898c563a3cac4ee8d2e84ececafc170a42e2bd45b29b369a
+model:
+  file: run.json
+  sha256: ba59a3c1aa434c0737c29ca66a85e1216f494a22a45ac76efd029c23e0060b9c
+  builder_version: harmony-d245f4627
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []
+notes:
+- class: XA
+  note: The Newcastle Senior Housing loan is modeled at 4.99% throughout. The prospectus states 4.00%
+    through January 5, 2019 and 4.99% after, so until then the pool's net rate, and the interest of the
+    classes paid from it, is about 0.04% to 0.1% high.

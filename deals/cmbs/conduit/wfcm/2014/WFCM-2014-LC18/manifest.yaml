@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WFCM-2014-LC18
+name: Wells Fargo Commercial Mortgage Trust 2014-LC18
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: wfcm
+  vintage: 2014
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2014-12-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1626941/000153949714001608/n411_424b5-x12.htm
+  sha256: 5f9ae4af4380f873a8a6fe9daf40592fa3c4afe3c0e38d8b7fc8aef9ef0519cb
+model:
+  file: run.json
+  sha256: 8176af3a40a99c93be54242ff5b4a72d3c46c72d668aa5da0b6778118aab40b7
+  builder_version: harmony-d245f4627
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: JPMCC-2011-C5
+name: J.P. Morgan Chase Commercial Mortgage Securities Trust 2011-C5
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: jpmcc
+  vintage: 2011
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2011-09-29
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1529658/000152153611000281/q1100175_424b5-jpm.htm
+  sha256: 46195e5d3d5008d21a20d50e20414aa9a70665086a489638cee33987aaec7889
+model:
+  file: run.json
+  sha256: 1c6fae254eb2314c00d23b38af69126042c75bd45b55f967b5f153ae66bb7f5a
+  builder_version: harmony-d245f4627
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 20/20
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 20
+    tie: 20
+    break: 0
+    not_run: 0
+  breaks: []

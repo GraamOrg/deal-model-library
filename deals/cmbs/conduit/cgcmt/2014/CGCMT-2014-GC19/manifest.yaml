@@ -17,14 +17,19 @@ sources:
   sha256: 6a9c132afa4790278a7ebd09f5a64134daa04bbaf37e9a1f0c0c7ac42f83ef36
 model:
   file: run.json
-  sha256: 97dda0d9664dd609617d9a0556e62e3f759d5752f8b3a8f8e23837c11f05a1b6
-  builder_version: harmony-f63689f1e
+  sha256: 22929551d2e3145dbd820616cf4fcdb61ca58b8270e19daf981d5fca34d41b32
+  builder_version: harmony-d245f4627
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
 - version: 1
   date: 2026-12-29
   change: Initial model.
+  tieout: 45/45
+- version: 2
+  date: 2026-12-29
+  change: Class coupons follow the pass-through rate rules the prospectus states, not their first month's
+    rate. The first accrual period is the full month the prospectus states.
   tieout: 45/45
 tieout:
   status: tied
@@ -42,3 +47,8 @@ tieout:
     break: 0
     not_run: 0
   breaks: []
+notes:
+- class: XA
+  note: The Newcastle Senior Housing loan is modeled at 4.99% throughout. The prospectus states 4.00%
+    through January 5, 2019 and 4.99% after, so until then the pool's net rate, and the interest of the
+    classes paid from it, is about 0.04% to 0.1% high.

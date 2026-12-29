@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: CGCMT-2014-GC21
+name: Citigroup Commercial Mortgage Trust 2014-GC21
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: cgcmt
+  vintage: 2014
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2014-05-22
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1605257/000153949714000658/n313_prosupx9.htm
+  sha256: 95ab7bcbdf1ff7b20b417ce222b56e983e8c92b76efe133b0842ff2c2ec91c4d
+model:
+  file: run.json
+  sha256: ec6ee6cfb3f5f483678504a8ecc34ef2f00b63b9a1b4297a2c0a0cd0143cc587
+  builder_version: harmony-d245f4627
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []
+notes:
+- class: XA
+  note: The Newcastle Senior Housing loan is modeled at 4.99% throughout. The prospectus states 4.00%
+    through January 5, 2019 and 4.99% after, so until then the pool's net rate, and the interest of the
+    classes paid from it, is about 0.04% to 0.1% high.
