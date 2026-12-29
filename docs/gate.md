@@ -205,7 +205,9 @@ number in the CSV as `not-run`.
 ## Running it
 
 ```bash
-docker run -d -p 5200:5200 rusted26/graam-flows:2026.12.21-d81177a   # the version in gate.yaml
+docker run -d --name graam-flows -p 127.0.0.1:5200:5200 \
+  -e BIND_ADDRESS=0.0.0.0 -e GRAAMFLOWS_ALLOW_UNAUTHENTICATED=true \
+  rusted26/graam-flows:2026.12.27-78d2178                             # the version in gate.yaml
 pip install pyyaml openpyxl
 python tools/gate.py deals/agency/cmo/ginnie/2026/GNMA-2026-172       # write the tie-out
 python tools/gate.py --check --jobs 4                                 # rebuild and compare
@@ -229,9 +231,11 @@ Actions minutes.
 Edit `gate.yaml` and run the gate over the whole library in the same pull request. Every deal's
 tie-out moves to the new release at once, and the diff shows exactly which numbers changed.
 
-## Before the library is public
+## Models from outside contributors
 
-The engine evaluates formulas written in a model's deal. Before outside contributors can send
-pull requests, their models must be gated on a disposable runner (the manual workflow, or a
-throwaway container), never on a maintainer's machine, and the repository setting "Require
-approval for all outside collaborators" must be on.
+The engine evaluates formulas written in a model's deal, so a model is run only where it can do
+no harm. A pull request from outside that adds or changes a model is gated on a disposable
+runner (the manual workflow, or a throwaway container), never on a maintainer's machine, and is
+merged only after a maintainer has read it. Workflows on pull requests from outside
+collaborators wait for a maintainer's approval. The same care applies to you: run a model from
+a fork or a pull request in a container you can throw away.
