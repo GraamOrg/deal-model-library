@@ -1439,8 +1439,8 @@
     "J": 9.980555555555556,
     "XB": 9.897222222222222,
     "XC": 9.93575953419833,
-    "XD": 8.353082073866196,
-    "XE": 8.353082073866196,
+    "XD": 9.980555555555556,
+    "XE": 9.980555555555556,
     "XF": 9.980555555555556,
     "XPA": 7.863656061632912,
     "XSA": 7.863656061632912
@@ -1489,8 +1489,8 @@
     "J": 9.980555555555556,
     "XB": 9.897222222222222,
     "XC": 9.921977538976925,
-    "XD": 8.338063740584957,
-    "XE": 8.338063740584957,
+    "XD": 9.980555555555556,
+    "XE": 9.980555555555556,
     "XF": 9.980555555555556,
     "XPA": 7.8449845871185095,
     "XSA": 7.8449845871185095
@@ -1539,8 +1539,8 @@
     "J": 9.980555555555556,
     "XB": 9.897222222222222,
     "XC": 9.90453061406893,
-    "XD": 8.318709082488496,
-    "XE": 8.318709082488496,
+    "XD": 9.980555555555556,
+    "XE": 9.980555555555556,
     "XF": 9.980555555555556,
     "XPA": 7.820899354165553,
     "XSA": 7.820899354165553
@@ -1589,8 +1589,8 @@
     "J": 9.980555555555556,
     "XB": 9.897222222222222,
     "XC": 9.897222222222222,
-    "XD": 8.289885011558104,
-    "XE": 8.289885011558104,
+    "XD": 9.939156401960942,
+    "XE": 9.980555555555556,
     "XF": 9.980555555555556,
     "XPA": 7.784972819686258,
     "XSA": 7.784972819686258
@@ -1639,8 +1639,8 @@
     "J": 9.730555555555556,
     "XB": 9.647222222222222,
     "XC": 9.649315727895939,
-    "XD": 8.087694245135193,
-    "XE": 8.087694245135193,
+    "XD": 9.730555555555556,
+    "XE": 9.730555555555556,
     "XF": 9.730555555555556,
     "XPA": 7.5961327389662365,
     "XSA": 7.5961327389662365
@@ -1659,11 +1659,10 @@
     "Senior principal in the order the Priority of Payments states: ASB, then A1, then A2, then A3, then A4, then ASB",
     "ASB is paid to its scheduled principal balance first, then the other senior classes as the Priority of Payments orders them, then ASB without regard to its schedule",
     "Not modelled yet: a loan-specific class backed by a single note shares the pooled cascade; the Cross-Over Date switch to pro rata across the senior classes is not applied",
-    "XPA: on the balance of A1, A2, ASB, A3, A4, AM \u2014 no related class was read, and their balances sum to its stated notional, 733,896,000",
-    "XSA: on the balance of A1, A2, ASB, A3, A4, AM \u2014 no related class was read, and their balances sum to its stated notional, 733,896,000",
-    "XB: on the balance of B, C \u2014 no related class was read, and their balances sum to its stated notional, 94,890,000",
-    "XC: on the balance of D, E \u2014 no related class was read, and their balances sum to its stated notional, 52,850,000",
-    "XF: on the balance of J \u2014 no related class was read, and their balances sum to its stated notional, 33,632,147",
+    "Interest-only classes earn the WAC Rate over their Related Class X Classes' weighted pass-through rate, on those classes' balance: XB over B, C; XC over D, E; XD over F; XE over G, H; XF over J",
+    "Pass-through rate the lesser of the stated rate and the WAC Rate: AM (4.158%), B (4.459%)",
+    "Pass-through rate equal to the WAC Rate: C",
+    "XPA: the lesser of its dated reference rate and the WAC Rate, over each class's rate, on the lesser of its dated amounts and the balances of A1, A2, ASB, A3, A4, AM; XSA is paid the rest of the strip. XPA's rate is shown on those classes' whole balance, so its dollars are the document's and its notional is not",
     "CMBS conduit waterfall installed from the class table; the NQM step-down composite and its covenant trio were not applied",
     "Collateral: 62 loans of COMM 2015-LC23 Mortgage Trust (trust CIK 0000000000) as securitized, from the Annex A-1 of the trust's prospectus on EDGAR for period None, summing to $960,912,149 \u2014 the deal's stated pool; 5 loan(s) with an anticipated repayment date are modelled to repay on it: 58, 59, 60, 61, 62",
     "Prepayment: under CPY, 62 of the 62 loans prepay only after their lockout, defeasance, yield-maintenance and premium periods \u2014 62 per the Annex A-1 Prepayment Provisions of the prospectus on EDGAR (file)"
@@ -2748,6 +2747,5704 @@
      "groupNum": 1,
      "value": 0.0,
      "variableName": "ASB_ScheduledBalance"
+    },
+    {
+     "beginDate": "2015-12-01",
+     "endDate": "2015-12-31",
+     "groupNum": 1,
+     "value": 4.396,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-01-01",
+     "endDate": "2016-01-31",
+     "groupNum": 1,
+     "value": 4.588,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-02-01",
+     "endDate": "2016-02-29",
+     "groupNum": 1,
+     "value": 4.45,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-03-01",
+     "endDate": "2016-03-31",
+     "groupNum": 1,
+     "value": 4.469,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-04-01",
+     "endDate": "2016-04-30",
+     "groupNum": 1,
+     "value": 4.648,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-05-01",
+     "endDate": "2016-05-31",
+     "groupNum": 1,
+     "value": 4.507,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-06-01",
+     "endDate": "2016-06-30",
+     "groupNum": 1,
+     "value": 4.689,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-07-01",
+     "endDate": "2016-07-31",
+     "groupNum": 1,
+     "value": 4.544,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-08-01",
+     "endDate": "2016-08-31",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-09-01",
+     "endDate": "2016-09-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-10-01",
+     "endDate": "2016-10-31",
+     "groupNum": 1,
+     "value": 4.546,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-11-01",
+     "endDate": "2016-11-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2016-12-01",
+     "endDate": "2016-12-31",
+     "groupNum": 1,
+     "value": 4.546,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-01-01",
+     "endDate": "2017-01-31",
+     "groupNum": 1,
+     "value": 4.546,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-02-01",
+     "endDate": "2017-02-28",
+     "groupNum": 1,
+     "value": 4.546,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-03-01",
+     "endDate": "2017-03-31",
+     "groupNum": 1,
+     "value": 4.546,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-04-01",
+     "endDate": "2017-04-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-05-01",
+     "endDate": "2017-05-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-06-01",
+     "endDate": "2017-06-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-07-01",
+     "endDate": "2017-07-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-08-01",
+     "endDate": "2017-08-31",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-09-01",
+     "endDate": "2017-09-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-10-01",
+     "endDate": "2017-10-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-11-01",
+     "endDate": "2017-11-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2017-12-01",
+     "endDate": "2017-12-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-01-01",
+     "endDate": "2018-01-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-02-01",
+     "endDate": "2018-02-28",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-03-01",
+     "endDate": "2018-03-31",
+     "groupNum": 1,
+     "value": 4.546,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-04-01",
+     "endDate": "2018-04-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-05-01",
+     "endDate": "2018-05-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-06-01",
+     "endDate": "2018-06-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-07-01",
+     "endDate": "2018-07-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-08-01",
+     "endDate": "2018-08-31",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-09-01",
+     "endDate": "2018-09-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-10-01",
+     "endDate": "2018-10-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-11-01",
+     "endDate": "2018-11-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2018-12-01",
+     "endDate": "2018-12-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-01-01",
+     "endDate": "2019-01-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-02-01",
+     "endDate": "2019-02-28",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-03-01",
+     "endDate": "2019-03-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-04-01",
+     "endDate": "2019-04-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-05-01",
+     "endDate": "2019-05-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-06-01",
+     "endDate": "2019-06-30",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-07-01",
+     "endDate": "2019-07-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-08-01",
+     "endDate": "2019-08-31",
+     "groupNum": 1,
+     "value": 4.7,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-09-01",
+     "endDate": "2019-09-30",
+     "groupNum": 1,
+     "value": 4.699,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-10-01",
+     "endDate": "2019-10-31",
+     "groupNum": 1,
+     "value": 4.545,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-11-01",
+     "endDate": "2019-11-30",
+     "groupNum": 1,
+     "value": 4.699,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2019-12-01",
+     "endDate": "2019-12-31",
+     "groupNum": 1,
+     "value": 4.544,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-01-01",
+     "endDate": "2020-01-31",
+     "groupNum": 1,
+     "value": 4.699,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-02-01",
+     "endDate": "2020-02-29",
+     "groupNum": 1,
+     "value": 4.544,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-03-01",
+     "endDate": "2020-03-31",
+     "groupNum": 1,
+     "value": 4.544,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-04-01",
+     "endDate": "2020-04-30",
+     "groupNum": 1,
+     "value": 4.699,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-05-01",
+     "endDate": "2020-05-31",
+     "groupNum": 1,
+     "value": 4.541,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-06-01",
+     "endDate": "2020-06-30",
+     "groupNum": 1,
+     "value": 4.689,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-07-01",
+     "endDate": "2020-07-31",
+     "groupNum": 1,
+     "value": 4.532,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-08-01",
+     "endDate": "2020-08-31",
+     "groupNum": 1,
+     "value": 4.617,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-09-01",
+     "endDate": "2020-09-30",
+     "groupNum": 1,
+     "value": 4.617,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-10-01",
+     "endDate": "2020-10-31",
+     "groupNum": 1,
+     "value": 4.465,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-11-01",
+     "endDate": "2020-11-30",
+     "groupNum": 1,
+     "value": 4.617,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2020-12-01",
+     "endDate": "2020-12-31",
+     "groupNum": 1,
+     "value": 4.465,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-01-01",
+     "endDate": "2021-01-31",
+     "groupNum": 1,
+     "value": 4.464,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-02-01",
+     "endDate": "2021-02-28",
+     "groupNum": 1,
+     "value": 4.464,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-03-01",
+     "endDate": "2021-03-31",
+     "groupNum": 1,
+     "value": 4.465,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-04-01",
+     "endDate": "2021-04-30",
+     "groupNum": 1,
+     "value": 4.616,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-05-01",
+     "endDate": "2021-05-31",
+     "groupNum": 1,
+     "value": 4.464,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-06-01",
+     "endDate": "2021-06-30",
+     "groupNum": 1,
+     "value": 4.616,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-07-01",
+     "endDate": "2021-07-31",
+     "groupNum": 1,
+     "value": 4.464,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-08-01",
+     "endDate": "2021-08-31",
+     "groupNum": 1,
+     "value": 4.616,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-09-01",
+     "endDate": "2021-09-30",
+     "groupNum": 1,
+     "value": 4.616,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-10-01",
+     "endDate": "2021-10-31",
+     "groupNum": 1,
+     "value": 4.463,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-11-01",
+     "endDate": "2021-11-30",
+     "groupNum": 1,
+     "value": 4.615,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2021-12-01",
+     "endDate": "2021-12-31",
+     "groupNum": 1,
+     "value": 4.463,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-01-01",
+     "endDate": "2022-01-31",
+     "groupNum": 1,
+     "value": 4.463,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-02-01",
+     "endDate": "2022-02-28",
+     "groupNum": 1,
+     "value": 4.463,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-03-01",
+     "endDate": "2022-03-31",
+     "groupNum": 1,
+     "value": 4.463,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-04-01",
+     "endDate": "2022-04-30",
+     "groupNum": 1,
+     "value": 4.615,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-05-01",
+     "endDate": "2022-05-31",
+     "groupNum": 1,
+     "value": 4.462,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-06-01",
+     "endDate": "2022-06-30",
+     "groupNum": 1,
+     "value": 4.614,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-07-01",
+     "endDate": "2022-07-31",
+     "groupNum": 1,
+     "value": 4.462,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-08-01",
+     "endDate": "2022-08-31",
+     "groupNum": 1,
+     "value": 4.614,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-09-01",
+     "endDate": "2022-09-30",
+     "groupNum": 1,
+     "value": 4.614,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-10-01",
+     "endDate": "2022-10-31",
+     "groupNum": 1,
+     "value": 4.462,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-11-01",
+     "endDate": "2022-11-30",
+     "groupNum": 1,
+     "value": 4.595,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2022-12-01",
+     "endDate": "2022-12-31",
+     "groupNum": 1,
+     "value": 4.443,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-01-01",
+     "endDate": "2023-01-31",
+     "groupNum": 1,
+     "value": 4.443,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-02-01",
+     "endDate": "2023-02-28",
+     "groupNum": 1,
+     "value": 4.443,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-03-01",
+     "endDate": "2023-03-31",
+     "groupNum": 1,
+     "value": 4.443,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-04-01",
+     "endDate": "2023-04-30",
+     "groupNum": 1,
+     "value": 4.594,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-05-01",
+     "endDate": "2023-05-31",
+     "groupNum": 1,
+     "value": 4.442,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-06-01",
+     "endDate": "2023-06-30",
+     "groupNum": 1,
+     "value": 4.594,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-07-01",
+     "endDate": "2023-07-31",
+     "groupNum": 1,
+     "value": 4.442,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-08-01",
+     "endDate": "2023-08-31",
+     "groupNum": 1,
+     "value": 4.593,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-09-01",
+     "endDate": "2023-09-30",
+     "groupNum": 1,
+     "value": 4.593,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-10-01",
+     "endDate": "2023-10-31",
+     "groupNum": 1,
+     "value": 4.442,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-11-01",
+     "endDate": "2023-11-30",
+     "groupNum": 1,
+     "value": 4.593,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2023-12-01",
+     "endDate": "2023-12-31",
+     "groupNum": 1,
+     "value": 4.441,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-01-01",
+     "endDate": "2024-01-31",
+     "groupNum": 1,
+     "value": 4.593,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-02-01",
+     "endDate": "2024-02-29",
+     "groupNum": 1,
+     "value": 4.441,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-03-01",
+     "endDate": "2024-03-31",
+     "groupNum": 1,
+     "value": 4.441,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-04-01",
+     "endDate": "2024-04-30",
+     "groupNum": 1,
+     "value": 4.592,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-05-01",
+     "endDate": "2024-05-31",
+     "groupNum": 1,
+     "value": 4.441,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-06-01",
+     "endDate": "2024-06-30",
+     "groupNum": 1,
+     "value": 4.592,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-07-01",
+     "endDate": "2024-07-31",
+     "groupNum": 1,
+     "value": 4.44,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-08-01",
+     "endDate": "2024-08-31",
+     "groupNum": 1,
+     "value": 4.591,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-09-01",
+     "endDate": "2024-09-30",
+     "groupNum": 1,
+     "value": 4.591,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-10-01",
+     "endDate": "2024-10-31",
+     "groupNum": 1,
+     "value": 4.44,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-11-01",
+     "endDate": "2024-11-30",
+     "groupNum": 1,
+     "value": 4.591,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2024-12-01",
+     "endDate": "2024-12-31",
+     "groupNum": 1,
+     "value": 4.439,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2025-01-01",
+     "endDate": "2025-01-31",
+     "groupNum": 1,
+     "value": 4.439,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2025-02-01",
+     "endDate": "2025-02-28",
+     "groupNum": 1,
+     "value": 4.439,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2025-03-01",
+     "endDate": "2025-03-31",
+     "groupNum": 1,
+     "value": 4.44,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2025-04-01",
+     "endDate": "2025-04-30",
+     "groupNum": 1,
+     "value": 4.717,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2025-05-01",
+     "endDate": "2025-05-31",
+     "groupNum": 1,
+     "value": 4.566,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2025-06-01",
+     "endDate": "2025-06-30",
+     "groupNum": 1,
+     "value": 4.734,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2025-07-01",
+     "endDate": "2025-07-31",
+     "groupNum": 1,
+     "value": 4.642,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2025-08-01",
+     "endDate": "2025-08-31",
+     "groupNum": 1,
+     "value": 4.777,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2025-09-01",
+     "endDate": "2099-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_ReferenceRate"
+    },
+    {
+     "beginDate": "2015-11-01",
+     "endDate": "2015-11-30",
+     "groupNum": 1,
+     "value": 39109000.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2015-12-01",
+     "endDate": "2015-12-31",
+     "groupNum": 1,
+     "value": 29502000.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-01-01",
+     "endDate": "2016-01-31",
+     "groupNum": 1,
+     "value": 24277000.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-02-01",
+     "endDate": "2016-02-29",
+     "groupNum": 1,
+     "value": 19088000.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-03-01",
+     "endDate": "2016-03-31",
+     "groupNum": 1,
+     "value": 13839000.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-04-01",
+     "endDate": "2016-04-30",
+     "groupNum": 1,
+     "value": 8723000.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-05-01",
+     "endDate": "2016-05-31",
+     "groupNum": 1,
+     "value": 3595000.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-06-01",
+     "endDate": "2016-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-07-01",
+     "endDate": "2016-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-08-01",
+     "endDate": "2016-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-09-01",
+     "endDate": "2016-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-10-01",
+     "endDate": "2016-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-11-01",
+     "endDate": "2016-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2016-12-01",
+     "endDate": "2016-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-01-01",
+     "endDate": "2017-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-02-01",
+     "endDate": "2017-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-03-01",
+     "endDate": "2017-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-04-01",
+     "endDate": "2017-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-05-01",
+     "endDate": "2017-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-06-01",
+     "endDate": "2017-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-07-01",
+     "endDate": "2017-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-08-01",
+     "endDate": "2017-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-09-01",
+     "endDate": "2017-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-10-01",
+     "endDate": "2017-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-11-01",
+     "endDate": "2017-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2017-12-01",
+     "endDate": "2017-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-01-01",
+     "endDate": "2018-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-02-01",
+     "endDate": "2018-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-03-01",
+     "endDate": "2018-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-04-01",
+     "endDate": "2018-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-05-01",
+     "endDate": "2018-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-06-01",
+     "endDate": "2018-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-07-01",
+     "endDate": "2018-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-08-01",
+     "endDate": "2018-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-09-01",
+     "endDate": "2018-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-10-01",
+     "endDate": "2018-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-11-01",
+     "endDate": "2018-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2018-12-01",
+     "endDate": "2018-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-01-01",
+     "endDate": "2019-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-02-01",
+     "endDate": "2019-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-03-01",
+     "endDate": "2019-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-04-01",
+     "endDate": "2019-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-05-01",
+     "endDate": "2019-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-06-01",
+     "endDate": "2019-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-07-01",
+     "endDate": "2019-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-08-01",
+     "endDate": "2019-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-09-01",
+     "endDate": "2019-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-10-01",
+     "endDate": "2019-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-11-01",
+     "endDate": "2019-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2019-12-01",
+     "endDate": "2019-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-01-01",
+     "endDate": "2020-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-02-01",
+     "endDate": "2020-02-29",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-03-01",
+     "endDate": "2020-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-04-01",
+     "endDate": "2020-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-05-01",
+     "endDate": "2020-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-06-01",
+     "endDate": "2020-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-07-01",
+     "endDate": "2020-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-08-01",
+     "endDate": "2020-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-09-01",
+     "endDate": "2020-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-10-01",
+     "endDate": "2020-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-11-01",
+     "endDate": "2020-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2020-12-01",
+     "endDate": "2020-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-01-01",
+     "endDate": "2021-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-02-01",
+     "endDate": "2021-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-03-01",
+     "endDate": "2021-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-04-01",
+     "endDate": "2021-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-05-01",
+     "endDate": "2021-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-06-01",
+     "endDate": "2021-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-07-01",
+     "endDate": "2021-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-08-01",
+     "endDate": "2021-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-09-01",
+     "endDate": "2021-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-10-01",
+     "endDate": "2021-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-11-01",
+     "endDate": "2021-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2021-12-01",
+     "endDate": "2021-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-01-01",
+     "endDate": "2022-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-02-01",
+     "endDate": "2022-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-03-01",
+     "endDate": "2022-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-04-01",
+     "endDate": "2022-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-05-01",
+     "endDate": "2022-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-06-01",
+     "endDate": "2022-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-07-01",
+     "endDate": "2022-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-08-01",
+     "endDate": "2022-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-09-01",
+     "endDate": "2022-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-10-01",
+     "endDate": "2022-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-11-01",
+     "endDate": "2022-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2022-12-01",
+     "endDate": "2022-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-01-01",
+     "endDate": "2023-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-02-01",
+     "endDate": "2023-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-03-01",
+     "endDate": "2023-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-04-01",
+     "endDate": "2023-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-05-01",
+     "endDate": "2023-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-06-01",
+     "endDate": "2023-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-07-01",
+     "endDate": "2023-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-08-01",
+     "endDate": "2023-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-09-01",
+     "endDate": "2023-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-10-01",
+     "endDate": "2023-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-11-01",
+     "endDate": "2023-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2023-12-01",
+     "endDate": "2023-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-01-01",
+     "endDate": "2024-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-02-01",
+     "endDate": "2024-02-29",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-03-01",
+     "endDate": "2024-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-04-01",
+     "endDate": "2024-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-05-01",
+     "endDate": "2024-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-06-01",
+     "endDate": "2024-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-07-01",
+     "endDate": "2024-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-08-01",
+     "endDate": "2024-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-09-01",
+     "endDate": "2024-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-10-01",
+     "endDate": "2024-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-11-01",
+     "endDate": "2024-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2024-12-01",
+     "endDate": "2024-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2025-01-01",
+     "endDate": "2025-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2025-02-01",
+     "endDate": "2025-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2025-03-01",
+     "endDate": "2025-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2025-04-01",
+     "endDate": "2025-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2025-05-01",
+     "endDate": "2025-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2025-06-01",
+     "endDate": "2099-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A1"
+    },
+    {
+     "beginDate": "2015-11-01",
+     "endDate": "2015-11-30",
+     "groupNum": 1,
+     "value": 210190000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2015-12-01",
+     "endDate": "2015-12-31",
+     "groupNum": 1,
+     "value": 210190000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-01-01",
+     "endDate": "2016-01-31",
+     "groupNum": 1,
+     "value": 210190000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-02-01",
+     "endDate": "2016-02-29",
+     "groupNum": 1,
+     "value": 210190000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-03-01",
+     "endDate": "2016-03-31",
+     "groupNum": 1,
+     "value": 210190000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-04-01",
+     "endDate": "2016-04-30",
+     "groupNum": 1,
+     "value": 210190000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-05-01",
+     "endDate": "2016-05-31",
+     "groupNum": 1,
+     "value": 210190000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-06-01",
+     "endDate": "2016-06-30",
+     "groupNum": 1,
+     "value": 208740000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-07-01",
+     "endDate": "2016-07-31",
+     "groupNum": 1,
+     "value": 203684000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-08-01",
+     "endDate": "2016-08-31",
+     "groupNum": 1,
+     "value": 198709000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-09-01",
+     "endDate": "2016-09-30",
+     "groupNum": 1,
+     "value": 193769000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-10-01",
+     "endDate": "2016-10-31",
+     "groupNum": 1,
+     "value": 149261000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-11-01",
+     "endDate": "2016-11-30",
+     "groupNum": 1,
+     "value": 144582000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2016-12-01",
+     "endDate": "2016-12-31",
+     "groupNum": 1,
+     "value": 139892000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-01-01",
+     "endDate": "2017-01-31",
+     "groupNum": 1,
+     "value": 135278000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-02-01",
+     "endDate": "2017-02-28",
+     "groupNum": 1,
+     "value": 130697000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-03-01",
+     "endDate": "2017-03-31",
+     "groupNum": 1,
+     "value": 126018000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-04-01",
+     "endDate": "2017-04-30",
+     "groupNum": 1,
+     "value": 121501000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-05-01",
+     "endDate": "2017-05-31",
+     "groupNum": 1,
+     "value": 116972000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-06-01",
+     "endDate": "2017-06-30",
+     "groupNum": 1,
+     "value": 112518000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-07-01",
+     "endDate": "2017-07-31",
+     "groupNum": 1,
+     "value": 108054000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-08-01",
+     "endDate": "2017-08-31",
+     "groupNum": 1,
+     "value": 103662000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-09-01",
+     "endDate": "2017-09-30",
+     "groupNum": 1,
+     "value": 60139000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-10-01",
+     "endDate": "2017-10-31",
+     "groupNum": 1,
+     "value": 56011000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-11-01",
+     "endDate": "2017-11-30",
+     "groupNum": 1,
+     "value": 47611000.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2017-12-01",
+     "endDate": "2017-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-01-01",
+     "endDate": "2018-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-02-01",
+     "endDate": "2018-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-03-01",
+     "endDate": "2018-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-04-01",
+     "endDate": "2018-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-05-01",
+     "endDate": "2018-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-06-01",
+     "endDate": "2018-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-07-01",
+     "endDate": "2018-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-08-01",
+     "endDate": "2018-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-09-01",
+     "endDate": "2018-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-10-01",
+     "endDate": "2018-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-11-01",
+     "endDate": "2018-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2018-12-01",
+     "endDate": "2018-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-01-01",
+     "endDate": "2019-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-02-01",
+     "endDate": "2019-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-03-01",
+     "endDate": "2019-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-04-01",
+     "endDate": "2019-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-05-01",
+     "endDate": "2019-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-06-01",
+     "endDate": "2019-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-07-01",
+     "endDate": "2019-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-08-01",
+     "endDate": "2019-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-09-01",
+     "endDate": "2019-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-10-01",
+     "endDate": "2019-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-11-01",
+     "endDate": "2019-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2019-12-01",
+     "endDate": "2019-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-01-01",
+     "endDate": "2020-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-02-01",
+     "endDate": "2020-02-29",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-03-01",
+     "endDate": "2020-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-04-01",
+     "endDate": "2020-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-05-01",
+     "endDate": "2020-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-06-01",
+     "endDate": "2020-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-07-01",
+     "endDate": "2020-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-08-01",
+     "endDate": "2020-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-09-01",
+     "endDate": "2020-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-10-01",
+     "endDate": "2020-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-11-01",
+     "endDate": "2020-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2020-12-01",
+     "endDate": "2020-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-01-01",
+     "endDate": "2021-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-02-01",
+     "endDate": "2021-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-03-01",
+     "endDate": "2021-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-04-01",
+     "endDate": "2021-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-05-01",
+     "endDate": "2021-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-06-01",
+     "endDate": "2021-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-07-01",
+     "endDate": "2021-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-08-01",
+     "endDate": "2021-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-09-01",
+     "endDate": "2021-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-10-01",
+     "endDate": "2021-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-11-01",
+     "endDate": "2021-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2021-12-01",
+     "endDate": "2021-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-01-01",
+     "endDate": "2022-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-02-01",
+     "endDate": "2022-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-03-01",
+     "endDate": "2022-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-04-01",
+     "endDate": "2022-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-05-01",
+     "endDate": "2022-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-06-01",
+     "endDate": "2022-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-07-01",
+     "endDate": "2022-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-08-01",
+     "endDate": "2022-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-09-01",
+     "endDate": "2022-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-10-01",
+     "endDate": "2022-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-11-01",
+     "endDate": "2022-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2022-12-01",
+     "endDate": "2022-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-01-01",
+     "endDate": "2023-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-02-01",
+     "endDate": "2023-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-03-01",
+     "endDate": "2023-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-04-01",
+     "endDate": "2023-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-05-01",
+     "endDate": "2023-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-06-01",
+     "endDate": "2023-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-07-01",
+     "endDate": "2023-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-08-01",
+     "endDate": "2023-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-09-01",
+     "endDate": "2023-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-10-01",
+     "endDate": "2023-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-11-01",
+     "endDate": "2023-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2023-12-01",
+     "endDate": "2023-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-01-01",
+     "endDate": "2024-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-02-01",
+     "endDate": "2024-02-29",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-03-01",
+     "endDate": "2024-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-04-01",
+     "endDate": "2024-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-05-01",
+     "endDate": "2024-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-06-01",
+     "endDate": "2024-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-07-01",
+     "endDate": "2024-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-08-01",
+     "endDate": "2024-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-09-01",
+     "endDate": "2024-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-10-01",
+     "endDate": "2024-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-11-01",
+     "endDate": "2024-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2024-12-01",
+     "endDate": "2024-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2025-01-01",
+     "endDate": "2025-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2025-02-01",
+     "endDate": "2025-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2025-03-01",
+     "endDate": "2025-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2025-04-01",
+     "endDate": "2025-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2025-05-01",
+     "endDate": "2025-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2025-06-01",
+     "endDate": "2099-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A2"
+    },
+    {
+     "beginDate": "2015-11-01",
+     "endDate": "2015-11-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2015-12-01",
+     "endDate": "2015-12-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-01-01",
+     "endDate": "2016-01-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-02-01",
+     "endDate": "2016-02-29",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-03-01",
+     "endDate": "2016-03-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-04-01",
+     "endDate": "2016-04-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-05-01",
+     "endDate": "2016-05-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-06-01",
+     "endDate": "2016-06-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-07-01",
+     "endDate": "2016-07-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-08-01",
+     "endDate": "2016-08-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-09-01",
+     "endDate": "2016-09-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-10-01",
+     "endDate": "2016-10-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-11-01",
+     "endDate": "2016-11-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2016-12-01",
+     "endDate": "2016-12-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-01-01",
+     "endDate": "2017-01-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-02-01",
+     "endDate": "2017-02-28",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-03-01",
+     "endDate": "2017-03-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-04-01",
+     "endDate": "2017-04-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-05-01",
+     "endDate": "2017-05-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-06-01",
+     "endDate": "2017-06-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-07-01",
+     "endDate": "2017-07-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-08-01",
+     "endDate": "2017-08-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-09-01",
+     "endDate": "2017-09-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-10-01",
+     "endDate": "2017-10-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-11-01",
+     "endDate": "2017-11-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2017-12-01",
+     "endDate": "2017-12-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-01-01",
+     "endDate": "2018-01-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-02-01",
+     "endDate": "2018-02-28",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-03-01",
+     "endDate": "2018-03-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-04-01",
+     "endDate": "2018-04-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-05-01",
+     "endDate": "2018-05-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-06-01",
+     "endDate": "2018-06-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-07-01",
+     "endDate": "2018-07-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-08-01",
+     "endDate": "2018-08-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-09-01",
+     "endDate": "2018-09-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-10-01",
+     "endDate": "2018-10-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-11-01",
+     "endDate": "2018-11-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2018-12-01",
+     "endDate": "2018-12-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-01-01",
+     "endDate": "2019-01-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-02-01",
+     "endDate": "2019-02-28",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-03-01",
+     "endDate": "2019-03-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-04-01",
+     "endDate": "2019-04-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-05-01",
+     "endDate": "2019-05-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-06-01",
+     "endDate": "2019-06-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-07-01",
+     "endDate": "2019-07-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-08-01",
+     "endDate": "2019-08-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-09-01",
+     "endDate": "2019-09-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-10-01",
+     "endDate": "2019-10-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-11-01",
+     "endDate": "2019-11-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2019-12-01",
+     "endDate": "2019-12-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-01-01",
+     "endDate": "2020-01-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-02-01",
+     "endDate": "2020-02-29",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-03-01",
+     "endDate": "2020-03-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-04-01",
+     "endDate": "2020-04-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-05-01",
+     "endDate": "2020-05-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-06-01",
+     "endDate": "2020-06-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-07-01",
+     "endDate": "2020-07-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-08-01",
+     "endDate": "2020-08-31",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-09-01",
+     "endDate": "2020-09-30",
+     "groupNum": 1,
+     "value": 53371000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-10-01",
+     "endDate": "2020-10-31",
+     "groupNum": 1,
+     "value": 53370000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-11-01",
+     "endDate": "2020-11-30",
+     "groupNum": 1,
+     "value": 52571000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2020-12-01",
+     "endDate": "2020-12-31",
+     "groupNum": 1,
+     "value": 51704000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-01-01",
+     "endDate": "2021-01-31",
+     "groupNum": 1,
+     "value": 50898000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-02-01",
+     "endDate": "2021-02-28",
+     "groupNum": 1,
+     "value": 50088000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-03-01",
+     "endDate": "2021-03-31",
+     "groupNum": 1,
+     "value": 49086000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-04-01",
+     "endDate": "2021-04-30",
+     "groupNum": 1,
+     "value": 48269000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-05-01",
+     "endDate": "2021-05-31",
+     "groupNum": 1,
+     "value": 47386000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-06-01",
+     "endDate": "2021-06-30",
+     "groupNum": 1,
+     "value": 46562000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-07-01",
+     "endDate": "2021-07-31",
+     "groupNum": 1,
+     "value": 45672000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-08-01",
+     "endDate": "2021-08-31",
+     "groupNum": 1,
+     "value": 44841000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-09-01",
+     "endDate": "2021-09-30",
+     "groupNum": 1,
+     "value": 44007000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-10-01",
+     "endDate": "2021-10-31",
+     "groupNum": 1,
+     "value": 43107000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-11-01",
+     "endDate": "2021-11-30",
+     "groupNum": 1,
+     "value": 42266000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2021-12-01",
+     "endDate": "2021-12-31",
+     "groupNum": 1,
+     "value": 41359000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-01-01",
+     "endDate": "2022-01-31",
+     "groupNum": 1,
+     "value": 40511000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-02-01",
+     "endDate": "2022-02-28",
+     "groupNum": 1,
+     "value": 39660000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-03-01",
+     "endDate": "2022-03-31",
+     "groupNum": 1,
+     "value": 38619000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-04-01",
+     "endDate": "2022-04-30",
+     "groupNum": 1,
+     "value": 37760000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-05-01",
+     "endDate": "2022-05-31",
+     "groupNum": 1,
+     "value": 36836000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-06-01",
+     "endDate": "2022-06-30",
+     "groupNum": 1,
+     "value": 35969000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-07-01",
+     "endDate": "2022-07-31",
+     "groupNum": 1,
+     "value": 35038000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-08-01",
+     "endDate": "2022-08-31",
+     "groupNum": 1,
+     "value": 34165000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-09-01",
+     "endDate": "2022-09-30",
+     "groupNum": 1,
+     "value": 33287000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-10-01",
+     "endDate": "2022-10-31",
+     "groupNum": 1,
+     "value": 32346000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-11-01",
+     "endDate": "2022-11-30",
+     "groupNum": 1,
+     "value": 31461000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2022-12-01",
+     "endDate": "2022-12-31",
+     "groupNum": 1,
+     "value": 30512000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-01-01",
+     "endDate": "2023-01-31",
+     "groupNum": 1,
+     "value": 29620000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-02-01",
+     "endDate": "2023-02-28",
+     "groupNum": 1,
+     "value": 28725000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-03-01",
+     "endDate": "2023-03-31",
+     "groupNum": 1,
+     "value": 27645000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-04-01",
+     "endDate": "2023-04-30",
+     "groupNum": 1,
+     "value": 26741000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-05-01",
+     "endDate": "2023-05-31",
+     "groupNum": 1,
+     "value": 25774000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-06-01",
+     "endDate": "2023-06-30",
+     "groupNum": 1,
+     "value": 24863000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-07-01",
+     "endDate": "2023-07-31",
+     "groupNum": 1,
+     "value": 23888000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-08-01",
+     "endDate": "2023-08-31",
+     "groupNum": 1,
+     "value": 22969000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-09-01",
+     "endDate": "2023-09-30",
+     "groupNum": 1,
+     "value": 22047000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-10-01",
+     "endDate": "2023-10-31",
+     "groupNum": 1,
+     "value": 21061000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-11-01",
+     "endDate": "2023-11-30",
+     "groupNum": 1,
+     "value": 20131000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2023-12-01",
+     "endDate": "2023-12-31",
+     "groupNum": 1,
+     "value": 19138000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-01-01",
+     "endDate": "2024-01-31",
+     "groupNum": 1,
+     "value": 18200000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-02-01",
+     "endDate": "2024-02-29",
+     "groupNum": 1,
+     "value": 17259000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-03-01",
+     "endDate": "2024-03-31",
+     "groupNum": 1,
+     "value": 16195000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-04-01",
+     "endDate": "2024-04-30",
+     "groupNum": 1,
+     "value": 15246000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-05-01",
+     "endDate": "2024-05-31",
+     "groupNum": 1,
+     "value": 14234000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-06-01",
+     "endDate": "2024-06-30",
+     "groupNum": 1,
+     "value": 13276000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-07-01",
+     "endDate": "2024-07-31",
+     "groupNum": 1,
+     "value": 12256000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-08-01",
+     "endDate": "2024-08-31",
+     "groupNum": 1,
+     "value": 11290000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-09-01",
+     "endDate": "2024-09-30",
+     "groupNum": 1,
+     "value": 10321000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-10-01",
+     "endDate": "2024-10-31",
+     "groupNum": 1,
+     "value": 9289000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-11-01",
+     "endDate": "2024-11-30",
+     "groupNum": 1,
+     "value": 8094000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2024-12-01",
+     "endDate": "2024-12-31",
+     "groupNum": 1,
+     "value": 6669000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2025-01-01",
+     "endDate": "2025-01-31",
+     "groupNum": 1,
+     "value": 5275000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2025-02-01",
+     "endDate": "2025-02-28",
+     "groupNum": 1,
+     "value": 3891000.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2025-03-01",
+     "endDate": "2025-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2025-04-01",
+     "endDate": "2025-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2025-05-01",
+     "endDate": "2025-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2025-06-01",
+     "endDate": "2099-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_ASB"
+    },
+    {
+     "beginDate": "2015-11-01",
+     "endDate": "2015-11-30",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2015-12-01",
+     "endDate": "2015-12-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-01-01",
+     "endDate": "2016-01-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-02-01",
+     "endDate": "2016-02-29",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-03-01",
+     "endDate": "2016-03-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-04-01",
+     "endDate": "2016-04-30",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-05-01",
+     "endDate": "2016-05-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-06-01",
+     "endDate": "2016-06-30",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-07-01",
+     "endDate": "2016-07-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-08-01",
+     "endDate": "2016-08-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-09-01",
+     "endDate": "2016-09-30",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-10-01",
+     "endDate": "2016-10-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-11-01",
+     "endDate": "2016-11-30",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2016-12-01",
+     "endDate": "2016-12-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-01-01",
+     "endDate": "2017-01-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-02-01",
+     "endDate": "2017-02-28",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-03-01",
+     "endDate": "2017-03-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-04-01",
+     "endDate": "2017-04-30",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-05-01",
+     "endDate": "2017-05-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-06-01",
+     "endDate": "2017-06-30",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-07-01",
+     "endDate": "2017-07-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-08-01",
+     "endDate": "2017-08-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-09-01",
+     "endDate": "2017-09-30",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-10-01",
+     "endDate": "2017-10-31",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-11-01",
+     "endDate": "2017-11-30",
+     "groupNum": 1,
+     "value": 125000000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2017-12-01",
+     "endDate": "2017-12-31",
+     "groupNum": 1,
+     "value": 62265000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-01-01",
+     "endDate": "2018-01-31",
+     "groupNum": 1,
+     "value": 320000.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-02-01",
+     "endDate": "2018-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-03-01",
+     "endDate": "2018-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-04-01",
+     "endDate": "2018-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-05-01",
+     "endDate": "2018-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-06-01",
+     "endDate": "2018-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-07-01",
+     "endDate": "2018-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-08-01",
+     "endDate": "2018-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-09-01",
+     "endDate": "2018-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-10-01",
+     "endDate": "2018-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-11-01",
+     "endDate": "2018-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2018-12-01",
+     "endDate": "2018-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-01-01",
+     "endDate": "2019-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-02-01",
+     "endDate": "2019-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-03-01",
+     "endDate": "2019-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-04-01",
+     "endDate": "2019-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-05-01",
+     "endDate": "2019-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-06-01",
+     "endDate": "2019-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-07-01",
+     "endDate": "2019-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-08-01",
+     "endDate": "2019-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-09-01",
+     "endDate": "2019-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-10-01",
+     "endDate": "2019-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-11-01",
+     "endDate": "2019-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2019-12-01",
+     "endDate": "2019-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-01-01",
+     "endDate": "2020-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-02-01",
+     "endDate": "2020-02-29",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-03-01",
+     "endDate": "2020-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-04-01",
+     "endDate": "2020-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-05-01",
+     "endDate": "2020-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-06-01",
+     "endDate": "2020-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-07-01",
+     "endDate": "2020-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-08-01",
+     "endDate": "2020-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-09-01",
+     "endDate": "2020-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-10-01",
+     "endDate": "2020-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-11-01",
+     "endDate": "2020-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2020-12-01",
+     "endDate": "2020-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-01-01",
+     "endDate": "2021-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-02-01",
+     "endDate": "2021-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-03-01",
+     "endDate": "2021-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-04-01",
+     "endDate": "2021-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-05-01",
+     "endDate": "2021-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-06-01",
+     "endDate": "2021-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-07-01",
+     "endDate": "2021-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-08-01",
+     "endDate": "2021-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-09-01",
+     "endDate": "2021-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-10-01",
+     "endDate": "2021-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-11-01",
+     "endDate": "2021-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2021-12-01",
+     "endDate": "2021-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-01-01",
+     "endDate": "2022-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-02-01",
+     "endDate": "2022-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-03-01",
+     "endDate": "2022-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-04-01",
+     "endDate": "2022-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-05-01",
+     "endDate": "2022-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-06-01",
+     "endDate": "2022-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-07-01",
+     "endDate": "2022-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-08-01",
+     "endDate": "2022-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-09-01",
+     "endDate": "2022-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-10-01",
+     "endDate": "2022-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-11-01",
+     "endDate": "2022-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2022-12-01",
+     "endDate": "2022-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-01-01",
+     "endDate": "2023-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-02-01",
+     "endDate": "2023-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-03-01",
+     "endDate": "2023-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-04-01",
+     "endDate": "2023-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-05-01",
+     "endDate": "2023-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-06-01",
+     "endDate": "2023-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-07-01",
+     "endDate": "2023-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-08-01",
+     "endDate": "2023-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-09-01",
+     "endDate": "2023-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-10-01",
+     "endDate": "2023-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-11-01",
+     "endDate": "2023-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2023-12-01",
+     "endDate": "2023-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-01-01",
+     "endDate": "2024-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-02-01",
+     "endDate": "2024-02-29",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-03-01",
+     "endDate": "2024-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-04-01",
+     "endDate": "2024-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-05-01",
+     "endDate": "2024-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-06-01",
+     "endDate": "2024-06-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-07-01",
+     "endDate": "2024-07-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-08-01",
+     "endDate": "2024-08-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-09-01",
+     "endDate": "2024-09-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-10-01",
+     "endDate": "2024-10-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-11-01",
+     "endDate": "2024-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2024-12-01",
+     "endDate": "2024-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2025-01-01",
+     "endDate": "2025-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2025-02-01",
+     "endDate": "2025-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2025-03-01",
+     "endDate": "2025-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2025-04-01",
+     "endDate": "2025-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2025-05-01",
+     "endDate": "2025-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2025-06-01",
+     "endDate": "2099-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A3"
+    },
+    {
+     "beginDate": "2015-11-01",
+     "endDate": "2015-11-30",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2015-12-01",
+     "endDate": "2015-12-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-01-01",
+     "endDate": "2016-01-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-02-01",
+     "endDate": "2016-02-29",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-03-01",
+     "endDate": "2016-03-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-04-01",
+     "endDate": "2016-04-30",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-05-01",
+     "endDate": "2016-05-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-06-01",
+     "endDate": "2016-06-30",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-07-01",
+     "endDate": "2016-07-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-08-01",
+     "endDate": "2016-08-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-09-01",
+     "endDate": "2016-09-30",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-10-01",
+     "endDate": "2016-10-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-11-01",
+     "endDate": "2016-11-30",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2016-12-01",
+     "endDate": "2016-12-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-01-01",
+     "endDate": "2017-01-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-02-01",
+     "endDate": "2017-02-28",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-03-01",
+     "endDate": "2017-03-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-04-01",
+     "endDate": "2017-04-30",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-05-01",
+     "endDate": "2017-05-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-06-01",
+     "endDate": "2017-06-30",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-07-01",
+     "endDate": "2017-07-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-08-01",
+     "endDate": "2017-08-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-09-01",
+     "endDate": "2017-09-30",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-10-01",
+     "endDate": "2017-10-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-11-01",
+     "endDate": "2017-11-30",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2017-12-01",
+     "endDate": "2017-12-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-01-01",
+     "endDate": "2018-01-31",
+     "groupNum": 1,
+     "value": 244968000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-02-01",
+     "endDate": "2018-02-28",
+     "groupNum": 1,
+     "value": 242081000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-03-01",
+     "endDate": "2018-03-31",
+     "groupNum": 1,
+     "value": 238771000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-04-01",
+     "endDate": "2018-04-30",
+     "groupNum": 1,
+     "value": 235609000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-05-01",
+     "endDate": "2018-05-31",
+     "groupNum": 1,
+     "value": 232428000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-06-01",
+     "endDate": "2018-06-30",
+     "groupNum": 1,
+     "value": 229311000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-07-01",
+     "endDate": "2018-07-31",
+     "groupNum": 1,
+     "value": 226175000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-08-01",
+     "endDate": "2018-08-31",
+     "groupNum": 1,
+     "value": 223101000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-09-01",
+     "endDate": "2018-09-30",
+     "groupNum": 1,
+     "value": 220049000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-10-01",
+     "endDate": "2018-10-31",
+     "groupNum": 1,
+     "value": 216960000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-11-01",
+     "endDate": "2018-11-30",
+     "groupNum": 1,
+     "value": 213915000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2018-12-01",
+     "endDate": "2018-12-31",
+     "groupNum": 1,
+     "value": 210847000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-01-01",
+     "endDate": "2019-01-31",
+     "groupNum": 1,
+     "value": 207845000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-02-01",
+     "endDate": "2019-02-28",
+     "groupNum": 1,
+     "value": 204863000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-03-01",
+     "endDate": "2019-03-31",
+     "groupNum": 1,
+     "value": 201776000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-04-01",
+     "endDate": "2019-04-30",
+     "groupNum": 1,
+     "value": 198836000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-05-01",
+     "endDate": "2019-05-31",
+     "groupNum": 1,
+     "value": 195876000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-06-01",
+     "endDate": "2019-06-30",
+     "groupNum": 1,
+     "value": 192978000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-07-01",
+     "endDate": "2019-07-31",
+     "groupNum": 1,
+     "value": 190059000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-08-01",
+     "endDate": "2019-08-31",
+     "groupNum": 1,
+     "value": 187202000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-09-01",
+     "endDate": "2019-09-30",
+     "groupNum": 1,
+     "value": 184365000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-10-01",
+     "endDate": "2019-10-31",
+     "groupNum": 1,
+     "value": 181508000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-11-01",
+     "endDate": "2019-11-30",
+     "groupNum": 1,
+     "value": 178710000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2019-12-01",
+     "endDate": "2019-12-31",
+     "groupNum": 1,
+     "value": 175893000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-01-01",
+     "endDate": "2020-01-31",
+     "groupNum": 1,
+     "value": 173135000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-02-01",
+     "endDate": "2020-02-29",
+     "groupNum": 1,
+     "value": 170397000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-03-01",
+     "endDate": "2020-03-31",
+     "groupNum": 1,
+     "value": 167601000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-04-01",
+     "endDate": "2020-04-30",
+     "groupNum": 1,
+     "value": 133073000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-05-01",
+     "endDate": "2020-05-31",
+     "groupNum": 1,
+     "value": 116893000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-06-01",
+     "endDate": "2020-06-30",
+     "groupNum": 1,
+     "value": 112106000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-07-01",
+     "endDate": "2020-07-31",
+     "groupNum": 1,
+     "value": 68790000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-08-01",
+     "endDate": "2020-08-31",
+     "groupNum": 1,
+     "value": 66652000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-09-01",
+     "endDate": "2020-09-30",
+     "groupNum": 1,
+     "value": 64516000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-10-01",
+     "endDate": "2020-10-31",
+     "groupNum": 1,
+     "value": 62344000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-11-01",
+     "endDate": "2020-11-30",
+     "groupNum": 1,
+     "value": 60994000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2020-12-01",
+     "endDate": "2020-12-31",
+     "groupNum": 1,
+     "value": 59691000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-01-01",
+     "endDate": "2021-01-31",
+     "groupNum": 1,
+     "value": 58378000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-02-01",
+     "endDate": "2021-02-28",
+     "groupNum": 1,
+     "value": 57084000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-03-01",
+     "endDate": "2021-03-31",
+     "groupNum": 1,
+     "value": 55892000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-04-01",
+     "endDate": "2021-04-30",
+     "groupNum": 1,
+     "value": 54635000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-05-01",
+     "endDate": "2021-05-31",
+     "groupNum": 1,
+     "value": 53424000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-06-01",
+     "endDate": "2021-06-30",
+     "groupNum": 1,
+     "value": 52203000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-07-01",
+     "endDate": "2021-07-31",
+     "groupNum": 1,
+     "value": 51029000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-08-01",
+     "endDate": "2021-08-31",
+     "groupNum": 1,
+     "value": 49844000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-09-01",
+     "endDate": "2021-09-30",
+     "groupNum": 1,
+     "value": 48677000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-10-01",
+     "endDate": "2021-10-31",
+     "groupNum": 1,
+     "value": 47556000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-11-01",
+     "endDate": "2021-11-30",
+     "groupNum": 1,
+     "value": 46424000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2021-12-01",
+     "endDate": "2021-12-31",
+     "groupNum": 1,
+     "value": 45340000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-01-01",
+     "endDate": "2022-01-31",
+     "groupNum": 1,
+     "value": 44242000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-02-01",
+     "endDate": "2022-02-28",
+     "groupNum": 1,
+     "value": 43163000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-03-01",
+     "endDate": "2022-03-31",
+     "groupNum": 1,
+     "value": 42191000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-04-01",
+     "endDate": "2022-04-30",
+     "groupNum": 1,
+     "value": 41146000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-05-01",
+     "endDate": "2022-05-31",
+     "groupNum": 1,
+     "value": 40149000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-06-01",
+     "endDate": "2022-06-30",
+     "groupNum": 1,
+     "value": 39139000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-07-01",
+     "endDate": "2022-07-31",
+     "groupNum": 1,
+     "value": 38176000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-08-01",
+     "endDate": "2022-08-31",
+     "groupNum": 1,
+     "value": 37199000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-09-01",
+     "endDate": "2022-09-30",
+     "groupNum": 1,
+     "value": 36239000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-10-01",
+     "endDate": "2022-10-31",
+     "groupNum": 1,
+     "value": 14637000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-11-01",
+     "endDate": "2022-11-30",
+     "groupNum": 1,
+     "value": 13842000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2022-12-01",
+     "endDate": "2022-12-31",
+     "groupNum": 1,
+     "value": 13097000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-01-01",
+     "endDate": "2023-01-31",
+     "groupNum": 1,
+     "value": 12334000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-02-01",
+     "endDate": "2023-02-28",
+     "groupNum": 1,
+     "value": 11586000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-03-01",
+     "endDate": "2023-03-31",
+     "groupNum": 1,
+     "value": 10958000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-04-01",
+     "endDate": "2023-04-30",
+     "groupNum": 1,
+     "value": 10241000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-05-01",
+     "endDate": "2023-05-31",
+     "groupNum": 1,
+     "value": 9575000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-06-01",
+     "endDate": "2023-06-30",
+     "groupNum": 1,
+     "value": 8889000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-07-01",
+     "endDate": "2023-07-31",
+     "groupNum": 1,
+     "value": 8253000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-08-01",
+     "endDate": "2023-08-31",
+     "groupNum": 1,
+     "value": 7597000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-09-01",
+     "endDate": "2023-09-30",
+     "groupNum": 1,
+     "value": 6956000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-10-01",
+     "endDate": "2023-10-31",
+     "groupNum": 1,
+     "value": 6366000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-11-01",
+     "endDate": "2023-11-30",
+     "groupNum": 1,
+     "value": 5755000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2023-12-01",
+     "endDate": "2023-12-31",
+     "groupNum": 1,
+     "value": 5194000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-01-01",
+     "endDate": "2024-01-31",
+     "groupNum": 1,
+     "value": 4613000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-02-01",
+     "endDate": "2024-02-29",
+     "groupNum": 1,
+     "value": 4046000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-03-01",
+     "endDate": "2024-03-31",
+     "groupNum": 1,
+     "value": 3566000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-04-01",
+     "endDate": "2024-04-30",
+     "groupNum": 1,
+     "value": 3029000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-05-01",
+     "endDate": "2024-05-31",
+     "groupNum": 1,
+     "value": 2543000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-06-01",
+     "endDate": "2024-06-30",
+     "groupNum": 1,
+     "value": 2034000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-07-01",
+     "endDate": "2024-07-31",
+     "groupNum": 1,
+     "value": 1577000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-08-01",
+     "endDate": "2024-08-31",
+     "groupNum": 1,
+     "value": 1098000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-09-01",
+     "endDate": "2024-09-30",
+     "groupNum": 1,
+     "value": 633000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-10-01",
+     "endDate": "2024-10-31",
+     "groupNum": 1,
+     "value": 218000.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-11-01",
+     "endDate": "2024-11-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2024-12-01",
+     "endDate": "2024-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2025-01-01",
+     "endDate": "2025-01-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2025-02-01",
+     "endDate": "2025-02-28",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2025-03-01",
+     "endDate": "2025-03-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2025-04-01",
+     "endDate": "2025-04-30",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2025-05-01",
+     "endDate": "2025-05-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2025-06-01",
+     "endDate": "2099-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_A4"
+    },
+    {
+     "beginDate": "2015-11-01",
+     "endDate": "2015-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2015-12-01",
+     "endDate": "2015-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-01-01",
+     "endDate": "2016-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-02-01",
+     "endDate": "2016-02-29",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-03-01",
+     "endDate": "2016-03-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-04-01",
+     "endDate": "2016-04-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-05-01",
+     "endDate": "2016-05-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-06-01",
+     "endDate": "2016-06-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-07-01",
+     "endDate": "2016-07-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-08-01",
+     "endDate": "2016-08-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-09-01",
+     "endDate": "2016-09-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-10-01",
+     "endDate": "2016-10-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-11-01",
+     "endDate": "2016-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2016-12-01",
+     "endDate": "2016-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-01-01",
+     "endDate": "2017-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-02-01",
+     "endDate": "2017-02-28",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-03-01",
+     "endDate": "2017-03-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-04-01",
+     "endDate": "2017-04-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-05-01",
+     "endDate": "2017-05-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-06-01",
+     "endDate": "2017-06-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-07-01",
+     "endDate": "2017-07-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-08-01",
+     "endDate": "2017-08-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-09-01",
+     "endDate": "2017-09-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-10-01",
+     "endDate": "2017-10-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-11-01",
+     "endDate": "2017-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2017-12-01",
+     "endDate": "2017-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-01-01",
+     "endDate": "2018-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-02-01",
+     "endDate": "2018-02-28",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-03-01",
+     "endDate": "2018-03-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-04-01",
+     "endDate": "2018-04-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-05-01",
+     "endDate": "2018-05-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-06-01",
+     "endDate": "2018-06-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-07-01",
+     "endDate": "2018-07-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-08-01",
+     "endDate": "2018-08-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-09-01",
+     "endDate": "2018-09-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-10-01",
+     "endDate": "2018-10-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-11-01",
+     "endDate": "2018-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2018-12-01",
+     "endDate": "2018-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-01-01",
+     "endDate": "2019-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-02-01",
+     "endDate": "2019-02-28",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-03-01",
+     "endDate": "2019-03-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-04-01",
+     "endDate": "2019-04-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-05-01",
+     "endDate": "2019-05-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-06-01",
+     "endDate": "2019-06-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-07-01",
+     "endDate": "2019-07-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-08-01",
+     "endDate": "2019-08-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-09-01",
+     "endDate": "2019-09-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-10-01",
+     "endDate": "2019-10-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-11-01",
+     "endDate": "2019-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2019-12-01",
+     "endDate": "2019-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-01-01",
+     "endDate": "2020-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-02-01",
+     "endDate": "2020-02-29",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-03-01",
+     "endDate": "2020-03-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-04-01",
+     "endDate": "2020-04-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-05-01",
+     "endDate": "2020-05-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-06-01",
+     "endDate": "2020-06-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-07-01",
+     "endDate": "2020-07-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-08-01",
+     "endDate": "2020-08-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-09-01",
+     "endDate": "2020-09-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-10-01",
+     "endDate": "2020-10-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-11-01",
+     "endDate": "2020-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2020-12-01",
+     "endDate": "2020-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-01-01",
+     "endDate": "2021-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-02-01",
+     "endDate": "2021-02-28",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-03-01",
+     "endDate": "2021-03-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-04-01",
+     "endDate": "2021-04-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-05-01",
+     "endDate": "2021-05-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-06-01",
+     "endDate": "2021-06-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-07-01",
+     "endDate": "2021-07-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-08-01",
+     "endDate": "2021-08-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-09-01",
+     "endDate": "2021-09-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-10-01",
+     "endDate": "2021-10-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-11-01",
+     "endDate": "2021-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2021-12-01",
+     "endDate": "2021-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-01-01",
+     "endDate": "2022-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-02-01",
+     "endDate": "2022-02-28",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-03-01",
+     "endDate": "2022-03-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-04-01",
+     "endDate": "2022-04-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-05-01",
+     "endDate": "2022-05-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-06-01",
+     "endDate": "2022-06-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-07-01",
+     "endDate": "2022-07-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-08-01",
+     "endDate": "2022-08-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-09-01",
+     "endDate": "2022-09-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-10-01",
+     "endDate": "2022-10-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-11-01",
+     "endDate": "2022-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2022-12-01",
+     "endDate": "2022-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-01-01",
+     "endDate": "2023-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-02-01",
+     "endDate": "2023-02-28",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-03-01",
+     "endDate": "2023-03-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-04-01",
+     "endDate": "2023-04-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-05-01",
+     "endDate": "2023-05-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-06-01",
+     "endDate": "2023-06-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-07-01",
+     "endDate": "2023-07-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-08-01",
+     "endDate": "2023-08-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-09-01",
+     "endDate": "2023-09-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-10-01",
+     "endDate": "2023-10-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-11-01",
+     "endDate": "2023-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2023-12-01",
+     "endDate": "2023-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-01-01",
+     "endDate": "2024-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-02-01",
+     "endDate": "2024-02-29",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-03-01",
+     "endDate": "2024-03-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-04-01",
+     "endDate": "2024-04-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-05-01",
+     "endDate": "2024-05-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-06-01",
+     "endDate": "2024-06-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-07-01",
+     "endDate": "2024-07-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-08-01",
+     "endDate": "2024-08-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-09-01",
+     "endDate": "2024-09-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-10-01",
+     "endDate": "2024-10-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-11-01",
+     "endDate": "2024-11-30",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2024-12-01",
+     "endDate": "2024-12-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2025-01-01",
+     "endDate": "2025-01-31",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2025-02-01",
+     "endDate": "2025-02-28",
+     "groupNum": 1,
+     "value": 61258000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2025-03-01",
+     "endDate": "2025-03-31",
+     "groupNum": 1,
+     "value": 31169000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2025-04-01",
+     "endDate": "2025-04-30",
+     "groupNum": 1,
+     "value": 28383000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2025-05-01",
+     "endDate": "2025-05-31",
+     "groupNum": 1,
+     "value": 10233000.0,
+     "variableName": "XPA_AM"
+    },
+    {
+     "beginDate": "2025-06-01",
+     "endDate": "2099-12-31",
+     "groupNum": 1,
+     "value": 0.0,
+     "variableName": "XPA_AM"
     }
    ],
    "tranches": [
@@ -2764,6 +8461,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 1.811,
      "groupNum": "1",
      "kind": "funded_note",
@@ -2786,6 +8484,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.221,
      "groupNum": "1",
      "kind": "funded_note",
@@ -2808,6 +8507,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.598,
      "groupNum": "1",
      "kind": "funded_note",
@@ -2830,6 +8530,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.521,
      "groupNum": "1",
      "kind": "funded_note",
@@ -2852,6 +8553,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.774,
      "groupNum": "1",
      "kind": "funded_note",
@@ -2870,10 +8572,11 @@
      "cashflowType": "IO",
      "classReference": "XPA",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "IF(BEGIN_BALANCE('XPA') > 0, (IF(BEGIN_BALANCE('A1') > 0, MIN(VAR('XPA_A1'), BEGIN_BALANCE('A1')) * MAX(0, MIN(VAR('XPA_ReferenceRate'), collat_net_wac) - MAX(0, WAC('A1'))), 0) + IF(BEGIN_BALANCE('A2') > 0, MIN(VAR('XPA_A2'), BEGIN_BALANCE('A2')) * MAX(0, MIN(VAR('XPA_ReferenceRate'), collat_net_wac) - MAX(0, WAC('A2'))), 0) + IF(BEGIN_BALANCE('ASB') > 0, MIN(VAR('XPA_ASB'), BEGIN_BALANCE('ASB')) * MAX(0, MIN(VAR('XPA_ReferenceRate'), collat_net_wac) - MAX(0, WAC('ASB'))), 0) + IF(BEGIN_BALANCE('A3') > 0, MIN(VAR('XPA_A3'), BEGIN_BALANCE('A3')) * MAX(0, MIN(VAR('XPA_ReferenceRate'), collat_net_wac) - MAX(0, WAC('A3'))), 0) + IF(BEGIN_BALANCE('A4') > 0, MIN(VAR('XPA_A4'), BEGIN_BALANCE('A4')) * MAX(0, MIN(VAR('XPA_ReferenceRate'), collat_net_wac) - MAX(0, WAC('A4'))), 0) + IF(BEGIN_BALANCE('AM') > 0, MIN(VAR('XPA_AM'), BEGIN_BALANCE('AM')) * MAX(0, MIN(VAR('XPA_ReferenceRate'), collat_net_wac) - MAX(0, WAC('AM'))), 0)) / BEGIN_BALANCE('XPA'), 0)",
+     "couponType": "Formula",
      "dayCount": "30/360",
-     "fixedCoupon": 0.908,
+     "firstSettleDate": "2015-11-10",
+     "fixedCoupon": null,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "A1,A2,ASB,A3,A4,AM",
@@ -2892,10 +8595,11 @@
      "cashflowType": "IO",
      "classReference": "XSA",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "IF(BEGIN_BALANCE('XSA') > 0, (IF(BEGIN_BALANCE('A1') > 0, MIN(VAR('XPA_A1'), BEGIN_BALANCE('A1')) * MAX(0, collat_net_wac - MAX(VAR('XPA_ReferenceRate'), MAX(0, WAC('A1')))) + (BEGIN_BALANCE('A1') - MIN(VAR('XPA_A1'), BEGIN_BALANCE('A1'))) * MAX(0, collat_net_wac - MAX(0, WAC('A1'))), 0) + IF(BEGIN_BALANCE('A2') > 0, MIN(VAR('XPA_A2'), BEGIN_BALANCE('A2')) * MAX(0, collat_net_wac - MAX(VAR('XPA_ReferenceRate'), MAX(0, WAC('A2')))) + (BEGIN_BALANCE('A2') - MIN(VAR('XPA_A2'), BEGIN_BALANCE('A2'))) * MAX(0, collat_net_wac - MAX(0, WAC('A2'))), 0) + IF(BEGIN_BALANCE('ASB') > 0, MIN(VAR('XPA_ASB'), BEGIN_BALANCE('ASB')) * MAX(0, collat_net_wac - MAX(VAR('XPA_ReferenceRate'), MAX(0, WAC('ASB')))) + (BEGIN_BALANCE('ASB') - MIN(VAR('XPA_ASB'), BEGIN_BALANCE('ASB'))) * MAX(0, collat_net_wac - MAX(0, WAC('ASB'))), 0) + IF(BEGIN_BALANCE('A3') > 0, MIN(VAR('XPA_A3'), BEGIN_BALANCE('A3')) * MAX(0, collat_net_wac - MAX(VAR('XPA_ReferenceRate'), MAX(0, WAC('A3')))) + (BEGIN_BALANCE('A3') - MIN(VAR('XPA_A3'), BEGIN_BALANCE('A3'))) * MAX(0, collat_net_wac - MAX(0, WAC('A3'))), 0) + IF(BEGIN_BALANCE('A4') > 0, MIN(VAR('XPA_A4'), BEGIN_BALANCE('A4')) * MAX(0, collat_net_wac - MAX(VAR('XPA_ReferenceRate'), MAX(0, WAC('A4')))) + (BEGIN_BALANCE('A4') - MIN(VAR('XPA_A4'), BEGIN_BALANCE('A4'))) * MAX(0, collat_net_wac - MAX(0, WAC('A4'))), 0) + IF(BEGIN_BALANCE('AM') > 0, MIN(VAR('XPA_AM'), BEGIN_BALANCE('AM')) * MAX(0, collat_net_wac - MAX(VAR('XPA_ReferenceRate'), MAX(0, WAC('AM')))) + (BEGIN_BALANCE('AM') - MIN(VAR('XPA_AM'), BEGIN_BALANCE('AM'))) * MAX(0, collat_net_wac - MAX(0, WAC('AM'))), 0)) / BEGIN_BALANCE('XSA'), 0)",
+     "couponType": "Formula",
      "dayCount": "30/360",
-     "fixedCoupon": 0.25,
+     "firstSettleDate": "2015-11-10",
+     "fixedCoupon": null,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "A1,A2,ASB,A3,A4,AM",
@@ -2915,9 +8619,10 @@
      "cashflowType": "PI",
      "classReference": "AM",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "MIN(4.158, collat_net_wac)",
+     "couponType": "Formula",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 4.158,
      "groupNum": "1",
      "kind": "funded_note",
@@ -2937,9 +8642,10 @@
      "cashflowType": "PI",
      "classReference": "B",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "MIN(4.459, collat_net_wac)",
+     "couponType": "Formula",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 4.459,
      "groupNum": "1",
      "kind": "funded_note",
@@ -2959,10 +8665,11 @@
      "cashflowType": "PI",
      "classReference": "C",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "collat_net_wac",
+     "couponType": "Formula",
      "dayCount": "30/360",
-     "fixedCoupon": 4.646,
+     "firstSettleDate": "2015-11-10",
+     "fixedCoupon": null,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 43241000.0,
@@ -2980,10 +8687,11 @@
      "cashflowType": "IO",
      "classReference": "XB",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "IF(BEGIN_BALANCE('XB') > 0, MAX(0, collat_net_wac - WAC('B,C')), 0)",
+     "couponType": "Formula",
      "dayCount": "30/360",
-     "fixedCoupon": 0.101,
+     "firstSettleDate": "2015-11-10",
+     "fixedCoupon": null,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "B,C",
@@ -3002,10 +8710,11 @@
      "cashflowType": "IO",
      "classReference": "XC",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "IF(BEGIN_BALANCE('XC') > 0, MAX(0, collat_net_wac - WAC('D,E')), 0)",
+     "couponType": "Formula",
      "dayCount": "30/360",
-     "fixedCoupon": 1.0,
+     "firstSettleDate": "2015-11-10",
+     "fixedCoupon": null,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "D,E",
@@ -3024,12 +8733,14 @@
      "cashflowType": "IO",
      "classReference": "XD",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "IF(BEGIN_BALANCE('XD') > 0, MAX(0, collat_net_wac - WAC('F')), 0)",
+     "couponType": "Formula",
      "dayCount": "30/360",
-     "fixedCoupon": 1.396,
+     "firstSettleDate": "2015-11-10",
+     "fixedCoupon": null,
      "groupNum": "1",
      "kind": "io_strip",
+     "notionalReference": "F",
      "originalBalance": 22822000.0,
      "payDay": 10,
      "subordinationOrder": 12,
@@ -3045,12 +8756,14 @@
      "cashflowType": "IO",
      "classReference": "XE",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "IF(BEGIN_BALANCE('XE') > 0, MAX(0, collat_net_wac - WAC('G,H')), 0)",
+     "couponType": "Formula",
      "dayCount": "30/360",
-     "fixedCoupon": 1.396,
+     "firstSettleDate": "2015-11-10",
+     "fixedCoupon": null,
      "groupNum": "1",
      "kind": "io_strip",
+     "notionalReference": "G,H",
      "originalBalance": 22822000.0,
      "payDay": 10,
      "subordinationOrder": 13,
@@ -3066,10 +8779,11 @@
      "cashflowType": "IO",
      "classReference": "XF",
      "compounding": "SemiAnnual",
-     "couponFormula": null,
-     "couponType": "Fixed",
+     "couponFormula": "IF(BEGIN_BALANCE('XF') > 0, MAX(0, collat_net_wac - WAC('J')), 0)",
+     "couponType": "Formula",
      "dayCount": "30/360",
-     "fixedCoupon": 1.396,
+     "firstSettleDate": "2015-11-10",
+     "fixedCoupon": null,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "J",
@@ -3092,6 +8806,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.646,
      "groupNum": "1",
      "kind": "funded_note",
@@ -3114,6 +8829,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.646,
      "groupNum": "1",
      "kind": "funded_note",
@@ -3136,6 +8852,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.25,
      "groupNum": "1",
      "kind": "funded_note",
@@ -3158,6 +8875,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.25,
      "groupNum": "1",
      "kind": "funded_note",
@@ -3180,6 +8898,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.25,
      "groupNum": "1",
      "kind": "funded_note",
@@ -3202,6 +8921,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 3.25,
      "groupNum": "1",
      "kind": "funded_note",
@@ -3218,6 +8938,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": null,
      "groupNum": "1",
      "kind": "funded_note",
@@ -3237,6 +8958,7 @@
      "compounding": "SemiAnnual",
      "couponType": "Residual",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
@@ -3253,6 +8975,7 @@
      "couponFormula": null,
      "couponType": "Fixed",
      "dayCount": "30/360",
+     "firstSettleDate": "2015-11-10",
      "fixedCoupon": null,
      "groupNum": "1",
      "kind": "funded_note",

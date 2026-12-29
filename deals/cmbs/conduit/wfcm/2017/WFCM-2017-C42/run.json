@@ -1397,146 +1397,6 @@
    "collateralBalance": 744811779.0,
    "cutoffDate": "2017-12-21",
    "dealName": "Wells Fargo Commercial Mortgage Trust 2017-C42",
-   "dealStructures": [
-    {
-     "classGroupName": "A1",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 6
-    },
-    {
-     "classGroupName": "A2",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 5
-    },
-    {
-     "classGroupName": "ASB",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 4
-    },
-    {
-     "classGroupName": "A3",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 3
-    },
-    {
-     "classGroupName": "A4",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 2
-    },
-    {
-     "classGroupName": "ABP",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 1
-    },
-    {
-     "classGroupName": "XA",
-     "exchangableTranche": "A1,A2,ASB,A3,A4",
-     "groupNum": "1",
-     "payFrom": "Notional",
-     "subordinationOrder": 0
-    },
-    {
-     "classGroupName": "XBP",
-     "exchangableTranche": "ABP",
-     "groupNum": "1",
-     "payFrom": "Notional",
-     "subordinationOrder": 0
-    },
-    {
-     "classGroupName": "XB",
-     "exchangableTranche": "AS,B,C",
-     "groupNum": "1",
-     "payFrom": "Notional",
-     "subordinationOrder": 0
-    },
-    {
-     "classGroupName": "AS",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 7
-    },
-    {
-     "classGroupName": "B",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 8
-    },
-    {
-     "classGroupName": "C",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 9
-    },
-    {
-     "classGroupName": "XD",
-     "exchangableTranche": "D",
-     "groupNum": "1",
-     "payFrom": "Notional",
-     "subordinationOrder": 0
-    },
-    {
-     "classGroupName": "XE",
-     "exchangableTranche": "E",
-     "groupNum": "1",
-     "payFrom": "Notional",
-     "subordinationOrder": 0
-    },
-    {
-     "classGroupName": "XF",
-     "exchangableTranche": "F",
-     "groupNum": "1",
-     "payFrom": "Notional",
-     "subordinationOrder": 0
-    },
-    {
-     "classGroupName": "D",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 10
-    },
-    {
-     "classGroupName": "E",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 11
-    },
-    {
-     "classGroupName": "F",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 12
-    },
-    {
-     "classGroupName": "G",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 13
-    },
-    {
-     "classGroupName": "V",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 15
-    },
-    {
-     "classGroupName": "R",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 14
-    },
-    {
-     "classGroupName": "RRInterest",
-     "groupNum": "0",
-     "payFrom": "Sequential",
-     "subordinationOrder": 16
-    }
-   ],
    "dealType": "cmbs",
    "disclosedPriorityOfPayments": {
     "interest": [
@@ -1762,38 +1622,6 @@
    },
    "expenses": [],
    "firstPaymentDate": "2018-01-25",
-   "payRules": [
-    {
-     "classGroupName": "GROUP_2",
-     "formula": "SET_INTEREST_STRUCT(SINGLE('R'))",
-     "priority": 0,
-     "ruleName": "G2InterestStruct"
-    },
-    {
-     "classGroupName": "GROUP_2",
-     "formula": "SET_SCHED_STRUCT(PRORATA(SINGLE('RRInterest'), SEQ(SINGLE('ABP'), SEQ(PAC('ASB_ScheduledBalance', SINGLE('ASB'), SEQ(SINGLE('A1'), SINGLE('A2'), SINGLE('A3'), SINGLE('A4'))), SINGLE('AS'), SINGLE('B'), SINGLE('C'), SINGLE('D'), SINGLE('E'), SINGLE('F'), SINGLE('G'), SINGLE('V'), SINGLE('R')))))",
-     "priority": 1,
-     "ruleName": "G2SchedStruct"
-    },
-    {
-     "classGroupName": "GROUP_2",
-     "formula": "SET_PREPAY_STRUCT(PRORATA(SINGLE('RRInterest'), SEQ(SINGLE('ABP'), SEQ(PAC('ASB_ScheduledBalance', SINGLE('ASB'), SEQ(SINGLE('A1'), SINGLE('A2'), SINGLE('A3'), SINGLE('A4'))), SINGLE('AS'), SINGLE('B'), SINGLE('C'), SINGLE('D'), SINGLE('E'), SINGLE('F'), SINGLE('G'), SINGLE('V'), SINGLE('R')))))",
-     "priority": 2,
-     "ruleName": "G2PrepayStruct"
-    },
-    {
-     "classGroupName": "GROUP_2",
-     "formula": "SET_RECOV_STRUCT(PRORATA(SINGLE('RRInterest'), SEQ(SINGLE('ABP'), SEQ(PAC('ASB_ScheduledBalance', SINGLE('ASB'), SEQ(SINGLE('A1'), SINGLE('A2'), SINGLE('A3'), SINGLE('A4'))), SINGLE('AS'), SINGLE('B'), SINGLE('C'), SINGLE('D'), SINGLE('E'), SINGLE('F'), SINGLE('G'), SINGLE('V'), SINGLE('R')))))",
-     "priority": 3,
-     "ruleName": "G2RecovStruct"
-    },
-    {
-     "classGroupName": "GROUP_2",
-     "formula": "SET_WRITEDOWN_STRUCT(PRORATA(SINGLE('RRInterest'), SEQ(SINGLE('V'), SINGLE('R'), SINGLE('G'), SINGLE('F'), SINGLE('E'), SINGLE('D'), SINGLE('C'), SINGLE('B'), SINGLE('AS'), PRORATA(SINGLE('A1'), SINGLE('A2'), SINGLE('ASB'), SINGLE('A3'), SINGLE('A4'), SINGLE('ABP')))))",
-     "priority": 4,
-     "ruleName": "G2WritedownStruct"
-    }
-   ],
    "pool": {
     "loanCount": 37,
     "wavgRate": 4.399,
@@ -3483,6 +3311,380 @@
      "PRINCIPAL_UNSCHEDULED",
      "PRINCIPAL_RECOVERY",
      "WRITEDOWN"
+    ],
+    "groups": [
+     {
+      "groupNum": "2",
+      "interest": "pooled",
+      "sharesClasses": true,
+      "steps": [
+       {
+        "structure": {
+         "tranche": "R",
+         "type": "SINGLE"
+        },
+        "type": "INTEREST"
+       },
+       {
+        "default": {
+         "children": [
+          {
+           "tranche": "RRInterest",
+           "type": "SINGLE"
+          },
+          {
+           "children": [
+            {
+             "tranche": "ABP",
+             "type": "SINGLE"
+            },
+            {
+             "children": [
+              {
+               "scheduleVariable": "ASB_ScheduledBalance",
+               "senior": {
+                "tranche": "ASB",
+                "type": "SINGLE"
+               },
+               "support": {
+                "children": [
+                 {
+                  "tranche": "A1",
+                  "type": "SINGLE"
+                 },
+                 {
+                  "tranche": "A2",
+                  "type": "SINGLE"
+                 },
+                 {
+                  "tranche": "A3",
+                  "type": "SINGLE"
+                 },
+                 {
+                  "tranche": "A4",
+                  "type": "SINGLE"
+                 }
+                ],
+                "type": "SEQ"
+               },
+               "type": "PAC"
+              },
+              {
+               "tranche": "AS",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "B",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "C",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "D",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "E",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "F",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "G",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "V",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "R",
+               "type": "SINGLE"
+              }
+             ],
+             "type": "SEQ"
+            }
+           ],
+           "type": "SEQ"
+          }
+         ],
+         "type": "PRORATA"
+        },
+        "source": "scheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "children": [
+          {
+           "tranche": "RRInterest",
+           "type": "SINGLE"
+          },
+          {
+           "children": [
+            {
+             "tranche": "ABP",
+             "type": "SINGLE"
+            },
+            {
+             "children": [
+              {
+               "scheduleVariable": "ASB_ScheduledBalance",
+               "senior": {
+                "tranche": "ASB",
+                "type": "SINGLE"
+               },
+               "support": {
+                "children": [
+                 {
+                  "tranche": "A1",
+                  "type": "SINGLE"
+                 },
+                 {
+                  "tranche": "A2",
+                  "type": "SINGLE"
+                 },
+                 {
+                  "tranche": "A3",
+                  "type": "SINGLE"
+                 },
+                 {
+                  "tranche": "A4",
+                  "type": "SINGLE"
+                 }
+                ],
+                "type": "SEQ"
+               },
+               "type": "PAC"
+              },
+              {
+               "tranche": "AS",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "B",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "C",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "D",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "E",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "F",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "G",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "V",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "R",
+               "type": "SINGLE"
+              }
+             ],
+             "type": "SEQ"
+            }
+           ],
+           "type": "SEQ"
+          }
+         ],
+         "type": "PRORATA"
+        },
+        "source": "unscheduled",
+        "type": "PRINCIPAL"
+       },
+       {
+        "default": {
+         "children": [
+          {
+           "tranche": "RRInterest",
+           "type": "SINGLE"
+          },
+          {
+           "children": [
+            {
+             "tranche": "ABP",
+             "type": "SINGLE"
+            },
+            {
+             "children": [
+              {
+               "scheduleVariable": "ASB_ScheduledBalance",
+               "senior": {
+                "tranche": "ASB",
+                "type": "SINGLE"
+               },
+               "support": {
+                "children": [
+                 {
+                  "tranche": "A1",
+                  "type": "SINGLE"
+                 },
+                 {
+                  "tranche": "A2",
+                  "type": "SINGLE"
+                 },
+                 {
+                  "tranche": "A3",
+                  "type": "SINGLE"
+                 },
+                 {
+                  "tranche": "A4",
+                  "type": "SINGLE"
+                 }
+                ],
+                "type": "SEQ"
+               },
+               "type": "PAC"
+              },
+              {
+               "tranche": "AS",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "B",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "C",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "D",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "E",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "F",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "G",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "V",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "R",
+               "type": "SINGLE"
+              }
+             ],
+             "type": "SEQ"
+            }
+           ],
+           "type": "SEQ"
+          }
+         ],
+         "type": "PRORATA"
+        },
+        "source": "recovery",
+        "type": "PRINCIPAL"
+       },
+       {
+        "structure": {
+         "children": [
+          {
+           "tranche": "RRInterest",
+           "type": "SINGLE"
+          },
+          {
+           "children": [
+            {
+             "tranche": "V",
+             "type": "SINGLE"
+            },
+            {
+             "tranche": "R",
+             "type": "SINGLE"
+            },
+            {
+             "tranche": "G",
+             "type": "SINGLE"
+            },
+            {
+             "tranche": "F",
+             "type": "SINGLE"
+            },
+            {
+             "tranche": "E",
+             "type": "SINGLE"
+            },
+            {
+             "tranche": "D",
+             "type": "SINGLE"
+            },
+            {
+             "tranche": "C",
+             "type": "SINGLE"
+            },
+            {
+             "tranche": "B",
+             "type": "SINGLE"
+            },
+            {
+             "tranche": "AS",
+             "type": "SINGLE"
+            },
+            {
+             "children": [
+              {
+               "tranche": "A1",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "A2",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "ASB",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "A3",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "A4",
+               "type": "SINGLE"
+              },
+              {
+               "tranche": "ABP",
+               "type": "SINGLE"
+              }
+             ],
+             "type": "PRORATA"
+            }
+           ],
+           "type": "SEQ"
+          }
+         ],
+         "type": "PRORATA"
+        },
+        "type": "WRITEDOWN"
+       }
+      ]
+     }
     ],
     "lossesRealizedOnLiquidation": true,
     "steps": [
