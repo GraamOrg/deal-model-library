@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2015-09-30
+underlying:
+- agency/cmo/ginnie/2012/GNMA-2012-005
+- agency/cmo/ginnie/2012/GNMA-2012-077
+- agency/cmo/ginnie/2012/GNMA-2012-098
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2015Sep23-131.PDF
@@ -18,8 +22,8 @@ sources:
   pages: 75
 model:
   file: run.json
-  sha256: dbe321813a9410ef97a757d5d8c451964a50723194f791456f1386252d155250
-  builder_version: harmony-0b5e325cf
+  sha256: 3f68d7a496cd4caa8f55bcc2567aa670a397a153482bc238f5891e8c2d41ce36
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +31,27 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 564/579
+- version: 2
+  date: 2026-12-28
+  change: 'Group 4, skipped before, runs on the held deals'' own model: GNMA 2012-005 and GNMA 2012-077
+    and GNMA 2012-098.'
+  tieout: 569/579
+notes:
+- class: CF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FN
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FL
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -39,7 +64,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 579
-    tie: 564
+    tie: 569
     break: 0
-    not_run: 15
+    not_run: 10
   breaks: []

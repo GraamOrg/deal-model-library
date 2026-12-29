@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2019-10-31
+underlying:
+- agency/cmo/fannie/2018/FNMA-2018-081
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/1881648/FNM_2019-064_SUPPLEMENT
@@ -18,8 +20,8 @@ sources:
   pages: 47
 model:
   file: run.json
-  sha256: 3f08aeb0782f9d0579f1ea800f90af555e61d8f061f02d70a93abec0da52e4d8
-  builder_version: harmony-af8ca647f
+  sha256: ab9dc91793a66d26d0a394a769fea83fe50b5849a2b325ada1e55c534b833b79
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +29,10 @@ history:
   date: 2026-12-25
   change: Initial model.
   tieout: 540/550
+- version: 2
+  date: 2026-12-28
+  change: 'Group 8, skipped before, runs on the held deal''s own model: FNMA 2018-081.'
+  tieout: 550/550
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -49,7 +55,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 550
-    tie: 540
+    tie: 550
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []

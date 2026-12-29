@@ -11,6 +11,11 @@ classification:
 offering:
   type: agency
   closing_date: 2014-12-30
+underlying:
+- agency/cmo/ginnie/2012/GNMA-2012-031
+- agency/cmo/ginnie/2012/GNMA-2012-096
+- agency/cmo/ginnie/2013/GNMA-2013-169
+- agency/cmo/ginnie/2013/GNMA-2013-186
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2014Dec22-188.pdf
@@ -18,8 +23,8 @@ sources:
   pages: 138
 model:
   file: run.json
-  sha256: 33ce7a227530a2806702fd4a67d39492c76a8b7a8cc8e01bacca329f51605686
-  builder_version: harmony-fc24b411b
+  sha256: 97817f383f9c009f1cb993d4984ee9cbd765b33410e3ba709c85b618890a314e
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,11 +32,19 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 487/527
+- version: 2
+  date: 2026-12-28
+  change: 'Group 7, skipped before, runs on the held deals'' own model: GNMA 2012-031 and GNMA 2012-096
+    and GNMA 2013-169 and GNMA 2013-186.'
+  tieout: 527/527
 notes:
 - class: FC
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: A
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: WX
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: W
@@ -42,7 +55,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-28
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -52,7 +65,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 527
-    tie: 487
+    tie: 527
     break: 0
-    not_run: 40
+    not_run: 0
   breaks: []

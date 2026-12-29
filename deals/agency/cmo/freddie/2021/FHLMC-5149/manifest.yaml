@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2021-09-30
+underlying:
+- agency/cmo/fannie/2021/FNMA-2021-029
+- agency/cmo/freddie/2013/FHLMC-4151
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2210606/5149oc
@@ -18,8 +21,8 @@ sources:
   pages: 84
 model:
   file: run.json
-  sha256: 2eea76bd1e25ecdaa69771992e4cc6a25b2f0c96db6f5caf47ec3f18aceb3929
-  builder_version: harmony-73f82a56a
+  sha256: ae2895d14257b5fdf109cbde39d8cd611101a75a350acd73a0804fceb1942dc3
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,9 +34,13 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 522 published figures tie, 425 in the version before.'
   tieout: 522/577
+- version: 3
+  date: 2026-12-28
+  change: 'Groups 23, 25, skipped before, run on the held deals'' own model: FHLMC 4151 and FNMA 2021-029.'
+  tieout: 577/577
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-28
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -43,7 +50,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 577
-    tie: 522
+    tie: 577
     break: 0
-    not_run: 55
+    not_run: 0
   breaks: []
