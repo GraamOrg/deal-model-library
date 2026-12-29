@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BAMLL-2015-UBS7
+name: Bank of America Merrill Lynch Commercial Mortgage Trust 2015-UBS7
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: bamll
+  vintage: 2015
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2015-09-24
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1652031/000153949715001514/n525_pros-x13.htm
+  sha256: 8abc794f4a165801ccef31bba97ba21c27b3cd8cc9f183ed49d30b70449ae8f8
+model:
+  file: run.json
+  sha256: fd4a432b638ec27f256b543780339bac90a4680c88f25240f69b3d5316a168ee
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []

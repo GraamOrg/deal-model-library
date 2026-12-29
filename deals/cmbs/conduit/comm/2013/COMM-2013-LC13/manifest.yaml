@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COMM-2013-LC13
+name: COMM 2013-LC13 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: comm
+  vintage: 2013
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2013-09-27
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1584492/000153949713000918/n245_x8424b5.htm
+  sha256: 7f59384f9cc15d1090cc7ddb086c319ff6e4127ae529e8de4d3fd6b57e826641
+model:
+  file: run.json
+  sha256: f82b413756560cd3246c630f98f5abbf42cb6748a466f5020d045a9733765e5e
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 25/25
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 25
+    tie: 25
+    break: 0
+    not_run: 0
+  breaks: []

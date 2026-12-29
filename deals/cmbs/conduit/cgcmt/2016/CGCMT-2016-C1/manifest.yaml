@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CGCMT-2016-C1
+name: Citigroup Commercial Mortgage Trust 2016-C1
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: cgcmt
+  vintage: 2016
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2016-06-01
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1673255/000153949716003049/n672_424b2-x11.htm
+  sha256: 835092835f1fd5f3b6e28e7727aab5a56457ff53220ef3a361cd1ca8158aae55
+model:
+  file: run.json
+  sha256: f5cb7faad1a901400cd30f20c66991c9f61f741c4994d0135d4940c374cf57c9
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

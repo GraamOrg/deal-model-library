@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WFCM-2015-SG1
+name: Wells Fargo Commercial Mortgage Trust 2015-SG1
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: wfcm
+  vintage: 2015
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2015-08-27
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1648858/000153949715001350/n519_pros-x18.htm
+  sha256: 26c98dd658c28fd9286e4fb8e9f6e44dc67dbba45d7e63c38450ca6c44bdd1cd
+model:
+  file: run.json
+  sha256: 44f57caca8bb2e45e049b8dab8a9d94e6b2dcb8606d93d1fc9fe39ecee616221
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

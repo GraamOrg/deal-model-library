@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: GSMS-2014-GC24
+name: GS Mortgage Securities Trust 2014-GC24
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: gsms
+  vintage: 2014
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2014-09-29
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1617957/000153949714001184/n369_prosx16.htm
+  sha256: e068651437072dd7dedf61f320ab402e2d13af4edc3e2a6fbce4de68abc0f798
+model:
+  file: run.json
+  sha256: b64ed4c566266835ea1fe12e83730569bddca4c20bfbeda3fe726a5353f3352d
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

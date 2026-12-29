@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COMM-2014-UBS4
+name: COMM 2014-UBS4 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: comm
+  vintage: 2014
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2014-07-31
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1612126/000153949714000928/n340_424b5-x8.htm
+  sha256: 68d3377cf559a2cd3da11fc77be6c10ac209e1f9e15cce06f2f96134fa6105ad
+model:
+  file: run.json
+  sha256: 3a547ac037c99e804a059b48570f2965c0cdebf30c3d62529c68ed0581609ec7
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

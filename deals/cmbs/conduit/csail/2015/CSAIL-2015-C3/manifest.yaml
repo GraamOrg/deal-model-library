@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CSAIL-2015-C3
+name: CSAIL 2015-C3 Commercial Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: csail
+  vintage: 2015
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2015-08-18
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1647980/000153949715001310/n508_pros-x11.htm
+  sha256: 491854d2ad64851b1304781c31df5f7a3bd30ba0f1fbe2f8499cd2e1bc64b7c1
+model:
+  file: run.json
+  sha256: 3715deb62d8ebac935bb151202fbb4b3e89e0a7d256cfa65757322b106fbcfd1
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

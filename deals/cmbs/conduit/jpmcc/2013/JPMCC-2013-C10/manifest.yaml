@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: JPMCC-2013-C10
+name: J.P. Morgan Chase Commercial Mortgage Securities Trust 2013-C10
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: jpmcc
+  vintage: 2013
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2013-03-14
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1569455/000153949713000212/n186_424b5x9.htm
+  sha256: 0a5d3afa62143242ffcd9814b015a2803fd4813ca280373c59761a97847d4884
+model:
+  file: run.json
+  sha256: 3a6786468d36b002d45c5a860ffdd2364e0b370965cad838a6547f410c59c9d3
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

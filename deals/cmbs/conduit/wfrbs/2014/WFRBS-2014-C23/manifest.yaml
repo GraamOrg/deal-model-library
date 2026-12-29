@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WFRBS-2014-C23
+name: WFRBS Commercial Mortgage Trust 2014-C23
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: wfrbs
+  vintage: 2014
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2014-09-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1618713/000153949714001192/n368_prosup-x6.htm
+  sha256: e2474af0a0faada2b773ca91b4d6ded262f3a2a73bf4b06f398eb88a8ad505a8
+model:
+  file: run.json
+  sha256: 743a3494a2817109ed540d08f5d8463dee8e55e1010dc7753d99a23f5b998525
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

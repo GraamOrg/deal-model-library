@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: JPMBB-2013-C12
+name: JPMBB Commercial Mortgage Securities Trust 2013-C12
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: jpmbb
+  vintage: 2013
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2013-06-25
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1577545/000153949713000524/n220_424b5x6.htm
+  sha256: 24ea9d615a358a5344ad74a40fcbcc0a0f8b14d54a4464d227bd73a70f97c60b
+model:
+  file: run.json
+  sha256: a8b28404e31050da63394f8547373b1256f0a812f52ca8b3935dd3860793b0bb
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

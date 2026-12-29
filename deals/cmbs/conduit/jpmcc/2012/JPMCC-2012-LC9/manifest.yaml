@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: JPMCC-2012-LC9
+name: J.P. Morgan Chase Commercial Mortgage Securities Trust 2012-LC9
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: jpmcc
+  vintage: 2012
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2012-12-21
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1563166/000153949712000818/n157_424b5x10.htm
+  sha256: 99d4b05b0e4491cf80693d61446e85812adaf7613150ac6a1cb51a5b8a2bbdb3
+model:
+  file: run.json
+  sha256: 2fc2e25ec62aefb769bba02d7069060b3d45ad4bb0d05b1fe370db52807e3440
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 30/30
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 30
+    tie: 30
+    break: 0
+    not_run: 0
+  breaks: []

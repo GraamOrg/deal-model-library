@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COMM-2012-CCRE4
+name: COMM 2012-CCRE4 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: comm
+  vintage: 2012
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2012-11-13
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1558546/000153949712000673/prospectus_supplement.htm
+  sha256: db1c73ed923047360b64cfcf685706bda2a282d3fc4011cb2afd145914068801
+model:
+  file: run.json
+  sha256: 9e6883ef02ac383c1cc19cc6cd52f06972c63d444ebf4ad32f38d3cffa968b76
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 25/25
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 25
+    tie: 25
+    break: 0
+    not_run: 0
+  breaks: []

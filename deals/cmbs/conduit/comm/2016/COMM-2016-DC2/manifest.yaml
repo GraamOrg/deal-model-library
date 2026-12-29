@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COMM-2016-DC2
+name: COMM 2016-DC2 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: comm
+  vintage: 2016
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2016-03-16
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1663244/000153949716002635/n615_x9.htm
+  sha256: 0835cca53c943ecc2f88146e8637c5a0b577b28213ad2392d797d90d0215fe55
+model:
+  file: run.json
+  sha256: 0709054bd22c4bb07c21bd66d8e7909f9a3c7feab4871bd3ea703930ea7d7ac8
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

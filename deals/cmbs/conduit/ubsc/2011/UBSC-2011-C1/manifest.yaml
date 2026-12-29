@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: UBSC-2011-C1
+name: UBS-Citigroup Commercial Mortgage Trust 2011-C1
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: ubsc
+  vintage: 2011
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2011-12-29
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1536226/000152153611000556/q1100306_424b5-ubsciti.htm
+  sha256: fe13d2f6aaacf795d9977529fafdcf28a866574392906d512b718e96ebf9183c
+model:
+  file: run.json
+  sha256: 3f20558b34b483aea3862bdf2f0e70032099dee727b0aee6205d6763001d54f6
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 20/20
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 20
+    tie: 20
+    break: 0
+    not_run: 0
+  breaks: []

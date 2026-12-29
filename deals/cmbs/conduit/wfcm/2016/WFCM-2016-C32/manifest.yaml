@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: WFCM-2016-C32
+name: Wells Fargo Commercial Mortgage Trust 2016-C32
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: wfcm
+  vintage: 2016
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2016-02-18
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1663240/000153949716002505/n620_prosx18.htm
+  sha256: d5a5c80b646c29c13ad972aad33ab6f92a4b6a46902b6a04769ade712d66d0a1
+model:
+  file: run.json
+  sha256: 05d1f50bef5fe41b1f21ba66b27ec41382156c833a2435f1b8adf8b872b2816b
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []

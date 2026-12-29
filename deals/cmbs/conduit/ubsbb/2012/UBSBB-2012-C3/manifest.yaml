@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: UBSBB-2012-C3
+name: UBS-Barclays Commercial Mortgage Trust 2012-C3
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: ubsbb
+  vintage: 2012
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2012-09-27
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1555902/000153949712000557/prospectus_supplement.htm
+  sha256: 1a4251e2fc5ea86dc9e19d9fb99039f417995fbf1445117bf085fd65bf6e3fe7
+model:
+  file: run.json
+  sha256: 27accb954b7125d8f28faae005ddaeafc860764557cde8553c9590ff9a8521ca
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 20/20
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 20
+    tie: 20
+    break: 0
+    not_run: 0
+  breaks: []

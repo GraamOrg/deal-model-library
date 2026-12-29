@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COMM-2015-CCRE22
+name: COMM 2015-CCRE22 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: comm
+  vintage: 2015
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2015-03-25
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1634976/000153949715000392/n448_x15-prosupp.htm
+  sha256: 2a65ffc8b7db7440a72128f48be79e83d9e0a1122c39d6e8bfb3f7d5b4b4f2ec
+model:
+  file: run.json
+  sha256: c9ecca928ed04425dd73dba88575750ab5fe28fc829330c783890f61531610ad
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

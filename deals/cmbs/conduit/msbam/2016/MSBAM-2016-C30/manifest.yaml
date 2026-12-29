@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MSBAM-2016-C30
+name: Morgan Stanley Bank of America Merrill Lynch Trust 2016-C30
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: msbam
+  vintage: 2016
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2016-09-29
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1681906/000153949716003627/n731_x13-424b2.htm
+  sha256: e7d342f754b4975f66a45c3bcb0323e2472c5271d41668df8e9dd5085c504242
+model:
+  file: run.json
+  sha256: 7bebb3ef2076e668a498474b85d91d63f432ae7f501b0cfbd44f3be80c60357e
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

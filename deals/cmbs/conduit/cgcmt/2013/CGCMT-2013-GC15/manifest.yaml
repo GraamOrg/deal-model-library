@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: CGCMT-2013-GC15
+name: Citigroup Commercial Mortgage Trust 2013-GC15
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: cgcmt
+  vintage: 2013
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2013-09-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1585673/000153949713000908/n246_424b5x10.htm
+  sha256: ea49245b88d2a552e17dfa4510eee46a39006dd28fd5e1507b100af454bf62da
+model:
+  file: run.json
+  sha256: e0cb0d2aba62c3185980329c7fb0816f3bbcb0339d8a5fb91240f0e5cf5e3f21
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

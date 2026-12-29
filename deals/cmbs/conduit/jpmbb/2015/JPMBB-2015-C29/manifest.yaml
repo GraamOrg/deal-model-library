@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: JPMBB-2015-C29
+name: JPMBB Commercial Mortgage Securities Trust 2015-C29
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: jpmbb
+  vintage: 2015
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2015-06-30
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1640584/000153949715000890/n479_x9.htm
+  sha256: db40c1296ac763d9049997c2d54ba2e94441de1fdd1b204281f3081e5a4a8a19
+model:
+  file: run.json
+  sha256: 5532a17fde8d802f7f218b322a4e0305f342b38833acce8847f0e29cd56e577a
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

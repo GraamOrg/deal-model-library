@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COMM-2014-CCRE18
+name: COMM 2014-CCRE18 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: comm
+  vintage: 2014
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2014-06-27
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1610486/000153949714000816/n327_prosx9.htm
+  sha256: 4e9c5bdc4f62f70b6ea6382fa67474b7b316f594923db369c50fbcd7ea3ba99b
+model:
+  file: run.json
+  sha256: 8632a53cd35e47fd9886bf21f9da0bed6d14950612812c2e3bdb4d209c8885b2
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

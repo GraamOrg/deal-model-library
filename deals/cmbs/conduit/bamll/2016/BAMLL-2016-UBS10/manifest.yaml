@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: BAMLL-2016-UBS10
+name: Bank of America Merrill Lynch Commercial Mortgage Trust 2016-UBS10
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: bamll
+  vintage: 2016
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2016-06-07
+sources:
+- kind: prospectus-424b2
+  url: https://www.sec.gov/Archives/edgar/data/1673542/000153949716003075/n667_424b2-x11.htm
+  sha256: b298d771a19e79e8e391288c7796367ce54c57561d7d9828e4cf20ee1efca446
+model:
+  file: run.json
+  sha256: 7b6610fd58d9296a5d2ec4025765895b111d4f850aaac8e87e9137f59671cedf
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 40/40
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 40
+    tie: 40
+    break: 0
+    not_run: 0
+  breaks: []

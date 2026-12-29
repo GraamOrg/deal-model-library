@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COMM-2015-LC19
+name: COMM 2015-LC19 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: comm
+  vintage: 2015
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2015-02-04
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1628112/000153949715000114/n425_424b5x12.htm
+  sha256: 73825d3455c692239c01c146b3f5ebec49840f7646eb30a5baeb2e268365f977
+model:
+  file: run.json
+  sha256: eb1ba9d82f4087dfb939cdf57398456d74f2d5c31fba56f95ec927b8842f93fd
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 45/45
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 45
+    tie: 45
+    break: 0
+    not_run: 0
+  breaks: []

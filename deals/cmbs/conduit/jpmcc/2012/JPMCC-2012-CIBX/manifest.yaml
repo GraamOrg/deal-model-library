@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: JPMCC-2012-CIBX
+name: J.P. Morgan Chase Commercial Mortgage Securities Trust 2012-CIBX
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: jpmcc
+  vintage: 2012
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2012-06-29
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1550221/000153949712000318/prospectus_supplement.htm
+  sha256: 534d85c5c264b4f2ab7d7ba16be2d0fb72014b7fd906eacd3469419600b7a321
+model:
+  file: run.json
+  sha256: 7b556f3552f35348d92c725ff9b526d91656931ef018f9a6f69dd2ca4fd93062
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 35/35
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 35
+    tie: 35
+    break: 0
+    not_run: 0
+  breaks: []

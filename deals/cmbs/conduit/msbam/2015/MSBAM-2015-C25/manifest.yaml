@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MSBAM-2015-C25
+name: Morgan Stanley Bank of America Merrill Lynch Trust 2015-C25
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: msbam
+  vintage: 2015
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2015-10-15
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1653542/000156761915001372/s001037x12_424b5.htm
+  sha256: 7f5c978c35e195cfd48a0fb5b638806671466e7b42e18b603d91dded8ba2f2fd
+model:
+  file: run.json
+  sha256: de195bb33f95634ddd0d9c26e8e1ece527f81fe2bcc6d08740884a5481fef4fa
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

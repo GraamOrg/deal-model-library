@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: MSBAM-2014-C14
+name: Morgan Stanley Bank of America Merrill Lynch Trust 2014-C14
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: msbam
+  vintage: 2014
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2014-02-14
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1595710/000153949714000168/n282_prosupx8.htm
+  sha256: f2a739ca1d64d412a1115b13a9bf42347a95547eb29935a95b6e440e8c0cca21
+model:
+  file: run.json
+  sha256: 356ce8c0f6de9aad3663e787536d4a10ed8cb989db5fff587b709bf7a71af484
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []

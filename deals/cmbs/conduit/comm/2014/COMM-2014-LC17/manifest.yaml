@@ -1,0 +1,44 @@
+schema_version: 1
+deal_id: COMM-2014-LC17
+name: COMM 2014-LC17 Mortgage Trust
+classification:
+  sector: cmbs
+  subsector: conduit
+  shelf: comm
+  vintage: 2014
+  collateral:
+  - commercial
+offering:
+  type: registered
+  closing_date: 2014-09-29
+sources:
+- kind: prospectus-424b5
+  url: https://www.sec.gov/Archives/edgar/data/1619511/000153949714001176/n367_x10.htm
+  sha256: e20deba499a771001d1c0405f7768cf9ece803a7f04afa9d2b510910d55012b6
+model:
+  file: run.json
+  sha256: ca5fc36dc95c8d0a10c63f734d2e8917780af13d688049133844d046f53b3a66
+  builder_version: harmony-f63689f1e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 50/50
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 50
+    tie: 50
+    break: 0
+    not_run: 0
+  breaks: []
