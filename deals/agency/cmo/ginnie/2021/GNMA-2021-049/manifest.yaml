@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2021-03-30
+underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-001
+- agency/cmo/ginnie/2021/GNMA-2021-024
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Mar24-049.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 70
 model:
   file: run.json
-  sha256: 1c6acff62742b6157afe28c8f5a3ed795ab0b83c8ccf34b36f926dc4aec8c00c
-  builder_version: harmony-ccffcb457
+  sha256: d674dcc09839ec165af9ed06c0302388fd16a2631abe06d4c87d32ae01bd264b
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,9 +30,20 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 394/491
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 9, 14, skipped before, run on the held deals'' own model: GNMA 2021-001 and GNMA 2021-024.'
+  tieout: 491/491
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-28
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -39,7 +53,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 491
-    tie: 394
+    tie: 491
     break: 0
-    not_run: 97
+    not_run: 0
   breaks: []

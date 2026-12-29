@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2026-04-30
+underlying:
+- agency/cmo/ginnie/2025/GNMA-2025-178
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2026Apr24-078.pdf
@@ -18,8 +20,8 @@ sources:
   pages: 44
 model:
   file: run.json
-  sha256: 08f4bb99eff001c43350737743f274e0135dc7eee9921a970a260911ea64101f
-  builder_version: harmony-1ccd77722
+  sha256: 4b769e36e32214210052a47e73bf0e4a15fca9ab89cf9c2067b548dab0a0c387
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,9 +29,32 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 260/265
+- version: 2
+  date: 2026-12-28
+  change: 'Group 4, skipped before, runs on the held deal''s own model: GNMA 2025-178.'
+  tieout: 265/265
+notes:
+- class: CF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FE
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: ET
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-28
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -39,7 +64,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 265
-    tie: 260
+    tie: 265
     break: 0
-    not_run: 5
+    not_run: 0
   breaks: []

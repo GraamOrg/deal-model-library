@@ -11,6 +11,13 @@ classification:
 offering:
   type: agency
   closing_date: 2022-08-30
+underlying:
+- agency/cmo/ginnie/2019/GNMA-2019-045
+- agency/cmo/ginnie/2020/GNMA-2020-167
+- agency/cmo/ginnie/2021/GNMA-2021-097
+- agency/cmo/ginnie/2022/GNMA-2022-022
+- agency/cmo/ginnie/2022/GNMA-2022-063
+- agency/cmo/ginnie/2022/GNMA-2022-120
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022Aug24-139.pdf
@@ -18,8 +25,8 @@ sources:
   pages: 38
 model:
   file: run.json
-  sha256: 3bfb73f0e33427ac8f60211499a1b6df372919d77ac4e2f95488f6f7816e6de1
-  builder_version: harmony-d9ab6c40d
+  sha256: 7cec2a7a8ca9f48c85a81d3a742404d98343ddff89cf5b4da5570ac6d3723731
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +34,21 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 236/258
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 1, 6, 7, skipped before, run on the held deals'' own model: GNMA 2019-045 and GNMA 2020-167
+    and GNMA 2021-097 and GNMA 2022-022 and GNMA 2022-063 and GNMA 2022-120.'
+  tieout: 258/258
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-28
@@ -39,7 +61,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 258
-    tie: 236
+    tie: 258
     break: 0
-    not_run: 22
+    not_run: 0
   breaks: []

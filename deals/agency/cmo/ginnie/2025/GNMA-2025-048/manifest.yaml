@@ -11,6 +11,16 @@ classification:
 offering:
   type: agency
   closing_date: 2025-03-28
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-122
+- agency/cmo/ginnie/2020/GNMA-2020-123
+- agency/cmo/ginnie/2020/GNMA-2020-127
+- agency/cmo/ginnie/2020/GNMA-2020-129
+- agency/cmo/ginnie/2020/GNMA-2020-151
+- agency/cmo/ginnie/2020/GNMA-2020-160
+- agency/cmo/ginnie/2021/GNMA-2021-089
+- agency/cmo/ginnie/2021/GNMA-2021-096
+- agency/cmo/ginnie/2021/GNMA-2021-191
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Mar24-048.pdf
@@ -18,8 +28,8 @@ sources:
   pages: 35
 model:
   file: run.json
-  sha256: 467f5de15e60e067cbb7a05cee1f11d9960bb7b01cdadb29b044a870eacc7bed
-  builder_version: harmony-709553cee
+  sha256: 6a639eb61825b0189069469af748ff940ac88dc9eb7ecb43da5f0b61bb08a1a3
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +37,12 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 146/166
+- version: 2
+  date: 2026-12-28
+  change: 'Groups 3, 4, skipped before, run on the held deals'' own model: GNMA 2020-122 and GNMA 2020-123
+    and GNMA 2020-127 and GNMA 2020-129 and GNMA 2020-151 and GNMA 2020-160 and GNMA 2021-089 and GNMA
+    2021-096 and GNMA 2021-191.'
+  tieout: 166/166
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -49,7 +65,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 166
-    tie: 146
+    tie: 166
     break: 0
-    not_run: 20
+    not_run: 0
   breaks: []
