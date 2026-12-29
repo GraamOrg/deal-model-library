@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2022-06-30
+underlying:
+- agency/cmo/fannie/2020/FNMA-2020-065
+- agency/cmo/freddie/2020/FHLMC-5013
+- agency/cmo/freddie/2022/FHLMC-5200
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2351546/FNM_2022-037_SUPPLEMENT
@@ -18,8 +22,8 @@ sources:
   pages: 44
 model:
   file: run.json
-  sha256: 2e2f4af256a9f08683b6ad50fa81e77ef8aef6562572bff9e67bcb32992d8126
-  builder_version: harmony-fc24b411b
+  sha256: f3a7004718a5eee9c079088a4b4f8112a2f593782dc5a20cb9d9cd88ef44b300
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +31,11 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 738/756
+- version: 2
+  date: 2026-12-29
+  change: 'Groups 6, 7, 8, skipped before, run on the held deals'' own model: FHLMC 5013 and FHLMC 5200
+    and FNMA 2020-065.'
+  tieout: 756/756
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -45,7 +54,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -55,7 +64,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 756
-    tie: 738
+    tie: 756
     break: 0
-    not_run: 18
+    not_run: 0
   breaks: []

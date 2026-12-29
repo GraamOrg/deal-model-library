@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2020-02-28
+underlying:
+- agency/cmo/freddie/2018/FHLMC-4800
+- agency/cmo/freddie/2018/FHLMC-4808
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/1927171/4957OC
@@ -18,8 +21,8 @@ sources:
   pages: 68
 model:
   file: run.json
-  sha256: 10d0e0537494abd9c9605c86fa471ca4aed38db538739dca6260a7c941b5f9cb
-  builder_version: harmony-681186144
+  sha256: bd46a73ae836d57789cc8eba6058aa434c4c337188bad10f1988be9e0fbb81eb
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,13 +30,17 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 620/635
+- version: 2
+  date: 2026-12-29
+  change: 'Group 8, skipped before, runs on the held deals'' own model: FHLMC 4800 and FHLMC 4808.'
+  tieout: 635/635
 notes:
 - class: FB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -43,7 +50,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 635
-    tie: 620
+    tie: 635
     break: 0
-    not_run: 15
+    not_run: 0
   breaks: []

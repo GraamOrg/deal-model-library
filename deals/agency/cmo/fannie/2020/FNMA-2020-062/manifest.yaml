@@ -18,8 +18,8 @@ sources:
   pages: 33
 model:
   file: run.json
-  sha256: e03cd9a8fffffd9f1f8abb42dc50a8b3f4c9595f05fd6ea7f4a162057aa6ec46
-  builder_version: harmony-382fc38db
+  sha256: 7c1efd7b2e0cc3880d94be74f0b97f8a9977fd44c80d024428342d742dc7e645
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,9 +27,14 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 576/576
+- version: 2
+  date: 2026-12-29
+  change: Each class states its own payment delay and first settlement date, as the supplement prints
+    them; the published copy did not. A deal that holds this one needs them.
+  tieout: 752/752
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -38,8 +43,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 576
-    tie: 576
+    cells: 752
+    tie: 752
     break: 0
     not_run: 0
   breaks: []

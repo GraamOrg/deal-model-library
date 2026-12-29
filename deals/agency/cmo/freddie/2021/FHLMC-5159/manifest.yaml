@@ -11,6 +11,13 @@ classification:
 offering:
   type: agency
   closing_date: 2021-10-29
+underlying:
+- agency/cmo/freddie/2016/FHLMC-4609
+- agency/cmo/freddie/2018/FHLMC-4808
+- agency/cmo/freddie/2018/FHLMC-4809
+- agency/cmo/freddie/2018/FHLMC-4818
+- agency/cmo/freddie/2019/FHLMC-4872
+- agency/cmo/freddie/2019/FHLMC-4894
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2226373/5159oc
@@ -18,8 +25,8 @@ sources:
   pages: 93
 model:
   file: run.json
-  sha256: c01fb877c14d8194ae7eefe5ec6eb030fefba9625d0cfae375e30fb87f9096f3
-  builder_version: harmony-fc24b411b
+  sha256: aed8be93a39c9a2ba842cf7ad301c75a5c523525a87808c552cc143ab6870459
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,9 +38,14 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 665 published figures tie, 558 in the version before.'
   tieout: 665/680
+- version: 3
+  date: 2026-12-29
+  change: 'Groups 1, 25, 28, skipped before, run on the held deals'' own model: FHLMC 4609 and FHLMC 4808
+    and FHLMC 4809 and FHLMC 4818 and FHLMC 4872 and FHLMC 4894.'
+  tieout: 680/680
 tieout:
   status: tied
-  as_of: 2026-12-27
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -43,7 +55,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 680
-    tie: 665
+    tie: 680
     break: 0
-    not_run: 15
+    not_run: 0
   breaks: []

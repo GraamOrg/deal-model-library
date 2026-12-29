@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2025-07-31
+underlying:
+- agency/cmo/freddie/2021/FHLMC-5173
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2977162/5563OC
@@ -18,8 +20,8 @@ sources:
   pages: 58
 model:
   file: run.json
-  sha256: afdbfd6c6840f5ab976897b6662986ccef1a69a6a889c590cba13e2149329bb1
-  builder_version: harmony-73f82a56a
+  sha256: 1e50f9dcd593afdb7d2a995971edd87d528f4e5b6254c4fa43bb2b30028765e2
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,6 +33,10 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 640 published figures tie, 329 in the version before.'
   tieout: 640/650
+- version: 3
+  date: 2026-12-29
+  change: 'Group 6, skipped before, runs on the held deal''s own model: FHLMC 5173.'
+  tieout: 650/650
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -94,7 +100,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -104,7 +110,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 650
-    tie: 640
+    tie: 650
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []
