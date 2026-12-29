@@ -8,6 +8,15 @@ you can rerun the comparison yourself.
 The models run on [graam-flows](https://github.com/GraamOrg/graam-flows), Graam's
 source-available cashflow engine. [Graam](https://graam.ai) builds and maintains them.
 
+## Why this is public
+
+The deals here are public. Their offering documents are filed with the SEC or published by the
+agencies, and anyone can read them. The cashflow models built from those documents have mostly
+sat behind paid licences, so two people looking at the same bond could not easily check each
+other's numbers. This library puts the models, and the evidence that they match the documents,
+where anyone can read them, run them and challenge them. A model that is wrong gets found
+faster when everyone can see it.
+
 ## What is here
 
 More than 8,000 deals, closed between 2002 and 2026:
