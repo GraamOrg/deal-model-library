@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2020-04-30
+underlying:
+- agency/cmo/ginnie/2019/GNMA-2019-153
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2020Apr24-055.pdf
@@ -18,8 +20,8 @@ sources:
   pages: 61
 model:
   file: run.json
-  sha256: 67391682b35502c6139d13d35427bc1658db1dc7135bdeac403905b471f69da5
-  builder_version: harmony-681186144
+  sha256: c03b192a87db86fe1b81ad4ff27ac2fdffa735b113f7464738cd17de4e62a19d
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,6 +29,10 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 602/694
+- version: 2
+  date: 2026-12-29
+  change: 'Group , skipped before, runs on the held deal''s own model: GNMA 2019-153.'
+  tieout: 684/694
 notes:
 - class: FC
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -34,10 +40,16 @@ notes:
 - class: FB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: AF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: FM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: PT
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: AT
@@ -48,7 +60,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -58,7 +70,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 694
-    tie: 602
+    tie: 684
     break: 0
-    not_run: 92
+    not_run: 10
   breaks: []

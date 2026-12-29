@@ -11,6 +11,11 @@ classification:
 offering:
   type: agency
   closing_date: 2019-02-28
+underlying:
+- agency/cmo/ginnie/2018/GNMA-2018-067
+- agency/cmo/ginnie/2018/GNMA-2018-077
+- agency/cmo/ginnie/2018/GNMA-2018-131
+- agency/cmo/ginnie/2018/GNMA-2018-139
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2019Feb22-024.pdf
@@ -18,8 +23,8 @@ sources:
   pages: 37
 model:
   file: run.json
-  sha256: 634d41f1cc890227c5c5d3eec439e3acd148c617a179bd31cdc659561b5a087c
-  builder_version: harmony-73f82a56a
+  sha256: b70fb71e768ffd7b7a9c2d060a90ca30a1d8c23071aff48ca6cbc020650cbcdf
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -31,9 +36,14 @@ history:
   date: 2026-12-26
   change: Rebuilt with the current reader, which changes the model; the same 99 published figures tie.
   tieout: 99/131
+- version: 3
+  date: 2026-12-29
+  change: 'Group 3, skipped before, runs on the held deals'' own model: GNMA 2018-067 and GNMA 2018-077
+    and GNMA 2018-131 and GNMA 2018-139.'
+  tieout: 121/131
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -43,7 +53,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 131
-    tie: 99
+    tie: 121
     break: 0
-    not_run: 32
+    not_run: 10
   breaks: []
