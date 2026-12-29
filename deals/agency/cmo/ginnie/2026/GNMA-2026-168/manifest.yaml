@@ -1,0 +1,89 @@
+schema_version: 1
+deal_id: GNMA-2026-168
+name: GNMA 2026-168
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2026
+  collateral:
+  - multifamily
+offering:
+  type: agency
+  closing_date: 2026-09-30
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-050
+- agency/cmo/ginnie/2020/GNMA-2020-131
+- agency/cmo/ginnie/2020/GNMA-2020-147
+- agency/cmo/ginnie/2020/GNMA-2020-150
+- agency/cmo/ginnie/2020/GNMA-2020-152
+- agency/cmo/ginnie/2020/GNMA-2020-168
+- agency/cmo/ginnie/2020/GNMA-2020-170
+- agency/cmo/ginnie/2021/GNMA-2021-200
+- agency/cmo/ginnie/2021/GNMA-2021-203
+- agency/cmo/ginnie/2021/GNMA-2021-210
+- agency/cmo/ginnie/2022/GNMA-2022-040
+- agency/cmo/ginnie/2022/GNMA-2022-049
+- agency/cmo/ginnie/2022/GNMA-2022-062
+- agency/cmo/ginnie/2022/GNMA-2022-079
+- agency/cmo/ginnie/2023/GNMA-2023-026
+- agency/cmo/ginnie/2023/GNMA-2023-027
+- agency/cmo/ginnie/2023/GNMA-2023-028
+- agency/cmo/ginnie/2023/GNMA-2023-046
+- agency/cmo/ginnie/2023/GNMA-2023-078
+- agency/cmo/ginnie/2023/GNMA-2023-094
+- agency/cmo/ginnie/2023/GNMA-2023-109
+- agency/cmo/ginnie/2023/GNMA-2023-159
+- agency/cmo/ginnie/2023/GNMA-2023-193
+- agency/cmo/ginnie/2024/GNMA-2024-010
+- agency/cmo/ginnie/2024/GNMA-2024-029
+- agency/cmo/ginnie/2024/GNMA-2024-049
+- agency/cmo/ginnie/2024/GNMA-2024-063
+- agency/cmo/ginnie/2024/GNMA-2024-106
+- agency/cmo/ginnie/2024/GNMA-2024-156
+- agency/cmo/ginnie/2024/GNMA-2024-163
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/2026-09/2026Sep24-168.pdf
+  sha256: fc61e3345cf2ac20ad2825ef55f795449e8bb01672418523de772a8c2110342f
+  pages: 70
+model:
+  file: run.json
+  sha256: abb7ba108efb7159f300fd3cc6c05524c1f8853696656d2bc1d7dd50f80f207f
+  builder_version: harmony-9e8eb518e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 20/20
+notes:
+- class: A
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: V
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: Z
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: B
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 20
+    tie: 20
+    break: 0
+    not_run: 0
+  breaks: []

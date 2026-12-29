@@ -18,8 +18,8 @@ sources:
   pages: 36
 model:
   file: run.json
-  sha256: 27272fa5ae5499f9a498862b52d209aa8c4cd199fbfbc2048217062bc0917206
-  builder_version: harmony-0b5e325cf
+  sha256: 3b99b210215bf847fb171d4955445bd2131191fa88a1cfdf89a355f2f90b0fad
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,9 +27,24 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 44/44
+- version: 2
+  date: 2026-12-29
+  change: Prepayment penalties, before paid to no loan because a sentence giving one of the loans' codes
+    was not read, are charged on every loan by its code and paid as the supplement allocates them.
+  tieout: 44/44
+notes:
+- class: AK
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AN
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
