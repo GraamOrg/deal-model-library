@@ -2457,7 +2457,7 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
-    "CMBS conduit waterfall built from the class table: interest pro rata to the senior classes (A1, A2, A3, A4, A5, ASB, 30% credit enhancement) and the interest-only classes (XA, XB, XC), then sequentially to AS, ASFL, B, C, D, E, F, G; principal to the senior classes, then down the subordinates in that order; losses allocated in reverse, then pro rata across the senior classes",
+    "CMBS conduit waterfall built from the class table: interest pro rata to the senior classes (A1, A2, A3, A4, A5, ASB, 30% credit enhancement) and the interest-only classes (XA, XB, XC), then sequentially to AS and ASFL pro rata, B, C, D, E, F, G; principal to the senior classes, then down the subordinates in that order; losses allocated in reverse, then pro rata across the senior classes",
     "Senior principal in the order the Priority of Payments states: ASB, then A1, then A2, then A3, then A4, then A5, then ASB",
     "ASB is paid to its scheduled principal balance first, then the other senior classes as the Priority of Payments orders them, then ASB without regard to its schedule",
     "No interest clause of the Priority of Payments was read for XA, XB, XC: paid with the senior classes, which the document may not do",
@@ -2476,6 +2476,16 @@
    "dealName": "WFRBS COMMERCIAL MORTGAGE TRUST 2014-C20",
    "dealType": "cmbs",
    "disclosedPriorityOfPayments": {
+    "principal_beside": [
+     {
+      "pay": "principal",
+      "prorata": true,
+      "to": [
+       "Class A-S",
+       "Class A-SFX"
+      ]
+     }
+    ],
     "principal_normal": [
      {
       "pay": "principal",
@@ -2659,7 +2669,6 @@
       "yield"
      ],
      "classes": [
-      "AS",
       "B",
       "C",
       "ASFL",
@@ -2686,7 +2695,6 @@
       "XA",
       "XB",
       "XC",
-      "ASFX",
       "V",
       "R"
      ],
@@ -2697,6 +2705,23 @@
      "field": "how the class is paid (a class with no balance that no order pays)",
      "kind": "not_located",
      "model_has": "the class as its capital row gives it: a class with no balance that no order pays"
+    },
+    {
+     "affects": [
+      "principal",
+      "interest",
+      "yield"
+     ],
+     "classes": [
+      "ASFX"
+     ],
+     "document_says": {
+      "page": null,
+      "quote": null
+     },
+     "field": "how the class is paid (a class with no balance that the order pays principal)",
+     "kind": "unrepresentable",
+     "model_has": "the class as read: a class with no balance that the order pays principal, which the accounting does not hold"
     }
    ],
    "pool": {
@@ -4047,12 +4072,17 @@
          "type": "PRORATA"
         },
         {
-         "tranche": "AS",
-         "type": "SINGLE"
-        },
-        {
-         "tranche": "ASFL",
-         "type": "SINGLE"
+         "children": [
+          {
+           "tranche": "AS",
+           "type": "SINGLE"
+          },
+          {
+           "tranche": "ASFL",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "PRORATA"
         },
         {
          "tranche": "B",
@@ -4132,12 +4162,17 @@
          "type": "PAC"
         },
         {
-         "tranche": "AS",
-         "type": "SINGLE"
-        },
-        {
-         "tranche": "ASFL",
-         "type": "SINGLE"
+         "children": [
+          {
+           "tranche": "AS",
+           "type": "SINGLE"
+          },
+          {
+           "tranche": "ASFL",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "PRORATA"
         },
         {
          "tranche": "B",
@@ -4218,12 +4253,17 @@
          "type": "PAC"
         },
         {
-         "tranche": "AS",
-         "type": "SINGLE"
-        },
-        {
-         "tranche": "ASFL",
-         "type": "SINGLE"
+         "children": [
+          {
+           "tranche": "AS",
+           "type": "SINGLE"
+          },
+          {
+           "tranche": "ASFL",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "PRORATA"
         },
         {
          "tranche": "B",
@@ -4304,12 +4344,17 @@
          "type": "PAC"
         },
         {
-         "tranche": "AS",
-         "type": "SINGLE"
-        },
-        {
-         "tranche": "ASFL",
-         "type": "SINGLE"
+         "children": [
+          {
+           "tranche": "AS",
+           "type": "SINGLE"
+          },
+          {
+           "tranche": "ASFL",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "PRORATA"
         },
         {
          "tranche": "B",
@@ -4393,12 +4438,17 @@
          "type": "SINGLE"
         },
         {
-         "tranche": "ASFL",
-         "type": "SINGLE"
-        },
-        {
-         "tranche": "AS",
-         "type": "SINGLE"
+         "children": [
+          {
+           "tranche": "AS",
+           "type": "SINGLE"
+          },
+          {
+           "tranche": "ASFL",
+           "type": "SINGLE"
+          }
+         ],
+         "type": "PRORATA"
         },
         {
          "children": [
