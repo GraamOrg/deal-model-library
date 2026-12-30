@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2012-03-30
+underlying:
+- agency/cmo/ginnie/2009/GNMA-2009-106
+- agency/cmo/ginnie/2010/GNMA-2010-121
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2012Mar23-030.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 61
 model:
   file: run.json
-  sha256: 4c25ff3b1aa5e4cb0788e0e92e04fb96006c07e96af40f246d44066d07125b05
-  builder_version: harmony-af8ca647f
+  sha256: 9deb69658510de89edf67a28420844765c70470ecdbe6f31244b2e6b2c22d4cb
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +30,10 @@ history:
   date: 2026-12-24
   change: Initial model.
   tieout: 50/90
+- version: 2
+  date: 2026-12-30
+  change: 'Groups 2, 3, skipped before, run on the held deals'' own model: GNMA 2009-106 and GNMA 2010-121.'
+  tieout: 90/90
 notes:
 - class: WB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -43,7 +50,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 90
-    tie: 50
+    tie: 90
     break: 0
-    not_run: 40
+    not_run: 0
   breaks: []
