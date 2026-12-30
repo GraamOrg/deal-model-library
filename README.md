@@ -257,11 +257,17 @@ Every model is built from the deal's public offering document:
 Documents are linked, not copied. A manifest stores each document's URL and checksum, so you
 can open the same document the model was built from.
 
+We are setting up automatic intake: new deals will be added as they are published on EDGAR and
+the agency sites.
+
 ## Graam
 
 The library and the engine are free to use. [Graam](https://graam.ai) is the analyst built on
 top of them: it prices bonds, runs bid lists, builds rate sheets and structures deals, and it
 calculates on these models with this engine.
+
+The models here describe each deal at issuance. Updated collateral and factors are available on
+the [Graam](https://graam.ai) platform.
 
 ## Corrections and new deals
 
