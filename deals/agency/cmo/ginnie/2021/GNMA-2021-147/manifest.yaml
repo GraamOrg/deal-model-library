@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2021-08-30
+underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-134
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Aug24-147.pdf
@@ -18,8 +20,8 @@ sources:
   pages: 45
 model:
   file: run.json
-  sha256: 2e812e4135dd1bd0a1c34090dead33f4a96318baee91dfe8a871a0d15b543732
-  builder_version: harmony-2537297e4
+  sha256: 030fd71643bb518afb8f9e1099da276768659658931bfdacecc5d5051dbe6589
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +29,10 @@ history:
   date: 2026-12-28
   change: Initial model.
   tieout: 215/225
+- version: 2
+  date: 2026-12-30
+  change: 'Group 2, skipped before, runs on the held deal''s own model: GNMA 2021-134.'
+  tieout: 225/225
 tieout:
   status: tied
   as_of: 2026-12-30
@@ -39,7 +45,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 225
-    tie: 215
+    tie: 225
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []
