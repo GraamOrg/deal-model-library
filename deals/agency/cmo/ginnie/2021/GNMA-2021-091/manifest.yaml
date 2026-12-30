@@ -12,6 +12,8 @@ offering:
   type: agency
   closing_date: 2021-05-28
 underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-065
+- agency/cmo/ginnie/2020/GNMA-2020-148
 - agency/cmo/ginnie/2021/GNMA-2021-041
 sources:
 - kind: offering-circular-supplement
@@ -20,8 +22,8 @@ sources:
   pages: 63
 model:
   file: run.json
-  sha256: 7377132288eba88cd0b7dbaeecd3ac5edb5747d82e0de259e76034f2fe527448
-  builder_version: harmony-334ebea7f
+  sha256: dcfd70e2fcf66204a27360a997c3df4c114263c000309d29b66de41ca97ae363
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -33,6 +35,11 @@ history:
   date: 2026-12-28
   change: 'Group 1, skipped before, runs on the held deal''s own model: GNMA 2021-041.'
   tieout: 449/479
+- version: 3
+  date: 2026-12-30
+  change: 'Groups 1, 9, skipped before, run on the held deals'' own model: GNMA 2020-065 and GNMA 2020-148
+    and GNMA 2021-041.'
+  tieout: 479/479
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -52,7 +59,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 479
-    tie: 449
+    tie: 479
     break: 0
-    not_run: 30
+    not_run: 0
   breaks: []

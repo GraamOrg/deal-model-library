@@ -11,6 +11,24 @@ classification:
 offering:
   type: agency
   closing_date: 2022-05-27
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-078
+- agency/cmo/ginnie/2020/GNMA-2020-123
+- agency/cmo/ginnie/2020/GNMA-2020-133
+- agency/cmo/ginnie/2020/GNMA-2020-146
+- agency/cmo/ginnie/2020/GNMA-2020-160
+- agency/cmo/ginnie/2020/GNMA-2020-167
+- agency/cmo/ginnie/2020/GNMA-2020-188
+- agency/cmo/ginnie/2021/GNMA-2021-001
+- agency/cmo/ginnie/2021/GNMA-2021-006
+- agency/cmo/ginnie/2021/GNMA-2021-007
+- agency/cmo/ginnie/2021/GNMA-2021-015
+- agency/cmo/ginnie/2021/GNMA-2021-030
+- agency/cmo/ginnie/2021/GNMA-2021-077
+- agency/cmo/ginnie/2021/GNMA-2021-135
+- agency/cmo/ginnie/2021/GNMA-2021-156
+- agency/cmo/ginnie/2021/GNMA-2021-158
+- agency/cmo/ginnie/2021/GNMA-2021-194
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022May23-083.pdf
@@ -18,8 +36,8 @@ sources:
   pages: 53
 model:
   file: run.json
-  sha256: 5ebd30db16b54c0c3e60ba683849e737ebcbffff05078960bdf824731f347e6c
-  builder_version: harmony-fc24b411b
+  sha256: 1b8eaab3bd2e1aff7166f7d9e90721a2dbdfb1bba08e89880c4e77c9d869059a
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -31,6 +49,13 @@ history:
   date: 2026-12-26
   change: 'Rebuilt with the current reader: 224 published figures tie, 212 in the version before.'
   tieout: 224/251
+- version: 3
+  date: 2026-12-30
+  change: 'Groups 4, 9, skipped before, run on the held deals'' own model: GNMA 2020-078 and GNMA 2020-123
+    and GNMA 2020-133 and GNMA 2020-146 and GNMA 2020-160 and GNMA 2020-167 and GNMA 2020-188 and GNMA
+    2021-001 and GNMA 2021-006 and GNMA 2021-007 and GNMA 2021-015 and GNMA 2021-030 and GNMA 2021-077
+    and GNMA 2021-135 and GNMA 2021-156 and GNMA 2021-158 and GNMA 2021-194.'
+  tieout: 251/251
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -56,7 +81,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 251
-    tie: 224
+    tie: 251
     break: 0
-    not_run: 27
+    not_run: 0
   breaks: []
