@@ -1,0 +1,55 @@
+schema_version: 1
+deal_id: GNMA-2011-054
+name: GNMA 2011-054
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2011
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2011-04-29
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2011Apr21-054.pdf
+  sha256: f8505c502081df234bf94faea0233c87f506eec6c71d8ec43da1188b83ffed55
+  pages: 23
+model:
+  file: run.json
+  sha256: 93b96ea4d1446db723b547d2c607e7eb20269a2cd2d4a59773f236820b9ec179
+  builder_version: harmony-9e8eb518e
+  engine: graam-flows
+  engine_version: 2026.12.29-518bebc
+history:
+- version: 1
+  date: 2026-12-30
+  change: Initial model.
+  tieout: 104/104
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: PT
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-30
+  engine: graam-flows 2026.12.29-518bebc
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 104
+    tie: 104
+    break: 0
+    not_run: 0
+  breaks: []
