@@ -8,6 +8,9 @@ you can rerun the comparison yourself.
 The models run on [graam-flows](https://github.com/GraamOrg/graam-flows), Graam's
 source-available cashflow engine. [Graam](https://graam.ai) builds and maintains them.
 
+Banks, issuers, hedge funds and asset managers can use the models inside their own firm at no
+charge. Offering a deal model service to others is not allowed ([Licence](#licence)).
+
 ## Why this is public
 
 The deals here are public. Their offering documents are filed with the SEC or published by the
@@ -19,22 +22,22 @@ faster when everyone can see it.
 
 ## What is here
 
-More than 8,000 deals, closed between 2002 and 2026:
+More than 8,300 deals, closed between 2002 and 2026:
 
 | Sector | Deals | Shelves |
 |--------|-------|---------|
-| Agency CMO / REMIC | 6,400+ | Ginnie Mae, Freddie Mac, Fannie Mae |
-| Agency credit risk transfer | about 100 | STACR, CAS |
-| CMBS conduit | 560+ | 33 shelves (BANK, Benchmark, WFCM, COMM, BBCMS, ...) |
+| Agency CMO / REMIC | 6,600+ | Ginnie Mae, Freddie Mac, Fannie Mae |
+| Agency credit risk transfer | 160+ | STACR, CAS |
+| CMBS conduit | 590+ | 35 shelves (BANK, Benchmark, WFCM, COMM, BBCMS, ...) |
 | Auto loans | 730+ | 30 shelves (prime, subprime and captive) |
 | Auto leases | 170+ | 9 shelves |
 | Student loans | 26 | Navient, SLM |
 
-Counts are as of 28 December 2026 and grow as deals are added. [`catalog.csv`](catalog.csv)
+Counts are as of 30 December 2026 and grow as deals are added. [`catalog.csv`](catalog.csv)
 is the current list: one row per deal, with its sector, shelf, vintage, closing date, tie-out
 status and counts. It opens in Excel.
 
-Across the library the models reproduce more than 2.5 million printed numbers within the
+Across the library the models reproduce more than 3 million printed numbers within the
 tolerances below.
 
 ## What "tied out" means
@@ -59,14 +62,20 @@ All 72 numbers that prospectus prints tie. The full table is in the deal's
 [`tieout/issuance.csv`](deals/consumer/auto-loan/eart/2023/EART-2023-1/tieout/issuance.csv).
 
 A number ties when the model is within 0.15 years on weighted average life, or 0.15 percentage
-points on yield. The tolerances are set once for the whole library in [`gate.yaml`](gate.yaml).
+points on yield. Some interest-only yields turn on payments of less than a cent, or on a few
+dollars paid many years out; those have their own rules. The tolerances and the rules are set
+once for the whole library in [`gate.yaml`](gate.yaml).
 
-Three things a tie-out does not tell you:
+Four things a tie-out does not tell you:
 
 - It tests the model at issuance, against the scenarios the document prints. It does not test
   the deal's performance since.
+- It checks interest only where the document prints yields. Yields are compared on more than
+  5,500 agency deals, and on none of the CMBS, auto or student loan deals. There the tie-out
+  compares average life, which can match even when a class is paid the wrong interest.
 - A printed number the model runs no scenario for is listed as `not-run`, not left out. About
-  one printed number in ten is not run today. The counts are in every manifest and in the catalog.
+  one printed number in twelve is not run today. The counts are in every manifest and in the
+  catalog.
 - A deal with breaks is still published. Its manifest lists each break and, where known, the reason.
 
 ## Find a deal
