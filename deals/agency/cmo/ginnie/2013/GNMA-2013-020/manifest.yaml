@@ -1,0 +1,64 @@
+schema_version: 1
+deal_id: GNMA-2013-020
+name: GNMA 2013-020
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2013
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2013-02-28
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2013Feb21-020.pdf
+  sha256: 48695dac20a000e34e5077ec713965c7d332d3f3b6af7938e2cac504766ed8ac
+  pages: 121
+model:
+  file: run.json
+  sha256: cb38b170ed0dce7e223f381e4bcb988bafc2889410f84e3b18a81ba26b005d62
+  builder_version: harmony-9e8eb518e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 803/935
+notes:
+- class: FL
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FQ
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: NF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: LF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: YF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 935
+    tie: 803
+    break: 0
+    not_run: 132
+  breaks: []

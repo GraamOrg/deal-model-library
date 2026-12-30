@@ -1,0 +1,50 @@
+schema_version: 1
+deal_id: GNMA-2015-027
+name: GNMA 2015-027
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2015
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2015-02-27
+underlying:
+- agency/cmo/ginnie/2009/GNMA-2009-074
+- agency/cmo/ginnie/2013/GNMA-2013-122
+- agency/cmo/ginnie/2014/GNMA-2014-181
+- agency/cmo/ginnie/2014/GNMA-2014-190
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2015Feb23-027.pdf
+  sha256: d1cd4e3d45a4db7b68704b9d8f1927216c7dfa5ad2d18470471d7b2f277121e8
+  pages: 701
+model:
+  file: run.json
+  sha256: 397a8f77ada6cc56ca095b2c681a4e4109df704c57489da94d9d2283199c23b2
+  builder_version: harmony-9e8eb518e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 40/286
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 286
+    tie: 40
+    break: 0
+    not_run: 246
+  breaks: []

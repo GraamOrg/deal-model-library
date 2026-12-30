@@ -1,0 +1,57 @@
+schema_version: 1
+deal_id: GNMA-2022-113
+name: GNMA 2022-113
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2022
+  collateral:
+  - multifamily
+offering:
+  type: agency
+  closing_date: 2022-06-30
+underlying:
+- agency/cmo/ginnie/2022/GNMA-2022-097
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022Jun24-113.pdf
+  sha256: 512ef21c265373e8424a9bf66b5e2939548b6280490e46db013fcff8229be235
+  pages: 35
+model:
+  file: run.json
+  sha256: 8152a50e61502091f2f1db34ea2c7cf8b50c6daa6eeae41b76a6f0b352d9ab05
+  builder_version: harmony-9e8eb518e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 44/44
+notes:
+- class: CA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: CB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: BC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 44
+    tie: 44
+    break: 0
+    not_run: 0
+  breaks: []
