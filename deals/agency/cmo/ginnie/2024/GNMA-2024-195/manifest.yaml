@@ -1,0 +1,68 @@
+schema_version: 1
+deal_id: GNMA-2024-195
+name: GNMA 2024-195
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2024
+  collateral:
+  - multifamily
+offering:
+  type: agency
+  closing_date: 2024-12-30
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-103
+- agency/cmo/ginnie/2021/GNMA-2021-014
+- agency/cmo/ginnie/2023/GNMA-2023-092
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2024Dec23-195.pdf
+  sha256: e7a72a1c65f4ffed19c25ed3862bfd1b547f512c91f38c37ce8c81973e7c5e50
+  pages: 100
+model:
+  file: run.json
+  sha256: ca9ba2c0f3609804d68a2b5fca4e0d174f2188c482c19179a06c4083711f8103
+  builder_version: harmony-9e8eb518e
+  engine: graam-flows
+  engine_version: 2026.12.27-78d2178
+history:
+- version: 1
+  date: 2026-12-29
+  change: Initial model.
+  tieout: 30/39
+notes:
+- class: A
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: BD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-29
+  engine: graam-flows 2026.12.27-78d2178
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 39
+    tie: 30
+    break: 0
+    not_run: 9
+  breaks: []
