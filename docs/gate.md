@@ -207,7 +207,7 @@ number in the CSV as `not-run`.
 ```bash
 docker run -d --name graam-flows -p 127.0.0.1:5200:5200 \
   -e BIND_ADDRESS=0.0.0.0 -e GRAAMFLOWS_ALLOW_UNAUTHENTICATED=true \
-  rusted26/graam-flows:2026.12.27-78d2178                             # the version in gate.yaml
+  rusted26/graam-flows:2026.12.29-518bebc                             # the version in gate.yaml
 pip install pyyaml openpyxl
 python tools/gate.py deals/agency/cmo/ginnie/2026/GNMA-2026-172       # write the tie-out
 python tools/gate.py --check --jobs 4                                 # rebuild and compare

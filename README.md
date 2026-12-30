@@ -134,7 +134,7 @@ machine only:
 ```bash
 docker run -d --name graam-flows -p 127.0.0.1:5200:5200 \
   -e BIND_ADDRESS=0.0.0.0 -e GRAAMFLOWS_ALLOW_UNAUTHENTICATED=true \
-  rusted26/graam-flows:2026.12.27-78d2178
+  rusted26/graam-flows:2026.12.29-518bebc
 ```
 
 Rebuild the deal's tie-out and compare it with the published one:
