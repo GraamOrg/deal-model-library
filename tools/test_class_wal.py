@@ -17,6 +17,16 @@ class ClassWal(unittest.TestCase):
         self.assertIn("no ACCRETING", gate.class_wal_problems(run({"A": "net-reduction"}))[0])
         self.assertIn("not one of", gate.class_wal_problems(run({"ZA": "paid"}))[0])
 
+    def test_an_exchange_class_made_with_one_may_be_named(self):
+        made = run({"ZY": "net-reduction"}, principal=("CZ",))
+        deal = made["waterfall"]["deal"]
+        shares = [{"trancheName": "CZ", "shareAmount": 1.0}, {"trancheName": "GZ", "shareAmount": 2.0}]
+        deal["exchangeShares"] = [{"exchangeTranche": "ZY", "shares": shares}]
+        self.assertEqual(gate.class_wal_problems(made), [])
+        # One made of other classes alone keeps the engine's.
+        deal["exchangeShares"][0]["shares"] = shares[1:]
+        self.assertIn("no ACCRETING", gate.class_wal_problems(made)[0])
+
     def test_growth_is_no_reduction(self):
         # Grows from 100 to 110 in a year, then is paid off in the second.
         cfs = [

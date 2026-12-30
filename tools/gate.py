@@ -231,17 +231,22 @@ WAL_DEFINITIONS = {"balance": None, "net-reduction": net_reduction_wal}
 
 
 def accreting_classes(deal: dict) -> set[str]:
-    """The classes a deal's ACCRETING_PASS_THROUGH steps pay principal: their balance grows with
-    the certificates behind them, growth the engine's balanceWal nets off."""
+    """The classes a deal's ACCRETING_PASS_THROUGH steps pay principal, and the exchange classes made
+    with one of them (GNMA 2018-135's ZY, of CZ and GZ): their balance grows with the certificates
+    behind them, growth the engine's balanceWal nets off."""
     wf = (deal or {}).get("unifiedWaterfall") or {}
     steps = [*(wf.get("steps") or []), *(s for g in wf.get("groups") or [] for s in g.get("steps") or [])]
-    return {c for s in steps if s.get("type") == "ACCRETING_PASS_THROUGH"
+    paid = {c for s in steps if s.get("type") == "ACCRETING_PASS_THROUGH"
             for c in s.get("principalClasses") or []}
+    made = {e.get("exchangeTranche") for e in (deal or {}).get("exchangeShares") or []
+            if any(x.get("trancheName") in paid for x in e.get("shares") or [])}
+    return paid | made
 
 
 def class_wal_problems(run: dict) -> list[str]:
     """What a run file's ``classWalDefinitions`` gets wrong: a definition the gate does not know,
-    or a class no ACCRETING_PASS_THROUGH step pays, for which the engine's WAL stands."""
+    or a class no ACCRETING_PASS_THROUGH step pays, itself or through a class it is exchanged for, for
+    which the engine's WAL stands."""
     stated = run.get("classWalDefinitions") or {}
     deals = [((b.get("waterfall") or {}).get("deal")) for b in (run, *(run.get("scenarios") or []))]
     accreting = set().union(*(accreting_classes(d) for d in deals if d))
