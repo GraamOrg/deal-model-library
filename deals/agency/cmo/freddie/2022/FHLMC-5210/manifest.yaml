@@ -13,6 +13,7 @@ offering:
   closing_date: 2022-03-31
 underlying:
 - agency/cmo/fannie/2017/FNMA-2017-004
+- agency/cmo/freddie/2022/FHLMC-5197
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2306258/5210oc
@@ -20,8 +21,8 @@ sources:
   pages: 49
 model:
   file: run.json
-  sha256: c232dd8fbe4e26a09575eecd9b960951b581cbb483ef2843f8e50f71df8896b6
-  builder_version: harmony-1d4c1ae14
+  sha256: 284605fe7e39a0b53ade4692b30d166c87607e7e06ab0632dace7526663b7e5a
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -33,9 +34,13 @@ history:
   date: 2026-12-28
   change: 'Group 3, skipped before, runs on the held deal''s own model: FNMA 2017-004.'
   tieout: 204/209
+- version: 3
+  date: 2026-12-29
+  change: 'Group 3, skipped before, runs on the held deals'' own model: FHLMC 5197 and FNMA 2017-004.'
+  tieout: 209/209
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -45,7 +50,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 209
-    tie: 204
+    tie: 209
     break: 0
-    not_run: 5
+    not_run: 0
   breaks: []

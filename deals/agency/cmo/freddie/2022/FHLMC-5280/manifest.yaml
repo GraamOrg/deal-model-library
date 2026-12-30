@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2022-11-30
+underlying:
+- agency/cmo/freddie/2022/FHLMC-5189
+- agency/cmo/freddie/2022/FHLMC-5206
+- agency/cmo/freddie/2022/FHLMC-5227
 sources:
 - kind: offering-circular-supplement
   url: https://freddiemac.mbs-securities.com/api/report/download/2417103/5280OC
@@ -18,8 +22,8 @@ sources:
   pages: 27
 model:
   file: run.json
-  sha256: 430639a16d298681a3e8347acf6b2643741914cbe7ba5d5697a804e42c16386e
-  builder_version: harmony-681186144
+  sha256: 2b35b4c2da57e31fbc3fdc911c36f2aee5fe0db0f21aafb13d333ce33ad82e3b
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,9 +31,14 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 105/125
+- version: 2
+  date: 2026-12-29
+  change: 'Group 2, skipped before, runs on the held deals'' own model: FHLMC 5189 and FHLMC 5206 and
+    FHLMC 5227.'
+  tieout: 125/125
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -39,7 +48,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 125
-    tie: 105
+    tie: 125
     break: 0
-    not_run: 20
+    not_run: 0
   breaks: []

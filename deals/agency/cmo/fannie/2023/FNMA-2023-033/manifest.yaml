@@ -15,6 +15,7 @@ underlying:
 - agency/cmo/fannie/2020/FNMA-2020-071
 - agency/cmo/fannie/2021/FNMA-2021-011
 - agency/cmo/fannie/2022/FNMA-2022-012
+- agency/cmo/freddie/2023/FHLMC-5317
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/2538228/FNM_2023-033_SUPPLEMENT
@@ -22,8 +23,8 @@ sources:
   pages: 20
 model:
   file: run.json
-  sha256: 32b5a5a71a8478641363996ab43c96e3d687c3de0a4a045746f908b1148d5316
-  builder_version: harmony-f784d4669
+  sha256: ddb74c16522b35236d8c7974f9163a1649452fb510f2a543f97271500582cc51
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -35,9 +36,14 @@ history:
   date: 2026-12-29
   change: Tied again on the new model of FNMA-2021-011, which it holds.
   tieout: 18/24
+- version: 3
+  date: 2026-12-29
+  change: 'Groups 1, 2, 3, 4, skipped before, run on the held deals'' own model: FHLMC 5317 and FNMA 2020-071
+    and FNMA 2021-011 and FNMA 2022-012.'
+  tieout: 24/24
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -47,7 +53,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 24
-    tie: 18
+    tie: 24
     break: 0
-    not_run: 6
+    not_run: 0
   breaks: []

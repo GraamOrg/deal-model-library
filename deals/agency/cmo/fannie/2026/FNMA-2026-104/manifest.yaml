@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2026-11-30
+underlying:
+- agency/cmo/fannie/2026/FNMA-2026-031
 sources:
 - kind: offering-circular-supplement
   url: https://fanniemae.mbs-securities.com/api/report/download/3436178/FNM_2026-104_SUPPLEMENT
@@ -18,8 +20,8 @@ sources:
   pages: 34
 model:
   file: run.json
-  sha256: ec0f4f9c14390f666d552f42951a90735c88fd5651bda54f8f21a92ba245d4ce
-  builder_version: harmony-b68507cd4
+  sha256: 36d6c9494d2ca4444be6f4be0e0be5acb427ddb33141dd7f7a9c3fd50012297a
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
 history:
@@ -27,9 +29,29 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 234/240
+- version: 2
+  date: 2026-12-29
+  change: 'Group 5, skipped before, runs on the held deal''s own model: FNMA 2026-031.'
+  tieout: 393/393
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: DF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: GF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: DT
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-28
+  as_of: 2026-12-29
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -38,8 +60,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 240
-    tie: 234
+    cells: 393
+    tie: 393
     break: 0
-    not_run: 6
+    not_run: 0
   breaks: []
