@@ -11,6 +11,17 @@ classification:
 offering:
   type: agency
   closing_date: 2024-09-30
+underlying:
+- agency/cmo/ginnie/2022/GNMA-2022-177
+- agency/cmo/ginnie/2022/GNMA-2022-197
+- agency/cmo/ginnie/2023/GNMA-2023-076
+- agency/cmo/ginnie/2023/GNMA-2023-084
+- agency/cmo/ginnie/2023/GNMA-2023-098
+- agency/cmo/ginnie/2023/GNMA-2023-114
+- agency/cmo/ginnie/2023/GNMA-2023-123
+- agency/cmo/ginnie/2023/GNMA-2023-135
+- agency/cmo/ginnie/2023/GNMA-2023-153
+- agency/cmo/ginnie/2023/GNMA-2023-176
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2024Sep24-157.pdf
@@ -18,8 +29,8 @@ sources:
   pages: 36
 model:
   file: run.json
-  sha256: d59c17aa8d4f554a8d08203e94245b62de93ac1fe6c9b27df9d75a696e6276cf
-  builder_version: harmony-709553cee
+  sha256: bab774357e9c78aee5fea6fe816af3a4d6b93a9bd33c6f0941117e2fe95c0561
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +38,12 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 168/204
+- version: 2
+  date: 2026-12-30
+  change: 'Groups 3, 4, 5, 6, skipped before, run on the held deals'' own model: GNMA 2022-177 and GNMA
+    2022-197 and GNMA 2023-076 and GNMA 2023-084 and GNMA 2023-098 and GNMA 2023-114 and GNMA 2023-123
+    and GNMA 2023-135 and GNMA 2023-153 and GNMA 2023-176.'
+  tieout: 204/204
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -49,7 +66,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 204
-    tie: 168
+    tie: 204
     break: 0
-    not_run: 36
+    not_run: 0
   breaks: []

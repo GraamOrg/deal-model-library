@@ -11,6 +11,17 @@ classification:
 offering:
   type: agency
   closing_date: 2022-03-30
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-043
+- agency/cmo/ginnie/2021/GNMA-2021-035
+- agency/cmo/ginnie/2021/GNMA-2021-048
+- agency/cmo/ginnie/2021/GNMA-2021-062
+- agency/cmo/ginnie/2021/GNMA-2021-082
+- agency/cmo/ginnie/2021/GNMA-2021-178
+- agency/cmo/ginnie/2021/GNMA-2021-195
+- agency/cmo/ginnie/2021/GNMA-2021-218
+- agency/cmo/ginnie/2022/GNMA-2022-007
+- agency/cmo/ginnie/2022/GNMA-2022-026
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022Mar24-048.pdf
@@ -18,8 +29,8 @@ sources:
   pages: 88
 model:
   file: run.json
-  sha256: 6c23206933ed17b8c000ed4ac001181b0966ae0a08f3002b090127fd982fb377
-  builder_version: harmony-d47dbc4fb
+  sha256: 29d2a0b3e5023faaf330603ae15a7ae7386a3c3ea44f52459dda1ab9cf01fc44
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +38,25 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 64/83
+- version: 2
+  date: 2026-12-30
+  change: 'Group 2, skipped before, runs on the held deals'' own model: GNMA 2020-043 and GNMA 2021-035
+    and GNMA 2021-048 and GNMA 2021-062 and GNMA 2021-082 and GNMA 2021-178 and GNMA 2021-195 and GNMA
+    2021-218 and GNMA 2022-007 and GNMA 2022-026.'
+  tieout: 83/83
+notes:
+- class: HA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AK
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: A
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-30
@@ -39,7 +69,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 83
-    tie: 64
+    tie: 83
     break: 0
-    not_run: 19
+    not_run: 0
   breaks: []
