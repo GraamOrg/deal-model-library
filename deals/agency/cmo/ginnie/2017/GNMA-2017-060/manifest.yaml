@@ -12,7 +12,16 @@ offering:
   type: agency
   closing_date: 2017-04-28
 underlying:
+- agency/cmo/ginnie/2006/GNMA-2006-038
+- agency/cmo/ginnie/2007/GNMA-2007-027
+- agency/cmo/ginnie/2007/GNMA-2007-057
+- agency/cmo/ginnie/2007/GNMA-2007-061
+- agency/cmo/ginnie/2008/GNMA-2008-001
+- agency/cmo/ginnie/2008/GNMA-2008-016
+- agency/cmo/ginnie/2008/GNMA-2008-018
+- agency/cmo/ginnie/2008/GNMA-2008-038
 - agency/cmo/ginnie/2009/GNMA-2009-035
+- agency/cmo/ginnie/2009/GNMA-2009-126
 - agency/cmo/ginnie/2010/GNMA-2010-012
 sources:
 - kind: offering-circular-supplement
@@ -21,7 +30,7 @@ sources:
   pages: 530
 model:
   file: run.json
-  sha256: 4d3dd0cf7f1bf74275475558d2653df88bd183e9b120446db36e9e8a73c4643e
+  sha256: 1ad4eafaa648c10a6badda85a1cf755225c9efaad4c636ee4ef43bda4cb2403a
   builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.27-78d2178
@@ -30,9 +39,15 @@ history:
   date: 2026-12-29
   change: Initial model.
   tieout: 17/530
+- version: 2
+  date: 2026-12-30
+  change: 'Groups 3, 12, 17, skipped before, run on the held deals'' own model: GNMA 2006-038 and GNMA
+    2007-027 and GNMA 2007-057 and GNMA 2007-061 and GNMA 2008-001 and GNMA 2008-016 and GNMA 2008-018
+    and GNMA 2008-038 and GNMA 2009-035 and GNMA 2009-126 and GNMA 2010-012.'
+  tieout: 77/530
 tieout:
   status: tied
-  as_of: 2026-12-29
+  as_of: 2026-12-30
   engine: graam-flows 2026.12.27-78d2178
   files:
   - tieout/issuance.csv
@@ -42,7 +57,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 530
-    tie: 17
+    tie: 77
     break: 0
-    not_run: 513
+    not_run: 453
   breaks: []
