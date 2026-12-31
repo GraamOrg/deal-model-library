@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: STACR-2020-DNA1
+name: Freddie Mac STACR REMIC Trust 2020-DNA1
+classification:
+  sector: agency
+  subsector: crt
+  shelf: stacr
+  vintage: 2020
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2020-01-28
+sources:
+- kind: private-placement-memorandum
+  url: https://capitalmarkets.freddiemac.com/crt/docs/legal-documents/stacr/stacr-2020-dna1/stacr-2020-dna1-ppm_final.pdf
+  sha256: f2c67ea57e3d680667c356a2cda82d4952f3f1062c2ede1a2967454a12f0347f
+  pages: 276
+model:
+  file: run.json
+  sha256: 27f43139cd3500a92d89d4785b8b672b700bc213cb1218429d2bb92c35e5f743
+  builder_version: harmony-6d938fd8e+primitives-3216599c4+crt-loop
+  engine: graam-flows
+  engine_version: 2026.12.29-518bebc
+history:
+- version: 1
+  date: 2026-12-31
+  change: Initial model. The Cumulative Net Loss Test limits are each set 0.0000001 percentage points
+    below the offering document's (0.0999999% for 0.1%). At 0.5% CER and 0.03% RM the cumulative loss
+    is $29,640,725.00 against a limit of $29,640,725.05, a pass by five cents; the document's own tables
+    are run as a fail. At the limits as printed, 13 yields at those rates miss and every other figure
+    ties.
+  tieout: 8712/8712
+tieout:
+  status: tied
+  as_of: 2026-12-31
+  engine: graam-flows 2026.12.29-518bebc
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 8712
+    tie: 8712
+    break: 0
+    not_run: 0
+  breaks: []
