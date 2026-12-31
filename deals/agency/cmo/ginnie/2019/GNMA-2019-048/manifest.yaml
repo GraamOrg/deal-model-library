@@ -7,10 +7,16 @@ classification:
   shelf: ginnie
   vintage: 2019
   collateral:
-  - agency
+  - single-family
 offering:
   type: agency
   closing_date: 2019-04-30
+underlying:
+- agency/cmo/ginnie/2010/GNMA-2010-055
+- agency/cmo/ginnie/2010/GNMA-2010-057
+- agency/cmo/ginnie/2010/GNMA-2010-085
+- agency/cmo/ginnie/2010/GNMA-2010-098
+- agency/cmo/ginnie/2011/GNMA-2011-051
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2019Apr23-048.pdf
@@ -18,8 +24,8 @@ sources:
   pages: 38
 model:
   file: run.json
-  sha256: 4d778a30c6a332d8c892880102c6872148d5afcb1cbfbb0f20caa486fa23352a
-  builder_version: harmony-709553cee
+  sha256: 630fa421caa0ab60d92cea08dfd79b929203338730eea0f4ed8d05b0bc35bb04
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +33,11 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 152/212
+- version: 2
+  date: 2026-12-30
+  change: 'Group 1, skipped before, runs on the held deals'' own model: GNMA 2010-055 and GNMA 2010-057
+    and GNMA 2010-085 and GNMA 2010-098 and GNMA 2011-051.'
+  tieout: 182/182
 notes:
 - class: HF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -45,8 +56,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 212
-    tie: 152
+    cells: 182
+    tie: 182
     break: 0
-    not_run: 60
+    not_run: 0
   breaks: []
