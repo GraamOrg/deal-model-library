@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2023-04-28
+underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-158
+- agency/cmo/ginnie/2023/GNMA-2023-042
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2023Apr24-054.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 53
 model:
   file: run.json
-  sha256: 606e46b5679258d42a7b4aa21a4a64df40e602afd8ed1f1a22eed05800a16474
-  builder_version: harmony-681186144
+  sha256: f1594d8e05966bafb748ae6f8d739522f2dfb9ecbcee55e8f15d695b8f5287fe
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +30,10 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 276/387
+- version: 2
+  date: 2026-12-30
+  change: 'Group 5, skipped before, runs on the held deals'' own model: GNMA 2021-158 and GNMA 2023-042.'
+  tieout: 387/387
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -43,6 +50,18 @@ notes:
 - class: FE
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: FM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: MF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: MD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-30
@@ -55,7 +74,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 387
-    tie: 276
+    tie: 387
     break: 0
-    not_run: 111
+    not_run: 0
   breaks: []

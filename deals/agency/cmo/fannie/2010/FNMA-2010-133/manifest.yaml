@@ -1,0 +1,58 @@
+schema_version: 1
+deal_id: FNMA-2010-133
+name: FNMA 2010-133
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2010
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2010-10-29
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/1518783/FNM_2010-133.pdf
+  sha256: 370b6dd7aeee1f598b884dc4290eced24cb0180973f34fe362289cab0bdb724e
+  pages: 27
+model:
+  file: run.json
+  sha256: 40d6a39a55ed3f323e501c9fbeac32c3e8ab4ebd2c95cfa4bb5ae3e24f76bc4e
+  builder_version: harmony-424693b6d
+  engine: graam-flows
+  engine_version: 2026.12.29-518bebc
+history:
+- version: 1
+  date: 2026-12-30
+  change: Initial model.
+  tieout: 458/458
+notes:
+- class: WA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FH
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: GF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: GC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-30
+  engine: graam-flows 2026.12.29-518bebc
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 458
+    tie: 458
+    break: 0
+    not_run: 0
+  breaks: []

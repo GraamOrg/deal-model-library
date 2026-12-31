@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2021-06-30
+underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-083
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021June24-114.pdf
@@ -18,8 +20,8 @@ sources:
   pages: 60
 model:
   file: run.json
-  sha256: d45821df70d637f87bff27af60da9ad253085a63c427e582b9ae525d64ae506a
-  builder_version: harmony-73f82a56a
+  sha256: e8003e38c291fd27df5ec9588e9278e3bc8969149151c571d7365bade64361c3
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,8 +29,15 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 354/456
+- version: 2
+  date: 2026-12-30
+  change: 'Group , skipped before, runs on the held deal''s own model: GNMA 2021-083.'
+  tieout: 456/456
 notes:
 - class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: FD
@@ -46,7 +55,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 456
-    tie: 354
+    tie: 456
     break: 0
-    not_run: 102
+    not_run: 0
   breaks: []
