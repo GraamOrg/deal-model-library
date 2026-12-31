@@ -1,0 +1,58 @@
+schema_version: 1
+deal_id: GNMA-2006-055
+name: GNMA 2006-055
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2006
+  collateral:
+  - multifamily
+offering:
+  type: agency
+  closing_date: 2006-10-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2006Oct23-055.pdf
+  sha256: 9ff6a8e4d893ef8a0e7a09c3afbf2905836a234b552177645242605d7bb55fc9
+  pages: 31
+model:
+  file: run.json
+  sha256: d9b892298fa41ed0750bc7f8a54d82f59c2b37bd1d2c294887ec5781b3a9967b
+  builder_version: harmony-424693b6d
+  engine: graam-flows
+  engine_version: 2026.12.29-518bebc
+history:
+- version: 1
+  date: 2026-12-30
+  change: Initial model.
+  tieout: 39/39
+notes:
+- class: AB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: C
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: D
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: Z
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-30
+  engine: graam-flows 2026.12.29-518bebc
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 39
+    tie: 39
+    break: 0
+    not_run: 0
+  breaks: []

@@ -1,0 +1,52 @@
+schema_version: 1
+deal_id: GNMA-2006-040
+name: GNMA 2006-040
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: ginnie
+  vintage: 2006
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2006-08-30
+sources:
+- kind: offering-circular-supplement
+  url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2006Aug23-040.pdf
+  sha256: a616b45c650025890bb50fe4585aff26b74ba336634a2cfdbd22e3a23fe4e1cc
+  pages: 36
+model:
+  file: run.json
+  sha256: ec9407312dd804ea50c19ae86c84423413199953407d834edd0a43281766a166
+  builder_version: harmony-424693b6d
+  engine: graam-flows
+  engine_version: 2026.12.29-518bebc
+history:
+- version: 1
+  date: 2026-12-30
+  change: Initial model.
+  tieout: 139/139
+notes:
+- class: AF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: C
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-30
+  engine: graam-flows 2026.12.29-518bebc
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 139
+    tie: 139
+    break: 0
+    not_run: 0
+  breaks: []
