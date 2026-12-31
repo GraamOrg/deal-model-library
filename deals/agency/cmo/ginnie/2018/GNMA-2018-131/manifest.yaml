@@ -12,6 +12,9 @@ offering:
   type: agency
   closing_date: 2018-09-28
 underlying:
+- agency/cmo/ginnie/2004/GNMA-2004-061
+- agency/cmo/ginnie/2014/GNMA-2014-058
+- agency/cmo/ginnie/2017/GNMA-2017-083
 - agency/cmo/ginnie/2018/GNMA-2018-014
 sources:
 - kind: offering-circular-supplement
@@ -20,8 +23,8 @@ sources:
   pages: 40
 model:
   file: run.json
-  sha256: 2a9357892d49088850083fe54df5f464ab6fc1cc7f2e4d7cfaa1a428df34cf06
-  builder_version: harmony-9e8eb518e
+  sha256: c9eea2c339ee650955e86363732fbbe52a05cfdd681dfc17df724a32f2d5cf8f
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -33,9 +36,14 @@ history:
   date: 2026-12-30
   change: 'Group 3, skipped before, runs on the held deal''s own model: GNMA 2018-014.'
   tieout: 287/297
+- version: 3
+  date: 2026-12-31
+  change: 'Groups 2, 3, skipped before, run on the held deals'' own model: GNMA 2004-061 and GNMA 2014-058
+    and GNMA 2017-083 and GNMA 2018-014.'
+  tieout: 297/297
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -45,7 +53,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 297
-    tie: 287
+    tie: 297
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []

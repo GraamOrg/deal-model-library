@@ -11,6 +11,11 @@ classification:
 offering:
   type: agency
   closing_date: 2022-02-28
+underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-073
+- agency/cmo/ginnie/2021/GNMA-2021-142
+- agency/cmo/ginnie/2021/GNMA-2021-161
+- agency/cmo/ginnie/2022/GNMA-2022-020
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022Feb22-028.pdf
@@ -18,8 +23,8 @@ sources:
   pages: 62
 model:
   file: run.json
-  sha256: 6f25ca69ec0c49f8f548ab467d1ecbf458c0cd3642d48ad8c0b15cca5cfa5f16
-  builder_version: harmony-1c5be1875
+  sha256: 4ca56d9cf8183a70792ca0975da472c3349e9c0a3914164a550ec93ffe74b3ef
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +32,14 @@ history:
   date: 2026-12-25
   change: Initial model.
   tieout: 80/555
+- version: 2
+  date: 2026-12-31
+  change: 'Groups 3, 6, skipped before, run on the held deals'' own model: GNMA 2021-073 and GNMA 2021-142
+    and GNMA 2021-161 and GNMA 2022-020.'
+  tieout: 160/555
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +49,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 555
-    tie: 80
+    tie: 160
     break: 0
-    not_run: 475
+    not_run: 395
   breaks: []

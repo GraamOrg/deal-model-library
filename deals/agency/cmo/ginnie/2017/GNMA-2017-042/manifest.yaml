@@ -12,6 +12,9 @@ offering:
   type: agency
   closing_date: 2017-03-30
 underlying:
+- agency/cmo/ginnie/2010/GNMA-2010-042
+- agency/cmo/ginnie/2010/GNMA-2010-057
+- agency/cmo/ginnie/2010/GNMA-2010-060
 - agency/cmo/ginnie/2010/GNMA-2010-157
 - agency/cmo/ginnie/2016/GNMA-2016-005
 - agency/cmo/ginnie/2016/GNMA-2016-112
@@ -22,8 +25,8 @@ sources:
   pages: 238
 model:
   file: run.json
-  sha256: 434b061d24dfa587ebcf53bfc17dce1ffbd25e0829dfbdbc1680beed007943ff
-  builder_version: harmony-9e8eb518e
+  sha256: 8cfe847a660bceb2c21fb93c4df7c1ea11a32d251f1b7da8cb70a2af3f0ad6a2
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -36,16 +39,27 @@ history:
   change: 'Group 5, skipped before, runs on the held deals'' own model: GNMA 2010-157 and GNMA 2016-005
     and GNMA 2016-112.'
   tieout: 190/287
+- version: 3
+  date: 2026-12-31
+  change: 'Groups 4, 5, skipped before, run on the held deals'' own model: GNMA 2010-042 and GNMA 2010-057
+    and GNMA 2010-060 and GNMA 2010-157 and GNMA 2016-005 and GNMA 2016-112.'
+  tieout: 213/287
 notes:
+- class: DF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: GF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: AW
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -55,7 +69,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 287
-    tie: 190
+    tie: 213
     break: 0
-    not_run: 97
+    not_run: 74
   breaks: []

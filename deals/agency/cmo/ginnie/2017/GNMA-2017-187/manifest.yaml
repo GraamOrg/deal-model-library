@@ -12,6 +12,15 @@ offering:
   type: agency
   closing_date: 2017-12-29
 underlying:
+- agency/cmo/ginnie/2010/GNMA-2010-139
+- agency/cmo/ginnie/2010/GNMA-2010-145
+- agency/cmo/ginnie/2010/GNMA-2010-160
+- agency/cmo/ginnie/2011/GNMA-2011-008
+- agency/cmo/ginnie/2011/GNMA-2011-022
+- agency/cmo/ginnie/2011/GNMA-2011-024
+- agency/cmo/ginnie/2011/GNMA-2011-045
+- agency/cmo/ginnie/2012/GNMA-2012-077
+- agency/cmo/ginnie/2014/GNMA-2014-032
 - agency/cmo/ginnie/2017/GNMA-2017-019
 - agency/cmo/ginnie/2017/GNMA-2017-133
 sources:
@@ -21,8 +30,8 @@ sources:
   pages: 321
 model:
   file: run.json
-  sha256: f5b0f8c64a6673be0d4ffae4cbe296c3035530d39c48839680002e40bc4b7dd2
-  builder_version: harmony-9e8eb518e
+  sha256: 9789f48b3d6bb1fca04d31547c2f704352f7782a536bb2db1445f7c7f2e342a8
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -34,13 +43,19 @@ history:
   date: 2026-12-30
   change: 'Group 4, skipped before, runs on the held deals'' own model: GNMA 2017-019 and GNMA 2017-133.'
   tieout: 196/333
+- version: 3
+  date: 2026-12-31
+  change: 'Groups 4, 7, 9, skipped before, run on the held deals'' own model: GNMA 2010-139 and GNMA 2010-145
+    and GNMA 2010-160 and GNMA 2011-008 and GNMA 2011-022 and GNMA 2011-024 and GNMA 2011-045 and GNMA
+    2012-077 and GNMA 2014-032 and GNMA 2017-019 and GNMA 2017-133.'
+  tieout: 293/333
 notes:
 - class: FJ
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -50,7 +65,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 333
-    tie: 196
+    tie: 293
     break: 0
-    not_run: 137
+    not_run: 40
   breaks: []

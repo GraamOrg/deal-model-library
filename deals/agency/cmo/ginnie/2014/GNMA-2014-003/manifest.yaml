@@ -12,6 +12,7 @@ offering:
   type: agency
   closing_date: 2014-01-30
 underlying:
+- agency/cmo/ginnie/2009/GNMA-2009-093
 - agency/cmo/ginnie/2010/GNMA-2010-157
 - agency/cmo/ginnie/2010/GNMA-2010-166
 - agency/cmo/ginnie/2011/GNMA-2011-071
@@ -22,8 +23,8 @@ sources:
   pages: 169
 model:
   file: run.json
-  sha256: f47d1d7343a53609350f5b8bbc0940a792986783ccf185c95508860148a39905
-  builder_version: harmony-9e8eb518e
+  sha256: 4c2d70b82e6a3394e701cffd11fc7de42ac2101754f4411ba8ac2fe6657791c1
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -36,6 +37,11 @@ history:
   change: 'Group 8, skipped before, runs on the held deals'' own model: GNMA 2010-157 and GNMA 2010-166
     and GNMA 2011-071.'
   tieout: 262/402
+- version: 3
+  date: 2026-12-31
+  change: 'Groups 8, 11, skipped before, run on the held deals'' own model: GNMA 2009-093 and GNMA 2010-157
+    and GNMA 2010-166 and GNMA 2011-071.'
+  tieout: 279/402
 notes:
 - class: QF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -57,7 +63,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -67,7 +73,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 402
-    tie: 262
+    tie: 279
     break: 0
-    not_run: 140
+    not_run: 123
   breaks: []
