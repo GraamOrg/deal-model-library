@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests of tools/run.py that need no engine: choosing a scenario, putting the caller's
-assumptions over a scenario's own, and the tables.
+assumptions over a scenario's own, the tables, and the pool by group.
 
     python tools/test_run.py
 """
@@ -148,6 +148,104 @@ class Output(unittest.TestCase):
         self.assertEqual([r["class"] for r in rows], ["A", "B"])
         self.assertEqual((rows[0]["extra"], rows[1]["extra"]), ("", "1"))
         self.assertEqual(rows[1]["writedown"], "5.0")
+
+
+def pool_row(group, period, balance, **more):
+    return {"period": period, "cashflowDate": f"2026-{(period - 1) % 12 + 1:02d}-28T00:00:00",
+            "groupNum": group, "beginBalance": balance, "balance": balance - 1.0,
+            "scheduledPrincipal": 1.0, "unscheduledPrincipal": 0.0, "interest": 0.5, **more}
+
+
+class Collateral(unittest.TestCase):
+    #: The engine numbers periods on from group to group, and may return group 10 before group 2.
+    ROWS = [pool_row("1", 1, 50.0), pool_row("1", 2, 49.0), pool_row("10", 3, 70.0),
+            pool_row("2", 4, 30.0, subgroup="2A"), pool_row("2", 5, 20.0, subgroup="2B"),
+            pool_row("3:X", 6, 900.0)]
+    PAID = [pool_row("3", 1, 9.0)]
+    #: Group 3 holds classes of two deals: the engine states its whole flow beside each of them.
+    RES = {"underlyingCashflows": [
+        {"holder": "P", "groupNum": "3", "dealName": "X", "collateralGroups": {"1": "3:X"},
+         "holdings": [{"class": "A", "fraction": 0.25}, {"class": "B", "fraction": 1}],
+         "groupCollateral": PAID},
+        {"holder": "P", "groupNum": "3", "dealName": "Y", "collateralGroups": {},
+         "holdings": [{"class": "C", "fraction": 0.5}], "groupCollateral": PAID},
+        {"holder": "Y", "groupNum": "1", "dealName": "Z", "collateralGroups": {},
+         "holdings": [{"class": "D", "fraction": 1}], "groupCollateral": [pool_row("1", 1, 5.0)]},
+    ]}
+
+    def pools(self, group=None):
+        return runner.choose(runner.pools_of(self.ROWS, self.RES, "P"), group)
+
+    def test_each_groups_rows_stand_together_in_group_order(self):
+        self.assertEqual([(p.group, p.subgroup, len(p.rows)) for p in self.pools()],
+                         [("1", "", 2), ("2", "2A", 1), ("2", "2B", 1), ("3", "", 1), ("10", "", 1)])
+
+    def test_periods_count_from_one_in_every_pool(self):
+        self.assertEqual([[r["period"] for r in p.rows] for p in self.pools()],
+                         [[1, 2], [1], [1], [1], [1]])
+        self.assertEqual(self.ROWS[2]["period"], 3)  # the engine's rows are untouched
+
+    def test_a_group_holding_classes_shows_what_they_pay_it_once(self):
+        [pool] = self.pools("3")
+        self.assertEqual([r["beginBalance"] for r in pool.rows], [9.0])
+        self.assertEqual(pool.title(), "group 3: 25% of X class A; 100% of X class B; 50% of Y class C")
+
+    def test_the_loans_behind_a_held_class_print_only_when_named(self):
+        self.assertNotIn("3:X", [p.group for p in self.pools()])
+        [pool] = self.pools("3:x")
+        self.assertEqual(pool.rows[0]["beginBalance"], 900.0)
+        self.assertIn("in full", pool.title())
+
+    def test_one_group_is_picked_with_all_its_subgroups(self):
+        self.assertEqual([p.subgroup for p in self.pools("2")], ["2A", "2B"])
+        self.assertEqual(self.pools("7"), [])
+
+    def test_every_row_states_its_group(self):
+        lines = runner.collateral(self.pools("2")).splitlines()
+        self.assertEqual(lines[0], "group 2, subgroup 2A")
+        self.assertEqual(lines[1].split()[:3], ["group", "subgroup", "period"])
+        self.assertEqual(lines[2].split()[:4], ["2", "2A", "1", "2026-04-28"])
+
+    def test_a_single_pool_prints_as_a_plain_table(self):
+        pools = runner.pools_of(self.ROWS[:2], {}, "P")
+        self.assertEqual(runner.collateral(pools), runner.table(self.ROWS[:2], runner.POOL_COLUMNS))
+        self.assertTrue(runner.collateral(pools, picked=True).startswith("group 1\ngroup  period"))
+
+    def test_the_csv_names_the_group_of_every_row(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "pool.csv"
+            self.assertEqual(runner.write_pool_csv(path, self.pools()), 6)
+            rows = list(csv.DictReader(io.StringIO(path.read_text())))
+        self.assertEqual([(r["group"], r["subgroup"], r["held_deals"]) for r in rows],
+                         [("1", "", ""), ("1", "", ""), ("2", "2A", ""), ("2", "2B", ""),
+                          ("3", "", "X; Y"), ("10", "", "")])
+        self.assertNotIn("groupNum", rows[0])
+
+    def test_it_says_when_the_pool_outlives_the_classes(self):
+        pools = runner.pools_of(self.ROWS[:2], {}, "P")  # January and February
+        self.assertEqual(runner.unpaid_after(pools, {"A": [{"cashflowDate": "2026-01-25T00:00:00"}]}),
+                         "2026-01-25")
+        self.assertIsNone(runner.unpaid_after(pools, {"A": [{"cashflowDate": "2026-02-20T00:00:00"}],
+                                                      "R": []}))
+
+
+class Recorded(unittest.TestCase):
+    def test_the_pool_kept_is_the_one_posted_to_the_waterfall(self):
+        """After the gate's subgroups and adjustments, not as first projected."""
+        def post(engine, route, body):
+            if route == "CalcCollateral":
+                return {"cashflows": [pool_row("2A", 1, 50.0)]}
+            return {}
+
+        real, runner.gate.Engine.post = runner.gate.Engine.post, post
+        try:
+            engine = runner.Recorder("http://none")
+            runner.gate.run_scenario(engine, {"collateralSubgroups": {"2A": "2"}}, {
+                "collateralAdjustments": [{"row": 0, "add": {"interest": 1.0}}]})
+        finally:
+            runner.gate.Engine.post = real
+        [row] = engine.collateral
+        self.assertEqual((row["groupNum"], row["subgroup"], row["interest"]), ("2", "2A", 1.5))
 
 
 if __name__ == "__main__":
