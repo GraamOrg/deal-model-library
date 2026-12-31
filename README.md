@@ -189,8 +189,9 @@ Then choose what to print:
 ```bash
 D=deals/consumer/auto-loan/eart/2023/EART-2023-1
 python tools/run.py $D 3 --class A2            # one class, period by period
-python tools/run.py $D 3 --collateral          # the pool, period by period
+python tools/run.py $D 3 --collateral          # the pool, period by period, group by group
 python tools/run.py $D 3 --csv flows.csv       # every class, every period, every field
+python tools/run.py $D 3 --collateral --csv pool.csv    # the pool's rows, with their group
 ```
 
 ```
@@ -201,6 +202,27 @@ period        date       begin balance         principal          interest      
      3  2023-05-15      135,000,000.00      4,054,010.03        658,125.00            0.00      130,945,989.97    5.850
 ...
 ```
+
+A deal with several groups prints a table for each, and `--group` picks one:
+
+```bash
+python tools/run.py deals/agency/cmo/ginnie/2025/GNMA-2025-198 2 --group 2
+```
+
+```
+group 2
+group  period        date       begin balance        sched prin           prepaid  ...
+    2       1  2025-11-28       72,666,666.00         73,211.39         36,396.93  ...
+    2       2  2025-12-28       72,557,057.68         73,540.56         48,500.44  ...
+...
+```
+
+The rows are the ones the waterfall was paid from. A group paid by subgroup has a table for each
+subgroup. A group backed by classes of other deals (a re-REMIC) shows what those classes pay it,
+at the share the deal holds. The loans behind them are listed at the end, and `--group` prints
+those too, in full. With `--collateral` or `--group`, `--csv` writes the collateral rows shown
+instead of the classes, with `group`, `subgroup` and `held_deals` columns first. Interest in the
+table is before servicing and guaranty fees; `netInterest` in the CSV is after them.
 
 To run your own assumptions in place of the scenario's, state them. Rates are percents:
 `--cdr 2` is 2% a year.
