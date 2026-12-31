@@ -11,6 +11,11 @@ classification:
 offering:
   type: agency
   closing_date: 2025-06-30
+underlying:
+- agency/cmo/ginnie/2024/GNMA-2024-072
+- agency/cmo/ginnie/2024/GNMA-2024-122
+- agency/cmo/ginnie/2024/GNMA-2024-178
+- agency/cmo/ginnie/2024/GNMA-2024-191
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025June24-107.pdf
@@ -18,8 +23,8 @@ sources:
   pages: 55
 model:
   file: run.json
-  sha256: 6e0c3674833400f2b4c982cbd7a7250dfe3ec41a1bc5b8e7abc3a18eb1765773
-  builder_version: harmony-fc24b411b
+  sha256: 3193cede8dd0633719f17f3f054ed44e9dde9565f1cb7f9ee59fecf4142fa98e
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +32,33 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 44/74
+- version: 2
+  date: 2026-12-31
+  change: 'Group 2, skipped before, runs on the held deals'' own model: GNMA 2024-072 and GNMA 2024-122
+    and GNMA 2024-178 and GNMA 2024-191.'
+  tieout: 74/74
+notes:
+- class: AE
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: C
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: VC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: ZC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: EA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: EC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +68,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 74
-    tie: 44
+    tie: 74
     break: 0
-    not_run: 30
+    not_run: 0
   breaks: []
