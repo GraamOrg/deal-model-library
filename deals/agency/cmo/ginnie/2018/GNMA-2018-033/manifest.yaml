@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2018-02-28
+underlying:
+- agency/cmo/ginnie/2010/GNMA-2010-003
+- agency/cmo/ginnie/2011/GNMA-2011-073
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2018Feb22-033.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 29
 model:
   file: run.json
-  sha256: 5eaaf799701a073dffa30c881645ca93380bc013bffcb8658502f4e1ba42e13c
-  builder_version: harmony-0b5e325cf
+  sha256: b388a28c6978e2e4cb5a499c5d822c47749f277f6a937f8e7de2fd762e2aac03
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +30,10 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 65/115
+- version: 2
+  date: 2026-12-30
+  change: 'Group 2, skipped before, runs on the held deals'' own model: GNMA 2010-003 and GNMA 2011-073.'
+  tieout: 115/115
 tieout:
   status: tied
   as_of: 2026-12-30
@@ -39,7 +46,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 115
-    tie: 65
+    tie: 115
     break: 0
-    not_run: 50
+    not_run: 0
   breaks: []

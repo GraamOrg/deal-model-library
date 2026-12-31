@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2026-03-30
+underlying:
+- agency/cmo/ginnie/2024/GNMA-2024-078
+- agency/cmo/ginnie/2025/GNMA-2025-087
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2026Mar24-046.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 72
 model:
   file: run.json
-  sha256: 1e1e266797b6d084dddf6dd0c1378a7bf6913eaba918a14525d731e3177c0560
-  builder_version: harmony-84ea989d6
+  sha256: 898496837938419ad3943fd7e22c75429cc3dd4a864cef9d8b3e96616ac89e4c
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +30,10 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 803/968
+- version: 2
+  date: 2026-12-30
+  change: 'Group 9, skipped before, runs on the held deals'' own model: GNMA 2024-078 and GNMA 2025-087.'
+  tieout: 853/968
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -41,6 +48,12 @@ notes:
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: HF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FX
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: XF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: FJ
@@ -67,6 +80,9 @@ notes:
 - class: EF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: JF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
@@ -91,7 +107,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 968
-    tie: 803
+    tie: 853
     break: 0
-    not_run: 165
+    not_run: 115
   breaks: []

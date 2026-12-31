@@ -1,0 +1,49 @@
+schema_version: 1
+deal_id: FNMA-2006-021
+name: FNMA 2006-021
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2006
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2006-03-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/305359/FNM_2006-021.pdf
+  sha256: 643757584f1d8648bead3015e014f8ae06f732cf931db7e886ae2fcd8dc26565
+  pages: 40
+model:
+  file: run.json
+  sha256: 0a9f000e4f8458efe43a862fa5a7caf5fe2b1073f44bf71fab3a474aeaa9ee4a
+  builder_version: harmony-424693b6d
+  engine: graam-flows
+  engine_version: 2026.12.29-518bebc
+history:
+- version: 1
+  date: 2026-12-30
+  change: Initial model.
+  tieout: 210/428
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-30
+  engine: graam-flows 2026.12.29-518bebc
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 428
+    tie: 210
+    break: 0
+    not_run: 218
+  breaks: []

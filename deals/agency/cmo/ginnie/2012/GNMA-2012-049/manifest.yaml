@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2012-04-30
+underlying:
+- agency/cmo/ginnie/2010/GNMA-2010-115
+- agency/cmo/ginnie/2010/GNMA-2010-134
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2012Apr23-049.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 260
 model:
   file: run.json
-  sha256: 63d1f01b50befb24f2750cd6fb2bfcf182fd83aaf889a8d40c3015fdf682a566
-  builder_version: harmony-84ea989d6
+  sha256: b90ca05020713f62f83e0c4a3dd6079992d9a742ed28028dd092d34c93526b21
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,8 +30,21 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 15/142
+- version: 2
+  date: 2026-12-30
+  change: 'Group 2, skipped before, runs on the held deals'' own model: GNMA 2010-115 and GNMA 2010-134.'
+  tieout: 56/142
 notes:
 - class: KA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: BF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
@@ -43,7 +59,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 142
-    tie: 15
+    tie: 56
     break: 0
-    not_run: 127
+    not_run: 86
   breaks: []

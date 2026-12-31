@@ -1,0 +1,55 @@
+schema_version: 1
+deal_id: FNMA-2005-030
+name: FNMA 2005-030
+classification:
+  sector: agency
+  subsector: cmo
+  shelf: fannie
+  vintage: 2005
+  collateral:
+  - single-family
+offering:
+  type: agency
+  closing_date: 2005-03-30
+sources:
+- kind: offering-circular-supplement
+  url: https://fanniemae.mbs-securities.com/api/report/download/583569/FNM_2005-030.pdf
+  sha256: b57900d799a2a37e508b690346967515b65a82efa4acc718b7e398b86b82b291
+  pages: 60
+model:
+  file: run.json
+  sha256: 26561b3c946f29e2e2e72adf11cd2e5c5c02581713c21dc2bf261f9b40999dcf
+  builder_version: harmony-424693b6d
+  engine: graam-flows
+  engine_version: 2026.12.29-518bebc
+history:
+- version: 1
+  date: 2026-12-30
+  change: Initial model.
+  tieout: 562/732
+notes:
+- class: AF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: LF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: UF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+tieout:
+  status: tied
+  as_of: 2026-12-30
+  engine: graam-flows 2026.12.29-518bebc
+  files:
+  - tieout/issuance.csv
+  - tieout/issuance.xlsx
+  tolerances:
+    wal_years: 0.15
+    yield_pct: 0.15
+  counts:
+    cells: 732
+    tie: 562
+    break: 0
+    not_run: 170
+  breaks: []

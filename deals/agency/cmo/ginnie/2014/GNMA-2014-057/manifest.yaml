@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2014-04-30
+underlying:
+- agency/cmo/ginnie/2009/GNMA-2009-057
+- agency/cmo/ginnie/2014/GNMA-2014-044
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2014Apr23-057.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 514
 model:
   file: run.json
-  sha256: 19b7520c43a6af778adfcee1b383feefc70f69c459177f39acccb7c9f171ece0
-  builder_version: harmony-d47dbc4fb
+  sha256: 4c2816ececbdf625801ec0e5f0d6824e001c58e64187fdfa94d1b72bba840aef
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +30,32 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 298/383
+- version: 2
+  date: 2026-12-30
+  change: 'Group 9, skipped before, runs on the held deals'' own model: GNMA 2009-057 and GNMA 2014-044.'
+  tieout: 313/383
+notes:
+- class: WF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: YF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: PF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FZ
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: NF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: MY
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: LG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-30
@@ -39,7 +68,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 383
-    tie: 298
+    tie: 313
     break: 0
-    not_run: 85
+    not_run: 70
   breaks: []
