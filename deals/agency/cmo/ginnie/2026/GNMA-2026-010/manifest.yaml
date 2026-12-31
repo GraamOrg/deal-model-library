@@ -13,6 +13,8 @@ offering:
   closing_date: 2026-01-30
 underlying:
 - agency/cmo/ginnie/2021/GNMA-2021-042
+- agency/cmo/ginnie/2021/GNMA-2021-057
+- agency/cmo/ginnie/2023/GNMA-2023-137
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2026Jan26-010.pdf
@@ -20,8 +22,8 @@ sources:
   pages: 80
 model:
   file: run.json
-  sha256: e01f4db7f1cef63376cbb8c239f8508a7c60450073e2f360ca6ab77d445fd90a
-  builder_version: harmony-9e8eb518e
+  sha256: d0bbd5fc2d2ff5c1c898684e1b5f41a4ea2cecf62ac8ba81b7eee97d0ee6952c
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -37,6 +39,11 @@ history:
   date: 2026-12-30
   change: Tied again on the new model of GNMA-2021-042, which it holds.
   tieout: 825/869
+- version: 4
+  date: 2026-12-30
+  change: 'Group , skipped before, runs on the held deals'' own model: GNMA 2021-042 and GNMA 2021-057
+    and GNMA 2023-137.'
+  tieout: 869/869
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -89,6 +96,9 @@ notes:
 - class: FT
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: TF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: AF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
@@ -116,6 +126,9 @@ notes:
 - class: FE
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: FG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-30
@@ -128,7 +141,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 869
-    tie: 825
+    tie: 869
     break: 0
-    not_run: 44
+    not_run: 0
   breaks: []
