@@ -12,10 +12,15 @@ offering:
   type: agency
   closing_date: 2020-06-30
 underlying:
+- agency/cmo/ginnie/2017/GNMA-2017-162
 - agency/cmo/ginnie/2018/GNMA-2018-100
 - agency/cmo/ginnie/2018/GNMA-2018-103
 - agency/cmo/ginnie/2018/GNMA-2018-104
+- agency/cmo/ginnie/2018/GNMA-2018-107
 - agency/cmo/ginnie/2018/GNMA-2018-163
+- agency/cmo/ginnie/2019/GNMA-2019-006
+- agency/cmo/ginnie/2019/GNMA-2019-016
+- agency/cmo/ginnie/2019/GNMA-2019-038
 - agency/cmo/ginnie/2019/GNMA-2019-092
 - agency/cmo/ginnie/2019/GNMA-2019-098
 - agency/cmo/ginnie/2020/GNMA-2020-011
@@ -26,7 +31,7 @@ sources:
   pages: 48
 model:
   file: run.json
-  sha256: b681219334214ae31b29667a318e7c4b9b2b98406166c63c860d9bf2c0c3f633
+  sha256: 8d7c4b418c4a7aa411e11022236178d2adeac4d2c200cf26b2fd891003fd1c48
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -47,6 +52,10 @@ history:
   date: 2027-01-01
   change: Tied again on the new model of GNMA-2019-098, which it holds.
   tieout: 617/801
+- version: 5
+  date: 2027-01-01
+  change: groups over a class that follows an older trust's certificate are now run
+  tieout: 681/801
 notes:
 - class: HF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -108,7 +117,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 801
-    tie: 617
+    tie: 681
     break: 0
-    not_run: 184
+    not_run: 120
   breaks: []

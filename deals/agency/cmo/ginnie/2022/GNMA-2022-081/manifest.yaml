@@ -12,6 +12,12 @@ offering:
   type: agency
   closing_date: 2022-05-27
 underlying:
+- agency/cmo/ginnie/2016/GNMA-2016-017
+- agency/cmo/ginnie/2016/GNMA-2016-020
+- agency/cmo/ginnie/2016/GNMA-2016-077
+- agency/cmo/ginnie/2016/GNMA-2016-107
+- agency/cmo/ginnie/2016/GNMA-2016-147
+- agency/cmo/ginnie/2017/GNMA-2017-037
 - agency/cmo/ginnie/2017/GNMA-2017-059
 - agency/cmo/ginnie/2017/GNMA-2017-079
 - agency/cmo/ginnie/2020/GNMA-2020-062
@@ -32,8 +38,8 @@ sources:
   pages: 46
 model:
   file: run.json
-  sha256: a4bea13224f1b1189c4765f1245b8b97f19ebc3bb6c97a31d34da4a487e67b92
-  builder_version: harmony-9e8eb518e
+  sha256: 11f8a15ed6ec709e67284fd7159cc269d091a966e9632ba8fdefa8a5ce9919bf
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -60,6 +66,10 @@ history:
   date: 2027-01-01
   change: Tied again on the new model of GNMA-2020-148, which it holds.
   tieout: 276/345
+- version: 6
+  date: 2027-01-01
+  change: groups over a class that follows an older trust's certificate are now run
+  tieout: 293/345
 notes:
 - class: YF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -69,7 +79,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -79,7 +89,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 345
-    tie: 276
+    tie: 293
     break: 0
-    not_run: 69
+    not_run: 52
   breaks: []

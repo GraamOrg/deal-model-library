@@ -11,6 +11,33 @@ classification:
 offering:
   type: agency
   closing_date: 2023-11-30
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-123
+- agency/cmo/ginnie/2020/GNMA-2020-127
+- agency/cmo/ginnie/2020/GNMA-2020-146
+- agency/cmo/ginnie/2020/GNMA-2020-167
+- agency/cmo/ginnie/2020/GNMA-2020-173
+- agency/cmo/ginnie/2020/GNMA-2020-176
+- agency/cmo/ginnie/2020/GNMA-2020-181
+- agency/cmo/ginnie/2020/GNMA-2020-186
+- agency/cmo/ginnie/2021/GNMA-2021-044
+- agency/cmo/ginnie/2021/GNMA-2021-050
+- agency/cmo/ginnie/2021/GNMA-2021-057
+- agency/cmo/ginnie/2021/GNMA-2021-067
+- agency/cmo/ginnie/2021/GNMA-2021-073
+- agency/cmo/ginnie/2021/GNMA-2021-091
+- agency/cmo/ginnie/2021/GNMA-2021-125
+- agency/cmo/ginnie/2021/GNMA-2021-138
+- agency/cmo/ginnie/2021/GNMA-2021-142
+- agency/cmo/ginnie/2021/GNMA-2021-161
+- agency/cmo/ginnie/2021/GNMA-2021-162
+- agency/cmo/ginnie/2021/GNMA-2021-209
+- agency/cmo/ginnie/2022/GNMA-2022-005
+- agency/cmo/ginnie/2022/GNMA-2022-020
+- agency/cmo/ginnie/2022/GNMA-2022-025
+- agency/cmo/ginnie/2022/GNMA-2022-028
+- agency/cmo/ginnie/2022/GNMA-2022-137
+- agency/cmo/ginnie/2023/GNMA-2023-025
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2023Nov22-168.pdf
@@ -18,8 +45,8 @@ sources:
   pages: 37
 model:
   file: run.json
-  sha256: f2efd19a80b2f2f2c093752f34616633136668ec8769964aa5d29e705a19a8a3
-  builder_version: harmony-d9ab6c40d
+  sha256: c6ed8372323e28afcad370449032e7587bb42e7e19a275bf8005baba4b490879
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +54,27 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 159/219
+- version: 2
+  date: 2027-01-01
+  change: groups filled with balances worked out between Ginnie files (r529)
+  tieout: 199/219
+- version: 3
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2020-181 and GNMA-2021-067, which it holds.
+  tieout: 199/219
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +84,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 219
-    tie: 159
+    tie: 199
     break: 0
-    not_run: 60
+    not_run: 20
   breaks: []
