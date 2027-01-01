@@ -11,6 +11,12 @@ classification:
 offering:
   type: agency
   closing_date: 2018-01-30
+underlying:
+- agency/cmo/ginnie/2017/GNMA-2017-080
+- agency/cmo/ginnie/2017/GNMA-2017-165
+- agency/cmo/ginnie/2017/GNMA-2017-174
+- agency/cmo/ginnie/2017/GNMA-2017-179
+- agency/cmo/ginnie/2017/GNMA-2017-180
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2018Jan23-015.pdf
@@ -18,8 +24,8 @@ sources:
   pages: 57
 model:
   file: run.json
-  sha256: 8a5633527ff19d1740f7d1d2097610fecab2280019a642882bb0c479311f488e
-  builder_version: harmony-d9ab6c40d
+  sha256: 8f683cb75dce0eecf33f88eb7ed4d8cd07a2a86fbf75785666ab0125e4a522ac
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +33,13 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 360/385
+- version: 2
+  date: 2027-01-01
+  change: rebuilt with Ginnie Mae balances looked up or worked out since
+  tieout: 375/385
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +49,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 385
-    tie: 360
+    tie: 375
     break: 0
-    not_run: 25
+    not_run: 10
   breaks: []
