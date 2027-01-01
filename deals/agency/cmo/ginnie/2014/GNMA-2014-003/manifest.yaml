@@ -12,10 +12,19 @@ offering:
   type: agency
   closing_date: 2014-01-30
 underlying:
+- agency/cmo/ginnie/2008/GNMA-2008-065
+- agency/cmo/ginnie/2009/GNMA-2009-009
+- agency/cmo/ginnie/2009/GNMA-2009-010
+- agency/cmo/ginnie/2009/GNMA-2009-012
+- agency/cmo/ginnie/2009/GNMA-2009-015
+- agency/cmo/ginnie/2009/GNMA-2009-042
+- agency/cmo/ginnie/2009/GNMA-2009-050
+- agency/cmo/ginnie/2009/GNMA-2009-053
 - agency/cmo/ginnie/2009/GNMA-2009-093
 - agency/cmo/ginnie/2010/GNMA-2010-157
 - agency/cmo/ginnie/2010/GNMA-2010-166
 - agency/cmo/ginnie/2011/GNMA-2011-071
+- agency/cmo/ginnie/2012/GNMA-2012-094
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2014Jan23-003.pdf
@@ -23,7 +32,7 @@ sources:
   pages: 169
 model:
   file: run.json
-  sha256: 4c2d70b82e6a3394e701cffd11fc7de42ac2101754f4411ba8ac2fe6657791c1
+  sha256: b3738a7ae19d119c5767c5ab8a2d8ffb7ab8e4a079ee3d7ebbadcbb11634ff0a
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -42,6 +51,10 @@ history:
   change: 'Groups 8, 11, skipped before, run on the held deals'' own model: GNMA 2009-093 and GNMA 2010-157
     and GNMA 2010-166 and GNMA 2011-071.'
   tieout: 279/402
+- version: 4
+  date: 2027-01-01
+  change: groups filled with balances worked out between Ginnie files (r529)
+  tieout: 326/402
 notes:
 - class: QF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -63,7 +76,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-31
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -73,7 +86,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 402
-    tie: 279
+    tie: 326
     break: 0
-    not_run: 123
+    not_run: 76
   breaks: []

@@ -11,6 +11,13 @@ classification:
 offering:
   type: agency
   closing_date: 2018-07-30
+underlying:
+- agency/cmo/ginnie/2011/GNMA-2011-048
+- agency/cmo/ginnie/2017/GNMA-2017-056
+- agency/cmo/ginnie/2017/GNMA-2017-104
+- agency/cmo/ginnie/2017/GNMA-2017-107
+- agency/cmo/ginnie/2017/GNMA-2017-186
+- agency/cmo/ginnie/2018/GNMA-2018-065
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2018July23-097.pdf
@@ -18,8 +25,8 @@ sources:
   pages: 55
 model:
   file: run.json
-  sha256: 98723f3a063a95d33b7c42493629d123801c5f9a4e0579778b922515cbc67bf5
-  builder_version: harmony-681186144
+  sha256: 1e504f70132de5bc391b2b9480dbd34c193ac6c39e698492b55341b52c6b15ee
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,13 +34,27 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 27/447
+- version: 2
+  date: 2027-01-01
+  change: 'Groups 3, 4, 1B, skipped before, run on the held deals'' own model: GNMA 2011-048 and GNMA
+    2017-056 and GNMA 2017-104 and GNMA 2017-107 and GNMA 2017-186 and GNMA 2018-065.'
+  tieout: 432/447
 notes:
+- class: DF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: JF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: DU
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -43,7 +64,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 447
-    tie: 27
+    tie: 432
     break: 0
-    not_run: 420
+    not_run: 15
   breaks: []
