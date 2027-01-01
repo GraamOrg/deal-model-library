@@ -11,6 +11,20 @@ classification:
 offering:
   type: agency
   closing_date: 2020-03-30
+underlying:
+- agency/cmo/ginnie/2016/GNMA-2016-048
+- agency/cmo/ginnie/2016/GNMA-2016-093
+- agency/cmo/ginnie/2017/GNMA-2017-014
+- agency/cmo/ginnie/2017/GNMA-2017-033
+- agency/cmo/ginnie/2017/GNMA-2017-080
+- agency/cmo/ginnie/2017/GNMA-2017-084
+- agency/cmo/ginnie/2017/GNMA-2017-130
+- agency/cmo/ginnie/2017/GNMA-2017-136
+- agency/cmo/ginnie/2017/GNMA-2017-184
+- agency/cmo/ginnie/2017/GNMA-2017-188
+- agency/cmo/ginnie/2018/GNMA-2018-006
+- agency/cmo/ginnie/2018/GNMA-2018-018
+- agency/cmo/ginnie/2018/GNMA-2018-032
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2020Mar24-030.pdf
@@ -18,8 +32,8 @@ sources:
   pages: 58
 model:
   file: run.json
-  sha256: 8abbc0862a4364cb291f26e5186afd8b3c88c184cdbf5d8a8284ade14abc69df
-  builder_version: harmony-73f82a56a
+  sha256: 252fa3eeee8f6671ab8d459469f2579336087db97b737fbfa957114a99c60847
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +41,12 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 474/504
+- version: 2
+  date: 2027-01-01
+  change: 'Groups 5, 6, skipped before, run on the held deals'' own model: GNMA 2016-048 and GNMA 2016-093
+    and GNMA 2017-014 and GNMA 2017-033 and GNMA 2017-080 and GNMA 2017-084 and GNMA 2017-130 and GNMA
+    2017-136 and GNMA 2017-184 and GNMA 2017-188 and GNMA 2018-006 and GNMA 2018-018 and GNMA 2018-032.'
+  tieout: 504/504
 notes:
 - class: FY
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -42,7 +62,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -52,7 +72,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 504
-    tie: 474
+    tie: 504
     break: 0
-    not_run: 30
+    not_run: 0
   breaks: []

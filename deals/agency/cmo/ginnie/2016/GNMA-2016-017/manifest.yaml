@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2016-02-29
+underlying:
+- agency/cmo/ginnie/2015/GNMA-2015-111
+- agency/cmo/ginnie/2015/GNMA-2015-153
+- agency/cmo/ginnie/2016/GNMA-2016-005
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2016Feb23-017.PDF
@@ -18,8 +22,8 @@ sources:
   pages: 495
 model:
   file: run.json
-  sha256: ab52a063e334c431418fc87c671318ede016c845575d67528c86c8d12df16702
-  builder_version: harmony-681186144
+  sha256: 2417ce68c72e905ac49c2cf87c466b1d534a7658165a8e577a455be4480b3ef9
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +31,11 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 320/717
+- version: 2
+  date: 2027-01-01
+  change: 'Groups 5, 6, 7, skipped before, run on the held deals'' own model: GNMA 2015-111 and GNMA 2015-153
+    and GNMA 2016-005.'
+  tieout: 503/585
 notes:
 - class: MJ
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -35,6 +44,9 @@ notes:
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: GW
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: VF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: BF
@@ -60,7 +72,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -69,8 +81,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 717
-    tie: 320
+    cells: 585
+    tie: 503
     break: 0
-    not_run: 397
+    not_run: 82
   breaks: []

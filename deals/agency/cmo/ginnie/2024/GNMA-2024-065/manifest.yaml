@@ -12,9 +12,14 @@ offering:
   type: agency
   closing_date: 2024-04-30
 underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-059
 - agency/cmo/ginnie/2021/GNMA-2021-093
+- agency/cmo/ginnie/2021/GNMA-2021-096
 - agency/cmo/ginnie/2023/GNMA-2023-041
 - agency/cmo/ginnie/2023/GNMA-2023-065
+- agency/cmo/ginnie/2023/GNMA-2023-115
+- agency/cmo/ginnie/2023/GNMA-2023-116
+- agency/cmo/ginnie/2023/GNMA-2023-187
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2024Apr24-065.pdf
@@ -22,7 +27,7 @@ sources:
   pages: 58
 model:
   file: run.json
-  sha256: 9eea9762f3d196545126dfcc8f91e0d3f4a4b4d02f1a1233f28fbdcef35e8c16
+  sha256: 251561468368c2bcb35fd6760d3ad1898128fea5f3f70e8fbaec43e786540486
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -36,6 +41,10 @@ history:
   change: 'Group 14, skipped before, runs on the held deals'' own model: GNMA 2021-093 and GNMA 2023-041
     and GNMA 2023-065.'
   tieout: 349/437
+- version: 3
+  date: 2027-01-01
+  change: rebuilt on the newer models of the deals it holds
+  tieout: 410/437
 notes:
 - class: FG
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -43,7 +52,13 @@ notes:
 - class: FL
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FE
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: FW
@@ -67,7 +82,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 437
-    tie: 349
+    tie: 410
     break: 0
-    not_run: 88
+    not_run: 27
   breaks: []

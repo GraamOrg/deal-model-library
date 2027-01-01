@@ -11,6 +11,23 @@ classification:
 offering:
   type: agency
   closing_date: 2019-05-30
+underlying:
+- agency/cmo/ginnie/2010/GNMA-2010-015
+- agency/cmo/ginnie/2011/GNMA-2011-017
+- agency/cmo/ginnie/2011/GNMA-2011-050
+- agency/cmo/ginnie/2011/GNMA-2011-151
+- agency/cmo/ginnie/2013/GNMA-2013-147
+- agency/cmo/ginnie/2014/GNMA-2014-003
+- agency/cmo/ginnie/2015/GNMA-2015-063
+- agency/cmo/ginnie/2015/GNMA-2015-178
+- agency/cmo/ginnie/2018/GNMA-2018-076
+- agency/cmo/ginnie/2018/GNMA-2018-139
+- agency/cmo/ginnie/2018/GNMA-2018-147
+- agency/cmo/ginnie/2018/GNMA-2018-164
+- agency/cmo/ginnie/2019/GNMA-2019-006
+- agency/cmo/ginnie/2019/GNMA-2019-022
+- agency/cmo/ginnie/2019/GNMA-2019-023
+- agency/cmo/ginnie/2019/GNMA-2019-038
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2019May22-061.pdf
@@ -18,8 +35,8 @@ sources:
   pages: 53
 model:
   file: run.json
-  sha256: eddd3a4220918879282500336cca4367dbabf9342ad1708c662f653ae05f974a
-  builder_version: harmony-0b5e325cf
+  sha256: 6913af508cf7e691f702ed39ebd1e0737050cb7e94117a71b275cfe0f210520a
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +44,24 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 255/514
+- version: 2
+  date: 2027-01-01
+  change: 'Groups 3, 4, 5, 6, 7, skipped before, run on the held deals'' own model: GNMA 2010-015 and
+    GNMA 2011-017 and GNMA 2011-050 and GNMA 2011-151 and GNMA 2013-147 and GNMA 2014-003 and GNMA 2015-063
+    and GNMA 2015-178 and GNMA 2018-076 and GNMA 2018-139 and GNMA 2018-147 and GNMA 2018-164 and GNMA
+    2019-006 and GNMA 2019-022 and GNMA 2019-023 and GNMA 2019-038.'
+  tieout: 516/516
+- version: 3
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2018-139, which it holds.
+  tieout: 516/516
+notes:
+- class: BF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -38,8 +70,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 514
-    tie: 255
+    cells: 516
+    tie: 516
     break: 0
-    not_run: 259
+    not_run: 0
   breaks: []

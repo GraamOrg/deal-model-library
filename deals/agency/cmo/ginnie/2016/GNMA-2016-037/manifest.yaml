@@ -11,6 +11,19 @@ classification:
 offering:
   type: agency
   closing_date: 2016-03-30
+underlying:
+- agency/cmo/ginnie/2012/GNMA-2012-145
+- agency/cmo/ginnie/2013/GNMA-2013-190
+- agency/cmo/ginnie/2014/GNMA-2014-002
+- agency/cmo/ginnie/2014/GNMA-2014-098
+- agency/cmo/ginnie/2014/GNMA-2014-119
+- agency/cmo/ginnie/2014/GNMA-2014-161
+- agency/cmo/ginnie/2015/GNMA-2015-038
+- agency/cmo/ginnie/2015/GNMA-2015-162
+- agency/cmo/ginnie/2015/GNMA-2015-170
+- agency/cmo/ginnie/2015/GNMA-2015-179
+- agency/cmo/ginnie/2016/GNMA-2016-008
+- agency/cmo/ginnie/2016/GNMA-2016-020
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2016Mar23-037.pdf
@@ -18,8 +31,8 @@ sources:
   pages: 861
 model:
   file: run.json
-  sha256: 2169756ae345707fcad1e26e54bb9a626cd285661f448964bec77601225c3f15
-  builder_version: harmony-709553cee
+  sha256: 9964baad4da632f01fd53dc2b7f760ce8f632d20c9bc5ba2c907c5ba51fbb979
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +40,14 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 558/866
+- version: 2
+  date: 2027-01-01
+  change: rebuilt on the newer versions of the deals it holds (r527)
+  tieout: 690/842
+- version: 3
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2015-162, which it holds.
+  tieout: 690/842
 notes:
 - class: BF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -46,12 +67,15 @@ notes:
 - class: AP
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: GC
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: MF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -60,8 +84,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 866
-    tie: 558
+    cells: 842
+    tie: 690
     break: 0
-    not_run: 308
+    not_run: 152
   breaks: []

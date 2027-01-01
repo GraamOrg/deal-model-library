@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2019-10-30
+underlying:
+- agency/cmo/ginnie/2018/GNMA-2018-079
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2019Oct24-128.pdf
@@ -18,8 +20,8 @@ sources:
   pages: 70
 model:
   file: run.json
-  sha256: a2a6f59f967fc6465fa1af7a2d593858d887ad764a1600ba0ee1aed079177f54
-  builder_version: harmony-709553cee
+  sha256: c3a7489c59964451a20cb3d176f4e0dfbaafb9130112fcdd11d4e7550c2d9325
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +29,14 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 334/469
+- version: 2
+  date: 2027-01-01
+  change: rebuilt with Ginnie Mae balances looked up or worked out since
+  tieout: 349/469
+- version: 3
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2018-079, which it holds.
+  tieout: 349/469
 notes:
 - class: FY
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -54,7 +64,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -64,7 +74,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 469
-    tie: 334
+    tie: 349
     break: 0
-    not_run: 135
+    not_run: 120
   breaks: []
