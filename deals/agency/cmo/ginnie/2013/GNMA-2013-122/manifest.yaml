@@ -11,6 +11,15 @@ classification:
 offering:
   type: agency
   closing_date: 2013-08-29
+underlying:
+- agency/cmo/ginnie/2009/GNMA-2009-036
+- agency/cmo/ginnie/2010/GNMA-2010-044
+- agency/cmo/ginnie/2010/GNMA-2010-068
+- agency/cmo/ginnie/2010/GNMA-2010-070
+- agency/cmo/ginnie/2010/GNMA-2010-092
+- agency/cmo/ginnie/2013/GNMA-2013-087
+- agency/cmo/ginnie/2013/GNMA-2013-103
+- agency/cmo/ginnie/2013/GNMA-2013-104
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2013Aug22-122.pdf.pdf
@@ -18,8 +27,8 @@ sources:
   pages: 123
 model:
   file: run.json
-  sha256: a104157cd092cbcde8e222be4bc8000887db2029a4fc390a8f431993c966893e
-  builder_version: harmony-fc24b411b
+  sha256: 789bbdb2331dc659e40e5295ee732af3d5411633adb5f13b7123c9ac72362077
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -31,7 +40,16 @@ history:
   date: 2026-12-26
   change: Rebuilt with the current reader, which changes the model; the same 673 published figures tie.
   tieout: 673/790
+- version: 3
+  date: 2027-01-01
+  change: 'Groups 1, 2, 7, skipped before, run on the held deals'' own model: GNMA 2009-036 and GNMA 2010-044
+    and GNMA 2010-068 and GNMA 2010-070 and GNMA 2010-092 and GNMA 2013-087 and GNMA 2013-103 and GNMA
+    2013-104.'
+  tieout: 790/790
 notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: FB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
@@ -52,7 +70,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -62,7 +80,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 790
-    tie: 673
+    tie: 790
     break: 0
-    not_run: 117
+    not_run: 0
   breaks: []

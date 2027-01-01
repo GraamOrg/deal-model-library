@@ -12,6 +12,8 @@ offering:
   type: agency
   closing_date: 2023-08-30
 underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-228
+- agency/cmo/ginnie/2022/GNMA-2022-025
 - agency/cmo/ginnie/2023/GNMA-2023-066
 sources:
 - kind: offering-circular-supplement
@@ -20,8 +22,8 @@ sources:
   pages: 47
 model:
   file: run.json
-  sha256: 6283588e5285a31fbf37ed493432272e49e7bf5daa18835e50babff0538c41c4
-  builder_version: harmony-9e8eb518e
+  sha256: 1546f69ab2a9a82e28d3cf6d6affc186f36bd0db8584790c2754ebc49b2daa53
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -33,6 +35,11 @@ history:
   date: 2026-12-28
   change: 'Group 7, skipped before, runs on the held deal''s own model: GNMA 2023-066.'
   tieout: 584/599
+- version: 3
+  date: 2027-01-01
+  change: 'Groups 7, 4A, skipped before, run on the held deals'' own model: GNMA 2021-228 and GNMA 2022-025
+    and GNMA 2023-066.'
+  tieout: 589/599
 notes:
 - class: FB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -87,7 +94,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -97,7 +104,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 599
-    tie: 584
+    tie: 589
     break: 0
-    not_run: 15
+    not_run: 10
   breaks: []

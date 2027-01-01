@@ -12,8 +12,21 @@ offering:
   type: agency
   closing_date: 2018-05-30
 underlying:
+- agency/cmo/ginnie/2010/GNMA-2010-152
+- agency/cmo/ginnie/2010/GNMA-2010-165
+- agency/cmo/ginnie/2012/GNMA-2012-143
+- agency/cmo/ginnie/2014/GNMA-2014-030
+- agency/cmo/ginnie/2014/GNMA-2014-116
+- agency/cmo/ginnie/2014/GNMA-2014-152
+- agency/cmo/ginnie/2015/GNMA-2015-064
+- agency/cmo/ginnie/2015/GNMA-2015-065
+- agency/cmo/ginnie/2015/GNMA-2015-113
 - agency/cmo/ginnie/2015/GNMA-2015-139
+- agency/cmo/ginnie/2016/GNMA-2016-012
 - agency/cmo/ginnie/2016/GNMA-2016-015
+- agency/cmo/ginnie/2016/GNMA-2016-047
+- agency/cmo/ginnie/2016/GNMA-2016-066
+- agency/cmo/ginnie/2017/GNMA-2017-179
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2018May22-072.pdf
@@ -21,8 +34,8 @@ sources:
   pages: 39
 model:
   file: run.json
-  sha256: db429b107be732a6a5d7006720b909aba21e9b91c414d24366b2063e95200ac2
-  builder_version: harmony-9e8eb518e
+  sha256: 4a6b378dfd7f702e1120b857672aa231331b0c441b659bdf1d5b6d35f64505bc
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -38,6 +51,13 @@ history:
   date: 2026-12-30
   change: 'Group 4, skipped before, runs on the held deals'' own model: GNMA 2015-139 and GNMA 2016-015.'
   tieout: 116/156
+- version: 4
+  date: 2027-01-01
+  change: 'Groups 4, 5, 6, skipped before, run on the held deals'' own model: GNMA 2010-152 and GNMA 2010-165
+    and GNMA 2012-143 and GNMA 2014-030 and GNMA 2014-116 and GNMA 2014-152 and GNMA 2015-064 and GNMA
+    2015-065 and GNMA 2015-113 and GNMA 2015-139 and GNMA 2016-012 and GNMA 2016-015 and GNMA 2016-047
+    and GNMA 2016-066 and GNMA 2017-179.'
+  tieout: 136/156
 notes:
 - class: F
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -50,7 +70,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -60,7 +80,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 156
-    tie: 116
+    tie: 136
     break: 0
-    not_run: 40
+    not_run: 20
   breaks: []

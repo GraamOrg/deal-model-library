@@ -11,6 +11,20 @@ classification:
 offering:
   type: agency
   closing_date: 2016-05-27
+underlying:
+- agency/cmo/ginnie/2011/GNMA-2011-137
+- agency/cmo/ginnie/2014/GNMA-2014-056
+- agency/cmo/ginnie/2014/GNMA-2014-081
+- agency/cmo/ginnie/2014/GNMA-2014-104
+- agency/cmo/ginnie/2014/GNMA-2014-107
+- agency/cmo/ginnie/2014/GNMA-2014-116
+- agency/cmo/ginnie/2015/GNMA-2015-113
+- agency/cmo/ginnie/2015/GNMA-2015-151
+- agency/cmo/ginnie/2015/GNMA-2015-182
+- agency/cmo/ginnie/2016/GNMA-2016-005
+- agency/cmo/ginnie/2016/GNMA-2016-032
+- agency/cmo/ginnie/2016/GNMA-2016-046
+- agency/cmo/ginnie/2016/GNMA-2016-055
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2016May23-066.pdf
@@ -18,8 +32,8 @@ sources:
   pages: 191
 model:
   file: run.json
-  sha256: 86d2a1d435b48ed5f73df151a35d9e16830e032eff826b8c3115b9e30a10e4be
-  builder_version: harmony-ccffcb457
+  sha256: 4c6df1e6d0966802c00d87ef70a382e9bdd1be56d33705a0a7df53a40ec27445
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +41,26 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 419/516
+- version: 2
+  date: 2027-01-01
+  change: 'Groups 2, 3, 4, 7, 10, skipped before, run on the held deals'' own model: GNMA 2011-137 and
+    GNMA 2014-056 and GNMA 2014-081 and GNMA 2014-104 and GNMA 2014-107 and GNMA 2014-116 and GNMA 2015-113
+    and GNMA 2015-151 and GNMA 2015-182 and GNMA 2016-005 and GNMA 2016-032 and GNMA 2016-046 and GNMA
+    2016-055.'
+  tieout: 511/516
+notes:
+- class: PA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: EF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: HF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +70,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 516
-    tie: 419
+    tie: 511
     break: 0
-    not_run: 97
+    not_run: 5
   breaks: []

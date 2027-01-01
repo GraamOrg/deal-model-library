@@ -12,6 +12,7 @@ offering:
   type: agency
   closing_date: 2016-10-28
 underlying:
+- agency/cmo/ginnie/2015/GNMA-2015-020
 - agency/cmo/ginnie/2015/GNMA-2015-179
 sources:
 - kind: offering-circular-supplement
@@ -20,8 +21,8 @@ sources:
   pages: 76
 model:
   file: run.json
-  sha256: 750e963e2bc7894448e452aa2fc12c25c5dc97a3f9df8e115857cadb6eb98110
-  builder_version: harmony-84ef8461c
+  sha256: 443a4f51c5bd944051ed51a75dc2c18013cb1e34600ee8f6a1157919b9280772
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -37,6 +38,14 @@ history:
   date: 2026-12-30
   change: Tied again on the new model of GNMA-2015-179, which it holds.
   tieout: 288/323
+- version: 4
+  date: 2027-01-01
+  change: 'Groups 4, 6, skipped before, run on the held deals'' own model: GNMA 2015-020 and GNMA 2015-179.'
+  tieout: 308/323
+- version: 5
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2015-020, which it holds.
+  tieout: 308/323
 notes:
 - class: FT
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -55,7 +64,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -65,7 +74,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 323
-    tie: 288
+    tie: 308
     break: 0
-    not_run: 35
+    not_run: 15
   breaks: []

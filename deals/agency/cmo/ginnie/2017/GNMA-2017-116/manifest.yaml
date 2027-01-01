@@ -11,6 +11,15 @@ classification:
 offering:
   type: agency
   closing_date: 2017-07-28
+underlying:
+- agency/cmo/ginnie/2004/GNMA-2004-028
+- agency/cmo/ginnie/2005/GNMA-2005-066
+- agency/cmo/ginnie/2013/GNMA-2013-147
+- agency/cmo/ginnie/2013/GNMA-2013-168
+- agency/cmo/ginnie/2017/GNMA-2017-005
+- agency/cmo/ginnie/2017/GNMA-2017-032
+- agency/cmo/ginnie/2017/GNMA-2017-056
+- agency/cmo/ginnie/2017/GNMA-2017-095
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2017July24-116.pdf
@@ -18,8 +27,8 @@ sources:
   pages: 246
 model:
   file: run.json
-  sha256: ba476a7183ef49f21d3439eb1bf0cc022fc70dc99795e9a388a2a9e2d007ccdd
-  builder_version: harmony-4b6c6cfe7
+  sha256: 88fc4fdbec93b6f81a2308e808a104cef6918448ff2ff5cfa22ebb6ab742c5b0
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +36,32 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 239/410
+- version: 2
+  date: 2027-01-01
+  change: 'Groups 3, 4, 7, 8, skipped before, run on the held deals'' own model: GNMA 2004-028 and GNMA
+    2005-066 and GNMA 2013-147 and GNMA 2013-168 and GNMA 2017-005 and GNMA 2017-032 and GNMA 2017-056
+    and GNMA 2017-095.'
+  tieout: 306/410
+- version: 3
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2013-147, which it holds.
+  tieout: 306/410
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: AF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: BF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +71,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 410
-    tie: 239
+    tie: 306
     break: 0
-    not_run: 171
+    not_run: 104
   breaks: []
