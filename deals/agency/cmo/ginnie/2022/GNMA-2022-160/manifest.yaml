@@ -11,6 +11,18 @@ classification:
 offering:
   type: agency
   closing_date: 2022-09-30
+underlying:
+- agency/cmo/ginnie/2015/GNMA-2015-162
+- agency/cmo/ginnie/2017/GNMA-2017-004
+- agency/cmo/ginnie/2017/GNMA-2017-010
+- agency/cmo/ginnie/2017/GNMA-2017-014
+- agency/cmo/ginnie/2017/GNMA-2017-164
+- agency/cmo/ginnie/2021/GNMA-2021-067
+- agency/cmo/ginnie/2021/GNMA-2021-131
+- agency/cmo/ginnie/2021/GNMA-2021-152
+- agency/cmo/ginnie/2022/GNMA-2022-025
+- agency/cmo/ginnie/2022/GNMA-2022-031
+- agency/cmo/ginnie/2022/GNMA-2022-061
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022Sep26-160.pdf
@@ -18,8 +30,8 @@ sources:
   pages: 48
 model:
   file: run.json
-  sha256: 378474d0115a93458de7a351cdeb59eddc00a3b70025366395256df22c72eef6
-  builder_version: harmony-d47dbc4fb
+  sha256: 1302d70417771284bfb9cf57db5f567ce239eb48874f6d5722df1ce04b333ed6
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +39,26 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 183/233
+- version: 2
+  date: 2027-01-01
+  change: rebuilt on the newer versions of the deals it holds (r527)
+  tieout: 208/233
+notes:
+- class: PF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: NF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: QF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: QA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +68,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 233
-    tie: 183
+    tie: 208
     break: 0
-    not_run: 50
+    not_run: 25
   breaks: []

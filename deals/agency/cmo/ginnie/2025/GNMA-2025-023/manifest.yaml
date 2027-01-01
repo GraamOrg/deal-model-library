@@ -13,6 +13,7 @@ offering:
   closing_date: 2025-02-28
 underlying:
 - agency/cmo/ginnie/2021/GNMA-2021-058
+- agency/cmo/ginnie/2021/GNMA-2021-067
 - agency/cmo/ginnie/2021/GNMA-2021-077
 - agency/cmo/ginnie/2021/GNMA-2021-122
 sources:
@@ -22,8 +23,8 @@ sources:
   pages: 45
 model:
   file: run.json
-  sha256: ea4de035b1ccad545d0b906744214c4af347d2b816eca3f2e2955694eec82acf
-  builder_version: harmony-9e8eb518e
+  sha256: fd5ef316037d06b07839b408f6f0b785e0fa3e6656c2ed6a48d868c570ae1c7b
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -48,11 +49,22 @@ history:
   date: 2027-01-01
   change: Tied again on the new model of GNMA-2021-058 and GNMA-2021-077, which it holds.
   tieout: 269/358
+- version: 6
+  date: 2027-01-01
+  change: rebuilt on the newer models of the deals it holds
+  tieout: 311/358
+- version: 7
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2021-058 and GNMA-2021-077, which it holds.
+  tieout: 311/358
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: KF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: GF
@@ -70,12 +82,15 @@ notes:
 - class: FJ
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: FK
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: FG
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -85,7 +100,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 358
-    tie: 269
+    tie: 311
     break: 0
-    not_run: 89
+    not_run: 47
   breaks: []

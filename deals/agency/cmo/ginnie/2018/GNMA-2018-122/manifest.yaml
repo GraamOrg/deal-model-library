@@ -12,7 +12,17 @@ offering:
   type: agency
   closing_date: 2018-09-28
 underlying:
+- agency/cmo/ginnie/2010/GNMA-2010-060
+- agency/cmo/ginnie/2010/GNMA-2010-089
+- agency/cmo/ginnie/2011/GNMA-2011-032
+- agency/cmo/ginnie/2011/GNMA-2011-036
+- agency/cmo/ginnie/2012/GNMA-2012-126
+- agency/cmo/ginnie/2013/GNMA-2013-008
+- agency/cmo/ginnie/2013/GNMA-2013-037
+- agency/cmo/ginnie/2013/GNMA-2013-071
+- agency/cmo/ginnie/2013/GNMA-2013-148
 - agency/cmo/ginnie/2016/GNMA-2016-136
+- agency/cmo/ginnie/2018/GNMA-2018-029
 - agency/cmo/ginnie/2018/GNMA-2018-104
 sources:
 - kind: offering-circular-supplement
@@ -21,8 +31,8 @@ sources:
   pages: 56
 model:
   file: run.json
-  sha256: e4b294985e80aaabfbb5d75a041a06c4c5f69207a23d5596b221c31661979c0e
-  builder_version: harmony-9e8eb518e
+  sha256: c543b6da0b4847eeb1fee83362a8d4daa8f34017fdca5d6ced42b493afa1216a
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -42,7 +52,14 @@ history:
   date: 2027-01-01
   change: Tied again on the new model of GNMA-2018-104, which it holds.
   tieout: 308/459
+- version: 5
+  date: 2027-01-01
+  change: rebuilt with Ginnie Mae balances looked up or worked out since
+  tieout: 375/459
 notes:
+- class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: EF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
@@ -69,7 +86,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -79,7 +96,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 459
-    tie: 308
+    tie: 375
     break: 0
-    not_run: 151
+    not_run: 84
   breaks: []

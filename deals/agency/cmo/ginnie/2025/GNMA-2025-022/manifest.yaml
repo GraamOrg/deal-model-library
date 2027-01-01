@@ -11,6 +11,12 @@ classification:
 offering:
   type: agency
   closing_date: 2025-02-28
+underlying:
+- agency/cmo/ginnie/2014/GNMA-2014-152
+- agency/cmo/ginnie/2020/GNMA-2020-085
+- agency/cmo/ginnie/2020/GNMA-2020-095
+- agency/cmo/ginnie/2020/GNMA-2020-122
+- agency/cmo/ginnie/2024/GNMA-2024-130
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Feb24-022.pdf
@@ -18,8 +24,8 @@ sources:
   pages: 61
 model:
   file: run.json
-  sha256: ce71977e11f8aa08ea9c44889d0456ae473792a38471d058d7524eb71a909bc4
-  builder_version: harmony-af8ca647f
+  sha256: 1f8a512aa6af9b530ff6b3563eb493562092eedf4bc4d22f1b248b3fa1806623
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +33,14 @@ history:
   date: 2026-12-24
   change: Initial model.
   tieout: 582/601
+- version: 2
+  date: 2027-01-01
+  change: rebuilt with Ginnie Mae balances looked up or worked out since
+  tieout: 601/601
+- version: 3
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2020-122 and GNMA-2024-130, which it holds.
+  tieout: 601/601
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -78,7 +92,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -88,7 +102,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 601
-    tie: 582
+    tie: 601
     break: 0
-    not_run: 19
+    not_run: 0
   breaks: []

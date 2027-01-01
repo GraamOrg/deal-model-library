@@ -13,7 +13,13 @@ offering:
   closing_date: 2024-07-30
 underlying:
 - agency/cmo/ginnie/2019/GNMA-2019-090
+- agency/cmo/ginnie/2021/GNMA-2021-058
+- agency/cmo/ginnie/2021/GNMA-2021-098
+- agency/cmo/ginnie/2021/GNMA-2021-122
+- agency/cmo/ginnie/2022/GNMA-2022-036
 - agency/cmo/ginnie/2022/GNMA-2022-101
+- agency/cmo/ginnie/2022/GNMA-2022-189
+- agency/cmo/ginnie/2022/GNMA-2022-206
 - agency/cmo/ginnie/2022/GNMA-2022-209
 - agency/cmo/ginnie/2024/GNMA-2024-001
 sources:
@@ -23,8 +29,8 @@ sources:
   pages: 36
 model:
   file: run.json
-  sha256: 840ec66974dcf07dc7a7f24a8999e18853e3f1455f083fcbe5fc86c3b9573aec
-  builder_version: harmony-9e8eb518e
+  sha256: 210d16a7e31ba85600197012a2a3cb9121deed0f6feabae2b7257d0f973c7ebe
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -41,6 +47,16 @@ history:
   date: 2026-12-30
   change: Tied again on the new model of GNMA-2024-001, which it holds.
   tieout: 84/136
+- version: 4
+  date: 2027-01-01
+  change: 'Groups 3, 4, 5, 6, 7, skipped before, run on the held deals'' own model: GNMA 2019-090 and
+    GNMA 2021-058 and GNMA 2021-098 and GNMA 2021-122 and GNMA 2022-036 and GNMA 2022-101 and GNMA 2022-189
+    and GNMA 2022-206 and GNMA 2022-209 and GNMA 2024-001.'
+  tieout: 119/136
+- version: 5
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2021-058, which it holds.
+  tieout: 119/136
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -56,7 +72,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -66,7 +82,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 136
-    tie: 84
+    tie: 119
     break: 0
-    not_run: 52
+    not_run: 17
   breaks: []

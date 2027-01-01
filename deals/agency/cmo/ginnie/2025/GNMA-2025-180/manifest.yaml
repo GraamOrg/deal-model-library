@@ -13,10 +13,16 @@ offering:
   closing_date: 2025-10-30
 underlying:
 - agency/cmo/ginnie/2020/GNMA-2020-015
+- agency/cmo/ginnie/2020/GNMA-2020-065
 - agency/cmo/ginnie/2020/GNMA-2020-133
+- agency/cmo/ginnie/2020/GNMA-2020-148
 - agency/cmo/ginnie/2020/GNMA-2020-173
 - agency/cmo/ginnie/2021/GNMA-2021-041
+- agency/cmo/ginnie/2021/GNMA-2021-049
+- agency/cmo/ginnie/2021/GNMA-2021-057
+- agency/cmo/ginnie/2021/GNMA-2021-091
 - agency/cmo/ginnie/2021/GNMA-2021-122
+- agency/cmo/ginnie/2021/GNMA-2021-130
 - agency/cmo/ginnie/2021/GNMA-2021-160
 - agency/cmo/ginnie/2025/GNMA-2025-134
 - agency/cmo/ginnie/2025/GNMA-2025-152
@@ -27,8 +33,8 @@ sources:
   pages: 48
 model:
   file: run.json
-  sha256: a85be3e3589137a6a779f125e3bd02466fc7d1ac50c3193020419fd93784aa7c
-  builder_version: harmony-9e8eb518e
+  sha256: dabdc317e01bda6a59b6e60ffa81220b06948a486cd19e8472e5ac3e7c696ecd
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -50,13 +56,24 @@ history:
   date: 2027-01-01
   change: Tied again on the new model of GNMA-2021-160, which it holds.
   tieout: 212/242
+- version: 5
+  date: 2027-01-01
+  change: 'Groups 3, 5, 6, 7, 8, skipped before, run on the held deals'' own model: GNMA 2020-015 and
+    GNMA 2020-065 and GNMA 2020-133 and GNMA 2020-148 and GNMA 2020-173 and GNMA 2021-041 and GNMA 2021-049
+    and GNMA 2021-057 and GNMA 2021-091 and GNMA 2021-122 and GNMA 2021-130 and GNMA 2021-160 and GNMA
+    2025-134 and GNMA 2025-152.'
+  tieout: 242/242
+- version: 6
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2021-160, which it holds.
+  tieout: 242/242
 notes:
 - class: EF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -66,7 +83,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 242
-    tie: 212
+    tie: 242
     break: 0
-    not_run: 30
+    not_run: 0
   breaks: []
