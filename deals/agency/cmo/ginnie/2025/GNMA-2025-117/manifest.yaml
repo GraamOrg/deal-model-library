@@ -13,6 +13,7 @@ offering:
   closing_date: 2025-07-30
 underlying:
 - agency/cmo/ginnie/2024/GNMA-2024-083
+- agency/cmo/ginnie/2025/GNMA-2025-009
 - agency/cmo/ginnie/2025/GNMA-2025-050
 - agency/cmo/ginnie/2025/GNMA-2025-066
 sources:
@@ -22,8 +23,8 @@ sources:
   pages: 39
 model:
   file: run.json
-  sha256: 549259906d919b275a9b789a741edcdd1b66f3cedc9200179364cdf2edde4de8
-  builder_version: harmony-9e8eb518e
+  sha256: 2dd5bdbae8c452f1ef0e47fc5b940aa50081d4eb911b3cdcbf087810f7701d2c
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -36,6 +37,11 @@ history:
   change: 'Groups 3, 6, skipped before, run on the held deals'' own model: GNMA 2024-083 and GNMA 2025-050
     and GNMA 2025-066.'
   tieout: 433/453
+- version: 3
+  date: 2026-12-31
+  change: 'Groups 3, 6, 4B, skipped before, run on the held deals'' own model: GNMA 2024-083 and GNMA
+    2025-009 and GNMA 2025-050 and GNMA 2025-066.'
+  tieout: 438/453
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -63,7 +69,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -73,7 +79,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 453
-    tie: 433
+    tie: 438
     break: 0
-    not_run: 20
+    not_run: 15
   breaks: []

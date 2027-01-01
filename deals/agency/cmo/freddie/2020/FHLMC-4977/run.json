@@ -13,27 +13,27 @@
  "graamflowsRun": 1,
  "pricing": {
   "AD": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2020-04-25"
   },
   "IO": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": true,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2020-04-25"
   },
   "KA": {
-   "addAccrued": false,
+   "addAccrued": true,
    "compounding": "SemiAnnual",
    "dayCount": "30/360 SIA",
    "isIo": false,
-   "payDelay": 0,
+   "payDelay": 24,
    "startAccrualPeriod": "2020-04-25"
   }
  },
@@ -162,6 +162,12 @@
     "IO": 7.7,
     "KA": 7.7
    },
+   "expectedYield": {
+    "IO": {
+     "price": 12.0,
+     "yield": 27.9
+    }
+   },
    "name": "walToMaturity 100 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -228,6 +234,12 @@
     "AD": 5.5,
     "IO": 5.5,
     "KA": 5.5
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 12.0,
+     "yield": 20.7
+    }
    },
    "name": "walToMaturity 200 PSA",
    "prepaymentType": "PSA",
@@ -296,6 +308,12 @@
     "IO": 4.1,
     "KA": 4.1
    },
+   "expectedYield": {
+    "IO": {
+     "price": 12.0,
+     "yield": 13.3
+    }
+   },
    "name": "walToMaturity 300 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -363,6 +381,12 @@
     "IO": 3.2,
     "KA": 3.2
    },
+   "expectedYield": {
+    "IO": {
+     "price": 12.0,
+     "yield": 5.5
+    }
+   },
    "name": "walToMaturity 400 PSA",
    "prepaymentType": "PSA",
    "referenceWal": {
@@ -372,6 +396,74 @@
    },
    "speed": 400.0,
    "waterfall": {}
+  },
+  {
+   "basis": "walToMaturity",
+   "calcCollateral": {
+    "assets": [
+     {
+      "_securityGroup": "1",
+      "assetId": "GROUP-1A",
+      "assetName": "GROUP-1A",
+      "currentBalance": 73863943.0,
+      "currentInterestRate": 5.024,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1A",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 350,
+      "originalBalance": 89634853.91637944,
+      "originalDate": "2011-02-01",
+      "originalInterestRate": 5.024,
+      "remainingTerm": 240,
+      "serviceFee": 0.524
+     },
+     {
+      "_securityGroup": "1",
+      "assetId": "GROUP-1B",
+      "assetName": "GROUP-1B",
+      "currentBalance": 142424631.0,
+      "currentInterestRate": 4.986,
+      "dayCount": "30/360",
+      "forbearanceAmt": 0,
+      "groupNum": "1B",
+      "interestRateType": "FRM",
+      "ioTerm": 0,
+      "isIo": false,
+      "originalAmortizationTerm": 343,
+      "originalBalance": 174029414.33851242,
+      "originalDate": "2011-03-01",
+      "originalInterestRate": 4.986,
+      "remainingTerm": 234,
+      "serviceFee": 0.486
+     }
+    ],
+    "assumptions": {
+     "advancing": 0.0,
+     "cdr": 0.0,
+     "cpr": 469.0,
+     "delinquency": 0.0,
+     "prepaymentType": "PSA",
+     "severity": 0.0
+    }
+   },
+   "expectedYield": {
+    "IO": {
+     "price": 12.0,
+     "yield": 0.0
+    }
+   },
+   "name": "walToMaturity 469 PSA",
+   "prepaymentType": "PSA",
+   "referenceWal": {
+    "AD": 2.7416652846093332,
+    "IO": 2.732776217337122,
+    "KA": 2.7281661891860325
+   },
+   "speed": 469.0,
+   "waterfall": {}
   }
  ],
  "walDiffDecimals": 3,
@@ -380,8 +472,7 @@
  "waterfall": {
   "deal": {
    "assemblyDisclosures": [
-    "Agency CMO: classes are paid on day 25 of each month from 2020-05-25; the Accrual Period was not read (a GSE supplement: its Accrual Periods are not read here), so the first one runs from closing",
-    "Agency CMO: Group 1: its classes accrue from closing (2020-04-30), 25 of the first Accrual Period's 30 days to 2020-05-25; the Trust Assets pay a full month, so 135,180.36 of their first-month interest (216,288,574 at their certificate rates for 5 days) is paid to no class",
+    "Agency CMO: classes are paid on day 25 of each month from 2020-05-25; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: from 2020-04-01, paid 24 days after the period ends)",
     "Agency CMO: Class R is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
     "Agency CMO: Group 1's principal follows its Allocation of Principal (page 4)",
@@ -443,6 +534,7 @@
     }
    },
    "firstPaymentDate": "2020-05-25",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -509,11 +601,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2020-05-25",
+     "firstSettleDate": "2020-04-01",
      "fixedCoupon": 2.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 73863943.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 0,
      "trancheName": "AD",
      "trancheType": "Offered"
@@ -537,12 +631,14 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2020-05-25",
+     "firstSettleDate": "2020-04-01",
      "fixedCoupon": 4.5,
      "groupNum": "1",
      "kind": "io_strip",
      "notionalReference": "GROUP_1",
      "originalBalance": 120160318.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 1,
      "trancheName": "IO",
      "trancheType": "Offered"
@@ -565,11 +661,13 @@
      "couponType": "Fixed",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2020-05-25",
+     "firstSettleDate": "2020-04-01",
      "fixedCoupon": 2.0,
      "groupNum": "1",
      "kind": "funded_note",
      "originalBalance": 142424631.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 2,
      "trancheName": "KA",
      "trancheType": "Offered"
@@ -596,11 +694,13 @@
      "couponType": "None",
      "dayCount": "30/360 SIA",
      "firstPayDate": "2020-05-25",
+     "firstSettleDate": "2020-04-01",
      "fixedCoupon": 0.0,
      "groupNum": "1",
      "kind": "residual",
      "originalBalance": 0.0,
      "payDay": 25,
+     "payDelay": 24,
      "subordinationOrder": 3,
      "trancheName": "R",
      "trancheType": "Offered"
@@ -741,7 +841,8 @@
      100.0,
      200.0,
      300.0,
-     400.0
+     400.0,
+     469.0
     ],
     "assumptions": {
      "prepayConvention": "PSA",
@@ -775,10 +876,19 @@
        7.8,
        5.5,
        4.1,
-       3.2
+       3.2,
+       null
       ]
      },
      {
+      "priceToMaturity": [
+       null,
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0
+      ],
       "trancheName": "IO",
       "walToCall": [],
       "walToMaturity": [
@@ -786,7 +896,16 @@
        7.7,
        5.5,
        4.1,
-       3.2
+       3.2,
+       null
+      ],
+      "yieldToMaturity": [
+       null,
+       27.9,
+       20.7,
+       13.3,
+       5.5,
+       0.0
       ]
      },
      {
@@ -797,7 +916,8 @@
        7.7,
        5.5,
        4.1,
-       3.2
+       3.2,
+       null
       ]
      }
     ]

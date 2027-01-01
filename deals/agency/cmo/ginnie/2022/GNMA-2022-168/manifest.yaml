@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2022-09-30
+underlying:
+- agency/cmo/ginnie/2022/GNMA-2022-126
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022Sep26-168.pdf
@@ -18,8 +20,8 @@ sources:
   pages: 57
 model:
   file: run.json
-  sha256: 1fe4b7d3df63b2047b664c2cdfbcbb1b112e795abdbd92dda7f1bc972180a823
-  builder_version: harmony-73f82a56a
+  sha256: ef8218f9e3e8cbf218c677d4983b171f61b3b5097b33fa9774e363d15ca8fe6b
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +29,10 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 237/691
+- version: 2
+  date: 2026-12-31
+  change: 'Group 3, skipped before, runs on the held deal''s own model: GNMA 2022-126.'
+  tieout: 256/691
 notes:
 - class: FE
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -42,7 +48,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -52,7 +58,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 691
-    tie: 237
+    tie: 256
     break: 0
-    not_run: 454
+    not_run: 435
   breaks: []
