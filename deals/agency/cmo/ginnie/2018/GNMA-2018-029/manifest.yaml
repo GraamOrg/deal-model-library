@@ -14,8 +14,17 @@ offering:
 underlying:
 - agency/cmo/ginnie/2012/GNMA-2012-126
 - agency/cmo/ginnie/2013/GNMA-2013-071
+- agency/cmo/ginnie/2013/GNMA-2013-172
 - agency/cmo/ginnie/2014/GNMA-2014-019
+- agency/cmo/ginnie/2014/GNMA-2014-116
+- agency/cmo/ginnie/2014/GNMA-2014-128
+- agency/cmo/ginnie/2014/GNMA-2014-161
+- agency/cmo/ginnie/2014/GNMA-2014-184
+- agency/cmo/ginnie/2015/GNMA-2015-013
 - agency/cmo/ginnie/2017/GNMA-2017-019
+- agency/cmo/ginnie/2017/GNMA-2017-066
+- agency/cmo/ginnie/2017/GNMA-2017-155
+- agency/cmo/ginnie/2017/GNMA-2017-179
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2018Feb22-029.pdf
@@ -23,7 +32,7 @@ sources:
   pages: 64
 model:
   file: run.json
-  sha256: 98f99672706976834c2253b65375cf08cf5d6587caa5d0aa43ec8d8a7bff1ce4
+  sha256: 7585ebde5f7544081eaa8742ea32f324401ecb2c19744b099dc0ce1383365690
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -37,13 +46,21 @@ history:
   change: 'Groups 2, 3, skipped before, run on the held deals'' own model: GNMA 2012-126 and GNMA 2013-071
     and GNMA 2014-019 and GNMA 2017-019.'
   tieout: 316/716
+- version: 3
+  date: 2027-01-01
+  change: rebuilt on the newer versions of the deals it holds (r528)
+  tieout: 326/716
+- version: 4
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2013-172 and GNMA-2017-155, which it holds.
+  tieout: 326/716
 notes:
 - class: WF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -53,7 +70,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 716
-    tie: 316
+    tie: 326
     break: 0
-    not_run: 400
+    not_run: 390
   breaks: []

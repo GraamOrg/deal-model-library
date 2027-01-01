@@ -16,6 +16,8 @@ underlying:
 - agency/cmo/ginnie/2005/GNMA-2005-055
 - agency/cmo/ginnie/2013/GNMA-2013-042
 - agency/cmo/ginnie/2013/GNMA-2013-116
+- agency/cmo/ginnie/2014/GNMA-2014-181
+- agency/cmo/ginnie/2015/GNMA-2015-066
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2015Nov23-168.pdf
@@ -23,7 +25,7 @@ sources:
   pages: 162
 model:
   file: run.json
-  sha256: 5fc9a2890d06cd48a5826518d8d0dd745758f680bdf9dabd364018874a5edb98
+  sha256: 8ca7d377cad939d75c8454904714bd0521d9b86e42b5f06526ba513fa99f1ac0
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -45,6 +47,10 @@ history:
   change: 'Groups 6, 7, 8, 10, 11, skipped before, run on the held deals'' own model: GNMA 2003-012 and
     GNMA 2005-055 and GNMA 2013-042 and GNMA 2013-116.'
   tieout: 310/372
+- version: 5
+  date: 2027-01-01
+  change: rebuilt with Ginnie Mae balances looked up or worked out since
+  tieout: 320/372
 notes:
 - class: NF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -54,7 +60,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-31
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -64,7 +70,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 372
-    tie: 310
+    tie: 320
     break: 0
-    not_run: 62
+    not_run: 52
   breaks: []

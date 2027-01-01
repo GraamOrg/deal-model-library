@@ -19,6 +19,8 @@ underlying:
 - agency/cmo/ginnie/2015/GNMA-2015-161
 - agency/cmo/ginnie/2015/GNMA-2015-168
 - agency/cmo/ginnie/2020/GNMA-2020-007
+- agency/cmo/ginnie/2023/GNMA-2023-065
+- agency/cmo/ginnie/2023/GNMA-2023-089
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2023Jul24-102.pdf
@@ -26,7 +28,7 @@ sources:
   pages: 50
 model:
   file: run.json
-  sha256: 8ca572668750f95873bdc1725d5b4648c988f24ab01c98f08d5b12213e9dc761
+  sha256: 1ffe0eef8b8eb483076f74905198873dbb1bc77a93731b2b935481c18d9d59b2
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -44,6 +46,10 @@ history:
   change: 'Group 8, skipped before, runs on the held deals'' own model: GNMA 2012-008 and GNMA 2012-050
     and GNMA 2013-024 and GNMA 2015-079 and GNMA 2015-161 and GNMA 2015-168 and GNMA 2020-007.'
   tieout: 472/512
+- version: 4
+  date: 2027-01-01
+  change: rebuilt with Ginnie Mae balances looked up or worked out since
+  tieout: 502/512
 notes:
 - class: FB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -81,7 +87,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 512
-    tie: 472
+    tie: 502
     break: 0
-    not_run: 40
+    not_run: 10
   breaks: []

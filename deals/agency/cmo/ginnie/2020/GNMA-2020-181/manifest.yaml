@@ -16,6 +16,7 @@ underlying:
 - agency/cmo/ginnie/2016/GNMA-2016-077
 - agency/cmo/ginnie/2019/GNMA-2019-035
 - agency/cmo/ginnie/2019/GNMA-2019-074
+- agency/cmo/ginnie/2019/GNMA-2019-136
 - agency/cmo/ginnie/2020/GNMA-2020-079
 sources:
 - kind: offering-circular-supplement
@@ -24,7 +25,7 @@ sources:
   pages: 59
 model:
   file: run.json
-  sha256: 08abe45eba43b833425901a8d4e3dd33924d65a90b82b2f776f4e17814f77946
+  sha256: a527343a420425c73959cd710ab42ff5265eb63719df95d30f7db9f6a3b645c7
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -38,8 +39,15 @@ history:
   change: 'Groups 1, 5, 13, skipped before, run on the held deals'' own model: GNMA 2016-069 and GNMA
     2016-077 and GNMA 2019-035 and GNMA 2019-074 and GNMA 2020-079.'
   tieout: 445/463
+- version: 3
+  date: 2027-01-01
+  change: rebuilt on the newer models of the deals it holds
+  tieout: 463/463
 notes:
 - class: GF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: UF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: EF
@@ -50,7 +58,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-31
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -60,7 +68,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 463
-    tie: 445
+    tie: 463
     break: 0
-    not_run: 18
+    not_run: 0
   breaks: []

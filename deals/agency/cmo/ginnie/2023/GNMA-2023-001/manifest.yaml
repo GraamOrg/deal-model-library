@@ -12,8 +12,18 @@ offering:
   type: agency
   closing_date: 2023-01-30
 underlying:
+- agency/cmo/ginnie/2012/GNMA-2012-003
+- agency/cmo/ginnie/2012/GNMA-2012-024
+- agency/cmo/ginnie/2012/GNMA-2012-031
+- agency/cmo/ginnie/2012/GNMA-2012-032
+- agency/cmo/ginnie/2012/GNMA-2012-043
+- agency/cmo/ginnie/2012/GNMA-2012-048
+- agency/cmo/ginnie/2012/GNMA-2012-073
+- agency/cmo/ginnie/2013/GNMA-2013-090
+- agency/cmo/ginnie/2013/GNMA-2013-106
 - agency/cmo/ginnie/2017/GNMA-2017-073
 - agency/cmo/ginnie/2017/GNMA-2017-176
+- agency/cmo/ginnie/2019/GNMA-2019-136
 - agency/cmo/ginnie/2019/GNMA-2019-145
 - agency/cmo/ginnie/2020/GNMA-2020-005
 - agency/cmo/ginnie/2020/GNMA-2020-062
@@ -25,8 +35,8 @@ sources:
   pages: 86
 model:
   file: run.json
-  sha256: 4bbf2cd418074418cbd5c17a04fb621263f900cefad78cdd503bf31d3c9737b9
-  builder_version: harmony-9e8eb518e
+  sha256: 8e391b1c429a33204bed6e89422402309971a4b31550723f69a5d469437174dc
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -46,6 +56,14 @@ history:
   date: 2027-01-01
   change: Tied again on the new model of GNMA-2022-006, which it holds.
   tieout: 989/1084
+- version: 5
+  date: 2027-01-01
+  change: groups filled with balances worked out between Ginnie files (r529)
+  tieout: 1034/1084
+- version: 6
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2022-006, which it holds.
+  tieout: 1034/1084
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -196,7 +214,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -206,7 +224,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 1084
-    tie: 989
+    tie: 1034
     break: 0
-    not_run: 95
+    not_run: 50
   breaks: []

@@ -11,6 +11,13 @@ classification:
 offering:
   type: agency
   closing_date: 2013-08-29
+underlying:
+- agency/cmo/ginnie/2009/GNMA-2009-121
+- agency/cmo/ginnie/2010/GNMA-2010-056
+- agency/cmo/ginnie/2010/GNMA-2010-057
+- agency/cmo/ginnie/2010/GNMA-2010-076
+- agency/cmo/ginnie/2010/GNMA-2010-081
+- agency/cmo/ginnie/2010/GNMA-2010-085
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2013Aug22-124.pdf.pdf
@@ -18,8 +25,8 @@ sources:
   pages: 379
 model:
   file: run.json
-  sha256: 1e0b78a2f33dab3afd214ae29c01cccc07fcf43161c7f630bd00eeb949d00d3b
-  builder_version: harmony-af8ca647f
+  sha256: 9a6c57cbd50501e52650913629757da30b7e63dc404f4697169253c6166c1bdc
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,11 +34,19 @@ history:
   date: 2026-12-24
   change: Initial model.
   tieout: 230/433
+- version: 2
+  date: 2026-12-31
+  change: 'Group 4, skipped before, runs on the held deals'' own model: GNMA 2009-121 and GNMA 2010-056
+    and GNMA 2010-057 and GNMA 2010-076 and GNMA 2010-081 and GNMA 2010-085.'
+  tieout: 303/433
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: EF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: CF
@@ -54,7 +69,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -64,7 +79,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 433
-    tie: 230
+    tie: 303
     break: 0
-    not_run: 203
+    not_run: 130
   breaks: []

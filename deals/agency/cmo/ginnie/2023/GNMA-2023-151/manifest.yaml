@@ -11,6 +11,23 @@ classification:
 offering:
   type: agency
   closing_date: 2023-10-30
+underlying:
+- agency/cmo/ginnie/2009/GNMA-2009-106
+- agency/cmo/ginnie/2010/GNMA-2010-098
+- agency/cmo/ginnie/2010/GNMA-2010-103
+- agency/cmo/ginnie/2010/GNMA-2010-113
+- agency/cmo/ginnie/2016/GNMA-2016-108
+- agency/cmo/ginnie/2018/GNMA-2018-021
+- agency/cmo/ginnie/2020/GNMA-2020-016
+- agency/cmo/ginnie/2020/GNMA-2020-034
+- agency/cmo/ginnie/2020/GNMA-2020-046
+- agency/cmo/ginnie/2020/GNMA-2020-062
+- agency/cmo/ginnie/2020/GNMA-2020-095
+- agency/cmo/ginnie/2020/GNMA-2020-123
+- agency/cmo/ginnie/2020/GNMA-2020-129
+- agency/cmo/ginnie/2020/GNMA-2020-188
+- agency/cmo/ginnie/2021/GNMA-2021-206
+- agency/cmo/ginnie/2022/GNMA-2022-051
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2023Oct24-151.pdf
@@ -18,8 +35,8 @@ sources:
   pages: 51
 model:
   file: run.json
-  sha256: 2e4f9821c12ea3238cf2d133ea7f2db25557c956653055697067e784dc7266ee
-  builder_version: harmony-fc24b411b
+  sha256: 38f0314a515b8e386b4f8c257484a62abd4c5989add08eb12d0397b94f7e80b0
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -31,6 +48,14 @@ history:
   date: 2026-12-26
   change: Rebuilt with the current reader, which changes the model; the same 367 published figures tie.
   tieout: 367/431
+- version: 3
+  date: 2027-01-01
+  change: rebuilt on the newer models of the deals it holds
+  tieout: 401/431
+- version: 4
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2020-034 and GNMA-2020-188, which it holds.
+  tieout: 401/431
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -55,7 +80,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -65,7 +90,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 431
-    tie: 367
+    tie: 401
     break: 0
-    not_run: 64
+    not_run: 30
   breaks: []
