@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2013-10-30
+underlying:
+- agency/cmo/ginnie/2013/GNMA-2013-023
+- agency/cmo/ginnie/2013/GNMA-2013-082
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2013Oct23-144.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 286
 model:
   file: run.json
-  sha256: 18f46d8fe08d0237dfcd9e479b6594e77ab3e74114fa95ed56dc3d5e999a3387
-  builder_version: harmony-0b5e325cf
+  sha256: 76086ddd51acb5c70f51e5596fe5277c81f29fdf71fff94fea58c2d1a87e7515
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +30,33 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 383/1377
+- version: 2
+  date: 2026-12-31
+  change: 'Groups 2, 8, 12, 16, skipped before, run on the held deals'' own model: GNMA 2013-023 and GNMA
+    2013-082.'
+  tieout: 695/1377
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FN
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: HF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FP
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: UF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FJ
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +66,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 1377
-    tie: 383
+    tie: 695
     break: 0
-    not_run: 994
+    not_run: 682
   breaks: []

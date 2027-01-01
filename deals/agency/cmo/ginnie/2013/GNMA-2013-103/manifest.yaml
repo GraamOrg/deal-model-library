@@ -12,6 +12,10 @@ offering:
   type: agency
   closing_date: 2013-07-30
 underlying:
+- agency/cmo/ginnie/2013/GNMA-2013-003
+- agency/cmo/ginnie/2013/GNMA-2013-022
+- agency/cmo/ginnie/2013/GNMA-2013-039
+- agency/cmo/ginnie/2013/GNMA-2013-087
 - agency/cmo/ginnie/2013/GNMA-2013-090
 sources:
 - kind: offering-circular-supplement
@@ -20,8 +24,8 @@ sources:
   pages: 73
 model:
   file: run.json
-  sha256: ae0aea3e09ba063c3d53656680f7ec25a7144b08f7db414ce2132202b3863ec0
-  builder_version: harmony-9e8eb518e
+  sha256: 6943544d78f1f054393564e1a4e0cdf8322fe4d67756a2198caec1b8fb4ff51b
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -33,6 +37,11 @@ history:
   date: 2026-12-30
   change: 'Group 3, skipped before, runs on the held deal''s own model: GNMA 2013-090.'
   tieout: 273/283
+- version: 3
+  date: 2026-12-31
+  change: 'Groups 3, 4, skipped before, run on the held deals'' own model: GNMA 2013-003 and GNMA 2013-022
+    and GNMA 2013-039 and GNMA 2013-087 and GNMA 2013-090.'
+  tieout: 283/283
 notes:
 - class: AF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -42,7 +51,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -52,7 +61,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 283
-    tie: 273
+    tie: 283
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []

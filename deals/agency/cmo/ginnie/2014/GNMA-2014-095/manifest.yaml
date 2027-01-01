@@ -13,6 +13,7 @@ offering:
   closing_date: 2014-06-30
 underlying:
 - agency/cmo/ginnie/2009/GNMA-2009-121
+- agency/cmo/ginnie/2010/GNMA-2010-020
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2014Jun23-095.pdf
@@ -20,8 +21,8 @@ sources:
   pages: 164
 model:
   file: run.json
-  sha256: c7daf312dcca05706517fd7a737c0fa4b4dc16ed77b2f9bdf5786f82764c8914
-  builder_version: harmony-9e8eb518e
+  sha256: 4e09aeaa455a5e71b0159e3ec5fb811b8430f4b48a11e5557fd173cd380f9659
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -33,8 +34,21 @@ history:
   date: 2026-12-30
   change: 'Group 3, skipped before, runs on the held deal''s own model: GNMA 2009-121.'
   tieout: 434/868
+- version: 3
+  date: 2026-12-31
+  change: 'Groups 2, 3, skipped before, run on the held deals'' own model: GNMA 2009-121 and GNMA 2010-020.'
+  tieout: 868/868
 notes:
 - class: CF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: EF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: GF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: HF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: JF
@@ -46,9 +60,12 @@ notes:
 - class: LF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
+- class: YF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2026-12-31
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -58,7 +75,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 868
-    tie: 434
+    tie: 868
     break: 0
-    not_run: 434
+    not_run: 0
   breaks: []

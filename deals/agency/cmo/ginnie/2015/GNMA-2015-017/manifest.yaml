@@ -12,6 +12,7 @@ offering:
   type: agency
   closing_date: 2015-02-27
 underlying:
+- agency/cmo/ginnie/2005/GNMA-2005-025
 - agency/cmo/ginnie/2013/GNMA-2013-041
 - agency/cmo/ginnie/2013/GNMA-2013-069
 sources:
@@ -21,7 +22,7 @@ sources:
   pages: 101
 model:
   file: run.json
-  sha256: 963d7e4bb2c62fb324c6d9c75114551edd4194fe84a16f42ffad45723f53af12
+  sha256: 9f2111727fd94bedeb7ce88b068010cd1f4f7efc0d5757442f19037fe98e75b8
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -34,9 +35,14 @@ history:
   date: 2026-12-30
   change: 'Group 4, skipped before, runs on the held deals'' own model: GNMA 2013-041 and GNMA 2013-069.'
   tieout: 60/85
+- version: 3
+  date: 2027-01-01
+  change: 'Groups 3, 4, skipped before, run on the held deals'' own model: GNMA 2005-025 and GNMA 2013-041
+    and GNMA 2013-069.'
+  tieout: 75/85
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -46,7 +52,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 85
-    tie: 60
+    tie: 75
     break: 0
-    not_run: 25
+    not_run: 10
   breaks: []

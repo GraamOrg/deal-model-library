@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2024-10-30
+underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-055
+- agency/cmo/ginnie/2024/GNMA-2024-129
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2024Oct24-162.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 36
 model:
   file: run.json
-  sha256: b75851dc844aff8f1b5e9124e6b5a135b9a30ee6351576f34a6fe86e2a8d11a5
-  builder_version: harmony-d47dbc4fb
+  sha256: 24c5fe1d69de0c5d9a20f2d4e2a8a774ba45a014168f76ab7bc5416ae8062282
+  builder_version: harmony-9e8eb518e
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +30,32 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 221/245
+- version: 2
+  date: 2026-12-30
+  change: 'Group 3, skipped before, runs on the held deals'' own model: GNMA 2021-055 and GNMA 2024-129.'
+  tieout: 244/244
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FD
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FG
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FL
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: LF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
   as_of: 2026-12-30
@@ -38,8 +67,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 245
-    tie: 221
+    cells: 244
+    tie: 244
     break: 0
-    not_run: 24
+    not_run: 0
   breaks: []
