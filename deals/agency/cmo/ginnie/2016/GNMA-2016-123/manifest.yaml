@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2016-09-30
+underlying:
+- agency/cmo/ginnie/2016/GNMA-2016-054
+- agency/cmo/ginnie/2016/GNMA-2016-063
+- agency/cmo/ginnie/2016/GNMA-2016-103
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2016Sep23-123.PDF
@@ -18,8 +22,8 @@ sources:
   pages: 274
 model:
   file: run.json
-  sha256: 2967d2232cc8bdadfa003468dc64ddbafcab9cec7f3a8db18f1940578b21d0df
-  builder_version: harmony-681186144
+  sha256: 1f5762bee7bc7e3fdb66fa4f93dae11b9bffb4515042dfe38a5dcdbef21a881c
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +31,10 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 492/803
+- version: 2
+  date: 2027-01-01
+  change: rebuilt on the newer versions of the deals it holds (r527)
+  tieout: 520/803
 notes:
 - class: FG
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -36,7 +44,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -46,7 +54,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 803
-    tie: 492
+    tie: 520
     break: 0
-    not_run: 311
+    not_run: 283
   breaks: []

@@ -11,6 +11,14 @@ classification:
 offering:
   type: agency
   closing_date: 2015-02-27
+underlying:
+- agency/cmo/ginnie/2013/GNMA-2013-100
+- agency/cmo/ginnie/2013/GNMA-2013-172
+- agency/cmo/ginnie/2014/GNMA-2014-027
+- agency/cmo/ginnie/2014/GNMA-2014-038
+- agency/cmo/ginnie/2014/GNMA-2014-128
+- agency/cmo/ginnie/2014/GNMA-2014-144
+- agency/cmo/ginnie/2014/GNMA-2014-170
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2015Feb23-025.pdf
@@ -18,8 +26,8 @@ sources:
   pages: 90
 model:
   file: run.json
-  sha256: 36ef34a90e48d50dda7dcb70341d6e0e59a85f51c38b8faed61cec360772d97e
-  builder_version: harmony-0b5e325cf
+  sha256: e691b4f4ab4b31222a4343a0f6c53cf9ea1937a50dffe2ed1194cafb2baf3a71
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +35,14 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 24/34
+- version: 2
+  date: 2027-01-01
+  change: 'Group 3, skipped before, runs on the held deals'' own model: GNMA 2013-100 and GNMA 2013-172
+    and GNMA 2014-027 and GNMA 2014-038 and GNMA 2014-128 and GNMA 2014-144 and GNMA 2014-170.'
+  tieout: 289/289
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -38,8 +51,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 34
-    tie: 24
+    cells: 289
+    tie: 289
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []

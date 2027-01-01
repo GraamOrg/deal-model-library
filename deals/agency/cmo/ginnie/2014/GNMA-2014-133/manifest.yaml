@@ -11,6 +11,10 @@ classification:
 offering:
   type: agency
   closing_date: 2014-09-30
+underlying:
+- agency/cmo/ginnie/2013/GNMA-2013-117
+- agency/cmo/ginnie/2014/GNMA-2014-025
+- agency/cmo/ginnie/2014/GNMA-2014-090
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2014Sep23-133.pdf
@@ -18,8 +22,8 @@ sources:
   pages: 78
 model:
   file: run.json
-  sha256: b625971a8af4b643f7e77bbf766c04c20d3083e8ee5ee4f5adcbd8bb7a525547
-  builder_version: harmony-0b5e325cf
+  sha256: ac7323f70ab857f6551dc8860e95b5a24124503b26b760e77ab183e8cd9e6359
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +31,30 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 286/296
+- version: 2
+  date: 2027-01-01
+  change: 'Group 5, skipped before, runs on the held deals'' own model: GNMA 2013-117 and GNMA 2014-025
+    and GNMA 2014-090.'
+  tieout: 296/296
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FP
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: UF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: BF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: VF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +64,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 296
-    tie: 286
+    tie: 296
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []

@@ -11,6 +11,18 @@ classification:
 offering:
   type: agency
   closing_date: 2023-08-30
+underlying:
+- agency/cmo/ginnie/2015/GNMA-2015-151
+- agency/cmo/ginnie/2016/GNMA-2016-068
+- agency/cmo/ginnie/2017/GNMA-2017-045
+- agency/cmo/ginnie/2017/GNMA-2017-082
+- agency/cmo/ginnie/2017/GNMA-2017-095
+- agency/cmo/ginnie/2018/GNMA-2018-084
+- agency/cmo/ginnie/2019/GNMA-2019-086
+- agency/cmo/ginnie/2020/GNMA-2020-046
+- agency/cmo/ginnie/2020/GNMA-2020-063
+- agency/cmo/ginnie/2020/GNMA-2020-151
+- agency/cmo/ginnie/2021/GNMA-2021-023
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2023Aug24-123.pdf
@@ -18,8 +30,8 @@ sources:
   pages: 42
 model:
   file: run.json
-  sha256: 472e1832c66f68cf5ce84a5206e835ad0509ebacfd7dd9b4025a96e42e713b7a
-  builder_version: harmony-fc24b411b
+  sha256: bd1f8834710da0675388fd0d13da1a14be93c9cf816cc6649040d9d01a65717e
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -31,6 +43,16 @@ history:
   date: 2026-12-26
   change: Rebuilt with the current reader, which changes the model; the same 291 published figures tie.
   tieout: 291/519
+- version: 3
+  date: 2027-01-01
+  change: 'Groups 5, 6, skipped before, run on the held deals'' own model: GNMA 2015-151 and GNMA 2016-068
+    and GNMA 2017-045 and GNMA 2017-082 and GNMA 2017-095 and GNMA 2018-084 and GNMA 2019-086 and GNMA
+    2020-046 and GNMA 2020-063 and GNMA 2020-151 and GNMA 2021-023.'
+  tieout: 395/519
+- version: 4
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2020-063, which it holds.
+  tieout: 395/519
 notes:
 - class: MF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -55,7 +77,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -65,7 +87,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 519
-    tie: 291
+    tie: 395
     break: 0
-    not_run: 228
+    not_run: 124
   breaks: []
