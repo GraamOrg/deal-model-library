@@ -11,6 +11,13 @@ classification:
 offering:
   type: agency
   closing_date: 2018-09-28
+underlying:
+- agency/cmo/ginnie/2017/GNMA-2017-065
+- agency/cmo/ginnie/2017/GNMA-2017-098
+- agency/cmo/ginnie/2017/GNMA-2017-184
+- agency/cmo/ginnie/2018/GNMA-2018-008
+- agency/cmo/ginnie/2018/GNMA-2018-031
+- agency/cmo/ginnie/2018/GNMA-2018-055
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2018Sep21-120.pdf
@@ -18,8 +25,8 @@ sources:
   pages: 79
 model:
   file: run.json
-  sha256: 50e25715f01734a443b231c7ac6c13b0d7668d203d5163e37ab8834e610dc19e
-  builder_version: harmony-ccffcb457
+  sha256: 163cdaa57b623a22051a5a145606072ab4ee19f8253b439348e474a692fd9b58
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +34,42 @@ history:
   date: 2026-12-23
   change: Initial model.
   tieout: 588/644
+- version: 2
+  date: 2027-01-01
+  change: 'Group 10, skipped before, runs on the held deals'' own model: GNMA 2017-065 and GNMA 2017-098
+    and GNMA 2017-184 and GNMA 2018-008 and GNMA 2018-031 and GNMA 2018-055.'
+  tieout: 598/644
+notes:
+- class: DF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FH
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: GF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FJ
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: JF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: LF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FL
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: EF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FQ
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +79,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 644
-    tie: 588
+    tie: 598
     break: 0
-    not_run: 56
+    not_run: 46
   breaks: []
