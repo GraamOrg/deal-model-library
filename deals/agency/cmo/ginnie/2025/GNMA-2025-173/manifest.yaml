@@ -11,6 +11,45 @@ classification:
 offering:
   type: agency
   closing_date: 2025-10-30
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-036
+- agency/cmo/ginnie/2020/GNMA-2020-095
+- agency/cmo/ginnie/2020/GNMA-2020-112
+- agency/cmo/ginnie/2020/GNMA-2020-148
+- agency/cmo/ginnie/2020/GNMA-2020-160
+- agency/cmo/ginnie/2020/GNMA-2020-167
+- agency/cmo/ginnie/2020/GNMA-2020-181
+- agency/cmo/ginnie/2021/GNMA-2021-001
+- agency/cmo/ginnie/2021/GNMA-2021-154
+- agency/cmo/ginnie/2021/GNMA-2021-176
+- agency/cmo/ginnie/2021/GNMA-2021-196
+- agency/cmo/ginnie/2023/GNMA-2023-057
+- agency/cmo/ginnie/2023/GNMA-2023-130
+- agency/cmo/ginnie/2023/GNMA-2023-188
+- agency/cmo/ginnie/2024/GNMA-2024-024
+- agency/cmo/ginnie/2024/GNMA-2024-030
+- agency/cmo/ginnie/2024/GNMA-2024-060
+- agency/cmo/ginnie/2024/GNMA-2024-062
+- agency/cmo/ginnie/2024/GNMA-2024-071
+- agency/cmo/ginnie/2024/GNMA-2024-077
+- agency/cmo/ginnie/2024/GNMA-2024-079
+- agency/cmo/ginnie/2024/GNMA-2024-097
+- agency/cmo/ginnie/2024/GNMA-2024-111
+- agency/cmo/ginnie/2024/GNMA-2024-126
+- agency/cmo/ginnie/2024/GNMA-2024-127
+- agency/cmo/ginnie/2024/GNMA-2024-130
+- agency/cmo/ginnie/2024/GNMA-2024-132
+- agency/cmo/ginnie/2024/GNMA-2024-136
+- agency/cmo/ginnie/2024/GNMA-2024-144
+- agency/cmo/ginnie/2024/GNMA-2024-147
+- agency/cmo/ginnie/2024/GNMA-2024-157
+- agency/cmo/ginnie/2024/GNMA-2024-182
+- agency/cmo/ginnie/2024/GNMA-2024-197
+- agency/cmo/ginnie/2025/GNMA-2025-004
+- agency/cmo/ginnie/2025/GNMA-2025-008
+- agency/cmo/ginnie/2025/GNMA-2025-045
+- agency/cmo/ginnie/2025/GNMA-2025-070
+- agency/cmo/ginnie/2025/GNMA-2025-135
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Oct24-173.pdf
@@ -18,8 +57,8 @@ sources:
   pages: 74
 model:
   file: run.json
-  sha256: 5aa2a32a892ea3568573448080403b4f4352336ef83425e2ba0d3ea01e734f75
-  builder_version: harmony-709553cee
+  sha256: 9a4fbab6dafe29ae96d1f6e24354a57e60001323a5769c484a2501cc357724a0
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +66,14 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 338/722
+- version: 2
+  date: 2027-01-02
+  change: rebuilt on the newer models of the deals it holds
+  tieout: 575/722
+- version: 3
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2024-130, which it holds.
+  tieout: 575/722
 notes:
 - class: FH
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -66,7 +113,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -76,7 +123,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 722
-    tie: 338
+    tie: 575
     break: 0
-    not_run: 384
+    not_run: 147
   breaks: []

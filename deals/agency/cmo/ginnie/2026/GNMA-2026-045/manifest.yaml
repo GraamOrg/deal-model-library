@@ -12,7 +12,10 @@ offering:
   type: agency
   closing_date: 2026-03-30
 underlying:
+- agency/cmo/ginnie/2025/GNMA-2025-110
+- agency/cmo/ginnie/2025/GNMA-2025-140
 - agency/cmo/ginnie/2025/GNMA-2025-157
+- agency/cmo/ginnie/2025/GNMA-2025-178
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2026Mar24-045.pdf
@@ -20,7 +23,7 @@ sources:
   pages: 66
 model:
   file: run.json
-  sha256: 768e504ca66d23a27720a385564e31e7af123a214c4e262ab5f763b9311cc683
+  sha256: 11494bee03e09916ecb9500b0a75dfa6ea9ba562ae0936c7a5c4ae16a95878d0
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -57,11 +60,23 @@ history:
   date: 2027-01-02
   change: Tied again on the new model of GNMA-2025-157, which it holds.
   tieout: 706/770
+- version: 9
+  date: 2027-01-02
+  change: Rebuilt on the pools' own balances, tying more of the printed figures.
+  tieout: 770/770
+- version: 10
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2025-178 and GNMA-2025-140 and GNMA-2025-110 and GNMA-2025-157,
+    which it holds.
+  tieout: 770/770
 notes:
 - class: FP
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: GF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FM
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 - class: FX
@@ -94,7 +109,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 770
-    tie: 706
+    tie: 770
     break: 0
-    not_run: 64
+    not_run: 0
   breaks: []
