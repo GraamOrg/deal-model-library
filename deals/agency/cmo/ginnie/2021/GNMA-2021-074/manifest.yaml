@@ -11,6 +11,16 @@ classification:
 offering:
   type: agency
   closing_date: 2021-04-30
+underlying:
+- agency/cmo/ginnie/2019/GNMA-2019-085
+- agency/cmo/ginnie/2019/GNMA-2019-140
+- agency/cmo/ginnie/2020/GNMA-2020-062
+- agency/cmo/ginnie/2020/GNMA-2020-133
+- agency/cmo/ginnie/2020/GNMA-2020-138
+- agency/cmo/ginnie/2020/GNMA-2020-148
+- agency/cmo/ginnie/2020/GNMA-2020-175
+- agency/cmo/ginnie/2020/GNMA-2020-187
+- agency/cmo/ginnie/2021/GNMA-2021-008
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Apr26-074.pdf
@@ -18,7 +28,7 @@ sources:
   pages: 71
 model:
   file: run.json
-  sha256: 4bf95fe71c17c69d8e93be04322ebedc107bd4f5c3db58e9c4c7c3636a63daf6
+  sha256: 61cfda3d4a877bac912e0474c06a192d02d289e41b8b22a29bf30e160e997f7c
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -31,6 +41,15 @@ history:
   date: 2027-01-02
   change: rebuilt on the newer models of the deals it holds
   tieout: 567/609
+- version: 3
+  date: 2027-01-02
+  change: Rebuilt on the pools' own balances, tying more of the printed figures.
+  tieout: 597/609
+- version: 4
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2020-148 and GNMA-2021-008 and GNMA-2019-140 and GNMA-2020-187,
+    which it holds.
+  tieout: 597/609
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -86,7 +105,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 609
-    tie: 567
+    tie: 597
     break: 0
-    not_run: 42
+    not_run: 12
   breaks: []

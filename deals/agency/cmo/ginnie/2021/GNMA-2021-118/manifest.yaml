@@ -12,7 +12,10 @@ offering:
   type: agency
   closing_date: 2021-07-30
 underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-064
 - agency/cmo/ginnie/2021/GNMA-2021-069
+- agency/cmo/ginnie/2021/GNMA-2021-083
+- agency/cmo/ginnie/2021/GNMA-2021-105
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021July26-118.pdf
@@ -20,7 +23,7 @@ sources:
   pages: 90
 model:
   file: run.json
-  sha256: 9f85280aa215014fe286e4f01ddf7f1e18d48d7272c7d8e9727cc669f7d64285
+  sha256: 8834639e35a5392bb0bb1ea64c9658113d7f7fb4fbda8a67c099320587534744
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -37,6 +40,14 @@ history:
   date: 2027-01-01
   change: rebuilt with Ginnie Mae balances looked up or worked out since
   tieout: 628/653
+- version: 4
+  date: 2027-01-02
+  change: Rebuilt on more of the held trusts' own class balances and pools.
+  tieout: 643/653
+- version: 5
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2021-064, which it holds.
+  tieout: 643/653
 notes:
 - class: FC
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -49,7 +60,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2027-01-01
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -59,7 +70,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 653
-    tie: 628
+    tie: 643
     break: 0
-    not_run: 25
+    not_run: 10
   breaks: []

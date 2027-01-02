@@ -11,6 +11,9 @@ classification:
 offering:
   type: agency
   closing_date: 2021-04-30
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-126
+- agency/cmo/ginnie/2021/GNMA-2021-027
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Apr26-059.pdf
@@ -18,8 +21,8 @@ sources:
   pages: 79
 model:
   file: run.json
-  sha256: 1a244f622a0c1453d39095e465e884543d2b066810086ce14df951ab3b81bac6
-  builder_version: harmony-d47dbc4fb
+  sha256: d0f83ebd8f6f2f6feaf4fa6a5880e618d395224b95148835946be6f42279a58b
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +30,33 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 591/615
+- version: 2
+  date: 2027-01-02
+  change: class factors looked up 2027-01-01, and builds from before the data was loaded
+  tieout: 615/615
+- version: 3
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2021-027, which it holds.
+  tieout: 615/615
+notes:
+- class: FM
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: F
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FQ
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: UF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +66,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 615
-    tie: 591
+    tie: 615
     break: 0
-    not_run: 24
+    not_run: 0
   breaks: []

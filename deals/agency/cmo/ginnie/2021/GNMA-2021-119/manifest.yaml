@@ -12,6 +12,8 @@ offering:
   type: agency
   closing_date: 2021-07-30
 underlying:
+- agency/cmo/ginnie/2017/GNMA-2017-136
+- agency/cmo/ginnie/2019/GNMA-2019-140
 - agency/cmo/ginnie/2020/GNMA-2020-011
 - agency/cmo/ginnie/2020/GNMA-2020-015
 - agency/cmo/ginnie/2021/GNMA-2021-098
@@ -22,7 +24,7 @@ sources:
   pages: 85
 model:
   file: run.json
-  sha256: 6d16e9ffb8eee70cc6fb28893dad168a22281d37af8a1e1d2195133d873d4422
+  sha256: ceec1d0105c2b343e6ba34ec5d1a5be6384ef0eb37e09b8ce35b9fa0912defaa
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -43,6 +45,14 @@ history:
   date: 2027-01-02
   change: class factors looked up or worked out 2027-01-01; retired subgroups taken out
   tieout: 599/690
+- version: 5
+  date: 2027-01-02
+  change: Rebuilt on the pools' own balances, tying more of the printed figures.
+  tieout: 613/690
+- version: 6
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2021-098 and GNMA-2019-140 and GNMA-2020-011, which it holds.
+  tieout: 613/690
 notes:
 - class: FC
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -68,7 +78,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 690
-    tie: 599
+    tie: 613
     break: 0
-    not_run: 91
+    not_run: 77
   breaks: []

@@ -11,6 +11,12 @@ classification:
 offering:
   type: agency
   closing_date: 2021-12-30
+underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-007
+- agency/cmo/ginnie/2021/GNMA-2021-064
+- agency/cmo/ginnie/2021/GNMA-2021-104
+- agency/cmo/ginnie/2021/GNMA-2021-179
+- agency/cmo/ginnie/2021/GNMA-2021-209
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Dec23-226.pdf
@@ -18,7 +24,7 @@ sources:
   pages: 56
 model:
   file: run.json
-  sha256: 8f5d1c715b8434f8b4fb9a8784dc78a0e6224cdbcf39f3b42b2f5e2234760087
+  sha256: ad7c9bd6c1f84af148b9fa09a30cd3e0ec9da60d5d0fbc7e8b244296bcc83c40
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -31,6 +37,14 @@ history:
   date: 2027-01-01
   change: rebuilt on the newer models of the deals it holds
   tieout: 149/288
+- version: 3
+  date: 2027-01-02
+  change: 'held trusts on their actual pools: the lookups since number 32 now reach the builds'
+  tieout: 251/288
+- version: 4
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2021-064 and GNMA-2021-179 and GNMA-2021-007, which it holds.
+  tieout: 251/288
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -43,7 +57,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2027-01-01
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -53,7 +67,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 288
-    tie: 149
+    tie: 251
     break: 0
-    not_run: 139
+    not_run: 37
   breaks: []

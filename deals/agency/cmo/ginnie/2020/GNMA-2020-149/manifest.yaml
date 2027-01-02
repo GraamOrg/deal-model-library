@@ -12,6 +12,9 @@ offering:
   type: agency
   closing_date: 2020-10-30
 underlying:
+- agency/cmo/ginnie/2010/GNMA-2010-009
+- agency/cmo/ginnie/2014/GNMA-2014-076
+- agency/cmo/ginnie/2018/GNMA-2018-063
 - agency/cmo/ginnie/2020/GNMA-2020-142
 sources:
 - kind: offering-circular-supplement
@@ -20,7 +23,7 @@ sources:
   pages: 140
 model:
   file: run.json
-  sha256: 2be9f2e32702732af7c61d277825be9a0f39d801edc926f0b4850f7986e84397
+  sha256: e8405cce123c297f8aa7bef867ebedd212c1dbecfc5580ac604c8e8ec30857c9
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -49,6 +52,11 @@ history:
   date: 2027-01-01
   change: groups over a class that follows an older trust's certificate are now run
   tieout: 1104/1119
+- version: 7
+  date: 2027-01-02
+  change: 'Groups 5, 13, skipped before, run on the held deals'' own model: GNMA 2010-009 and GNMA 2014-076
+    and GNMA 2018-063 and GNMA 2020-142.'
+  tieout: 1119/1119
 notes:
 - class: BF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -91,7 +99,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2027-01-01
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -101,7 +109,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 1119
-    tie: 1104
+    tie: 1119
     break: 0
-    not_run: 15
+    not_run: 0
   breaks: []

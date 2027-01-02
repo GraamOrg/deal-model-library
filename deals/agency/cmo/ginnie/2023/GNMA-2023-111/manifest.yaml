@@ -12,7 +12,11 @@ offering:
   type: agency
   closing_date: 2023-08-30
 underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-136
+- agency/cmo/ginnie/2021/GNMA-2021-194
+- agency/cmo/ginnie/2021/GNMA-2021-214
 - agency/cmo/ginnie/2021/GNMA-2021-228
+- agency/cmo/ginnie/2022/GNMA-2022-006
 - agency/cmo/ginnie/2022/GNMA-2022-025
 - agency/cmo/ginnie/2023/GNMA-2023-066
 sources:
@@ -22,7 +26,7 @@ sources:
   pages: 47
 model:
   file: run.json
-  sha256: 1546f69ab2a9a82e28d3cf6d6affc186f36bd0db8584790c2754ebc49b2daa53
+  sha256: 50787c393364d531eab50dcbfc03a3615af406ee0a8b1fb33f74ba536d6e6118
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -40,6 +44,14 @@ history:
   change: 'Groups 7, 4A, skipped before, run on the held deals'' own model: GNMA 2021-228 and GNMA 2022-025
     and GNMA 2023-066.'
   tieout: 589/599
+- version: 4
+  date: 2027-01-02
+  change: rebuilt with Ginnie Mae balances looked up or worked out since
+  tieout: 599/599
+- version: 5
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2022-006, which it holds.
+  tieout: 599/599
 notes:
 - class: FB
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -94,7 +106,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2027-01-01
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -104,7 +116,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 599
-    tie: 589
+    tie: 599
     break: 0
-    not_run: 10
+    not_run: 0
   breaks: []
