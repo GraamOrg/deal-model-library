@@ -18,8 +18,8 @@ sources:
   pages: 48
 model:
   file: run.json
-  sha256: 34e7de91946f424414ee0536ee202514425cb29402039144d8b207da8b2b40c6
-  builder_version: harmony-fdd77fa2e
+  sha256: 85ad11387c7f9a3c9c4d51956fd069e5ea13186933a623d2498cb437d7fdf84f
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,13 +27,18 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 95/105
+- version: 2
+  date: 2027-01-02
+  change: 'Rebuilt: the adjustable-rate loans'' amortization term is their remaining term plus the payments
+    made; it was one month long.'
+  tieout: 95/100
 notes:
 - class: BF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -42,8 +47,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 105
+    cells: 100
     tie: 95
     break: 0
-    not_run: 10
+    not_run: 5
   breaks: []

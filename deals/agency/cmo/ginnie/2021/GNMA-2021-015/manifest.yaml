@@ -11,6 +11,8 @@ classification:
 offering:
   type: agency
   closing_date: 2021-01-29
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-181
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Jan25-015.pdf
@@ -18,8 +20,8 @@ sources:
   pages: 66
 model:
   file: run.json
-  sha256: 45d3e19cd98f0b72e6acf6f16c639828b59ad003262340c348f926fa045b244e
-  builder_version: harmony-fc24b411b
+  sha256: e76bcd9d5bf78d750a51dda677ddb94eb02d34c955f699ba91e31ea26f93582b
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -31,9 +33,17 @@ history:
   date: 2026-12-26
   change: Rebuilt with the current reader, which changes the model; the same 412 published figures tie.
   tieout: 412/510
+- version: 3
+  date: 2027-01-02
+  change: class factors looked up or worked out 2027-01-01; retired subgroups taken out
+  tieout: 432/510
+- version: 4
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2020-181, which it holds.
+  tieout: 432/510
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -43,7 +53,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 510
-    tie: 412
+    tie: 432
     break: 0
-    not_run: 98
+    not_run: 78
   breaks: []

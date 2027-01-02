@@ -12,6 +12,8 @@ offering:
   type: agency
   closing_date: 2025-06-30
 underlying:
+- agency/cmo/ginnie/2019/GNMA-2019-128
+- agency/cmo/ginnie/2019/GNMA-2019-151
 - agency/cmo/ginnie/2021/GNMA-2021-096
 - agency/cmo/ginnie/2021/GNMA-2021-111
 sources:
@@ -21,8 +23,8 @@ sources:
   pages: 55
 model:
   file: run.json
-  sha256: 2885665165e6ebf516b3ac0e949d48486b2ff4d8b708db8a39e1fe3b11af6917
-  builder_version: harmony-9e8eb518e
+  sha256: aadb583bc17dd6535d2b5ce2e1e472878ad18a8f4bfc10941a2a57c341e0987b
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -66,6 +68,14 @@ history:
   date: 2027-01-01
   change: Tied again on the new model of GNMA-2021-111, which it holds.
   tieout: 436/476
+- version: 11
+  date: 2027-01-01
+  change: groups of pools beside older classes aged on their actual pools
+  tieout: 446/476
+- version: 12
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2021-111, which it holds.
+  tieout: 446/476
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -87,7 +97,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -97,7 +107,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 476
-    tie: 436
+    tie: 446
     break: 0
-    not_run: 40
+    not_run: 30
   breaks: []

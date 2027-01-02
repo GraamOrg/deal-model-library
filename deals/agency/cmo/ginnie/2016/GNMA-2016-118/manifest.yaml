@@ -12,6 +12,10 @@ offering:
   type: agency
   closing_date: 2016-09-30
 underlying:
+- agency/cmo/ginnie/2009/GNMA-2009-121
+- agency/cmo/ginnie/2010/GNMA-2010-020
+- agency/cmo/ginnie/2014/GNMA-2014-095
+- agency/cmo/ginnie/2014/GNMA-2014-119
 - agency/cmo/ginnie/2016/GNMA-2016-083
 sources:
 - kind: offering-circular-supplement
@@ -20,7 +24,7 @@ sources:
   pages: 200
 model:
   file: run.json
-  sha256: c867631f23b1f7c277c390776f336b2b5e431a4fd676bf9006e0078e2c47feca
+  sha256: 319acae5453e31f4dc891a1712d5a120407c6950405f28f36e87e2750d5d425d
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -37,6 +41,10 @@ history:
   date: 2027-01-01
   change: groups filled with balances worked out between Ginnie files (r529)
   tieout: 231/456
+- version: 4
+  date: 2027-01-02
+  change: 'held trusts on their actual pools: the lookups since number 32 now reach the builds'
+  tieout: 456/456
 notes:
 - class: DF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -46,7 +54,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2027-01-01
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -56,7 +64,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 456
-    tie: 231
+    tie: 456
     break: 0
-    not_run: 225
+    not_run: 0
   breaks: []

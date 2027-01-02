@@ -18,8 +18,8 @@ sources:
   pages: 59
 model:
   file: run.json
-  sha256: 8b6c7b09272c204b082af1e90cf8932acc8c501fc34ecf8fb661d886cd1a505d
-  builder_version: harmony-094c773d1
+  sha256: c6e54157f32ff6896924621d3f9eb5dd0350a40db2f5630f7c385a14a6a76901
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -31,6 +31,11 @@ history:
   date: 2026-12-25
   change: Interest rates read for Classes FA, IO, which version 1 paid no interest.
   tieout: 449/1069
+- version: 3
+  date: 2027-01-02
+  change: 'Rebuilt: the adjustable-rate loans'' amortization term is their remaining term plus the payments
+    made; it was one month long.'
+  tieout: 449/857
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -40,7 +45,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -49,8 +54,8 @@ tieout:
     wal_years: 0.15
     yield_pct: 0.15
   counts:
-    cells: 1069
+    cells: 857
     tie: 449
     break: 0
-    not_run: 620
+    not_run: 408
   breaks: []

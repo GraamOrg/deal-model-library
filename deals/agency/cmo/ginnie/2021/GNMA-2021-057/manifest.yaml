@@ -11,6 +11,16 @@ classification:
 offering:
   type: agency
   closing_date: 2021-03-30
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-007
+- agency/cmo/ginnie/2020/GNMA-2020-083
+- agency/cmo/ginnie/2020/GNMA-2020-102
+- agency/cmo/ginnie/2020/GNMA-2020-127
+- agency/cmo/ginnie/2020/GNMA-2020-138
+- agency/cmo/ginnie/2020/GNMA-2020-175
+- agency/cmo/ginnie/2020/GNMA-2020-188
+- agency/cmo/ginnie/2021/GNMA-2021-007
+- agency/cmo/ginnie/2021/GNMA-2021-030
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Mar24-057.pdf
@@ -18,7 +28,7 @@ sources:
   pages: 55
 model:
   file: run.json
-  sha256: c8a17221d3ab88bbc8cbdeab386c7eb35723c9ec80c615a288e28287a1ff1dc1
+  sha256: a53b100fec5f9af93d5988a316b2132599b832f1c212a6cc1fce5dc852a33bfa
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -39,6 +49,14 @@ history:
   date: 2027-01-01
   change: groups over a class that follows an older trust's certificate are now run
   tieout: 736/786
+- version: 5
+  date: 2027-01-02
+  change: groups on older trusts split by subgroup, no longer taken for paid off
+  tieout: 786/786
+- version: 6
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2020-188 and GNMA-2021-007, which it holds.
+  tieout: 786/786
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -108,7 +126,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2027-01-01
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -118,7 +136,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 786
-    tie: 736
+    tie: 786
     break: 0
-    not_run: 50
+    not_run: 0
   breaks: []

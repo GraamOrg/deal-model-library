@@ -646,9 +646,17 @@
      "price": 69.75,
      "yield": 3.5
     },
+    "IJ": {
+     "price": 13.125,
+     "yield": 8.5
+    },
     "IK": {
      "price": 13.5078125,
      "yield": 8.2
+    },
+    "JI": {
+     "price": 13.5,
+     "yield": 8.5
     },
     "KI": {
      "price": 15.0,
@@ -7333,13 +7341,13 @@
      "4"
     ],
     "refused": {
-     "5": "Group 5 is backed by underlying certificates (2020-123 IL (3.753378698%), 2020-123 NI (4.161403715%), 2020-127 IN (2.706766092%), 2020-129 IE (3.533693962%) and 6 more): its 7 underlying trusts are modelled from their own supplements; 2020-123 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-127 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-129 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-160 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-173 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2021-115 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2021-029 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data)"
+     "5": "Group 5 is backed by underlying certificates (2020-123 IL (3.753378698%), 2020-123 NI (4.161403715%), 2020-127 IN (2.706766092%), 2020-129 IE (3.533693962%) and 6 more): 6 of its 7 underlying trusts tie their own supplements; 2021-029: its finished model does not run the held class TI, so its cashflows are not used"
     }
    },
    "assemblyDisclosures": [
     "Agency CMO: classes AF, AS, BF, BS, MT, DF, DS bear the floating, inverse floating or toggle rates the Terms Sheet's table states on their index, within their minimum and maximum rates; a yield table printed by index level is run at each level it prints, and every other run holds the index at the engine's level",
     "Agency CMO: classes are paid on day 20 of each month from 2023-12-20; each accrues over the calendar month before the Distribution Date (30 days on 30/360, the first included: from 2023-11-01, paid 19 days after the period ends)",
-    "Agency CMO: classes AF, AS, BF, BS, MT, DF, DS accrue, as the Accrual Period table states, from day 20 of the month before the Distribution Date through day 19 of its month (30 days on 30/360), and are paid on it",
+    "Agency CMO: classes AF, AS, BF, BS, MT, DF, DS accrue, as the Accrual Period table states, from day 20 of the month before the Distribution Date through day 19 of its month (30 days on 30/360)",
     "Agency CMO: classes AF, AS, BF, BS, MT, DF, DS pay their Initial Interest Rate for the first Accrual Period, as the Terms Sheet prints it, and their formula on the index after it",
     "Agency CMO: Class RR is a residual class: entitled to the proceeds of any assets remaining after the regular classes of its Security Groups are retired, which the model does not project, so it is paid nothing",
     "Agency CMO: prepayment penalties are not modelled: the supplement's Allocation of Prepayment Penalties was not read",
@@ -7352,7 +7360,7 @@
     "Agency CMO: Groups 1, 2, 3, 4 are Ginnie Mae pools, each subgroup projected as one loan at its Assumed Characteristics (balance, remaining term, mortgage rate), net of a servicing fee of the mortgage rate less its certificate rate",
     "Agency CMO: the MX classes A, WA, WB, WC, WD, WE, WG, WI, WK, WL, WM, WN, WP, WQ, AL, BA, BC, BD, BE, BG, BH, BJ, D, DL are modelled as exchanges of their REMIC classes (Schedule I, page 35), each paid its components' principal and interest",
     "Agency CMO: the notionals of classes AS, BS, DS, WI follow the classes the Notional Classes table names (page 6)",
-    "Agency CMO: modelled in Groups 1, 2, 3, 4 of 5; Group 5 is not modelled: Group 5 is backed by underlying certificates (2020-123 IL (3.753378698%), 2020-123 NI (4.161403715%), 2020-127 IN (2.706766092%), 2020-129 IE (3.533693962%) and 6 more): its 7 underlying trusts are modelled from their own supplements; 2020-123 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-127 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-129 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-160 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2020-173 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2021-115 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); 2021-029 cannot be aged to the parent's cut-off: Ginnie Mae's data for its factor month is not loaded (agency_pipeline.py ginnie-data); MX Class IK exchanges classes of Group 5, which is not modelled"
+    "Agency CMO: modelled in Groups 1, 2, 3, 4 of 5; Group 5 is not modelled: Group 5 is backed by underlying certificates (2020-123 IL (3.753378698%), 2020-123 NI (4.161403715%), 2020-127 IN (2.706766092%), 2020-129 IE (3.533693962%) and 6 more): 6 of its 7 underlying trusts tie their own supplements; 2021-029: its finished model does not run the held class TI, so its cashflows are not used; MX Class IK exchanges classes of Group 5, which is not modelled"
    ],
    "balanceAtIssuance": 271154069.0,
    "closingDate": "2023-11-30",
@@ -7838,6 +7846,7 @@
     }
    },
    "firstPaymentDate": "2023-12-20",
+   "groupFirstPayDates": null,
    "interestTreatment": "Guaranteed",
    "modelGaps": [
     {
@@ -11131,7 +11140,7 @@
      {
       "priceToMaturity": [
        null,
-       null,
+       13.125,
        null,
        null,
        null,
@@ -11157,7 +11166,7 @@
       ],
       "yieldToMaturity": [
        null,
-       null,
+       8.5,
        null,
        null,
        null,
@@ -11211,7 +11220,7 @@
      {
       "priceToMaturity": [
        null,
-       null,
+       13.5,
        null,
        null,
        13.5,
@@ -11237,7 +11246,7 @@
       ],
       "yieldToMaturity": [
        null,
-       null,
+       8.5,
        null,
        null,
        0.0,
