@@ -11,6 +11,16 @@ classification:
 offering:
   type: agency
   closing_date: 2018-10-30
+underlying:
+- agency/cmo/ginnie/2015/GNMA-2015-025
+- agency/cmo/ginnie/2015/GNMA-2015-064
+- agency/cmo/ginnie/2015/GNMA-2015-190
+- agency/cmo/ginnie/2016/GNMA-2016-029
+- agency/cmo/ginnie/2016/GNMA-2016-044
+- agency/cmo/ginnie/2016/GNMA-2016-069
+- agency/cmo/ginnie/2016/GNMA-2016-079
+- agency/cmo/ginnie/2017/GNMA-2017-073
+- agency/cmo/ginnie/2017/GNMA-2017-150
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2018Oct23-145.pdf
@@ -18,7 +28,7 @@ sources:
   pages: 46
 model:
   file: run.json
-  sha256: bd7f35a4846532f4fd7aae80268e4aae32de401dc4b4648e1ab44660ccc4815f
+  sha256: ef9ce3373e1289e6f0e49dd9fc2c2f0ccf29e2d4d06b487ab193f817414e0327
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -35,6 +45,10 @@ history:
   date: 2027-01-02
   change: class factors looked up or worked out 2027-01-01; retired subgroups taken out
   tieout: 248/268
+- version: 4
+  date: 2027-01-02
+  change: Rebuilt on the pools' own balances, tying more of the printed figures.
+  tieout: 258/268
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -57,7 +71,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 268
-    tie: 248
+    tie: 258
     break: 0
-    not_run: 20
+    not_run: 10
   breaks: []
