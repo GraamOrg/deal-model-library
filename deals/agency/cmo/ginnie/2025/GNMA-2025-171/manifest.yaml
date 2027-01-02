@@ -11,6 +11,19 @@ classification:
 offering:
   type: agency
   closing_date: 2025-10-30
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-001
+- agency/cmo/ginnie/2020/GNMA-2020-032
+- agency/cmo/ginnie/2020/GNMA-2020-107
+- agency/cmo/ginnie/2020/GNMA-2020-162
+- agency/cmo/ginnie/2021/GNMA-2021-058
+- agency/cmo/ginnie/2021/GNMA-2021-117
+- agency/cmo/ginnie/2023/GNMA-2023-040
+- agency/cmo/ginnie/2023/GNMA-2023-043
+- agency/cmo/ginnie/2023/GNMA-2023-053
+- agency/cmo/ginnie/2023/GNMA-2023-083
+- agency/cmo/ginnie/2024/GNMA-2024-097
+- agency/cmo/ginnie/2025/GNMA-2025-139
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2025Oct24-171.pdf
@@ -18,8 +31,8 @@ sources:
   pages: 100
 model:
   file: run.json
-  sha256: ee65a264f68bfa5b72772cfee8e7deac608820db1396a8d06e6951345e362dcc
-  builder_version: harmony-84ea989d6
+  sha256: 43fc71d60b2457ba41951b2006f58b27d8b5357883e6a281b7684497d0f9cd91
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +40,15 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 1711/2191
+- version: 2
+  date: 2027-01-02
+  change: groups on older trusts split by subgroup, no longer taken for paid off
+  tieout: 2026/2191
+- version: 3
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2023-043 and GNMA-2025-139 and GNMA-2020-162 and GNMA-2020-032
+    and GNMA-2021-058, which it holds.
+  tieout: 2026/2191
 notes:
 - class: MF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -120,7 +142,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -130,7 +152,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 2191
-    tie: 1711
+    tie: 2026
     break: 0
-    not_run: 480
+    not_run: 165
   breaks: []

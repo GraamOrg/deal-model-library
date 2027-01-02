@@ -13,6 +13,21 @@ offering:
   closing_date: 2019-04-30
 underlying:
 - agency/cmo/ginnie/2010/GNMA-2010-089
+- agency/cmo/ginnie/2012/GNMA-2012-031
+- agency/cmo/ginnie/2013/GNMA-2013-042
+- agency/cmo/ginnie/2013/GNMA-2013-062
+- agency/cmo/ginnie/2014/GNMA-2014-081
+- agency/cmo/ginnie/2014/GNMA-2014-104
+- agency/cmo/ginnie/2014/GNMA-2014-161
+- agency/cmo/ginnie/2015/GNMA-2015-035
+- agency/cmo/ginnie/2015/GNMA-2015-072
+- agency/cmo/ginnie/2015/GNMA-2015-074
+- agency/cmo/ginnie/2015/GNMA-2015-083
+- agency/cmo/ginnie/2015/GNMA-2015-090
+- agency/cmo/ginnie/2015/GNMA-2015-124
+- agency/cmo/ginnie/2016/GNMA-2016-136
+- agency/cmo/ginnie/2017/GNMA-2017-033
+- agency/cmo/ginnie/2017/GNMA-2017-137
 - agency/cmo/ginnie/2018/GNMA-2018-105
 - agency/cmo/ginnie/2018/GNMA-2018-122
 sources:
@@ -22,7 +37,7 @@ sources:
   pages: 90
 model:
   file: run.json
-  sha256: cd2c5d43decd97ac33c868821308bcfe1bf4a52966db1b5cd206a85c10fa4248
+  sha256: 22d22875f065e76c85f878014206611d66637dbc2a07100a1f4c158a5fdb3ab2
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -51,6 +66,14 @@ history:
   date: 2027-01-02
   change: Tied again on the new model of GNMA-2018-122, which it holds.
   tieout: 1318/1377
+- version: 7
+  date: 2027-01-02
+  change: Rebuilt on the pools' own balances, tying more of the printed figures.
+  tieout: 1338/1377
+- version: 8
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2018-122, which it holds.
+  tieout: 1338/1377
 notes:
 - class: NF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -165,7 +188,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2027-01-01
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -175,7 +198,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 1377
-    tie: 1318
+    tie: 1338
     break: 0
-    not_run: 59
+    not_run: 39
   breaks: []

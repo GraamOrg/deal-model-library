@@ -12,6 +12,12 @@ offering:
   type: agency
   closing_date: 2023-11-30
 underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-107
+- agency/cmo/ginnie/2020/GNMA-2020-133
+- agency/cmo/ginnie/2020/GNMA-2020-151
+- agency/cmo/ginnie/2020/GNMA-2020-153
+- agency/cmo/ginnie/2021/GNMA-2021-067
+- agency/cmo/ginnie/2022/GNMA-2022-155
 - agency/cmo/ginnie/2023/GNMA-2023-076
 - agency/cmo/ginnie/2023/GNMA-2023-117
 sources:
@@ -21,7 +27,7 @@ sources:
   pages: 41
 model:
   file: run.json
-  sha256: 4d0c394fad219cca2f72e776961d94169dfd445c3fe8813d4d8dd2e473aaf2d3
+  sha256: eb1b5d76bbf9272e9531cf7662bc18cd1b0d6c68f706deacbd98f7efc9daf77b
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -62,6 +68,14 @@ history:
   date: 2027-01-02
   change: Tied again on the new model of GNMA-2023-117, which it holds.
   tieout: 352/382
+- version: 10
+  date: 2027-01-02
+  change: class factors looked up 2027-01-01, and builds from before the data was loaded
+  tieout: 372/382
+- version: 11
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2022-155 and GNMA-2021-067 and GNMA-2023-117, which it holds.
+  tieout: 372/382
 notes:
 - class: AF
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -89,7 +103,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -99,7 +113,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 382
-    tie: 352
+    tie: 372
     break: 0
-    not_run: 30
+    not_run: 10
   breaks: []

@@ -11,6 +11,15 @@ classification:
 offering:
   type: agency
   closing_date: 2026-05-29
+underlying:
+- agency/cmo/ginnie/2024/GNMA-2024-064
+- agency/cmo/ginnie/2025/GNMA-2025-041
+- agency/cmo/ginnie/2025/GNMA-2025-065
+- agency/cmo/ginnie/2025/GNMA-2025-089
+- agency/cmo/ginnie/2025/GNMA-2025-124
+- agency/cmo/ginnie/2025/GNMA-2025-139
+- agency/cmo/ginnie/2025/GNMA-2025-156
+- agency/cmo/ginnie/2025/GNMA-2025-192
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2026May22-088.pdf
@@ -18,8 +27,8 @@ sources:
   pages: 77
 model:
   file: run.json
-  sha256: 2a20230b5901300b82f44608dba298cbeeafc4e0226c7f50089d3aed4a07a984
-  builder_version: harmony-84ea989d6
+  sha256: 96d6aff4fd74dd1f1cdd6aa85c3e7e790f5bb2dafdcf30ca3380daa53d6f6742
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +36,16 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 894/914
+- version: 2
+  date: 2027-01-02
+  change: 'Group 16, skipped before, runs on the held deals'' own model: GNMA 2024-064 and GNMA 2025-041
+    and GNMA 2025-065 and GNMA 2025-089 and GNMA 2025-124 and GNMA 2025-139 and GNMA 2025-156 and GNMA
+    2025-192.'
+  tieout: 904/914
+- version: 3
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2025-041 and GNMA-2025-139 and GNMA-2025-089, which it holds.
+  tieout: 904/914
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -75,7 +94,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -85,7 +104,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 914
-    tie: 894
+    tie: 904
     break: 0
-    not_run: 20
+    not_run: 10
   breaks: []

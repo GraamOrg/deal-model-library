@@ -12,6 +12,12 @@ offering:
   type: agency
   closing_date: 2025-01-30
 underlying:
+- agency/cmo/ginnie/2023/GNMA-2023-076
+- agency/cmo/ginnie/2023/GNMA-2023-084
+- agency/cmo/ginnie/2023/GNMA-2023-085
+- agency/cmo/ginnie/2023/GNMA-2023-098
+- agency/cmo/ginnie/2023/GNMA-2023-111
+- agency/cmo/ginnie/2024/GNMA-2024-022
 - agency/cmo/ginnie/2024/GNMA-2024-069
 sources:
 - kind: offering-circular-supplement
@@ -20,7 +26,7 @@ sources:
   pages: 66
 model:
   file: run.json
-  sha256: de8efd5dbe002ac6de35e1170a209ee3f7fa5394d32676e246bb98fab4161d7c
+  sha256: 3d2ebf584d11eee30ddf25647c980d4b7c2c3834d51b1f8f5854c4dcb4d20af3
   builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
@@ -41,6 +47,15 @@ history:
   date: 2027-01-02
   change: class factors looked up 2027-01-01, and builds from before the data was loaded
   tieout: 584/650
+- version: 5
+  date: 2027-01-02
+  change: 'Groups 2, 7, skipped before, run on the held deals'' own model: GNMA 2023-076 and GNMA 2023-084
+    and GNMA 2023-085 and GNMA 2023-098 and GNMA 2023-111 and GNMA 2024-022 and GNMA 2024-069.'
+  tieout: 640/650
+- version: 6
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2024-022 and GNMA-2023-085 and GNMA-2023-111, which it holds.
+  tieout: 640/650
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -78,7 +93,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 650
-    tie: 584
+    tie: 640
     break: 0
-    not_run: 66
+    not_run: 10
   breaks: []

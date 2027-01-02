@@ -11,6 +11,26 @@ classification:
 offering:
   type: agency
   closing_date: 2024-10-30
+underlying:
+- agency/cmo/ginnie/2012/GNMA-2012-148
+- agency/cmo/ginnie/2020/GNMA-2020-122
+- agency/cmo/ginnie/2020/GNMA-2020-129
+- agency/cmo/ginnie/2020/GNMA-2020-140
+- agency/cmo/ginnie/2020/GNMA-2020-141
+- agency/cmo/ginnie/2020/GNMA-2020-144
+- agency/cmo/ginnie/2020/GNMA-2020-146
+- agency/cmo/ginnie/2020/GNMA-2020-151
+- agency/cmo/ginnie/2020/GNMA-2020-153
+- agency/cmo/ginnie/2020/GNMA-2020-160
+- agency/cmo/ginnie/2020/GNMA-2020-162
+- agency/cmo/ginnie/2020/GNMA-2020-164
+- agency/cmo/ginnie/2020/GNMA-2020-185
+- agency/cmo/ginnie/2021/GNMA-2021-008
+- agency/cmo/ginnie/2021/GNMA-2021-026
+- agency/cmo/ginnie/2021/GNMA-2021-046
+- agency/cmo/ginnie/2021/GNMA-2021-069
+- agency/cmo/ginnie/2021/GNMA-2021-083
+- agency/cmo/ginnie/2021/GNMA-2021-122
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2024Oct24-174.pdf
@@ -18,8 +38,8 @@ sources:
   pages: 42
 model:
   file: run.json
-  sha256: 0da4f1216d99268898656230ddd596472934bb1b407872464d8c4f37580b0299
-  builder_version: harmony-709553cee
+  sha256: 0efc2502e3e06e292c1989bdd6cd96a59d4e7a51f2c998226f6d95b2e95da9b2
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +47,16 @@ history:
   date: 2026-12-27
   change: Initial model.
   tieout: 79/267
+- version: 2
+  date: 2027-01-02
+  change: 'its build without Group 7''s holding in a deal whose own holdings are paid off (fuller build:
+    rebuilds/r587)'
+  tieout: 167/267
+- version: 3
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2020-122 and GNMA-2020-144 and GNMA-2020-162 and GNMA-2020-164
+    and GNMA-2021-008 and GNMA-2020-146, which it holds.
+  tieout: 167/267
 notes:
 - class: FA
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -39,7 +69,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-02
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -49,7 +79,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 267
-    tie: 79
+    tie: 167
     break: 0
-    not_run: 188
+    not_run: 100
   breaks: []
