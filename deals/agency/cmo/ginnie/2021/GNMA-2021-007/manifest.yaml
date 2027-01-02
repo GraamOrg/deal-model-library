@@ -11,6 +11,13 @@ classification:
 offering:
   type: agency
   closing_date: 2021-01-29
+underlying:
+- agency/cmo/ginnie/2020/GNMA-2020-011
+- agency/cmo/ginnie/2020/GNMA-2020-055
+- agency/cmo/ginnie/2020/GNMA-2020-076
+- agency/cmo/ginnie/2020/GNMA-2020-084
+- agency/cmo/ginnie/2020/GNMA-2020-095
+- agency/cmo/ginnie/2020/GNMA-2020-096
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Jan25-007.pdf
@@ -18,8 +25,8 @@ sources:
   pages: 53
 model:
   file: run.json
-  sha256: 9787095bdb46e634e9557b7f9f8cd44fd27c0d8e2f1c4203e1b2c5fc5732c8f6
-  builder_version: harmony-73f82a56a
+  sha256: 9e1e713efc6aa6405b02ce864b296772f8482839af2b87d9629b6f948e4a122b
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +34,18 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 405/644
+- version: 2
+  date: 2027-01-01
+  change: 'Group 3, skipped before, runs on the held deals'' own model: GNMA 2020-011 and GNMA 2020-055
+    and GNMA 2020-076 and GNMA 2020-084 and GNMA 2020-095 and GNMA 2020-096.'
+  tieout: 505/644
+- version: 3
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2020-055 and GNMA-2020-096, which it holds.
+  tieout: 505/644
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +55,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 644
-    tie: 405
+    tie: 505
     break: 0
-    not_run: 239
+    not_run: 139
   breaks: []

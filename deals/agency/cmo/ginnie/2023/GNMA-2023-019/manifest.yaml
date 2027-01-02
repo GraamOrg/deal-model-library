@@ -11,6 +11,34 @@ classification:
 offering:
   type: agency
   closing_date: 2023-02-28
+underlying:
+- agency/cmo/ginnie/2019/GNMA-2019-018
+- agency/cmo/ginnie/2019/GNMA-2019-031
+- agency/cmo/ginnie/2019/GNMA-2019-049
+- agency/cmo/ginnie/2019/GNMA-2019-082
+- agency/cmo/ginnie/2019/GNMA-2019-083
+- agency/cmo/ginnie/2019/GNMA-2019-115
+- agency/cmo/ginnie/2019/GNMA-2019-120
+- agency/cmo/ginnie/2019/GNMA-2019-143
+- agency/cmo/ginnie/2019/GNMA-2019-153
+- agency/cmo/ginnie/2020/GNMA-2020-129
+- agency/cmo/ginnie/2020/GNMA-2020-160
+- agency/cmo/ginnie/2020/GNMA-2020-162
+- agency/cmo/ginnie/2020/GNMA-2020-167
+- agency/cmo/ginnie/2020/GNMA-2020-188
+- agency/cmo/ginnie/2020/GNMA-2020-196
+- agency/cmo/ginnie/2021/GNMA-2021-008
+- agency/cmo/ginnie/2021/GNMA-2021-009
+- agency/cmo/ginnie/2021/GNMA-2021-026
+- agency/cmo/ginnie/2021/GNMA-2021-118
+- agency/cmo/ginnie/2021/GNMA-2021-154
+- agency/cmo/ginnie/2021/GNMA-2021-156
+- agency/cmo/ginnie/2021/GNMA-2021-177
+- agency/cmo/ginnie/2021/GNMA-2021-194
+- agency/cmo/ginnie/2021/GNMA-2021-197
+- agency/cmo/ginnie/2021/GNMA-2021-214
+- agency/cmo/ginnie/2022/GNMA-2022-005
+- agency/cmo/ginnie/2022/GNMA-2022-006
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2023Feb22-019.pdf
@@ -18,8 +46,8 @@ sources:
   pages: 61
 model:
   file: run.json
-  sha256: a4e48eb9cf07f8150ebf00f33e1a54b6fe8a90ffe5b7fc704bc9f8625ce529e2
-  builder_version: harmony-fc24b411b
+  sha256: 0557cd6962cc18857f550972c949e7c9c5e06d4d0d3570d64e4129ed82c30e26
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +55,15 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 493/620
+- version: 2
+  date: 2027-01-01
+  change: rebuilt on the newer versions of the deals it holds (r527)
+  tieout: 605/620
+- version: 3
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2019-143 and GNMA-2019-153 and GNMA-2020-188 and GNMA-2020-162
+    and GNMA-2022-006, which it holds.
+  tieout: 605/620
 notes:
 - class: FD
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -51,7 +88,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -61,7 +98,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 620
-    tie: 493
+    tie: 605
     break: 0
-    not_run: 127
+    not_run: 15
   breaks: []

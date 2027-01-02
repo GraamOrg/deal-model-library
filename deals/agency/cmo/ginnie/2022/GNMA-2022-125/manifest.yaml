@@ -11,6 +11,12 @@ classification:
 offering:
   type: agency
   closing_date: 2022-07-29
+underlying:
+- agency/cmo/ginnie/2021/GNMA-2021-137
+- agency/cmo/ginnie/2021/GNMA-2021-165
+- agency/cmo/ginnie/2022/GNMA-2022-060
+- agency/cmo/ginnie/2022/GNMA-2022-065
+- agency/cmo/ginnie/2022/GNMA-2022-101
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2022Jul25-125.pdf
@@ -18,8 +24,8 @@ sources:
   pages: 46
 model:
   file: run.json
-  sha256: 2652440d08af740b34705119852a36a90cbdd585c9830d3db30a62f0b3fe358e
-  builder_version: harmony-d47dbc4fb
+  sha256: 71afb6e624228c1a140ac733a38e87c6e37bd9c418eede6b19c2a372f9bd9c8b
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,9 +33,30 @@ history:
   date: 2026-12-22
   change: Initial model.
   tieout: 308/328
+- version: 2
+  date: 2027-01-01
+  change: rebuilt with Ginnie Mae balances looked up or worked out since
+  tieout: 318/328
+- version: 3
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2021-165, which it holds.
+  tieout: 318/328
+notes:
+- class: FA
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: BF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
+- class: CF
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -39,7 +66,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 328
-    tie: 308
+    tie: 318
     break: 0
-    not_run: 20
+    not_run: 10
   breaks: []

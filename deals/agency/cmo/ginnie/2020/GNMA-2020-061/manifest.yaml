@@ -11,6 +11,23 @@ classification:
 offering:
   type: agency
   closing_date: 2020-05-29
+underlying:
+- agency/cmo/ginnie/2016/GNMA-2016-149
+- agency/cmo/ginnie/2017/GNMA-2017-096
+- agency/cmo/ginnie/2017/GNMA-2017-098
+- agency/cmo/ginnie/2017/GNMA-2017-110
+- agency/cmo/ginnie/2017/GNMA-2017-118
+- agency/cmo/ginnie/2017/GNMA-2017-132
+- agency/cmo/ginnie/2017/GNMA-2017-137
+- agency/cmo/ginnie/2017/GNMA-2017-147
+- agency/cmo/ginnie/2017/GNMA-2017-150
+- agency/cmo/ginnie/2018/GNMA-2018-011
+- agency/cmo/ginnie/2018/GNMA-2018-013
+- agency/cmo/ginnie/2018/GNMA-2018-022
+- agency/cmo/ginnie/2018/GNMA-2018-120
+- agency/cmo/ginnie/2019/GNMA-2019-016
+- agency/cmo/ginnie/2020/GNMA-2020-004
+- agency/cmo/ginnie/2020/GNMA-2020-047
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2020May22-061.pdf
@@ -18,8 +35,8 @@ sources:
   pages: 109
 model:
   file: run.json
-  sha256: 4791efcfc00f53ce4e676dc2f417ec610ead0489c6d4d182d3e5d0dbd28ffd32
-  builder_version: harmony-709553cee
+  sha256: b374e90c2d6fb6339153c309b68882e3f7acd8c1ef8cce382a45582ef38133d1
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -27,6 +44,14 @@ history:
   date: 2026-12-26
   change: Initial model.
   tieout: 1002/1957
+- version: 2
+  date: 2027-01-01
+  change: rebuilt on the newer versions of the deals it holds (r527)
+  tieout: 1101/1957
+- version: 3
+  date: 2027-01-01
+  change: Tied again on the new model of GNMA-2020-004, which it holds.
+  tieout: 1101/1957
 notes:
 - class: FH
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
@@ -36,7 +61,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -46,7 +71,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 1957
-    tie: 1002
+    tie: 1101
     break: 0
-    not_run: 955
+    not_run: 856
   breaks: []

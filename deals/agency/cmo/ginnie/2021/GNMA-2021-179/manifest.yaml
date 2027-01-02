@@ -14,6 +14,7 @@ offering:
 underlying:
 - agency/cmo/ginnie/2020/GNMA-2020-160
 - agency/cmo/ginnie/2020/GNMA-2020-175
+- agency/cmo/ginnie/2021/GNMA-2021-007
 sources:
 - kind: offering-circular-supplement
   url: https://www.ginniemae.gov/s3/sites/default/files/assets/pdfs/2021Oct25-179.pdf
@@ -21,8 +22,8 @@ sources:
   pages: 57
 model:
   file: run.json
-  sha256: 421c5d3c5019af179e34e9d3ad0bde3b6a84d347aaeb53c951d213f33972c691
-  builder_version: harmony-9e8eb518e
+  sha256: aa6e33c0b7822ee2b10a4944ed583bd1a3ed5ffa20735d576b44f7e5e16fe78a
+  builder_version: harmony-424693b6d
   engine: graam-flows
   engine_version: 2026.12.29-518bebc
 history:
@@ -30,7 +31,18 @@ history:
   date: 2026-12-29
   change: Initial model.
   tieout: 161/493
+- version: 2
+  date: 2027-01-01
+  change: holds GNMA 2021-030 at the balances of its own classes
+  tieout: 263/493
+- version: 3
+  date: 2027-01-02
+  change: Tied again on the new model of GNMA-2021-007, which it holds.
+  tieout: 263/493
 notes:
+- class: FB
+  note: Coupon formula read from the offering document; the document prints no yield for this class, so
+    no published number tests the coupon.
 - class: F
   note: Coupon formula read from the offering document; the document prints no yield for this class, so
     no published number tests the coupon.
@@ -42,7 +54,7 @@ notes:
     no published number tests the coupon.
 tieout:
   status: tied
-  as_of: 2026-12-30
+  as_of: 2027-01-01
   engine: graam-flows 2026.12.29-518bebc
   files:
   - tieout/issuance.csv
@@ -52,7 +64,7 @@ tieout:
     yield_pct: 0.15
   counts:
     cells: 493
-    tie: 161
+    tie: 263
     break: 0
-    not_run: 332
+    not_run: 230
   breaks: []
